@@ -42,7 +42,7 @@ func _run() -> void:
 	# 1. The charge block, with the pair already in melee linked.
 	_look(Vector3(41, 0, 16.5), 0.0, deg_to_rad(60), 15.0)
 	await _shot("01_charge_block_melee_links")
-	_check(MeleeZone.melee_pairs(state).size() == 2, "24 is in melee with 25 and 26")
+	_check(MeleeZone.enemy_ids_within(state, state.get_model(24)) == ([25, 26] as Array[int]), "24 is in melee with 25 and 26")
 
 	# 2. Model 15 in charge mode (G): every enemy in range labelled.
 	await _click_model(15)

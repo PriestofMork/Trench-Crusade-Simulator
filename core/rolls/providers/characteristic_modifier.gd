@@ -21,4 +21,4 @@ func modifiers(state: GameState, request: RollRequest) -> Array[RollModifier]:
 	var value: int = int(attacker.get(characteristic))
 	if value == 0:
 		return []
-	return [RollModifier.new("%s %+d" % [label, value], value, false, id)]
+	return [RollModifier.new(label, value, false, id)]

@@ -36,7 +36,7 @@ own new ones. All of them are run only when a brief asks for it.
 | `008b-charge-corrections-and-down.md` | Done |
 | `008c-charge-planning-on-demand.md` | Done |
 | `008d-split-main.md` | Done |
-| `009-attacks.md` | Ready |
+| `009-attacks.md` | Done |
 
 ## Planned next (not yet written)
 

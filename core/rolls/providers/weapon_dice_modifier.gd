@@ -24,4 +24,4 @@ func modifiers(state: GameState, request: RollRequest) -> Array[RollModifier]:
 			dice = weapon.injury_dice
 	if dice == 0:
 		return []
-	return [RollModifier.new("%s %+d" % [weapon.name, dice], dice, false, id)]
+	return [RollModifier.new(weapon.name, dice, false, id)]
