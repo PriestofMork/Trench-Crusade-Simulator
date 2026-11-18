@@ -7,50 +7,37 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 |---|---|
 | ARMOUR PIERCING | The target's Armour counts as 1 lower. |
 | ASSAULT | The model can shoot and still charge or fight in the same activation. |
-| AUTOMATIC (X) | The Shoot action makes X ranged attacks, one after another. After the first, each further attack may switch to a target within 6" of the last target attacked. |
-| BLAST (X) | Hits every model within X" of the targeted point that the point can see. The attacker may also target a point on the ground instead of a model. |
+| AUTOMATIC (X) | The Shoot action makes X ranged attacks, one after another. After the first, each further attack may switch to a target within 6" of the last target attacked, including an earlier one. Every attack needs its own line of sight and range. |
+| BLAST (X) | The attack targets a point: either a point on the ground, or a model, in which case the point is the centre of its base. Roll to hit against that point. On a hit, every model within X" of the point that the point can see is hit, friendly ones too, and each gets its own injury roll. |
 | BLOCK | Attackers that charged this model this activation get -1 die. |
 | CLEAVE (X) | Makes X melee attacks. |
 | CRITICAL | A critical gives +2 injury dice instead of +1. |
 | CUMBERSOME | Always needs two hands. |
-| DEADLY | The injury roll uses 3d6. |
+| DEADLY | One extra base die on the injury roll (3d6; 4d6 with a Bloodbath). |
 | FIRE, GAS, SHRAPNEL | After the injury roll, place one extra blood marker on the target. |
-| FLAMETHROWER | Always hits (no attack roll) and cannot crit. |
-| HEAVY | Only one per model. No charge bonus. The model cannot shoot after moving. |
+| FLAMETHROWER | The attack needs a target in line of sight and range as usual, but makes no attack roll: it hits automatically, so it can never crit. |
+| HEAVY | Only one per model. No charge bonus: the model charges with its Movement only, without the D6. In one activation the model can either take move actions or shoot with this weapon, not both. Standing up is not moving. |
 | IGNORE ARMOUR | The target's Armour is ignored. |
-| PISTOL | Works as a melee and a ranged weapon. In melee, the attack may use the Melee or the Ranged characteristic. |
+| PISTOL | Works as a melee and a ranged weapon. It counts as an equipped melee weapon and takes a hand. A model in melee may shoot it at an enemy it is in melee with. In melee, the attack may use the Melee or the Ranged characteristic. |
 | RELOAD | The activation ends after the attack. |
 | RISKY | A failed attack roll ends the activation. |
-| SCATTER | On a missed attack, the enemy may move the target point by as many inches as the roll fell short of 7 (a 4 moves it 3"). |
+| SCATTER | On a missed attack, the enemy may move the target point by as many inches as the roll fell short of 7 (a 4 moves it 3"). The blast then hits around the new point. |
+| HELD | The item always takes one melee hand and one ranged hand (shields). |
 | SHOTGUN | At long range, -1 injury die instead of -1 die on the attack roll. |
 
 ## Hands
 
-- A model has two hands. A one-handed melee weapon takes one, a two-handed weapon
-  takes two. Grenades need no free hand.
-- A model with the STRONG ability may carry one two-handed weapon in one hand
-  (except CUMBERSOME weapons).
+- A model has two hands for melee weapons and, separately, two hands for ranged
+  weapons. A one-handed weapon takes one hand of its kind, a two-handed weapon two.
+  Grenades need no hand. A HELD item takes one of each.
+- A model with the STRONG ability may carry one two-handed melee weapon in one hand
+  (not a CUMBERSOME weapon).
+
+## Charge bonus
+
+- The D6 added to a charge's distance is the charge bonus.
 
 ## Open questions
 
-1. **Charge bonus:** HEAVY mentions a charge bonus. What does a charging model get?
-   (Proposal: +1 die on its melee attacks in the activation it charged.)
-2. **Shooting and fighting in one activation:** ASSAULT implies the base rule is
-   that a model that shoots cannot charge or fight in the same activation. Does it
-   also work the other way (charge or fight, then no shooting)?
-3. **HEAVY "after moving":** does that mean any move action in this activation,
-   including Dash? Does standing up count?
-4. **BLAST:** one attack roll, then an injury roll against every model hit?
-   Friendly models within X" are hit too? On a ground point, what is the attack roll
-   made with (no cover, no target)?
-5. **SCATTER:** after the point is moved, does the blast still hit everything
-   around the new point?
-6. **FLAMETHROWER:** does it still need a target in line of sight and range like any
-   ranged attack, and is it one target or an area?
-7. **DEADLY with Bloodbath:** they do not stack (both make it 3d6)?
-8. **PISTOL:** may a model in melee shoot it at an enemy it is in melee with, as a
-   ranged attack? Does it count as one of the equipped melee weapons for the Fight
-   action, using a hand?
-9. **Shields:** does a shield take a hand?
-10. **AUTOMATIC chain:** does each attack in the chain also need its target in line
-    of sight and range, and may it go back to an earlier target?
+1. Hands: is it right that melee and ranged hands are counted separately (two of
+   each)? (Assumed, from HELD taking one of each.)

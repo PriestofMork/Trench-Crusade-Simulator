@@ -19,8 +19,9 @@ specific weapon, ability or keyword is hard-coded in it (see `docs/design.md`).
 - Plus and minus dice cancel one for one first.
 - Each remaining +1 die adds a die to the roll; keep the highest dice.
 - Each remaining -1 die adds a die to the roll; keep the lowest dice.
-- The number of dice kept is the base size of the roll: 2 for a normal roll, 3 for a
-  Bloodbath injury roll. Example: a 3d6 roll at +1 rolls 4 dice and keeps the highest 3.
+- The number of dice kept is the base size of the roll: 2 for a normal roll, one more
+  for each of Bloodbath and DEADLY on an injury roll (so up to 4).
+  Example: a 3d6 roll at +1 rolls 4 dice and keeps the highest 3.
 
 ## Risky rolls
 

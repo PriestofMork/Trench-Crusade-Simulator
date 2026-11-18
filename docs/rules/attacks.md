@@ -5,7 +5,9 @@ in a straight line, ignoring terrain.
 
 ## Shoot action
 
-- One Shoot action per activation, with one ranged weapon or grenade. It makes one
+- One Shoot action per activation, with one ranged weapon or grenade.
+- A model that shoots cannot charge or fight in the same activation, and a model
+  that charged or fought cannot shoot, unless a keyword allows it (ASSAULT). It makes one
   ranged attack. Keywords can change this (see `keywords.md`), most often
   AUTOMATIC (X).
 - Grenades are used as ranged attacks and do not need a free hand.
@@ -35,11 +37,12 @@ Dice modifiers:
 
 ### Cover
 
-- A terrain piece gives cover only if it is tagged as cover. Map makers tag pieces
-  that are at least 1/2" high and at least as wide as a base (sandbags, low walls,
-  barricades).
+- Every terrain piece at least 1/2" high can give cover.
+- Each piece carries a cover width tag set by the map maker: the largest base it is
+  wide enough to cover, 40 mm, 50 mm or 60 mm. A piece without the tag covers every
+  base size. A model whose base is larger than the tag gets no cover from it.
 - A target is in cover when all three hold:
-  1. it is within 1" of a cover piece;
+  1. it is within 1" of a piece that can cover its base size;
   2. that piece is at least partly between the target and the attacker;
   3. the attacker cannot see the target's entire base.
 - Models never give cover.
@@ -81,8 +84,9 @@ Dice modifiers:
 
 ### Defended obstacle
 
-- Works like cover, in melee: the target is within 1" of a cover piece that is at
-  least partly between the two models. In practice: a sandbag between them.
+- Works like cover, in melee: the target is within 1" of a piece that can cover its
+  base size and that is at least partly between the two models. In practice: a
+  sandbag between them.
 
 ## Injury roll
 
@@ -114,8 +118,9 @@ Dice modifiers:
 ## Bloodbath
 
 - The attacker's player may spend 6 blood markers against a standing target, or 3
-  against a Down target, to make the injury roll a 3d6 roll instead of 2d6.
-- All other modifiers apply as usual, keeping three dice (see `rolls.md`).
+  against a Down target, to add one base die to the injury roll (2d6 becomes 3d6).
+- It stacks with DEADLY: both together make 4d6.
+- All other modifiers apply as usual, keeping that many dice (see `rolls.md`).
 
 ## Open questions
 
