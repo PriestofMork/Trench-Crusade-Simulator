@@ -6,7 +6,11 @@ Models can hurt each other. A model gets a full profile and weapons from data; i
 can Shoot and Fight; attacks roll to hit and to injure through the existing roll
 pipeline, with cover, armour, Down and Out of Action. The free attack hook from
 brief 007 is filled with a real melee attack. After this brief two players can
-play a skirmish to the last model standing, with no keywords yet.
+play a skirmish to the last model standing.
+
+**Battlekit is kept to the bare minimum:** plain ranged and melee weapons, one- and
+two-handed, with no keywords, no grenades, no shields and no other equipment.
+Keywords and the rest of the battlekit come in later briefs.
 
 Rules reference: `docs/rules/attacks.md` (the source of truth for this brief),
 `docs/rules/rolls.md`, `docs/rules/markers.md`, `docs/rules/line-of-sight.md`, and
@@ -21,18 +25,16 @@ Follow them, and restate them in your report.
    list of weapons. Ranged and Melee are dice modifiers on attack rolls; Armour is
    subtracted from the injury total, at most 3.
 2. **Weapons in data:** a weapon file (`data/weapons/`) defines each weapon: name,
-   kind (ranged, melee, grenade), hands (1 or 2, grenades 0), range in inches for
-   ranged weapons and grenades, an optional attack dice modifier and injury dice
-   modifier, an optional "shoot actions per activation" (default 1, 2 for
-   submachine guns), and a list of keywords. Keywords are stored and shown but
-   have no effect in this brief (brief 010). Use invented generic test weapons
-   (rifle, pistol, submachine gun, grenade, sword, two-handed axe) with made-up
-   numbers. Never copy official profiles into the repo.
+   kind (ranged or melee), hands (1 or 2), range in inches for ranged weapons, an
+   optional attack dice modifier and an optional injury dice modifier. Nothing
+   else. Leave room in the format for keywords later (an empty list is fine), but
+   build no keyword handling. Exactly four invented test weapons with made-up
+   numbers: a one-handed ranged weapon, a two-handed ranged weapon, a one-handed
+   melee weapon and a two-handed melee weapon. Never copy official profiles into
+   the repo.
 3. **Shoot action:** pick one ranged weapon or grenade and a target: an enemy model
    on the table, visible, within the weapon's range (edge to edge, 3D, ignoring
-   terrain), not Out of Action. One attack. A model in melee cannot shoot. After
-   the first Shoot with a weapon that allows two, Shoot is available once more
-   that activation with that weapon.
+   terrain), not Out of Action. One attack. A model in melee cannot shoot.
 4. **Shooting and melee in one activation:** a model that has shot cannot Charge or
    Fight that activation; a model that has charged or fought cannot Shoot. Move and
    Dash are unaffected.
@@ -55,7 +57,8 @@ Follow them, and restate them in your report.
 8. **Fight action:** only in melee. One attack with each equipped melee weapon, in
    an order the player chooses, each against any enemy the model is in melee with.
    The first is the main-hand attack; every further one gets -1 die (off-hand). A
-   two-handed weapon must go first. The player chooses order and targets as a
+   model's melee weapons may take at most two hands (two one-handed or one
+   two-handed weapon). The player chooses order and targets as a
    pending decision before the attacks start, or one attack at a time; pick what
    fits the existing decision machinery and say which.
 9. **Melee attack roll:** a success roll with: Melee characteristic; weapon
@@ -104,7 +107,7 @@ Follow them, and restate them in your report.
 **Game**
 - A **Shoot** mode controller and a **Fight** mode controller in `game/modes/`, on
   the interface from brief 008d.
-- Shoot: choose a weapon (when the model has more than one), then the enemies in
+- Shoot: choose a ranged weapon (when the model has more than one), then the enemies in
   range and sight are marked, with what the roll needs shown on the selected
   target only: the modifiers (long range, cover, elevated) and the dice. Click,
   confirm, the rolls play in the tray.
@@ -116,13 +119,13 @@ Follow them, and restate them in your report.
 - Test table: give every model a profile and weapons. Add cases: a target in cover
   behind a sandbag; a target behind a piece too narrow for its 60 mm base; an
   elevated shooter; a shot into a melee with a friendly model in it; a model with
-  a sword and a pistol; a model with a two-handed axe and a sword (needs STRONG
-  later; for now just let the data allow it).
+  two one-handed melee weapons (for the off-hand attack); a model with a two-handed
+  melee weapon.
 
 **Tests**
 - Data loading: profile, weapons, missing fields refused with a clear error.
 - Shoot: range edge to edge in 3D; out of sight refused; in melee refused; one
-  Shoot per activation, two for a two-shot weapon; Shoot then Charge refused,
+  Shoot per activation; Shoot then Charge refused,
   Charge then Shoot refused, Move then Shoot allowed.
 - Ranged modifiers: each one alone and together; long range at exactly half the
   range is not long range.
@@ -131,7 +134,7 @@ Follow them, and restate them in your report.
   visible; not when the piece is more than 1" away; pieces under 1/2" ignored.
 - Into melee: 1–3 and 4–6 outcomes through the dice; random pick among several
   friendlies; an illegal new target misses.
-- Fight: attacks per equipped weapon; off-hand -1 on the second; two-handed first;
+- Fight: one attack per equipped melee weapon; off-hand -1 on the second;
   defended obstacle; targets among several enemies in melee.
 - Criticals: 12+ gives +1 injury die.
 - Injury: Armour subtracted after the dice, capped at 3; bands; Down on Down;
@@ -156,6 +159,7 @@ Follow them, and restate them in your report.
 
 ## Out of scope
 
-Weapon keywords and their effects (brief 010), the STRONG ability, hand limits as
-warband-building rules, Blast and ground targets, morale and game end, warband
+Weapon keywords, grenades, shields and other equipment, the STRONG ability, hand
+limits beyond the simple check above, two Shoot actions per activation, Blast and
+ground targets, morale and game end, warband
 builder, real miniature models.
