@@ -1,0 +1,280 @@
+class_name ShootMode
+extends InteractionMode
+## Shoot mode (T or the Shoot button; brief 009). With more than one ranged
+## weapon the player first picks one (the HUD's weapon buttons, or 1-9).
+## Then every enemy within the weapon's range is labelled: "can shoot" if it
+## is also in sight, else why not (range is checked first, sight only for
+## those in range). Clicking one selects it: its label and the confirmation
+## panel show what the roll needs (the modifiers from core, such as long
+## range, cover and elevated, and the dice), worked out for it alone. Once
+## confirmed the rolls play in the tray. Esc leaves.
+
+## The weapon slot used, or -1 until one is picked.
+var _slot: int = -1
+## Enemy within range -> "" if it can be shot, else why not.
+var _targets: Dictionary[int, String] = {}
+## The selected target, or -1, and what its roll needs.
+var _target: int = -1
+var _modifiers: Array[RollModifier] = []
+var _hover: int = -1
+## How long opening the target list took, ms.
+var build_ms: float = 0.0
+
+
+func slot() -> int:
+	return _slot
+
+
+func targets() -> Dictionary[int, String]:
+	return _targets
+
+
+func target() -> int:
+	return _target
+
+
+## The modifiers of the selected target's attack roll.
+func target_modifiers() -> Array[RollModifier]:
+	return _modifiers
+
+
+## The text of the label over `id`, or "".
+func label_text(id: int) -> String:
+	return session.melee_view.charge_label_text(id)
+
+
+func shows_sight() -> bool:
+	return false
+
+
+## The selected model's ranged weapon slots.
+func ranged_slots() -> Array[int]:
+	var model: ModelState = session.selection.model()
+	if model == null:
+		return []
+	return model.weapon_slots(session.state.rules.weapons, Weapon.Kind.RANGED)
+
+
+func enter_error() -> String:
+	if session.is_busy():
+		return "Wait for the move to finish."
+	var error: String = session.action_error(&"shoot")
+	if error != "":
+		session.message(Session.bad("Shoot: %s" % error))
+	return error
+
+
+func enter() -> void:
+	_slot = -1
+	_target = -1
+	_modifiers = []
+	_targets = {}
+	var slots: Array[int] = ranged_slots()
+	if slots.size() == 1:
+		pick_weapon(slots[0])
+	else:
+		session.melee_view.clear_charge_labels()
+		session.message("Shoot: choose a ranged weapon (the buttons, or 1-%d)." % slots.size())
+		session.refresh_all()
+
+
+func exit() -> void:
+	_targets = {}
+	_target = -1
+	_slot = -1
+	_modifiers = []
+	_set_hover(-1)
+	if session.prompt.kind == &"shoot":
+		session.prompt.close()
+	session.melee_view.clear_charge_labels()
+	session.distance_label.visible = false
+	session.message("")
+
+
+## Picks the weapon to shoot with and lists the enemies it can reach.
+func pick_weapon(weapon_slot: int) -> String:
+	if not active:
+		return "Not in shoot mode."
+	if not ranged_slots().has(weapon_slot):
+		return "Not a ranged weapon of this model."
+	_slot = weapon_slot
+	_target = -1
+	_modifiers = []
+	if session.prompt.kind == &"shoot":
+		session.prompt.close()
+	var started: int = Time.get_ticks_usec()
+	_targets = _list_targets()
+	build_ms = (Time.get_ticks_usec() - started) / 1000.0
+	var weapon: Weapon = _weapon()
+	var model: ModelState = session.selection.model()
+	print("Shoot mode for model %d with %s: %.1f ms (%d enemies in range)" % [model.id, weapon.name, build_ms, _targets.size()])
+	var shootable: int = 0
+	for id: int in _targets:
+		if _targets[id] == "":
+			shootable += 1
+	session.message("Shoot with %s: %d enemies within %s, %d in sight. Click one to see what the roll needs. Esc leaves." % [
+		weapon.name, _targets.size(), weapon.range_text(), shootable
+	])
+	_show_labels()
+	session.refresh_all()
+	return ""
+
+
+func _weapon() -> Weapon:
+	var model: ModelState = session.selection.model()
+	return model.weapon_in(session.state.rules.weapons, _slot) if model != null else null
+
+
+## Enemies on the table within range (cheap, first), then sight for those.
+func _list_targets() -> Dictionary[int, String]:
+	var result: Dictionary[int, String] = {}
+	var state: GameState = session.state
+	var model: ModelState = session.selection.model()
+	var weapon: Weapon = _weapon()
+	for other: ModelState in state.models:
+		if other.player == model.player or not other.on_table():
+			continue
+		if not Attacks.in_range(weapon, model, other):
+			continue
+		result[other.id] = Attacks.shot_error(state, model, _slot, other.id)
+	return result
+
+
+func _show_labels() -> void:
+	var labels: Dictionary[int, String] = {}
+	var usable: Dictionary[int, bool] = {}
+	for id: int in _targets:
+		usable[id] = _targets[id] == ""
+		labels[id] = "can shoot" if _targets[id] == "" else "not visible"
+		if id == _target:
+			labels[id] = _target_label()
+	session.melee_view.show_target_labels(session.state, labels, usable, _target)
+
+
+func _target_label() -> String:
+	var request: RollRequest = _request()
+	var text: String = AttackPreview.dice_text(request, _modifiers)
+	var situational: PackedStringArray = PackedStringArray()
+	for modifier: RollModifier in _modifiers:
+		if modifier.source in [&"long_range", &"cover", &"elevated"]:
+			situational.append(modifier.label)
+	if not situational.is_empty():
+		text = "%s: %s" % [", ".join(situational), text]
+	if MeleeZone.in_melee(session.state, session.state.get_model(_target)):
+		text += " (in melee: d6 first)"
+	return text
+
+
+func _request() -> RollRequest:
+	var state: GameState = session.state
+	return Attacks.attack_request(state, session.selection.model(), state.get_model(_target), _slot, Attacks.RANGED, false, &"shoot")
+
+
+func key(event: InputEventKey) -> bool:
+	if event.physical_keycode == KEY_ESCAPE:
+		session.leave_mode()
+		return true
+	var digit: int = event.physical_keycode - KEY_1
+	var slots: Array[int] = ranged_slots()
+	if digit >= 0 and digit < slots.size() and not event.ctrl_pressed:
+		pick_weapon(slots[digit])
+		return true
+	return false
+
+
+## Clicking an enemy selects it; another friendly model or the table leaves.
+func click(screen_position: Vector2) -> bool:
+	var state: GameState = session.state
+	var picked: int = session.selection.pick_model(screen_position)
+	var selected: int = session.selection.id
+	if picked != -1 and state.get_model(picked).player != state.get_model(selected).player:
+		request(picked)
+	elif picked == selected:
+		pass
+	else:
+		session.leave_mode()
+		if picked != -1:
+			session.select_model(picked)
+	return true
+
+
+## Selects `target_id`: what the roll needs is worked out for it, and the
+## confirmation panel asks.
+func request(target_id: int) -> String:
+	if not active or _slot == -1:
+		return "Choose a weapon first."
+	if not _targets.has(target_id):
+		var why: String = Attacks.shot_error(session.state, session.selection.model(), _slot, target_id)
+		session.message(Session.bad(why if why != "" else "Model %d cannot be shot." % target_id))
+		return why
+	if _targets[target_id] != "":
+		session.message(Session.bad(_targets[target_id]))
+		return _targets[target_id]
+	_target = target_id
+	_modifiers = AttackPreview.modifiers(session.state, _request())
+	_show_labels()
+	var weapon: Weapon = _weapon()
+	var lines: PackedStringArray = PackedStringArray()
+	lines.append("[b]Shoot model %d with the %s?[/b]" % [target_id, weapon.name])
+	lines.append("%.1f\" away (range %s). Modifiers: %s." % [
+		Attacks.distance(session.selection.model(), session.state.get_model(target_id)), weapon.range_text(),
+		AttackPreview.modifier_text(_modifiers)
+	])
+	lines.append("Attack roll: %s. A hit makes an injury roll." % AttackPreview.dice_text(_request(), _modifiers))
+	if MeleeZone.in_melee(session.state, session.state.get_model(target_id)):
+		lines.append("[color=#%s]Model %d is in melee: a d6 first; on 1-3 the shot goes against one of your own models there.[/color]" % [
+			UiStyle.GOLD_COLOUR.to_html(false), target_id
+		])
+	lines.append("Markers may be spent before each roll.")
+	session.prompt.ask(&"shoot", "\n".join(lines), confirm, _cancel)
+	session.refresh_all()
+	return ""
+
+
+func confirm() -> String:
+	if _target == -1:
+		return "No target to shoot."
+	var model: ModelState = session.selection.model()
+	var target_id: int = _target
+	var weapon_slot: int = _slot
+	session.prompt.close()
+	session.leave_mode()
+	return session.send(BeginActionCommand.new(
+		model.player, model.id, &"shoot", target_id, false, Transitions.DescentMode.DROP, weapon_slot
+	))
+
+
+func _cancel() -> void:
+	session.prompt.close()
+	_target = -1
+	_modifiers = []
+	_show_labels()
+	session.message("Not shot. Pick another target, or Esc to leave shoot mode.")
+
+
+func hover() -> bool:
+	var selection: Selection = session.selection
+	var hovered_id: int = -1
+	if selection.hover_override != null:
+		hovered_id = selection.model_near(selection.hover_override)
+	else:
+		var mouse: Vector2 = selection.mouse()
+		if not selection.over_ui(mouse):
+			hovered_id = selection.pick_model(mouse)
+	if hovered_id != -1 and not _targets.has(hovered_id):
+		hovered_id = -1
+	_set_hover(hovered_id)
+	session.preview.hide_all()
+	session.distance_label.visible = false
+	return true
+
+
+func _set_hover(id: int) -> void:
+	if id == _hover:
+		return
+	var views: Dictionary[int, ModelView] = session.views
+	if _hover != -1 and views.has(_hover):
+		views[_hover].set_highlighted(false)
+	_hover = id
+	if id != -1 and views.has(id):
+		views[id].set_highlighted(true)

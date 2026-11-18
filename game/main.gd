@@ -9,7 +9,8 @@ extends Node3D
 ## names the player who answers it.
 ##
 ## Keys: G (or the Charge button) charge mode; R (or the Retreat button)
-## retreat; C (or the HUD button) the selected model's descent mode, Drop or
+## retreat; T (or the Shoot button) shoot mode; F (or the Fight button)
+## fight; C (or the HUD button) the selected model's descent mode, Drop or
 ## Climb down; V the sight overview; L the sight debug view; O the override
 ## panel; Enter / Esc confirm or cancel the confirmation panel (Esc otherwise
 ## leaves the mode, or deselects); Ctrl+Z / Ctrl+Y undo / redo (also HUD
@@ -30,6 +31,8 @@ var move: MoveMode
 var charge: ChargeMode
 var contact: ContactMode
 var retreat: RetreatMode
+var shoot: ShootMode
+var fight: FightMode
 var sight: SightOverlay
 
 var _session: Session = Session.new()
@@ -112,6 +115,10 @@ func _on_key(key: InputEventKey) -> void:
 		toggle_charge_mode()
 	elif code == KEY_R:
 		enter_mode(retreat)
+	elif code == KEY_T:
+		enter_mode(shoot)
+	elif code == KEY_F:
+		enter_mode(fight)
 	elif code == KEY_C:
 		toggle_descent_mode()
 	elif code == KEY_V:
@@ -209,6 +216,10 @@ func _take_action(action_id: StringName) -> String:
 		return toggle_charge_mode()
 	if action_id == &"retreat":
 		return enter_mode(retreat)
+	if action_id == &"shoot":
+		return enter_mode(shoot)
+	if action_id == &"fight":
+		return enter_mode(fight)
 	return _session.send(BeginActionCommand.new(model.player, model.id, action_id))
 
 
@@ -267,6 +278,7 @@ func _refresh_all() -> void:
 		view.show_status(model, state.turn.has_activated(model.id), state.turn.active_model_id == model.id, MeleeZone.in_melee(state, model))
 	_session.hud.refresh(state, selection.id, selection.descent_mode(), retreat.attack_order(), charge.active, charge.is_rolls())
 	_session.hud.show_sight_toggles(sight.is_overview(), sight.is_debug())
+	_show_weapon_choice()
 	_overrides.refresh(state, selection.id)
 	_mode.refresh()
 	# Melee links, and the enemy zones while a model is selected to move or charge.
@@ -274,6 +286,18 @@ func _refresh_all() -> void:
 	var selected: ModelState = selection.model()
 	_session.melee_view.show_zones(state, selected if selected != null and _mode.shows_zones() else null)
 	sight.refresh(_mode.shows_sight())
+
+
+## Shoot mode with several ranged weapons: the HUD's weapon buttons.
+func _show_weapon_choice() -> void:
+	var slots: Array[int] = shoot.ranged_slots() if _mode == shoot else ([] as Array[int])
+	if slots.size() < 2:
+		slots = []
+	var names: PackedStringArray = PackedStringArray()
+	var model: ModelState = _session.selection.model()
+	for slot: int in slots:
+		names.append(model.weapon_in(state.rules.weapons, slot).name)
+	_session.hud.show_weapon_choice(slots, names, shoot.slot())
 
 
 ## The shared parts, the modes, and the HUD's and tray's buttons wired to them.
@@ -291,6 +315,8 @@ func _build_session() -> void:
 	charge = ChargeMode.new(session)
 	contact = ContactMode.new(session)
 	retreat = RetreatMode.new(session)
+	shoot = ShootMode.new(session)
+	fight = FightMode.new(session)
 	_mode = move
 	move.active = true
 
@@ -317,6 +343,12 @@ func _build_session() -> void:
 	hud_view.descent_pressed.connect(toggle_descent_mode)
 	hud_view.charge_rolls_pressed.connect(func() -> void: charge.toggle_rolls())
 	hud_view.attacker_picked.connect(func(id: int) -> void: retreat.pick_attacker(id))
+	hud_view.attack_chosen.connect(func(slot: int, target_id: int) -> void:
+		var pending: PendingDecision = state.pending
+		if pending != null and pending.kind == PendingDecision.Kind.ATTACK_CHOICE and not is_busy():
+			session.send(ChooseAttackCommand.new(pending.player, slot, target_id))
+	)
+	hud_view.weapon_picked.connect(func(slot: int) -> void: shoot.pick_weapon(slot))
 	hud_view.sight_overview_pressed.connect(sight.toggle_overview)
 	hud_view.sight_debug_pressed.connect(sight.toggle_debug)
 	session.tray.choice_answered.connect(func(amounts: Array[int]) -> void:

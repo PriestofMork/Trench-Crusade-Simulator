@@ -361,7 +361,11 @@ func _show_outcome() -> void:
 	var kept: PackedStringArray = PackedStringArray()
 	for value: int in _result.kept_dice():
 		kept.append(str(value))
-	_total.text = "Total %d  [color=#%s](%s)[/color]" % [_result.total, UiStyle.DIM_COLOUR.to_html(false), " + ".join(kept)]
+	var sum: String = " + ".join(kept)
+	for modifier: RollModifier in _result.modifiers:
+		if modifier.total != 0:
+			sum += " %s %d %s" % ["+" if modifier.total > 0 else "−", absi(modifier.total), modifier.label.get_slice(" ", 0)]
+	_total.text = "Total %d  [color=#%s](%s)[/color]" % [_result.total, UiStyle.DIM_COLOUR.to_html(false), sum]
 	var text: String = ""
 	match _result.outcome:
 		RollResult.Outcome.CRITICAL:
@@ -385,6 +389,7 @@ func _show_breakdown(modifiers: Array[RollModifier]) -> void:
 	if _roll == null:
 		return
 	var request: RollRequest = _roll.request
+	var kept_count: int = RollResolver.dice_kept(request, modifiers)
 	var lines: PackedStringArray = PackedStringArray()
 	if _reason != "":
 		lines.append("[color=#%s]%s[/color]" % [UiStyle.GOLD_COLOUR.to_html(false), _reason])
@@ -392,9 +397,11 @@ func _show_breakdown(modifiers: Array[RollModifier]) -> void:
 		RollRequest.Kind.ROLL_OFF:
 			lines.append("One d6 each, the higher wins")
 		RollRequest.Kind.SUCCESS:
-			lines.append("%dd6, %d+ succeeds" % [request.dice_kept, RollRequest.SUCCESS_TARGET])
+			lines.append("%dd6, %d+ succeeds%s" % [
+				kept_count, RollRequest.SUCCESS_TARGET, ", 12+ is a critical" if request.allows_critical else ""
+			])
 		_:
-			lines.append("%dd6" % request.dice_kept)
+			lines.append("%dd6" % kept_count)
 	if request.risky:
 		lines.append("[color=#%s]Risky[/color]: a failure ends the activation" % UiStyle.BAD_COLOUR.to_html(false))
 	var plus: int = 0
@@ -417,22 +424,29 @@ func _show_breakdown(modifiers: Array[RollModifier]) -> void:
 				cancel_minus -= 1
 		if modifier.makes_risky:
 			tokens.append("[color=#%s]risky[/color]" % UiStyle.BAD_COLOUR.to_html(false))
+		if modifier.kept != 0:
+			tokens.append("[b][color=#%s]%+d die kept[/color][/b]" % [UiStyle.GOLD_COLOUR.to_html(false), modifier.kept])
+		if modifier.total != 0:
+			tokens.append("[b][color=#%s]%s%d to the total[/color][/b]" % [
+				(UiStyle.GOOD_COLOUR if modifier.total > 0 else UiStyle.BAD_COLOUR).to_html(false),
+				"+" if modifier.total > 0 else "−", absi(modifier.total)
+			])
 		lines.append("• %s   %s" % [modifier.label, " ".join(tokens)])
 	lines.append_array(_choice_lines)
 	var net: int = plus - minus
 	if plus > 0 and minus > 0:
 		lines.append("[color=#%s]%d plus and %d minus cancel: %s[/color]" % [
-			UiStyle.DIM_COLOUR.to_html(false), mini(plus, minus), mini(plus, minus), _net_text(net, request)
+			UiStyle.DIM_COLOUR.to_html(false), mini(plus, minus), mini(plus, minus), _net_text(net, kept_count)
 		])
 	elif net != 0:
-		lines.append("[color=#%s]%s[/color]" % [UiStyle.DIM_COLOUR.to_html(false), _net_text(net, request)])
+		lines.append("[color=#%s]%s[/color]" % [UiStyle.DIM_COLOUR.to_html(false), _net_text(net, kept_count)])
 	_breakdown.text = "\n".join(lines)
 
 
-func _net_text(net: int, request: RollRequest) -> String:
+func _net_text(net: int, kept: int) -> String:
 	if net == 0:
 		return "no extra dice"
-	return "roll %d, keep the %s %d" % [request.dice_kept + absi(net), "highest" if net > 0 else "lowest", request.dice_kept]
+	return "roll %d, keep the %s %d" % [kept + absi(net), "highest" if net > 0 else "lowest", kept]
 
 
 func _token(text: String, cancelled: bool, colour: Color) -> String:

@@ -21,8 +21,6 @@ var _session: Session
 ## Events waiting to be played back, and whether one is playing (dice, a slide).
 var _queue: Array[GameEvent] = []
 var _playing: bool = false
-## The free attacks of the retreat being played, as tray lines.
-var _free_attack_lines: PackedStringArray = PackedStringArray()
 
 
 func _init(session: Session) -> void:
@@ -210,18 +208,34 @@ func _play(event: GameEvent) -> void:
 				event.model_id, ", ".join(charged.map(func(id: int) -> String: return "model %d" % id))
 			])
 		GameEvent.Kind.RETREAT_STARTED:
-			_free_attack_lines.clear()
-			hud.show_message("Model %d retreats." % event.model_id)
+			hud.show_message("Model %d retreats: free attacks first." % event.model_id)
 		GameEvent.Kind.FREE_ATTACK:
-			_free_attack_lines.append("Model %d makes a free melee attack against model %d." % [
-				event.model_id, int(event.data["target_id"])
+			if event.data.get("no_weapon", false):
+				tray.show_notes("Free attack", PackedStringArray([
+					"Model %d has no melee weapon: no free attack against model %d." % [event.model_id, int(event.data["target_id"])]
+				]))
+			else:
+				hud.show_message("Model %d makes a free melee attack against retreating model %d." % [event.model_id, int(event.data["target_id"])])
+		GameEvent.Kind.ATTACK_STARTED:
+			var hand: String = " (off-hand)" if event.data.get("off_hand", false) else ""
+			hud.show_message("Model %d attacks model %d with the %s%s." % [
+				event.model_id, int(event.data["target_id"]), String(event.data.get("weapon", "")), hand
 			])
-			var lines: PackedStringArray = _free_attack_lines.duplicate()
-			if event.data.get("temporary", false):
-				lines.append("[color=#%s](Temporary: attacks are not in the game yet.)[/color]" % UiStyle.DIM_COLOUR.to_html(false))
-			tray.show_notes("Free attacks", lines)
-			_playing = true
-			tray.get_tree().create_timer(0.7).timeout.connect(_resume)
+		GameEvent.Kind.SHOT_INTO_MELEE:
+			var into: String
+			if event.data.get("own", false):
+				into = "%d: the shot goes against own model %d" % [int(event.data["roll"]), int(event.data["target_id"])]
+				if int(event.data.get("picked_from", 1)) > 1:
+					into += " (picked at random of %d)" % int(event.data["picked_from"])
+			else:
+				into = "%d: the shot goes against model %d" % [int(event.data["roll"]), int(event.data["target_id"])]
+			tray.show_effect(into)
+			hud.show_message("Shooting into melee: %s." % into)
+		GameEvent.Kind.ATTACK_MISSED:
+			var why: String = String(event.data.get("reason", ""))
+			if why != "the attack roll failed":
+				tray.show_effect("miss: %s" % why)
+			hud.show_message("Model %d misses: %s." % [event.model_id, why])
 		GameEvent.Kind.PLAYER_TO_ACT:
 			pass
 

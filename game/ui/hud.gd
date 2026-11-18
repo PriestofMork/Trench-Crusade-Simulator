@@ -16,6 +16,10 @@ signal descent_pressed
 signal charge_rolls_pressed
 ## FREE_ATTACK_ORDER: the enemy player picked the next attacker.
 signal attacker_picked(attacker_id: int)
+## ATTACK_CHOICE: the attacker's player picked a weapon slot and target.
+signal attack_chosen(slot: int, target_id: int)
+## Shoot mode: a ranged weapon was picked.
+signal weapon_picked(slot: int)
 signal sight_overview_pressed
 signal sight_debug_pressed
 
@@ -25,6 +29,7 @@ var _model_panel: PanelContainer
 var _model_title: RichTextLabel
 var _model_details: RichTextLabel
 var _actions_box: HBoxContainer
+var _weapon_box: HBoxContainer
 var _end_button: Button
 var _stay_button: Button
 var _prompt_panel: PanelContainer
@@ -97,6 +102,11 @@ func _init() -> void:
 	_actions_box.name = "Actions"
 	_actions_box.add_theme_constant_override("separation", 6)
 	model_box.add_child(_actions_box)
+	_weapon_box = HBoxContainer.new()
+	_weapon_box.name = "ShootWeapons"
+	_weapon_box.add_theme_constant_override("separation", 6)
+	_weapon_box.visible = false
+	model_box.add_child(_weapon_box)
 	_descent_button = UiStyle.button("Descent: Drop (C)", "DescentButton")
 	_descent_button.tooltip_text = "How drops of 3\" or more are taken: Drop (free, injury roll) or Climb down (pays the height, risky roll). C switches."
 	_descent_button.pressed.connect(func() -> void: descent_pressed.emit())
@@ -217,15 +227,29 @@ func refresh_status(state: GameState) -> void:
 func _refresh_prompt(state: GameState, attack_order: Array[int] = []) -> void:
 	var pending: PendingDecision = state.pending
 	var order_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.FREE_ATTACK_ORDER
+	var attack_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.ATTACK_CHOICE
 	var turn_prompt: bool = pending != null and (
 		pending.kind == PendingDecision.Kind.CHOOSE_FIRST_PLAYER or pending.kind == PendingDecision.Kind.ROLL_OFF
 	)
-	_prompt_panel.visible = turn_prompt or order_prompt
+	_prompt_panel.visible = turn_prompt or order_prompt or attack_prompt
 	if not _prompt_panel.visible:
 		return
 	for child: Node in _prompt_buttons.get_children():
 		_prompt_buttons.remove_child(child)
 		child.queue_free()
+	if attack_prompt:
+		_prompt_label.text = "[center][b]Attack[/b]\n%s: %s[/center]" % [UiStyle.player_bb(pending.player), pending.prompt]
+		var attacker: ModelState = state.get_model(pending.model_id)
+		for option: Vector2i in pending.attack_options:
+			var weapon: Weapon = attacker.weapon_in(state.rules.weapons, option.x)
+			var pick: Button = UiStyle.button("%s → model %d" % [weapon.name if weapon != null else "?", option.y], "Attack%d_%d" % [option.x, option.y])
+			pick.add_theme_color_override("font_color", UiStyle.player_colour(pending.player))
+			pick.custom_minimum_size = Vector2(200, 38)
+			var slot: int = option.x
+			var target: int = option.y
+			pick.pressed.connect(func() -> void: attack_chosen.emit(slot, target))
+			_prompt_buttons.add_child(pick)
+		return
 	if order_prompt:
 		var picked: PackedStringArray = PackedStringArray()
 		for id: int in attack_order:
@@ -275,7 +299,12 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 		status = "[color=#%s]activated[/color]" % UiStyle.DIM_COLOUR.to_html(false)
 	_model_title.text = "[b]Model %d[/b]  %s  —  %s" % [model.id, UiStyle.player_bb(model.player), status]
 	var lines: PackedStringArray = PackedStringArray()
-	lines.append("Movement %s\"   %d mm base" % [_inches(model.movement), model.base_mm])
+	lines.append("Movement %s\"   Ranged %s   Melee %s   Armour %d   %d mm base" % [
+		_inches(model.movement), _signed(model.ranged), _signed(model.melee), model.armour, model.base_mm
+	])
+	for slot: int in model.weapons.size():
+		var weapon: Weapon = model.weapon_in(state.rules.weapons, slot)
+		lines.append("  • %s" % (weapon.describe() if weapon != null else "unknown weapon '%s'" % model.weapons[slot]))
 	var markers: PackedStringArray = PackedStringArray()
 	for kind: StringName in Markers.KINDS:
 		markers.append("%s %d" % [Markers.label(kind), model.marker_count(kind)])
@@ -317,7 +346,7 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 			reason = BeginActionCommand.unavailable_reason(state, model, action.id)
 		button.disabled = reason != ""
 		button.tooltip_text = reason if reason != "" else "%s%s" % [action.label, " (risky)" if action.risky else ""]
-		var hotkey: String = {&"charge": " (G)", &"retreat": " (R)"}.get(action.id, "")
+		var hotkey: String = {&"charge": " (G)", &"retreat": " (R)", &"shoot": " (T)", &"fight": " (F)"}.get(action.id, "")
 		button.text = action.label + hotkey
 		if action.id == &"charge":
 			button.toggle_mode = true
@@ -329,6 +358,26 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 	var end_error: String = EndActivationCommand.new(model.player, model.id).validate(state)
 	_end_button.disabled = end_error != ""
 	_end_button.tooltip_text = end_error if end_error != "" else "End this model's activation"
+
+
+## Shoot mode with several ranged weapons: a button per weapon (`slots`,
+## `names`), the picked one pressed. Empty `slots` hides the row.
+func show_weapon_choice(slots: Array[int], names: PackedStringArray, picked: int) -> void:
+	for child: Node in _weapon_box.get_children():
+		_weapon_box.remove_child(child)
+		child.queue_free()
+	_weapon_box.visible = not slots.is_empty()
+	for i: int in slots.size():
+		var slot: int = slots[i]
+		var button: Button = UiStyle.button("%d: %s" % [i + 1, names[i]], "ShootWeapon%d" % slot)
+		button.toggle_mode = true
+		button.set_pressed_no_signal(slot == picked)
+		button.pressed.connect(func() -> void: weapon_picked.emit(slot))
+		_weapon_box.add_child(button)
+
+
+static func _signed(value: int) -> String:
+	return "%+d" % value if value != 0 else "0"
 
 
 static func _inches(value: float) -> String:

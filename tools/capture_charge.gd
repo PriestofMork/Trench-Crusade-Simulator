@@ -183,6 +183,9 @@ func _run() -> void:
 	await _click_control(_main.hud().find_child("Attacker26", true, false))
 	await _frames(3)
 	await _shot("21_first_attacker_picked")
+	# Brief 009: the free attacks are real attacks now; both miss, so the
+	# retreat move follows.
+	_check(DiceRig.rig_sequence(state, [[2, 2, true, 2, 6], [2, 2, true, 2, 6]]), "dice rigged: both free attacks miss")
 	await _click_control(_main.hud().find_child("Attacker25", true, false))
 	await _frames(20)
 	await _shot("22_free_attacks_in_the_tray")
@@ -190,7 +193,12 @@ func _run() -> void:
 	await _reach()
 	await _shot("23_retreat_movement_indicator")
 	print("tray after the attacks: ", _main.tray().text())
-	_check(_main.tray().text().contains("model 26 makes a free melee attack") or _main.tray().text().contains("Model 26 makes"), "the tray lists the attacks")
+	_check(_main.tray().text().contains("Free attack: Hook Blade against model 24"), "the tray shows the last free attack roll")
+	var free_attacks: int = 0
+	for event: GameEvent in _main.event_log:
+		if event.kind == GameEvent.Kind.ATTACK_STARTED and event.data.get("free", false):
+			free_attacks += 1
+	_check(free_attacks == 2, "two real free attacks (%d)" % free_attacks)
 	_check(_main.move.has_move_preview(), "the retreat move shows the movement indicator")
 	var target: Vector3 = Vector3(42.0, 0, 18.0)
 	await _hover_world(target)

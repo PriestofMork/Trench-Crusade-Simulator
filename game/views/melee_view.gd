@@ -96,6 +96,18 @@ func show_charge_declarations(
 		_add_label(state.get_model(id), text, colour, id == selected)
 
 
+## Shoot and Fight modes (brief 009): a label over each model in `labels`
+## (id -> text), green where `usable` says it can be attacked, grey where
+## not; `selected` (-1 for none) drawn larger.
+func show_target_labels(state: GameState, labels: Dictionary[int, String], usable: Dictionary[int, bool], selected: int) -> void:
+	clear_charge_labels()
+	for id: int in labels:
+		var colour: Color = LABEL_COLOURS["certain"] if usable.get(id, false) else LABEL_COLOURS["out"]
+		if id == selected:
+			colour = LABEL_COLOURS["roll"]
+		_add_label(state.get_model(id), labels[id], colour, id == selected)
+
+
 func _add_label(model: ModelState, text: String, colour: Color, selected: bool) -> void:
 	var label: Label3D = Label3D.new()
 	label.name = "ChargeLabel%d" % model.id
