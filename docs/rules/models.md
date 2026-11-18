@@ -1,6 +1,6 @@
 # Models
 
-Status: **confirmed** as a structure. Individual keywords, abilities and skills are
+Status: **confirmed** as a structure. Armour is subtracted from the injury total (see `attacks.md`).
 written up one by one when they are implemented.
 
 ## Profile
@@ -26,4 +26,4 @@ armour, shield, special.
 
 ## Open questions
 
-1. Is Armour a flat modifier to the injury total, or a dice modifier? (Assumed flat.)
+None.

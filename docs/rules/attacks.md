@@ -1,5 +1,23 @@
 # Attacks and injuries
 
+"Within" is always measured edge to edge between the two models' cylinders, in 3D,
+in a straight line, ignoring terrain.
+
+## Shoot action
+
+- One Shoot action per activation, with one ranged weapon or grenade. It makes one
+  ranged attack. Keywords can change this (see `keywords.md`), most often
+  AUTOMATIC (X).
+- Grenades are used as ranged attacks and do not need a free hand.
+- A model in melee cannot shoot, unless a keyword allows it (PISTOL).
+- A Down model can be targeted, with no extra modifier.
+
+### Two Shoot actions
+
+- Some weapons (submachine guns) give the model two separate Shoot actions with
+  that weapon each activation: after the first, the Shoot action is available once
+  more. This is a property of the weapon in the data.
+
 ## Ranged attack
 
 - Requires line of sight (`line-of-sight.md`) and the target within weapon range.
@@ -15,13 +33,37 @@ Dice modifiers:
 | Elevated position: attacker stands at least 3" higher than the ground the target stands on | +1 |
 | Keywords, abilities, skills | as stated |
 
+### Cover
+
+- A terrain piece gives cover only if it is tagged as cover. Map makers tag pieces
+  that are at least 1/2" high and at least as wide as a base (sandbags, low walls,
+  barricades).
+- A target is in cover when all three hold:
+  1. it is within 1" of a cover piece;
+  2. that piece is at least partly between the target and the attacker;
+  3. the attacker cannot see the target's entire base.
+- Models never give cover.
+
 ### Shooting into melee
 
-- When the chosen target is in melee, roll a d6 to see who is actually targeted:
-  1–3 a friendly model in that melee, 4–6 the enemy.
+- When the chosen target is in melee, roll a d6: on 1–3 the attack goes against one
+  of the attacker's own models in that melee, on 4–6 against the chosen enemy.
+- The new target must be a legal target (line of sight, range). If it is not, the
+  attack misses.
 - Then resolve a normal attack against that model, working out range, cover and
   other modifiers for it.
-- A weapon with the Blast keyword hits every model in that melee.
+- A weapon with the BLAST keyword hits every model in that melee.
+
+## Fight action
+
+- One Fight action per activation. It makes one melee attack with each melee weapon
+  the model has equipped, in an order the player chooses, each against any enemy
+  the model is in melee with.
+- The first attack is the main-hand attack. Every further attack is an off-hand
+  attack and gets -1 die.
+- A two-handed weapon is always the main-hand attack, so it goes first.
+- Free attacks against a retreating model: one melee attack with one melee weapon of
+  the attacker's choice. Keywords that add attacks to that weapon (CLEAVE) apply.
 
 ## Melee attack
 
@@ -33,8 +75,14 @@ Dice modifiers:
 | Source | Modifier |
 |---|---|
 | Melee characteristic | as on profile |
-| Defended obstacle: something at least 1/2" high lies between the two models | -1 |
+| Off-hand attack | -1 |
+| Defended obstacle | -1 |
 | Keywords, abilities, skills | as stated |
+
+### Defended obstacle
+
+- Works like cover, in melee: the target is within 1" of a cover piece that is at
+  least partly between the two models. In practice: a sandbag between them.
 
 ## Injury roll
 
@@ -48,17 +96,20 @@ Dice modifiers:
 | Blood markers spent by the attacker's player | +1 each |
 | Blessing markers spent by the target's player | -1 each |
 | Weapon keywords, abilities, skills | as stated |
-| Target's Armour | see `models.md` |
 
+- Then add up the dice and subtract the target's Armour from the total. Armour
+  (after keywords such as ARMOUR PIERCING) is at most 3.
 - Result:
 
 | Total | Result |
 |---|---|
-| 2–6 | One blood marker on the target. |
+| 2–6 or less | One blood marker on the target. |
 | 7–8 | One blood marker, and the target goes Down. |
 | 9+ | The target is Out of Action. |
 
 - A Down result on a model that is already Down places one extra blood marker on it.
+- An Out of Action model is removed from the table. It no longer blocks sight or
+  counts for anything except morale.
 
 ## Bloodbath
 
@@ -68,8 +119,4 @@ Dice modifiers:
 
 ## Open questions
 
-1. Melee: one attack per melee weapon? Off-hand penalty?
-3. Cover for ranged attacks is deferred (see `line-of-sight.md`).
-4. Shooting into melee with several friendly or several enemy models in it: how is
-   the one hit chosen?
-5. May a model that is itself in melee make ranged attacks?
+See the end of `keywords.md`.

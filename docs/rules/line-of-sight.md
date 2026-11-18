@@ -54,6 +54,5 @@ never be hard-coded where they are used.
 
 ## Open questions
 
-1. **Cover.** Deferred on purpose; to be discussed later. Visibility (yes/no) can be
-   implemented without it.
+1. **Cover.** Defined in `attacks.md`.
 2. **Height advantage.** Any effect from shooting from higher ground?
