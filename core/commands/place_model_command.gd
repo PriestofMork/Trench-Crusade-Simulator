@@ -12,17 +12,22 @@ var position: Vector3
 var base_mm: int
 ## Movement characteristic, inches.
 var movement: float
+## The rest of the profile and the weapons (brief 009), or null for none
+## (no weapons, Ranged, Melee and Armour 0). Its Movement is `movement`.
+var profile: Profile = null
 ## Id of the placed model, set by apply().
 var placed_model_id: int = -1
 
 
 func _init(
-	p_player: int, p_position: Vector3, p_base_mm: int, p_movement: float = 6.0
+	p_player: int, p_position: Vector3, p_base_mm: int, p_movement: float = 6.0, p_profile: Profile = null
 ) -> void:
 	player = p_player
 	position = p_position
 	base_mm = p_base_mm
 	movement = p_movement
+	if p_profile != null:
+		profile = Profile.new(p_movement, p_profile.ranged, p_profile.melee, p_profile.armour, p_profile.weapons)
 
 
 func validate(state: GameState) -> String:
@@ -32,6 +37,10 @@ func validate(state: GameState) -> String:
 		return "Unknown base size: %d mm." % base_mm
 	if movement < 0.0:
 		return "Movement must not be negative, got %s." % movement
+	if profile != null:
+		var profile_error: String = profile.error(state.rules.weapons)
+		if profile_error != "":
+			return profile_error
 
 	var radius: float = BaseSizes.mm_to_inches(base_mm) / 2.0
 	if (
@@ -59,7 +68,7 @@ func validate(state: GameState) -> String:
 
 
 func apply(state: GameState) -> Array[GameEvent]:
-	placed_model_id = state.add_model(player, position, base_mm, movement).id
+	placed_model_id = state.add_model(player, position, base_mm, movement, profile).id
 	return []
 
 

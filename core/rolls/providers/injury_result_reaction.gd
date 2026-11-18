@@ -9,6 +9,10 @@ extends RollReaction
 ## Going Down or Out of Action during the model's own activation ends it.
 
 
+## A band's min when it has no lower end (a total below 2 after Armour).
+const NO_LOWER_END: int = -1000
+
+
 ## One band of the table: totals min..max (max -1: no upper end).
 class Band:
 	extends RefCounted

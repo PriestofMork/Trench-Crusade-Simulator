@@ -41,14 +41,26 @@ enum Kind {
 	CHARGE_FAILED,
 	## The charger is in base contact ("target_id", "charged": Array[int], "at").
 	CHARGED,
-	## A free melee attack against a retreating model ("target_id"; "temporary"
-	## while attacks do not exist).
+	## A free melee attack against a retreating model is about to be made
+	## ("target_id"; "no_weapon": true when the attacker has no melee weapon
+	## and makes none).
 	FREE_ATTACK,
 	## A Retreat started ("enemies": the ids it is in melee with).
 	RETREAT_STARTED,
 	## A ledge roll is about to be made ("reason": why, for the tray; "at": the
 	## ledge point; "drop"; "distance": from the base edge).
 	LEDGE_ROLL,
+	## An attack is made ("target_id", "weapon_id", "weapon": its name,
+	## "slot", "attack_kind", "off_hand", "free").
+	ATTACK_STARTED,
+	## The d6 of shooting into melee was rolled ("declared_id", "target_id":
+	## the model the attack goes against now, "own": whether that is one of
+	## the attacker's own models, "picked_from": how many it was picked from).
+	SHOT_INTO_MELEE,
+	## An attack misses ("target_id", "reason").
+	ATTACK_MISSED,
+	## A Shoot or Fight action, or a free attack, is over.
+	ATTACKS_FINISHED,
 }
 
 var kind: Kind

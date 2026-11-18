@@ -24,6 +24,9 @@ var move_action: bool = false
 var risky: bool = false
 var behaviour: ActionBehaviour
 var melee: Melee = Melee.ANY
+## Actions that may not be taken in the same activation as this one, either
+## way round (ruling 4 of brief 009: Shoot excludes Charge and Fight).
+var excludes: Array[StringName] = []
 
 
 func _init(

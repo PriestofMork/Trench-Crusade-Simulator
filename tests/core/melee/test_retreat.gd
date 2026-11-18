@@ -82,7 +82,7 @@ func test_the_enemy_player_orders_several_free_attacks() -> void:
 	assert_eq(attacks[0].model_id, c, "in the chosen order")
 	assert_eq(attacks[1].model_id, b)
 	assert_eq(attacks[0].data["target_id"], a)
-	assert_true(attacks[0].data["temporary"])
+	assert_true(attacks[0].data["no_weapon"], "models placed without weapons make no attack (brief 009)")
 	assert_eq(state.pending.kind, PendingDecision.Kind.MOVE, "then the move")
 	assert_almost_eq(state.pending.budget, 6.0, 0.0001, "the normal Move budget")
 

@@ -26,7 +26,8 @@ static func take(state: GameState) -> GameSnapshot:
 	for model: ModelState in state.models:
 		snapshot._models.append({
 			"id": model.id, "player": model.player, "position": model.position, "base_mm": model.base_mm,
-			"movement": model.movement, "down": model.down, "out_of_action": model.out_of_action, "markers": model.markers.duplicate(),
+			"movement": model.movement,
+			"profile": Profile.new(model.movement, model.ranged, model.melee, model.armour, model.weapons), "down": model.down, "out_of_action": model.out_of_action, "markers": model.markers.duplicate(),
 		})
 	snapshot._next_model_id = state._next_model_id
 	snapshot._turn = _copy_turn(state.turn)
@@ -49,6 +50,7 @@ func restore(state: GameState) -> void:
 		var model: ModelState = state.get_model(data["id"])
 		if model == null:
 			model = ModelState.new(data["id"], data["player"], data["position"], data["base_mm"], data["movement"])
+			model.set_profile(data["profile"])
 		model.position = data["position"]
 		model.down = data["down"]
 		model.out_of_action = data["out_of_action"]

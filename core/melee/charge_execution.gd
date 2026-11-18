@@ -62,6 +62,9 @@ static func start(state: GameState, model: ModelState, action: ActionDef, plan: 
 		"needed": plan.needed, "allow_rolls": plan.allow_rolls, "rolls": plan.rolls.duplicate(), "contact": plan.contact,
 		"label": plan.label(),
 	}))
+	# This D6 is the charge bonus (docs/rules/keywords.md, "Charge bonus";
+	# ruling 15 of brief 009). It is added to Movement in ChargePlanner; a
+	# keyword that takes it away (HEAVY, brief 010) switches it off there.
 	var request: RollRequest = RollRequest.d6(model.player, model.id, plan.target_id, action.id, "Charge")
 	request.on_resolved = _on_roll
 	RollPipeline.start(state, request, events)

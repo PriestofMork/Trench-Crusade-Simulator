@@ -155,9 +155,11 @@ func get_model(id: int) -> ModelState:
 
 ## Only for commands: adds a model and returns it.
 func add_model(
-	player: int, position: Vector3, base_mm: int, movement: float = 6.0
+	player: int, position: Vector3, base_mm: int, movement: float = 6.0, profile: Profile = null
 ) -> ModelState:
 	var model: ModelState = ModelState.new(_next_model_id, player, position, base_mm, movement)
+	if profile != null:
+		model.set_profile(profile)
 	_next_model_id += 1
 	models.append(model)
 	return model

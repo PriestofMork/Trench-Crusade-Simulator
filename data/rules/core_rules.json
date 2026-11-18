@@ -3,10 +3,13 @@
 		{"id": "move", "label": "Move", "move_action": true, "risky": false, "behaviour": "move", "melee": "forbidden"},
 		{"id": "charge", "label": "Charge", "move_action": true, "risky": false, "behaviour": "charge", "melee": "forbidden"},
 		{"id": "retreat", "label": "Retreat", "move_action": true, "risky": false, "behaviour": "retreat", "melee": "required"},
-		{"id": "dash", "label": "Dash", "move_action": false, "risky": true, "behaviour": "roll_then_move", "melee": "forbidden"}
+		{"id": "dash", "label": "Dash", "move_action": false, "risky": true, "behaviour": "roll_then_move", "melee": "forbidden"},
+		{"id": "shoot", "label": "Shoot", "move_action": false, "risky": false, "behaviour": "shoot", "melee": "forbidden", "excludes": ["charge", "fight"]},
+		{"id": "fight", "label": "Fight", "move_action": false, "risky": false, "behaviour": "fight", "melee": "required"}
 	],
 	"marker_spending": [
-		{"id": "blood", "markers": ["blood", "infection"], "decider": "opponent", "success_dice": -1, "injury_dice": 1},
+		{"id": "blood", "markers": ["blood", "infection"], "decider": "opponent", "success_dice": -1, "injury_dice": 1,
+			"bloodbath": {"label": "Bloodbath", "standing": 6, "down": 3, "kept_dice": 1, "context": "attack_kind"}},
 		{"id": "blessing", "markers": ["blessing"], "decider": "owner", "success_dice": 1, "injury_dice": -1}
 	],
 	"warband_flags": [
@@ -18,13 +21,28 @@
 	"model_states": [
 		{"id": "down", "state": "down", "label": "Down", "roll_kinds": ["success"], "dice": -1}
 	],
+	"attack_modifiers": [
+		{"rule": "characteristic", "id": "ranged_characteristic", "attack_kind": "ranged", "characteristic": "ranged", "label": "Ranged"},
+		{"rule": "characteristic", "id": "melee_characteristic", "attack_kind": "melee", "characteristic": "melee", "label": "Melee"},
+		{"rule": "weapon_dice", "id": "weapon"},
+		{"rule": "long_range", "id": "long_range", "attack_kind": "ranged", "label": "Long range", "dice": -1},
+		{"rule": "cover", "id": "cover", "attack_kind": "ranged", "label": "Target in cover", "dice": -1},
+		{"rule": "elevated", "id": "elevated", "attack_kind": "ranged", "label": "Elevated position", "dice": 1, "height": 3.0},
+		{"rule": "defended_obstacle", "id": "defended_obstacle", "attack_kind": "melee", "label": "Defended obstacle", "dice": -1},
+		{"rule": "armour", "id": "armour", "label": "Armour", "cap": 3}
+	],
+	"context_flags": [
+		{"id": "off_hand", "context": {"off_hand": true}, "roll_kinds": ["success"], "label": "Off-hand attack", "dice": -1},
+		{"id": "critical", "context": {"critical": true}, "roll_kinds": ["injury"], "label": "Critical hit", "dice": 1},
+		{"id": "melee_against_down", "context": {"attack_kind": "melee"}, "target_state": "down", "roll_kinds": ["injury"], "label": "Melee attack against a Down target", "dice": 1}
+	],
 	"activation_start": [
 		{"rule": "marker_growth", "marker": "infection", "amount": 1}
 	],
 	"injury_results": {
-		"comment": "Ruling 1 of brief 006 (provisional bands). Ruling 2: Down on a Down model places down_on_down_blood extra blood markers.",
+		"comment": "Ruling 1 of brief 006 (provisional bands). Ruling 2: Down on a Down model places down_on_down_blood extra blood markers. Brief 009: the first band has no lower end, since Armour can take a total below 2.",
 		"bands": [
-			{"min": 2, "max": 6, "blood": 1},
+			{"max": 6, "blood": 1},
 			{"min": 7, "max": 8, "blood": 1, "down": true},
 			{"min": 9, "out_of_action": true}
 		],

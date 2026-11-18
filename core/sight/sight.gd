@@ -17,6 +17,13 @@ func check(_state: GameState, _viewer: ModelState, _target: ModelState) -> Sight
 	return SightResult.blocked()
 
 
+## Whether `viewer` can see every sample point on `target`'s base (the
+## bottom ring and the centre of the underside; ruling 6 of brief 009, the
+## third condition of cover). This base sees all of it: nothing gives cover.
+func sees_whole_base(_state: GameState, _viewer: ModelState, _target: ModelState) -> bool:
+	return true
+
+
 ## The same question for cylinders given as plain data (a model at a
 ## position it is not at, say). The models in `ignored_ids` do not block
 ## (the viewer's and the target's own models, when they are models); the

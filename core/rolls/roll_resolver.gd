@@ -3,9 +3,22 @@ extends RefCounted
 ## Turns a request and its collected modifiers into a result, rolling through
 ## the dice service (docs/rules/rolls.md). Knows only dice: plus and minus dice
 ## cancel one for one; each remaining one adds a die, keeping the highest
-## (plus) or lowest (minus) `dice_kept`; success rolls succeed on 7+ and are
-## critical on 12+ when the request allows it. It never looks at what the
-## modifiers are for.
+## (plus) or lowest (minus) of the dice kept (the request's, changed by any
+## modifier's `kept`, at least 1 and at most MAX_KEPT); the kept dice are
+## added up, then every modifier's `total`; success rolls succeed on 7+ and
+## are critical on 12+ (of the kept dice) when the request allows it. It
+## never looks at what the modifiers are for.
+
+## The most dice a roll keeps (docs/rules/rolls.md: up to 4).
+const MAX_KEPT: int = 4
+
+
+## How many dice `request` keeps with `modifiers`.
+static func dice_kept(request: RollRequest, modifiers: Array[RollModifier]) -> int:
+	var kept: int = request.dice_kept
+	for modifier: RollModifier in modifiers:
+		kept += modifier.kept
+	return clampi(kept, 1, maxi(MAX_KEPT, request.dice_kept))
 
 
 static func resolve(request: RollRequest, modifiers: Array[RollModifier], dice: Dice) -> RollResult:
@@ -30,12 +43,16 @@ static func resolve(request: RollRequest, modifiers: Array[RollModifier], dice: 
 			result.winner = 0 if result.dice[0] > result.dice[1] else 1
 		return result
 
-	result.dice = dice.roll(request.dice_kept + absi(result.net_dice))
-	result.kept = keep(result.dice, request.dice_kept, result.net_dice >= 0)
+	result.dice_kept = dice_kept(request, modifiers)
+	result.dice = dice.roll(result.dice_kept + absi(result.net_dice))
+	result.kept = keep(result.dice, result.dice_kept, result.net_dice >= 0)
 	for value: int in result.kept_dice():
-		result.total += value
+		result.dice_total += value
+	result.total = result.dice_total
+	for modifier: RollModifier in modifiers:
+		result.total += modifier.total
 	if request.kind == RollRequest.Kind.SUCCESS:
-		if request.allows_critical and result.total >= RollRequest.CRITICAL_TARGET:
+		if request.allows_critical and result.dice_total >= RollRequest.CRITICAL_TARGET:
 			result.outcome = RollResult.Outcome.CRITICAL
 		elif result.total >= RollRequest.SUCCESS_TARGET:
 			result.outcome = RollResult.Outcome.SUCCESS

@@ -11,18 +11,21 @@ func unavailable_reason(_state: GameState, _model: ModelState, _action: ActionDe
 	return ""
 
 
-## Whether the action is taken against a target model (a charge).
+## Whether the action is taken against a target model (a charge, a shot).
 func needs_target() -> bool:
 	return false
 
 
 ## For an action with a target: checks `target_id` and works out what taking
 ## the action against it means, with the declared route choice (a charge:
-## whether routes with climbs and jumps are allowed, and the descent mode).
+## whether routes with climbs and jumps are allowed, and the descent mode)
+## or the weapon used (a shot: an index into the model's weapons, -1 for its
+## only one).
 ## The plan's error says why it may not be taken.
 func plan_for(
 	_state: GameState, _model: ModelState, _action: ActionDef, target_id: int, _allow_rolls: bool = false,
-	_descent_mode: Transitions.DescentMode = Transitions.DescentMode.DROP
+	_descent_mode: Transitions.DescentMode = Transitions.DescentMode.DROP,
+	_weapon_slot: int = -1
 ) -> ActionPlan:
 	var plan: ActionPlan = ActionPlan.new()
 	plan.target_id = target_id

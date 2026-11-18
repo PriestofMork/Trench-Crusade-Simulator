@@ -8,8 +8,11 @@ extends RefCounted
 ## Terrain: "center" [x, z], "size" [own x, height, own z], optional "base"
 ## (underside height), "turn" (degrees), "tag" (none, sheer, ladder,
 ## impassable), "shape" (box, ramp), "blocks_sight" (default true).
+## and (brief 009) "cover_max_base_mm" (40, 50 or 60: the largest base it gives
+## cover to; missing: every base size).
 ## Models: "player", "at" [x, y, z] (y is the floor height), "base" (mm),
-## "movement" (inches).
+## "profile" {"movement" (inches), "ranged", "melee", "armour"} and "weapons"
+## [weapon ids] (Profile.parse(); a model missing any of them is refused).
 
 const TAGS: Dictionary[String, TerrainPiece.Tag] = {
 	"none": TerrainPiece.Tag.NONE,
@@ -37,13 +40,14 @@ static func load_file(path: String) -> Dictionary:
 
 
 ## Commands that place the terrain, then (unless include_models is false) the
-## models, in file order.
-static func commands(data: Dictionary, include_models: bool = true) -> Array[Command]:
+## models, in file order. Entries that cannot be read are left out, with the
+## reason added to `errors`.
+static func commands(data: Dictionary, include_models: bool = true, errors: PackedStringArray = PackedStringArray()) -> Array[Command]:
 	var result: Array[Command] = []
 	for entry: Dictionary in data.get("terrain", []):
 		var center: Array = entry["center"]
 		var size: Array = entry["size"]
-		result.append(PlaceTerrainCommand.new(
+		var place: PlaceTerrainCommand = PlaceTerrainCommand.new(
 			Vector2(center[0], center[1]),
 			Vector3(size[0], size[1], size[2]),
 			deg_to_rad(float(entry.get("turn", 0.0))),
@@ -51,13 +55,21 @@ static func commands(data: Dictionary, include_models: bool = true) -> Array[Com
 			TAGS[String(entry.get("tag", "none"))],
 			SHAPES[String(entry.get("shape", "box"))],
 			bool(entry.get("blocks_sight", true))
-		))
+		)
+		place.cover_max_base_mm = int(entry.get("cover_max_base_mm", TerrainPiece.COVERS_EVERY_BASE))
+		result.append(place)
 	if not include_models:
 		return result
-	for entry: Dictionary in data.get("models", []):
+	var models: Array = data.get("models", [])
+	for i: int in models.size():
+		var entry: Dictionary = models[i]
+		var source: String = "Model %d (%s)" % [i + 1, String(entry.get("name", "unnamed"))]
+		var profile: Profile = Profile.parse(entry, source, errors)
+		if profile == null:
+			continue
 		var at: Array = entry["at"]
 		result.append(PlaceModelCommand.new(
-			int(entry["player"]), Vector3(at[0], at[1], at[2]), int(entry["base"]), float(entry["movement"])
+			int(entry["player"]), Vector3(at[0], at[1], at[2]), int(entry["base"]), profile.movement, profile
 		))
 	return result
 
@@ -66,7 +78,7 @@ static func commands(data: Dictionary, include_models: bool = true) -> Array[Com
 ## commands that were rejected (empty if all went well).
 static func apply_file(state: GameState, path: String, include_models: bool = true) -> PackedStringArray:
 	var errors: PackedStringArray = PackedStringArray()
-	for command: Command in commands(load_file(path), include_models):
+	for command: Command in commands(load_file(path), include_models, errors):
 		var error: String = state.execute(command)
 		if error != "":
 			errors.append(error)

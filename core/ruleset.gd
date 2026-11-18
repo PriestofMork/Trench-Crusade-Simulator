@@ -36,9 +36,10 @@ var reactions: Array[RollReaction] = []
 var activation_rules: Array[ActivationRule] = []
 ## Whether one model can see another (docs/rules/line-of-sight.md).
 var sight: Sight = LineOfSight.new()
-## Resolves free melee attacks (Retreat; brief 007: a temporary event-only
-## implementation until brief 009).
-var free_attack: FreeAttackHook = TemporaryFreeAttack.new()
+## Every weapon in the game (data/weapons/).
+var weapons: WeaponCatalog = WeaponCatalog.standard()
+## Resolves free melee attacks (Retreat; brief 009: real melee attacks).
+var free_attack: FreeAttackHook = MeleeFreeAttack.new()
 
 
 func action(id: StringName) -> ActionDef:
@@ -83,6 +84,32 @@ func modifier_provider(id: StringName) -> RollModifierProvider:
 	return null
 
 
+## A modifier provider for an "attack_modifiers" entry (brief 009), by its
+## "rule", or null (with an error) for an unknown one.
+static func attack_modifier(entry: Dictionary) -> RollModifierProvider:
+	var id: StringName = StringName(entry["id"])
+	var kind: StringName = StringName(entry.get("attack_kind", ""))
+	var label: String = String(entry.get("label", ""))
+	var dice: int = int(entry.get("dice", 0))
+	match String(entry["rule"]):
+		"characteristic":
+			return CharacteristicModifier.new(id, kind, label, StringName(entry["characteristic"]))
+		"weapon_dice":
+			return WeaponDiceModifier.new(id)
+		"long_range":
+			return LongRangeModifier.new(id, kind, label, dice)
+		"cover":
+			return CoverModifier.new(id, kind, label, dice)
+		"elevated":
+			return ElevatedModifier.new(id, kind, label, dice, float(entry["height"]))
+		"defended_obstacle":
+			return DefendedObstacleModifier.new(id, kind, label, dice)
+		"armour":
+			return ArmourModifier.new(id, label, int(entry["cap"]))
+	push_error("Ruleset: unknown attack modifier rule '%s'" % entry["rule"])
+	return null
+
+
 ## A new behaviour for a name an action entry can use.
 static func behaviour(behaviour_name: String) -> ActionBehaviour:
 	match behaviour_name:
@@ -94,6 +121,10 @@ static func behaviour(behaviour_name: String) -> ActionBehaviour:
 			return ChargeBehaviour.new()
 		"retreat":
 			return RetreatBehaviour.new()
+		"shoot":
+			return ShootBehaviour.new()
+		"fight":
+			return FightBehaviour.new()
 	push_error("Ruleset: unknown action behaviour '%s'" % behaviour_name)
 	return ActionBehaviour.new()
 
@@ -111,18 +142,21 @@ static func standard() -> Ruleset:
 static func from_data(data: Dictionary) -> Ruleset:
 	var rules: Ruleset = Ruleset.new()
 	for entry: Dictionary in data.get("actions", []):
-		rules.add_action(ActionDef.new(
+		var definition: ActionDef = ActionDef.new(
 			StringName(entry["id"]), String(entry["label"]), bool(entry.get("move_action", false)),
 			bool(entry.get("risky", false)), behaviour(String(entry["behaviour"])),
 			MELEE[String(entry.get("melee", "any"))]
-		))
+		)
+		for excluded: String in entry.get("excludes", []):
+			definition.excludes.append(StringName(excluded))
+		rules.add_action(definition)
 	for entry: Dictionary in data.get("marker_spending", []):
 		var kinds: Array[StringName] = []
 		for kind: String in entry.get("markers", [entry.get("marker", "")]):
 			kinds.append(StringName(kind))
 		rules.add_choice_provider(MarkerSpendChoice.new(
 			StringName(entry["id"]), kinds, DECIDERS[String(entry["decider"])],
-			int(entry.get("success_dice", 0)), int(entry.get("injury_dice", 0))
+			int(entry.get("success_dice", 0)), int(entry.get("injury_dice", 0)), entry.get("bloodbath", {})
 		))
 	for entry: Dictionary in data.get("warband_flags", []):
 		var kinds: Array[RollRequest.Kind] = []
@@ -147,6 +181,18 @@ static func from_data(data: Dictionary) -> Ruleset:
 		rules.add_modifier_provider(ModelStateModifier.new(
 			StringName(entry["id"]), StringName(entry["state"]), String(entry["label"]), kinds, int(entry.get("dice", 0))
 		))
+	for entry: Dictionary in data.get("attack_modifiers", []):
+		var provider: RollModifierProvider = attack_modifier(entry)
+		if provider != null:
+			rules.add_modifier_provider(provider)
+	for entry: Dictionary in data.get("context_flags", []):
+		var kinds: Array[RollRequest.Kind] = []
+		for kind: String in entry.get("roll_kinds", []):
+			kinds.append(ROLL_KINDS[kind])
+		rules.add_modifier_provider(ContextFlagModifier.new(
+			StringName(entry["id"]), entry.get("context", {}), StringName(entry.get("target_state", "")), kinds,
+			String(entry["label"]), int(entry.get("dice", 0))
+		))
 	for entry: Dictionary in data.get("activation_start", []):
 		match String(entry["rule"]):
 			"marker_growth":
@@ -159,7 +205,7 @@ static func from_data(data: Dictionary) -> Ruleset:
 		var bands: Array[InjuryResultReaction.Band] = []
 		for band: Dictionary in table.get("bands", []):
 			bands.append(InjuryResultReaction.Band.new(
-				int(band["min"]), int(band.get("max", -1)), int(band.get("blood", 0)),
+				int(band.get("min", InjuryResultReaction.NO_LOWER_END)), int(band.get("max", -1)), int(band.get("blood", 0)),
 				bool(band.get("down", false)), bool(band.get("out_of_action", false))
 			))
 		rules.add_reaction(InjuryResultReaction.new(bands, int(table.get("down_on_down_blood", 1))))

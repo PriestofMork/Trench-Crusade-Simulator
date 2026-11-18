@@ -16,7 +16,11 @@ var plus_dice: int = 0
 var minus_dice: int = 0
 ## Plus dice minus minus dice: extra dice rolled, keeping the highest (> 0) or lowest (< 0).
 var net_dice: int = 0
+## The kept dice added up, and that with every modifier's `total`.
+var dice_total: int = 0
 var total: int = 0
+## How many dice were kept (the roll's base size after modifiers).
+var dice_kept: int = 0
 var outcome: Outcome = Outcome.NONE
 ## Whether the roll was risky after modifiers.
 var risky: bool = false
@@ -54,3 +58,8 @@ func describe() -> String:
 	return "%s kept %s total %d %s%s" % [
 		str(dice), str(kept_dice()), total, outcome_name(), " risky" if risky else ""
 	]
+
+
+## Whether the request was an attack roll that came up critical.
+func is_critical() -> bool:
+	return outcome == Outcome.CRITICAL

@@ -15,6 +15,11 @@ enum Shape { BOX, RAMP }
 ## See docs/rules/terrain.md, "Tags". NONE is open terrain.
 enum Tag { NONE, SHEER, LADDER, IMPASSABLE }
 
+## The cover width tags a map maker can give (docs/rules/attacks.md, "Cover").
+const COVER_WIDTHS: Array[int] = [40, 50, 60]
+## No tag: the piece covers every base size.
+const COVERS_EVERY_BASE: int = 0
+
 var id: int
 var shape: Shape
 ## Footprint centre on the table plane (world x, z), inches.
@@ -31,6 +36,10 @@ var tag: Tag
 ## Whether the piece blocks line of sight (docs/rules/line-of-sight.md,
 ## "Terrain"; ruling 5 of brief 008). It blocks movement either way.
 var blocks_sight: bool = true
+## The cover width tag (docs/rules/attacks.md, "Cover"; ruling 6 of brief
+## 009): the largest base, in mm, the piece is wide enough to cover, or
+## COVERS_EVERY_BASE.
+var cover_max_base_mm: int = COVERS_EVERY_BASE
 
 
 func _init(
@@ -53,6 +62,11 @@ func _init(
 	tag = p_tag
 	shape = p_shape
 	blocks_sight = p_blocks_sight
+
+
+## Whether it is wide enough to cover a base of `base_mm`.
+func covers_base(base_mm: int) -> bool:
+	return cover_max_base_mm == COVERS_EVERY_BASE or base_mm <= cover_max_base_mm
 
 
 ## Half the footprint along the piece's own x and z axes.

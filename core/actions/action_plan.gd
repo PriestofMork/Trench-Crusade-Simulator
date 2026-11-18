@@ -5,5 +5,7 @@ extends RefCounted
 ## command is validated, and handed to begin() when it is applied.
 
 var target_id: int = -1
+## A shot: the weapon slot used.
+var weapon_slot: int = -1
 ## "" if the action may be taken against the target, else why not.
 var error: String = ""

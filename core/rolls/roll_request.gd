@@ -7,7 +7,8 @@ extends RefCounted
 enum Kind {
 	## 2d6 against 7+ (criticals only if `allows_critical`).
 	SUCCESS,
-	## Dice kept 2, or 3 for a Bloodbath; modifiers both ways; no outcome here.
+	## Dice kept 2, more with modifiers that keep more (a Bloodbath); dice
+	## modifiers both ways; no outcome here.
 	INJURY,
 	## A plain die.
 	D6,
@@ -19,7 +20,8 @@ const SUCCESS_TARGET: int = 7
 const CRITICAL_TARGET: int = 12
 
 var kind: Kind
-## How many dice are kept: 2 normally, 3 for a Bloodbath injury roll, 1 for a d6.
+## How many dice are kept before modifiers: 2 normally, 1 for a d6 (a
+## modifier's `kept` adds to it, a Bloodbath's for one; RollResolver).
 var dice_kept: int = 2
 ## Risky before modifiers (a modifier can also make it risky).
 var risky: bool = false

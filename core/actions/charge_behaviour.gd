@@ -12,7 +12,8 @@ func needs_target() -> bool:
 
 func plan_for(
 	state: GameState, model: ModelState, _action: ActionDef, target_id: int, allow_rolls: bool = false,
-	descent_mode: Transitions.DescentMode = Transitions.DescentMode.DROP
+	descent_mode: Transitions.DescentMode = Transitions.DescentMode.DROP,
+	_weapon_slot: int = -1
 ) -> ActionPlan:
 	return ChargePlanner.new(state, model.id, descent_mode).plan(target_id, allow_rolls)
 

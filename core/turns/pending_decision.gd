@@ -26,6 +26,10 @@ enum Kind {
 	## owner) picks the order of the free attacks, a permutation of
 	## `model_ids` (ChooseAttackOrderCommand).
 	FREE_ATTACK_ORDER,
+	## The next attack of a Fight, or the weapon of a free attack: `player`
+	## (the attacker's owner) picks one of `attack_options`, each a weapon
+	## slot of `model_id` (x) and a target model id (y) (ChooseAttackCommand).
+	ATTACK_CHOICE,
 }
 
 ## Means either player may answer.
@@ -53,6 +57,8 @@ var default_index: int = 0
 var charged_ids: Array = []
 ## FREE_ATTACK_ORDER: the attackers, in id order.
 var model_ids: Array[int] = []
+## ATTACK_CHOICE: (weapon slot, target id) pairs that may be picked.
+var attack_options: Array[Vector2i] = []
 
 
 func _init(p_kind: Kind, p_player: int, p_prompt: String = "") -> void:

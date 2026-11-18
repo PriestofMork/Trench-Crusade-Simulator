@@ -10,13 +10,21 @@ extends RefCounted
 
 static func start(state: GameState, request: RollRequest, events: Array[GameEvent]) -> void:
 	var roll: ActiveRoll = ActiveRoll.new(request)
-	for provider: RollModifierProvider in state.rules.modifier_providers:
-		roll.modifiers.append_array(provider.modifiers(state, request))
+	roll.modifiers = modifiers_for(state, request)
 	state.active_roll = roll
 	var event: GameEvent = GameEvent.new(GameEvent.Kind.ROLL_REQUESTED, request.roller, request.actor_id)
 	event.roll = roll
 	events.append(event)
 	_advance(state, events)
+
+
+## The automatic modifiers `request` would get now, without rolling or
+## asking anything (what the game shows before a roll is made).
+static func modifiers_for(state: GameState, request: RollRequest) -> Array[RollModifier]:
+	var result: Array[RollModifier] = []
+	for provider: RollModifierProvider in state.rules.modifier_providers:
+		result.append_array(provider.modifiers(state, request))
+	return result
 
 
 ## Why `player` may not answer the current choice with `amounts` (one count

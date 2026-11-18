@@ -12,6 +12,15 @@ var position: Vector3
 var base_mm: int
 ## Movement characteristic, inches.
 var movement: float
+## Ranged and Melee characteristics: plus or minus dice on its ranged and
+## melee attack rolls (ruling 1 of brief 009).
+var ranged: int = 0
+var melee: int = 0
+## Taken off the total of injury rolls against it, at most 3 (ArmourModifier).
+var armour: int = 0
+## Its weapons, by id (WeaponCatalog), in profile order. An index into this
+## list is a weapon slot (a model may carry two of the same weapon).
+var weapons: Array[StringName] = []
 ## Whether the model is Down (docs/rules/markers.md).
 var down: bool = false
 ## Taken Out of Action (ruling 3 of brief 006): off the table for good. It no
@@ -34,6 +43,32 @@ func _init(
 ## Whether the model is still on the table (not Out of Action).
 func on_table() -> bool:
 	return not out_of_action
+
+
+## Copies the characteristics and weapons of `profile` (set-up only).
+func set_profile(profile: Profile) -> void:
+	movement = profile.movement
+	ranged = profile.ranged
+	melee = profile.melee
+	armour = profile.armour
+	weapons = profile.weapons.duplicate()
+
+
+## The weapon in `slot`, or null.
+func weapon_in(catalog: WeaponCatalog, slot: int) -> Weapon:
+	if slot < 0 or slot >= weapons.size():
+		return null
+	return catalog.get_weapon(weapons[slot])
+
+
+## The slots of its weapons of `kind`, in profile order.
+func weapon_slots(catalog: WeaponCatalog, kind: Weapon.Kind) -> Array[int]:
+	var slots: Array[int] = []
+	for slot: int in weapons.size():
+		var weapon: Weapon = catalog.get_weapon(weapons[slot])
+		if weapon != null and weapon.kind == kind:
+			slots.append(slot)
+	return slots
 
 
 func base_diameter_inches() -> float:

@@ -10,6 +10,8 @@ var base_height: float
 var tag: TerrainPiece.Tag
 var shape: TerrainPiece.Shape
 var blocks_sight: bool
+## The largest base it gives cover to, in mm (TerrainPiece.cover_max_base_mm).
+var cover_max_base_mm: int = TerrainPiece.COVERS_EVERY_BASE
 ## Id of the placed piece, set by apply().
 var placed_terrain_id: int = -1
 
@@ -37,11 +39,15 @@ func validate(_state: GameState) -> String:
 		return "Terrain size must be positive, got %s." % str(size)
 	if base_height < 0.0:
 		return "Terrain may not reach below the table, got base height %s." % base_height
+	if cover_max_base_mm != TerrainPiece.COVERS_EVERY_BASE and not TerrainPiece.COVER_WIDTHS.has(cover_max_base_mm):
+		return "A cover width tag must be one of %s mm, got %d." % [str(TerrainPiece.COVER_WIDTHS), cover_max_base_mm]
 	return ""
 
 
 func apply(state: GameState) -> Array[GameEvent]:
-	placed_terrain_id = state.add_terrain(
+	var piece: TerrainPiece = state.add_terrain(
 		footprint_center, Vector2(size.x, size.z), rotation, base_height, size.y, tag, shape, blocks_sight
-	).id
+	)
+	piece.cover_max_base_mm = cover_max_base_mm
+	placed_terrain_id = piece.id
 	return []

@@ -3,8 +3,9 @@ extends Command
 ## `player` has `model_id` take `action_id`, against `target_id` for an action
 ## with a target (a charge). The first action starts the model's activation
 ## (ruling 2 of brief 005); a Down model stands up then. Each action at most
-## once per activation, only one move action, and none that melee forbids
-## (ruling 9 of brief 007).
+## once per activation, only one move action, none that melee forbids
+## (ruling 9 of brief 007), and none that an action already taken excludes
+## (ruling 4 of brief 009: Shoot, and Charge or Fight).
 
 var player: int
 var model_id: int
@@ -15,6 +16,9 @@ var target_id: int = -1
 ## more are taken. Part of the command, so undo, redo and replay agree.
 var allow_rolls: bool = false
 var descent_mode: Transitions.DescentMode = Transitions.DescentMode.DROP
+## For a shot, the weapon used: an index into the model's weapons, or -1 for
+## its only ranged weapon.
+var weapon_slot: int = -1
 
 ## What the action's behaviour worked out for the target, set by validate().
 var _plan: ActionPlan = null
@@ -22,7 +26,7 @@ var _plan: ActionPlan = null
 
 func _init(
 	p_player: int, p_model_id: int, p_action_id: StringName, p_target_id: int = -1, p_allow_rolls: bool = false,
-	p_descent_mode: Transitions.DescentMode = Transitions.DescentMode.DROP
+	p_descent_mode: Transitions.DescentMode = Transitions.DescentMode.DROP, p_weapon_slot: int = -1
 ) -> void:
 	player = p_player
 	model_id = p_model_id
@@ -30,6 +34,7 @@ func _init(
 	target_id = p_target_id
 	allow_rolls = p_allow_rolls
 	descent_mode = p_descent_mode
+	weapon_slot = p_weapon_slot
 
 
 ## The plan validate() worked out (a charge's path and needed roll), or null.
@@ -51,7 +56,7 @@ func validate(state: GameState) -> String:
 	var action: ActionDef = state.rules.action(action_id)
 	if not action.behaviour.needs_target():
 		return "" if target_id == -1 else "%s takes no target." % action.label
-	_plan = action.behaviour.plan_for(state, model, action, target_id, allow_rolls, descent_mode)
+	_plan = action.behaviour.plan_for(state, model, action, target_id, allow_rolls, descent_mode, weapon_slot)
 	return _plan.error
 
 
@@ -92,6 +97,10 @@ static func unavailable_reason(state: GameState, model: ModelState, p_action_id:
 			return "%s has already been used this activation." % action.label
 		if action.move_action and t.move_action_used:
 			return "Only one move action per activation."
+		for used: StringName in t.actions_used:
+			var other: ActionDef = state.rules.action(used)
+			if action.excludes.has(used) or (other != null and other.excludes.has(p_action_id)):
+				return "%s is not allowed after %s in the same activation." % [action.label, other.label if other != null else String(used)]
 	elif t.has_activated(model.id):
 		return "Model %d has already activated this turn." % model.id
 	match action.melee:

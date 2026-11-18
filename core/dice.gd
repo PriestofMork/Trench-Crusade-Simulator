@@ -22,6 +22,12 @@ func roll(count: int) -> Array[int]:
 	return results
 
 
+## One of `count` things picked at random (0 .. count - 1), for a random
+## pick among models (shooting into melee).
+func pick(count: int) -> int:
+	return _rng.randi_range(0, count - 1)
+
+
 ## The generator's position in its sequence, for undo snapshots.
 func get_state() -> int:
 	return _rng.state

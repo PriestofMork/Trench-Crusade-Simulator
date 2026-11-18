@@ -54,6 +54,41 @@ func check_between(
 	return _search(state, viewer, target, ignored_ids)
 
 
+func sees_whole_base(state: GameState, viewer: ModelState, target: ModelState) -> bool:
+	if viewer == null or target == null or not viewer.on_table() or not target.on_table():
+		return false
+	var a: SightCylinder = cylinder_of(state, viewer)
+	var b: SightCylinder = cylinder_of(state, target)
+	var ignored: PackedInt32Array = PackedInt32Array([viewer.id, target.id])
+	var box_min: Vector3 = a.bounds_min.min(b.bounds_min)
+	var box_max: Vector3 = a.bounds_max.max(b.bounds_max)
+	var reach: float = maxf(a.sphere_radius, b.sphere_radius)
+	var solids: Array[SightGeometry.Solid] = []
+	for solid: SightGeometry.Solid in state.sight_terrain().solids:
+		if SightGeometry.boxes_overlap(solid.bounds_min, solid.bounds_max, box_min, box_max):
+			if _point_segment_distance(solid.sphere_centre, a.middle, b.middle) <= solid.sphere_radius + reach:
+				solids.append(solid)
+	var cylinders: Array[SightCylinder] = []
+	for model: ModelState in state.models:
+		if not model.on_table() or ignored.has(model.id):
+			continue
+		if _point_segment_distance(model.position, a.middle, b.middle) > reach + MODEL_REACH:
+			continue
+		var cylinder: SightCylinder = cylinder_of(state, model)
+		if SightGeometry.boxes_overlap(cylinder.bounds_min, cylinder.bounds_max, box_min, box_max):
+			cylinders.append(cylinder)
+	var from_points: PackedVector3Array = a.sample_points()
+	for q: Vector3 in b.base_points():
+		var seen: bool = false
+		for p: Vector3 in from_points:
+			if _all_blockers(p, q, solids, cylinders).is_empty():
+				seen = true
+				break
+		if not seen:
+			return false
+	return true
+
+
 ## A model's sight cylinder where it stands now (kept until it moves).
 func cylinder_of(state: GameState, model: ModelState) -> SightCylinder:
 	var terrain: SightTerrain = state.sight_terrain()

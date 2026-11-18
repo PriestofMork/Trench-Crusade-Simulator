@@ -119,6 +119,23 @@ func sample_points() -> PackedVector3Array:
 	return _points
 
 
+## The sample points on the base: the centre of the underside and the ring
+## round its rim (ruling 6 of brief 009: cover asks whether all of them can
+## be seen).
+func base_points() -> PackedVector3Array:
+	var points: PackedVector3Array = sample_points()
+	var result: PackedVector3Array = PackedVector3Array()
+	for k: int in AXIS_LEVELS.size():
+		if AXIS_LEVELS[k] == 0.0:
+			result.append(points[k])
+	for level: int in RING_LEVELS.size():
+		if RING_LEVELS[level] == 0.0:
+			var first: int = AXIS_LEVELS.size() + level * RING_POINTS
+			for k: int in RING_POINTS:
+				result.append(points[first + k])
+	return result
+
+
 ## Indices into sample_points() of the points whose convex hull holds them
 ## all: the rings at the top and at the bottom.
 static func hull_indices() -> PackedInt32Array:

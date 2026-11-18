@@ -227,7 +227,7 @@ func test_a_full_dash_with_a_blood_prompt_gives_the_expected_events() -> void:
 func test_the_resolver_and_pipeline_name_no_rule() -> void:
 	for path: String in ["res://core/rolls/roll_resolver.gd", "res://core/rolls/roll_pipeline.gd"]:
 		var source: String = FileAccess.get_file_as_string(path).to_lower()
-		for word: String in ["dash", "blood", "blessing", "marker", "weapon"]:
+		for word: String in ["dash", "blood", "blessing", "marker", "weapon", "armour", "cover", "shoot", "fight", "range", "critical hit"]:
 			assert_false(source.contains(word), "%s mentions '%s'" % [path, word])
 
 
