@@ -44,12 +44,12 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | FEAR | Melee attacks against it get -1 die. A model with FEAR ignores FEAR on others. |
 | FIRETEAM | Comes as a pair with another FIRETEAM model (warband building). |
 | FLYING | Moves, retreats and charges through the air. It still cannot end on impassable terrain, still takes the risky roll for dangerous terrain, and makes no injury roll when it falls. |
-| GOLEM | An Out of Action result counts as Down instead, unless it came from a Bloodbath. Its own player can never remove or heal its blood markers (REGENERATE or any other effect). Has NEGATE FEAR and NEGATE GAS, and cannot have TOUGH. |
+| GOLEM | An Out of Action result counts as Down instead, unless it came from a Bloodbath. Only an injury total of 9 or more on a Bloodbath takes it Out of Action. Its own player can never remove or heal its blood markers (REGENERATE or any other effect). Has NEGATE FEAR and NEGATE GAS. No model has both GOLEM and TOUGH; if one did, GOLEM would not apply. |
 | INFILTRATOR | Deploys after the other models, anywhere out of every enemy's line of sight and at least 8" from the closest enemy. |
 | LEADER | +1 die on morale rolls while a LEADER is on the table and not Down or Out of Action. |
 | NEGATE (X) | The model ignores keyword X (for example FIRE, GAS, FEAR, HEAVY or CUMBERSOME). |
 | REGENERATE (X) | At the start of its activation, before its actions, it may remove up to X blood markers. |
-| SKIRMISHER | When it is declared as the target of a charge, before the charge D6 is rolled, its player rolls a D3 and may move it up to that many inches, following the normal movement rules. Not in melee: it must end more than 1" from every enemy. In melee: it must stay within 1" of the models it is in melee with. Then the charger rolls and charges as normal, towards the new position; if another model is now in the way, the charger must charge that model instead. |
+| SKIRMISHER | Only while not in melee: when it is declared as the target of a charge, before the charge D6 is rolled, its player rolls a D3 and may move it up to that many inches, following the normal movement rules. It must end more than 1" from every enemy. Then the charger rolls and charges as normal, towards the new position; if another model is now in the way, the charger must charge that model instead. |
 | STRONG | Has NEGATE HEAVY. May use one two-handed melee weapon as a one-handed one, unless it is CUMBERSOME. |
 | TOUGH | Its first Out of Action result, of any kind (Bloodbath included), counts as Down instead. |
 
@@ -57,15 +57,11 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 
 - STRONG gives NEGATE HEAVY only. A STRONG model still needs two hands for a
   CUMBERSOME weapon.
-- A model that has NEGATE CUMBERSOME from some other source treats a CUMBERSOME
-  weapon as an ordinary two-handed weapon (so with STRONG it could carry it in one
-  hand). (Follows from NEGATE; no such model is known yet.)
+- A model with NEGATE CUMBERSOME treats a CUMBERSOME weapon as if it had no
+  CUMBERSOME keyword (so with STRONG it could carry it in one hand).
 
 ## Open questions
 
-1. SKIRMISHER in melee: the trigger first said "while not within 1\" of an enemy".
-   Can a SKIRMISHER that is already in melee use it (staying within 1\" of its
-   opponents), or only one that is not in melee?
-2. SKIRMISHER: may its D3" move use climbs, jumps and drops with their rolls, like
+1. SKIRMISHER: may its D3" move use climbs, jumps and drops with their rolls, like
    a normal Move?
-3. Dangerous terrain does not exist yet; FLYING's risky roll waits for it.
+2. Dangerous terrain does not exist yet; FLYING's risky roll waits for it.
