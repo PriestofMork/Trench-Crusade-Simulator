@@ -122,6 +122,14 @@ Dice modifiers:
 - It stacks with DEADLY: both together make 4d6.
 - All other modifiers apply as usual, keeping that many dice (see `rolls.md`).
 
+## As built in brief 009, to be confirmed
+
+- A piece a model stands on gives it neither cover nor a defended obstacle.
+- A target exactly at a weapon's range is in range. (Melee is the other way:
+  exactly 1" apart is not in melee.)
+- Armour is subtracted on every injury roll, including falls.
+- A model without a melee weapon cannot Fight and makes no free attack.
+
 ## Open questions
 
 See the end of `keywords.md`.

@@ -37,9 +37,10 @@ own new ones. All of them are run only when a brief asks for it.
 | `008c-charge-planning-on-demand.md` | Done |
 | `008d-split-main.md` | Done |
 | `009-attacks.md` | Done |
+| `010-weapon-keywords.md` | Ready |
 
 ## Planned next (not yet written)
 
 
-- 010: weapon keywords (`docs/rules/keywords.md`), including Blast and ground targets
-- 011: import the TTS models and show them on their bases
+- 011: BLAST and SCATTER (area attacks, ground targets)
+- 012: import the TTS models and show them on their bases
