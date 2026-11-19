@@ -115,7 +115,7 @@ Sheer, is a sheer surface and needs the climb below.
   next to it.
 - Sliding around the target may change level, as long as contact is kept the whole
   way and the movement needs no roll.
-- Exactly 1" apart is outside melee.
+- Exactly 1" apart is within melee ("within" always includes the exact distance).
 - Down models are ordinary models with the Down effect (see `markers.md`): they
   count as in melee and make the free attack against a retreating model.
 - After the free attacks, a retreating model may end its move while still in melee.

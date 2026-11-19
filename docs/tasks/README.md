@@ -42,5 +42,8 @@ own new ones. All of them are run only when a brief asks for it.
 ## Planned next (not yet written)
 
 
+- 010b: model keywords that need no new systems (BLESSED, DEMONIC, FEAR, GOLEM,
+  REGENERATE, TOUGH); FLYING, INFILTRATOR, SKIRMISHER, FIRETEAM and LEADER wait for
+  dangerous terrain, deployment, warband building and morale
 - 011: BLAST and SCATTER (area attacks, ground targets)
 - 012: import the TTS models and show them on their bases

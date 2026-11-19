@@ -107,10 +107,12 @@ Dice modifiers:
 
 | Total | Result |
 |---|---|
-| 2–6 or less | One blood marker on the target. |
+| 1 or less | No effect. |
+| 2–6 | One blood marker on the target. |
 | 7–8 | One blood marker, and the target goes Down. |
 | 9+ | The target is Out of Action. |
 
+- Every injury roll works the same way, whatever caused it (a weapon, a fall).
 - A Down result on a model that is already Down places one extra blood marker on it.
 - An Out of Action model is removed from the table. It no longer blocks sight or
   counts for anything except morale.
@@ -122,13 +124,15 @@ Dice modifiers:
 - It stacks with DEADLY: both together make 4d6.
 - All other modifiers apply as usual, keeping that many dice (see `rolls.md`).
 
-## As built in brief 009, to be confirmed
+## Clarifications (confirmed)
 
-- A piece a model stands on gives it neither cover nor a defended obstacle.
-- A target exactly at a weapon's range is in range. (Melee is the other way:
-  exactly 1" apart is not in melee.)
-- Armour is subtracted on every injury roll, including falls.
-- A model without a melee weapon cannot Fight and makes no free attack.
+- Cover pieces are things like walls, sandbags, trench walls and scenery. A piece a
+  model stands on is below it, so it never gives that model cover or a defended
+  obstacle.
+- A target exactly at a weapon's range is in range, and two models exactly 1" apart
+  are in melee: "within" always includes the exact distance.
+- There are no unarmed attacks: a model without a melee weapon cannot Fight and
+  makes no free attack.
 
 ## Open questions
 

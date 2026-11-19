@@ -7,7 +7,8 @@ except BLAST and SCATTER, which need area attacks and come in brief 011. Grenade
 shields (HELD), the two-Shoot weapon property and the STRONG ability come with
 them, since several keywords depend on hands.
 
-Rules reference: `docs/rules/keywords.md` (source of truth), `docs/rules/attacks.md`.
+Rules reference: `docs/rules/keywords.md` (source of truth), `docs/rules/attacks.md`
+(including "Clarifications (confirmed)").
 Follow "Compute on demand" in `docs/design.md`.
 
 ## Principle
@@ -45,7 +46,8 @@ Follow them, and restate them in your report.
 8. **CUMBERSOME:** always takes two hands, even for a STRONG model.
 9. **DEADLY:** one extra base die on the injury roll (3d6; 4d6 with a Bloodbath).
 10. **FIRE, GAS, SHRAPNEL:** after the injury roll, one extra blood marker on the
-    target, unless it went Out of Action. Each is a separate keyword with the same
+    target, even when the injury roll itself placed none (ruling 24), unless the
+    target went Out of Action. Each is a separate keyword with the same
     effect for now (later rules may treat them differently).
 11. **FLAMETHROWER:** no attack roll: the attack hits automatically and can never be
     a critical. Sight, range and shooting into melee still apply. Show the auto-hit
@@ -69,11 +71,12 @@ Follow them, and restate them in your report.
     roll.
 17. **HELD:** the item takes one melee hand and one ranged hand at all times.
     Shields are equipment with HELD and no other effect for now.
-18. **Hands:** a model has two melee hands and two ranged hands (assumed; see open
-    point below). Data loading refuses a model whose weapons and equipment need
+18. **Hands:** each model has melee hands and ranged hands as profile values, both
+    defaulting to 2. Data loading refuses a model whose weapons and equipment need
     more. Grenades take no hand.
-19. **STRONG:** a model ability, in data. It may carry one two-handed melee weapon
-    in one melee hand, unless the weapon is CUMBERSOME.
+19. **STRONG:** a model keyword, in data. It has NEGATE HEAVY (ruling 25), and may
+    carry one two-handed melee weapon in one melee hand, unless the weapon is
+    CUMBERSOME.
 20. **Main hand:** when a two-handed melee weapon is carried (with STRONG), it must
     be the main-hand attack and go first.
 21. **Grenades:** a weapon kind. Used with the Shoot action like a ranged weapon,
@@ -82,6 +85,17 @@ Follow them, and restate them in your report.
 22. **Two Shoot actions:** a weapon property (`shoot_actions: 2`). After the first
     Shoot with it, Shoot is available once more that activation, with that weapon
     only.
+23. **"Within" includes the exact distance.** Two models exactly 1" apart are in
+    melee (this changes brief 007's choice: the melee zone, Move and Dash not
+    entering it, failed charges stopping outside it, Retreat ending outside it). A
+    target exactly at a weapon's range is in range (already so).
+24. **Injury total of 1 or less:** no effect, not even a blood marker (Armour can
+    bring the total this low). The band table in `data/rules/core_rules.json` gets
+    the extra band.
+25. **NEGATE (X):** a model keyword. The model ignores keyword X wherever it would
+    apply to or because of it: on its own weapons (NEGATE HEAVY, NEGATE
+    CUMBERSOME) and on attacks against it (NEGATE FIRE, NEGATE GAS). Build it
+    generically, so any keyword name works. Other model keywords are brief 010b.
 
 ## Build
 
@@ -110,7 +124,12 @@ Follow them, and restate them in your report.
   example AP not below 0, IGNORE ARMOUR with AP, FLAMETHROWER never critical,
   RISKY only on failure, HEAVY both directions, AUTOMATIC with no target left,
   CLEAVE on a free attack).
-- Hands: legal and illegal loadouts, STRONG, CUMBERSOME, HELD, grenades.
+- Hands: legal and illegal loadouts, a model with other hand counts, STRONG,
+  CUMBERSOME, HELD, grenades.
+- Exactly 1" apart is in melee; the existing melee, charge and retreat tests are
+  updated for it.
+- Injury total of 1 or less places nothing; FIRE still adds its marker.
+- NEGATE: NEGATE HEAVY on a STRONG model; NEGATE FIRE on the target.
 - Unknown keyword refused.
 - The roll resolver still names no specific rule or keyword.
 - All existing tests still pass.
@@ -127,5 +146,6 @@ Follow them, and restate them in your report.
 
 ## Out of scope
 
-BLAST, SCATTER and ground targets (brief 011), other model abilities and skills,
+BLAST, SCATTER and ground targets (brief 011), model keywords other than STRONG
+and NEGATE (brief 010b),
 warband building and points, morale and game end.
