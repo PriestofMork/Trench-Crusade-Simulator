@@ -88,9 +88,16 @@ func _init(p_state: GameState, charger_id: int, p_descent_mode: Transitions.Desc
 		max_distance = distance_for(DIE_SIDES)
 
 
-## How far the charger charges on a D6 result of `roll`.
+## How far the charger charges on a D6 result of `roll` (its Movement only
+## if a keyword takes the charge bonus away: HEAVY, ruling 12 of brief 010).
 func distance_for(roll: int) -> float:
-	return TurnFlow.movement_budget(state, charger, charger.movement + roll)
+	return TurnFlow.movement_budget(state, charger, charger.movement + bonus(state, charger, roll))
+
+
+## What a D6 result of `roll` adds to `model`'s charge: the roll, or 0 if a
+## keyword of its items takes the charge bonus away.
+static func bonus(p_state: GameState, model: ModelState, roll: int) -> int:
+	return roll if Keywords.allows_charge_bonus(p_state, model) else 0
 
 
 ## The charge settings for moves along a charge route: every zone open.

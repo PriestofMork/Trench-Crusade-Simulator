@@ -82,6 +82,8 @@ func react(state: GameState, result: RollResult, events: Array[GameEvent]) -> vo
 		parts.append("Out of Action")
 	elif went_down:
 		parts.append("goes Down")
+	if parts.is_empty():
+		parts.append("no effect")
 	var summary: String = ", ".join(parts)
 	events.append(GameEvent.new(GameEvent.Kind.INJURY_APPLIED, target.player, target.id, {
 		"text": "Model %d: %s" % [target.id, summary], "short": summary.left(1).to_upper() + summary.substr(1),

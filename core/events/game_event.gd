@@ -61,6 +61,12 @@ enum Kind {
 	ATTACK_MISSED,
 	## A Shoot or Fight action, or a free attack, is over.
 	ATTACKS_FINISHED,
+	## An attack hit with no attack roll (FLAMETHROWER; brief 010): data
+	## "target_id", "keyword" (its label).
+	ATTACK_AUTO_HIT,
+	## The rest of a Shoot's attacks are lost: no legal target is left
+	## (AUTOMATIC; brief 010): data "lost".
+	ATTACKS_LOST,
 }
 
 var kind: Kind

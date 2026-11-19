@@ -10,10 +10,11 @@ func _parse(data: Dictionary) -> Array:
 	return [weapon, errors]
 
 
-func test_the_standard_weapons_are_the_four_test_weapons() -> void:
+func test_the_standard_weapons_include_the_four_plain_test_weapons() -> void:
 	var catalog: WeaponCatalog = WeaponCatalog.standard()
 	assert_eq(catalog.errors, PackedStringArray())
-	assert_eq(catalog.ids(), [&"bolt_carbine", &"hook_blade", &"snub_pistol", &"trench_maul"] as Array[StringName])
+	for id: StringName in [&"bolt_carbine", &"hook_blade", &"snub_pistol", &"trench_maul"]:
+		assert_true(catalog.has(id), String(id))
 	var pistol: Weapon = catalog.get_weapon(&"snub_pistol")
 	assert_true(pistol.is_ranged())
 	assert_eq(pistol.hands, 1)
@@ -27,17 +28,18 @@ func test_the_standard_weapons_are_the_four_test_weapons() -> void:
 	var maul: Weapon = catalog.get_weapon(&"trench_maul")
 	assert_eq(maul.hands, 2)
 	assert_eq(maul.injury_dice, 1)
-	for id: StringName in catalog.ids():
-		assert_eq(catalog.get_weapon(id).keywords, [] as Array[StringName], "no keywords yet")
+	for id: StringName in [&"bolt_carbine", &"hook_blade", &"snub_pistol", &"trench_maul"]:
+		assert_eq(catalog.get_weapon(id).keyword_ids(), [] as Array[StringName], "the plain weapons have no keywords")
 
 
 func test_a_weapon_reads_every_field() -> void:
-	var parsed: Array = _parse({"name": "Gun", "kind": "ranged", "hands": 2, "range": 18, "attack_dice": -1, "injury_dice": 2, "keywords": ["later"]})
+	var parsed: Array = _parse({"name": "Gun", "kind": "ranged", "hands": 2, "range": 18, "attack_dice": -1, "injury_dice": 2, "keywords": ["deadly", {"automatic": 2}]})
 	var weapon: Weapon = parsed[0]
 	assert_eq(weapon.name, "Gun")
 	assert_eq(weapon.attack_dice, -1)
 	assert_eq(weapon.injury_dice, 2)
-	assert_eq(weapon.keywords, [&"later"] as Array[StringName], "kept for later, nothing acts on it")
+	assert_eq(weapon.keyword_ids(), [&"deadly", &"automatic"] as Array[StringName])
+	assert_eq(weapon.keywords[1].value, 2)
 
 
 func test_missing_weapon_fields_are_refused_with_a_clear_error() -> void:
@@ -111,9 +113,9 @@ func test_unknown_weapons_and_too_many_hands_are_refused() -> void:
 	var unknown: PlaceModelCommand = PlaceModelCommand.new(0, Vector3(10, 0, 10), 32, 6.0, Profile.new(6.0, 0, 0, 0, [&"laser"]))
 	assert_eq(state.execute(unknown), "Unknown weapon 'laser'.")
 	var melee: PlaceModelCommand = PlaceModelCommand.new(0, Vector3(10, 0, 10), 32, 6.0, Profile.new(6.0, 0, 0, 0, [&"trench_maul", &"hook_blade"]))
-	assert_string_contains(state.execute(melee), "melee weapons take 3 hands")
+	assert_string_contains(state.execute(melee), "take 3 melee hands")
 	var ranged: PlaceModelCommand = PlaceModelCommand.new(0, Vector3(10, 0, 10), 32, 6.0, Profile.new(6.0, 0, 0, 0, [&"bolt_carbine", &"snub_pistol"]))
-	assert_string_contains(state.execute(ranged), "ranged weapons take 3 hands")
+	assert_string_contains(state.execute(ranged), "take 3 ranged hands")
 	var both: PlaceModelCommand = PlaceModelCommand.new(0, Vector3(10, 0, 10), 32, 6.0, Profile.new(6.0, 0, 0, 0, [&"bolt_carbine", &"trench_maul"]))
 	assert_eq(state.execute(both), "", "two hands of each kind")
 	var placed: ModelState = state.get_model(both.placed_model_id)

@@ -1,0 +1,193 @@
+class_name Keywords
+extends RefCounted
+## Questions about the keywords of items and models, asked through the hooks
+## of Keyword (never by naming a keyword). Every answer leaves out a keyword
+## that a model involved negates (NEGATE (X), ruling 25 of brief 010): the
+## item's own model, and for an attack the target too.
+
+
+## The keywords of `item` that none of `models` negates.
+static func active(item: Weapon, models: Array[ModelState]) -> Array[KeywordEntry]:
+	var result: Array[KeywordEntry] = []
+	if item == null:
+		return result
+	for entry: KeywordEntry in item.keywords:
+		if not negated_by(entry.id(), models):
+			result.append(entry)
+	return result
+
+
+## Whether one of `models` negates keyword `id`.
+static func negated_by(id: StringName, models: Array[ModelState]) -> bool:
+	for model: ModelState in models:
+		if model != null and model.negates(id):
+			return true
+	return false
+
+
+## Keyword `id` of `item`, unless one of `models` negates it; or null.
+static func entry_of(item: Weapon, id: StringName, models: Array[ModelState]) -> KeywordEntry:
+	for entry: KeywordEntry in active(item, models):
+		if entry.id() == id:
+			return entry
+	return null
+
+
+## The models a roll involves: its actor and its target.
+static func involved(state: GameState, request: RollRequest) -> Array[ModelState]:
+	var models: Array[ModelState] = []
+	for model_id: int in [request.actor_id, request.target_id]:
+		var model: ModelState = state.get_model(model_id)
+		if model != null:
+			models.append(model)
+	return models
+
+
+## The active keywords of the weapon of an attack roll (its context has an
+## attack kind), or none for any other roll.
+static func of_request(state: GameState, request: RollRequest) -> Array[KeywordEntry]:
+	if not request.context.has(Attacks.ATTACK_KIND):
+		return []
+	return active(state.rules.weapons.get_weapon(request.weapon_id), involved(state, request))
+
+
+## Keyword `id` of the weapon of an attack roll, or null.
+static func on_request(state: GameState, request: RollRequest, id: StringName) -> KeywordEntry:
+	for entry: KeywordEntry in of_request(state, request):
+		if entry.id() == id:
+			return entry
+	return null
+
+
+## Whether a keyword of the attack's weapon takes the place of provider
+## `provider_id` on this roll.
+static func suppressed(state: GameState, request: RollRequest, provider_id: StringName) -> bool:
+	for entry: KeywordEntry in of_request(state, request):
+		if entry.keyword.suppresses(provider_id, request):
+			return true
+	return false
+
+
+## Every item `model` carries: its weapons, then its equipment.
+static func items_of(catalog: WeaponCatalog, model: ModelState) -> Array[Weapon]:
+	var items: Array[Weapon] = []
+	for id: StringName in model.weapons + model.equipment:
+		var item: Weapon = catalog.get_weapon(id)
+		if item != null:
+			items.append(item)
+	return items
+
+
+## How many attacks one use of `item` by `wielder` makes.
+static func attack_count(item: Weapon, wielder: ModelState) -> int:
+	var count: int = 1
+	for entry: KeywordEntry in active(item, [wielder]):
+		count = maxi(count, entry.keyword.attack_count(entry.value))
+	return count
+
+
+## Whether an attack with `item` by `attacker` against `target` makes an attack roll.
+static func makes_attack_roll(item: Weapon, attacker: ModelState, target: ModelState) -> bool:
+	for entry: KeywordEntry in active(item, [attacker, target]):
+		if not entry.keyword.makes_attack_roll():
+			return false
+	return true
+
+
+## The first keyword of `item` that stops it making an attack roll, or null.
+static func no_roll_entry(item: Weapon, attacker: ModelState, target: ModelState) -> KeywordEntry:
+	for entry: KeywordEntry in active(item, [attacker, target]):
+		if not entry.keyword.makes_attack_roll():
+			return entry
+	return null
+
+
+## Whether `item` counts as a melee weapon for `wielder`.
+static func counts_as_melee(item: Weapon, wielder: ModelState) -> bool:
+	if item == null:
+		return false
+	if item.is_melee():
+		return true
+	for entry: KeywordEntry in active(item, [wielder]):
+		if entry.keyword.counts_as_melee():
+			return true
+	return false
+
+
+## Whether `wielder` may shoot `item` while in melee.
+static func shoots_in_melee(item: Weapon, wielder: ModelState) -> bool:
+	for entry: KeywordEntry in active(item, [wielder]):
+		if entry.keyword.shoots_in_melee():
+			return true
+	return false
+
+
+## Whether shooting `item` leaves Charge and Fight allowed (and the other way round).
+static func lifts_shoot_exclusion(item: Weapon, wielder: ModelState) -> bool:
+	for entry: KeywordEntry in active(item, [wielder]):
+		if entry.keyword.lifts_shoot_exclusion():
+			return true
+	return false
+
+
+## The first keyword of `item` that ends the activation after a Shoot with it, or null.
+static func ends_activation_entry(item: Weapon, wielder: ModelState) -> KeywordEntry:
+	for entry: KeywordEntry in active(item, [wielder]):
+		if entry.keyword.ends_activation_after_shoot():
+			return entry
+	return null
+
+
+## Why `model` may not Shoot with `item` now, by its keywords, or "".
+static func shot_error(state: GameState, model: ModelState, item: Weapon) -> String:
+	for entry: KeywordEntry in active(item, [model]):
+		var error: String = entry.keyword.shot_error(state, model, item)
+		if error != "":
+			return error
+	return ""
+
+
+## Why `model` may not take `action` after what it shot this activation, or "".
+static func error_after_shots(state: GameState, model: ModelState, action: ActionDef) -> String:
+	if state.turn.active_model_id != model.id:
+		return ""
+	for slot: int in state.turn.shots:
+		var item: Weapon = model.weapon_in(state.rules.weapons, slot)
+		for entry: KeywordEntry in active(item, [model]):
+			var error: String = entry.keyword.error_after_shot(state, model, item, action)
+			if error != "":
+				return error
+	return ""
+
+
+## Whether `model` adds the charge bonus (the D6) to a charge.
+static func allows_charge_bonus(state: GameState, model: ModelState) -> bool:
+	for item: Weapon in items_of(state.rules.weapons, model):
+		for entry: KeywordEntry in active(item, [model]):
+			if not entry.keyword.allows_charge_bonus():
+				return false
+	return true
+
+
+## The keyword of `model`'s items that takes the charge bonus away, or null.
+static func no_charge_bonus_entry(state: GameState, model: ModelState) -> KeywordEntry:
+	for item: Weapon in items_of(state.rules.weapons, model):
+		for entry: KeywordEntry in active(item, [model]):
+			if not entry.keyword.allows_charge_bonus():
+				return entry
+	return null
+
+
+## Whether `item` takes two hands whatever its model (unless `model` negates that).
+static func always_two_handed(item: Weapon, model: ModelState) -> bool:
+	for entry: KeywordEntry in active(item, [model]):
+		if entry.keyword.always_two_handed():
+			return true
+	return false
+
+
+## Whether `item` is a two-handed melee weapon for `model` (ruling 20 of
+## brief 010: it is the main-hand attack and goes first).
+static func two_handed_melee(item: Weapon, model: ModelState) -> bool:
+	return counts_as_melee(item, model) and (item.hands >= 2 or always_two_handed(item, model))
+

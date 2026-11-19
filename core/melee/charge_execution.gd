@@ -63,8 +63,12 @@ static func start(state: GameState, model: ModelState, action: ActionDef, plan: 
 		"label": plan.label(),
 	}))
 	# This D6 is the charge bonus (docs/rules/keywords.md, "Charge bonus";
-	# ruling 15 of brief 009). It is added to Movement in ChargePlanner; a
-	# keyword that takes it away (HEAVY, brief 010) switches it off there.
+	# ruling 15 of brief 009). A keyword that takes it away (HEAVY, ruling 12
+	# of brief 010) means no D6: the charge is Movement only.
+	var no_bonus: KeywordEntry = Keywords.no_charge_bonus_entry(state, model)
+	if no_bonus != null:
+		_charge_with(state, 0, events, no_bonus.keyword.label)
+		return
 	var request: RollRequest = RollRequest.d6(model.player, model.id, plan.target_id, action.id, "Charge")
 	request.on_resolved = _on_roll
 	RollPipeline.start(state, request, events)
@@ -80,16 +84,23 @@ static func route_segments(state: GameState, charge: ChargeResolution) -> Array[
 
 
 static func _on_roll(state: GameState, result: RollResult, events: Array[GameEvent]) -> void:
+	_charge_with(state, result.total, events)
+
+
+## The charge goes on with `bonus` added to Movement (the D6, or 0 with no
+## charge bonus, `no_bonus` naming the keyword that took it away).
+static func _charge_with(state: GameState, bonus: int, events: Array[GameEvent], no_bonus: String = "") -> void:
 	var charge: ChargeResolution = state.resolution as ChargeResolution
 	if charge == null:
 		return
 	var model: ModelState = state.get_model(charge.model_id)
-	charge.distance = TurnFlow.movement_budget(state, model, model.movement + result.total)
+	charge.distance = TurnFlow.movement_budget(state, model, model.movement + bonus)
 	var segments: Array[MoveSegment] = route_segments(state, charge)
 	charge.reaches = not segments.is_empty() and charge.distance + EPSILON >= charge.length
-	events.append(GameEvent.new(GameEvent.Kind.CHARGE_DISTANCE, charge.player, charge.model_id, {
-		"roll": result.total, "distance": charge.distance, "length": charge.length, "reaches": charge.reaches,
-	}))
+	var data: Dictionary = {"roll": bonus, "distance": charge.distance, "length": charge.length, "reaches": charge.reaches}
+	if no_bonus != "":
+		data["no_bonus"] = no_bonus
+	events.append(GameEvent.new(GameEvent.Kind.CHARGE_DISTANCE, charge.player, charge.model_id, data))
 	var staged: StagedMove = _staged_for(charge, charge.distance)
 	if charge.reaches:
 		staged.segments = segments

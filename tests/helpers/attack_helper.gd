@@ -109,3 +109,49 @@ static func catalog_with(extra: Array[Weapon]) -> WeaponCatalog:
 static func melee_weapon(id: StringName, hands: int = 1, attack_dice: int = 0, injury_dice: int = 0) -> Weapon:
 	var errors: PackedStringArray = PackedStringArray()
 	return Weapon.parse(id, {"name": String(id).capitalize(), "kind": "melee", "hands": hands, "attack_dice": attack_dice, "injury_dice": injury_dice}, "test", errors)
+
+
+## A model keyword entry (brief 010): `id` with `value` (null for none).
+static func keyword(id: StringName, value: Variant = null) -> KeywordEntry:
+	return KeywordEntry.new(KeywordRegistry.standard().get_keyword(id), value)
+
+
+## Places a model with equipment and model keywords too; returns its id
+## (-1 if refused, with the reason in `errors` if given).
+static func place_full(
+	state: GameState, player: int, pos: Vector3, weapons: Array[StringName], equipment: Array[StringName] = [],
+	keywords: Array[KeywordEntry] = [], ranged: int = 0, melee: int = 0, armour: int = 0, errors: PackedStringArray = PackedStringArray()
+) -> int:
+	var command: PlaceModelCommand = PlaceModelCommand.new(
+		player, pos, 32, 6.0, Profile.new(6.0, ranged, melee, armour, weapons, equipment, keywords)
+	)
+	var error: String = state.execute(command)
+	if error != "":
+		errors.append(error)
+	return command.placed_model_id
+
+
+## A weapon from data as a weapon file would give it (push_error if refused).
+static func weapon(id: StringName, data: Dictionary) -> Weapon:
+	var errors: PackedStringArray = PackedStringArray()
+	var made: Weapon = Weapon.parse(id, data, "test", errors)
+	if made == null:
+		push_error("AttackHelper: %s" % ", ".join(errors))
+	return made
+
+
+## The rolls of `kind` among `events`.
+static func rolls_of(events: Array[GameEvent], kind: RollRequest.Kind) -> Array[RollResult]:
+	var found: Array[RollResult] = []
+	for result: RollResult in results(events):
+		if result.request.kind == kind:
+			found.append(result)
+	return found
+
+
+## The modifier with `source` in `modifiers`, or null.
+static func modifier(modifiers: Array[RollModifier], source: StringName) -> RollModifier:
+	for entry: RollModifier in modifiers:
+		if entry.source == source:
+			return entry
+	return null

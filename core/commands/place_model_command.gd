@@ -27,7 +27,8 @@ func _init(
 	base_mm = p_base_mm
 	movement = p_movement
 	if p_profile != null:
-		profile = Profile.new(p_movement, p_profile.ranged, p_profile.melee, p_profile.armour, p_profile.weapons)
+		profile = p_profile.copy()
+		profile.movement = p_movement
 
 
 func validate(state: GameState) -> String:

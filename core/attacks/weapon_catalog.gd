@@ -1,9 +1,11 @@
 class_name WeaponCatalog
 extends RefCounted
-## Every weapon the game knows, by id: one JSON file per weapon in
-## data/weapons/ (the file name is the id). standard() reads the folder once.
+## Every weapon and equipment item the game knows, by id: one JSON file per
+## item in data/weapons/ and data/equipment/ (the file name is the id).
+## standard() reads the folders once.
 
 const FOLDER: String = "res://data/weapons"
+const EQUIPMENT_FOLDER: String = "res://data/equipment"
 
 static var _standard: WeaponCatalog = null
 
@@ -36,6 +38,13 @@ func ids() -> Array[StringName]:
 static func standard() -> WeaponCatalog:
 	if _standard == null:
 		_standard = from_folder(FOLDER)
+		var equipment: WeaponCatalog = from_folder(EQUIPMENT_FOLDER)
+		for id: StringName in equipment.ids():
+			if _standard.has(id):
+				_standard.errors.append("%s/%s.json: the id is also a weapon's." % [EQUIPMENT_FOLDER, id])
+				continue
+			_standard.add(equipment.get_weapon(id))
+		_standard.errors.append_array(equipment.errors)
 		for error: String in _standard.errors:
 			push_error("WeaponCatalog: %s" % error)
 	return _standard

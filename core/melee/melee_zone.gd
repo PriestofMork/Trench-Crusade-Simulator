@@ -3,8 +3,9 @@ extends RefCounted
 ## The 1" zone around a model and who is in melee (docs/rules/movement.md,
 ## "Melee and Retreat"; ruling 9 of brief 007): a model within 1" of an enemy
 ## model, edge to edge and measured in 3D between the two cylinders, is in
-## melee with it. Down models count. Exactly 1" apart is not within 1" (the
-## same edge MoveLegality uses for moves).
+## melee with it. Down models count. "Within" includes the exact distance
+## (ruling 23 of brief 010): exactly 1" apart is in melee, so moves keep a
+## little more than 1" (MoveLegality.ZONE_SLACK).
 
 ## A model may only come within this distance of an enemy by charging.
 const DISTANCE: float = MoveLegality.ENEMY_DISTANCE_INCHES
@@ -51,9 +52,10 @@ static func gap(a: ModelState, b: ModelState, at: Variant = null) -> float:
 	return cylinder_gap(position, a.base_radius_inches(), a.height_inches(), b.position, b.base_radius_inches(), b.height_inches())
 
 
-## Whether two cylinders `gap` apart are within 1" of each other.
+## Whether two cylinders `gap` apart are within 1" of each other (exactly 1"
+## included).
 static func is_within(p_gap: float) -> bool:
-	return p_gap < DISTANCE - EPSILON
+	return p_gap <= DISTANCE + EPSILON
 
 
 ## The enemy models on the table within 1" of `model` (at `at`, if given,

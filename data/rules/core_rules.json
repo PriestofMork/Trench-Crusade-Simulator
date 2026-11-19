@@ -4,7 +4,7 @@
 		{"id": "charge", "label": "Charge", "move_action": true, "risky": false, "behaviour": "charge", "melee": "forbidden"},
 		{"id": "retreat", "label": "Retreat", "move_action": true, "risky": false, "behaviour": "retreat", "melee": "required"},
 		{"id": "dash", "label": "Dash", "move_action": false, "risky": true, "behaviour": "roll_then_move", "melee": "forbidden"},
-		{"id": "shoot", "label": "Shoot", "move_action": false, "risky": false, "behaviour": "shoot", "melee": "forbidden", "excludes": ["charge", "fight"]},
+		{"id": "shoot", "label": "Shoot", "move_action": false, "risky": false, "behaviour": "shoot", "melee": "any", "excludes": ["charge", "fight"]},
 		{"id": "fight", "label": "Fight", "move_action": false, "risky": false, "behaviour": "fight", "melee": "required"}
 	],
 	"marker_spending": [
@@ -40,9 +40,10 @@
 		{"rule": "marker_growth", "marker": "infection", "amount": 1}
 	],
 	"injury_results": {
-		"comment": "Ruling 1 of brief 006 (provisional bands). Ruling 2: Down on a Down model places down_on_down_blood extra blood markers. Brief 009: the first band has no lower end, since Armour can take a total below 2.",
+		"comment": "Ruling 1 of brief 006 (provisional bands). Ruling 2: Down on a Down model places down_on_down_blood extra blood markers. Brief 009: the first band has no lower end, since Armour can take a total below 2. Ruling 24 of brief 010: a total of 1 or less has no effect.",
 		"bands": [
-			{"max": 6, "blood": 1},
+			{"max": 1, "blood": 0},
+			{"min": 2, "max": 6, "blood": 1},
 			{"min": 7, "max": 8, "blood": 1, "down": true},
 			{"min": 9, "out_of_action": true}
 		],

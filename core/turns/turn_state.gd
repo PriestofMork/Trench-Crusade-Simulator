@@ -23,6 +23,9 @@ var stood_up: bool = false
 ## Ids of the models the active model charged this activation (ruling 8 of
 ## brief 007: every enemy within 1" where the charge ended), for later rules.
 var charged: Array[int] = []
+## The weapon slots the active model has shot with this activation, one per
+## Shoot action (brief 010: a second Shoot, HEAVY, ASSAULT, RELOAD).
+var shots: Array[int] = []
 
 
 func has_activated(model_id: int) -> bool:

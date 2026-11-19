@@ -16,10 +16,18 @@ var action_id: StringName = &""
 ## Attacks.RANGED or Attacks.MELEE.
 var attack_kind: StringName = &""
 var free: bool = false
-## Fight: the weapon slots that have not attacked yet, in profile order.
+## The attacks still to make, one weapon slot each (a slot appears once per
+## attack it makes: CLEAVE, AUTOMATIC; brief 010). Fight: every melee weapon
+## slot that has not attacked, in profile order; Shoot and a free attack: the
+## further attacks of the weapon used.
 var slots_left: Array[int] = []
-## How many attacks have started (the second and later are off-hand).
+## How many attacks have started.
 var attacks_made: int = 0
+## The slot of the first attack (the main-hand weapon of a Fight), or -1.
+## Every attack with another weapon is off-hand (ruling 6 of brief 010).
+var main_slot: int = -1
+## Whether the attack being made is off-hand.
+var off_hand: bool = false
 ## The attack being made: the weapon slot, the target the player chose, and
 ## the model it goes against (another one after shooting into melee).
 var slot: int = -1
@@ -42,6 +50,8 @@ func copy() -> Resolution:
 	result.free = free
 	result.slots_left = slots_left.duplicate()
 	result.attacks_made = attacks_made
+	result.main_slot = main_slot
+	result.off_hand = off_hand
 	result.slot = slot
 	result.declared_target_id = declared_target_id
 	result.target_id = target_id

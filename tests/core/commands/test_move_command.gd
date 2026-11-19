@@ -112,7 +112,9 @@ func test_rejects_ending_within_one_inch_of_enemy() -> void:
 	assert_string_contains(state.execute(too_close), "enemy")
 	assert_eq(too_close.rejection, MovePath.Rejection.TOO_CLOSE_TO_ENEMY)
 	var exactly_one_inch: MoveCommand = _move([Vector3(14 - 2 * r - 1.0, 0, 10)])
-	assert_eq(state.execute(exactly_one_inch), "")
+	assert_string_contains(state.execute(exactly_one_inch), "enemy", "exactly 1\" is within 1\" (ruling 23 of brief 010)")
+	var just_outside: MoveCommand = _move([Vector3(14 - 2 * r - 1.01, 0, 10)])
+	assert_eq(state.execute(just_outside), "")
 
 
 func test_rejects_passing_within_one_inch_of_enemy() -> void:

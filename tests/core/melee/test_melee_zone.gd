@@ -1,6 +1,6 @@
 extends GutTest
 ## The melee zone (ruling 9 of brief 007): within 1" edge to edge in 3D is in
-## melee, exactly 1" is not; height separates; Down models count; actions
+## melee, and so is exactly 1" (ruling 23 of brief 010); height separates; Down models count; actions
 ## follow it; the existing Move rule against entering a zone stays.
 
 const R32: float = 0.62992126
@@ -35,8 +35,10 @@ func test_in_and_out_at_exactly_one_inch() -> void:
 	var b: int = _place(1, Vector3(10 + 2 * R32 + 1.0, 0, 10))
 	var c: int = _place(1, Vector3(10, 0, 10 + 2 * R32 + 0.99))
 	var model: ModelState = state.get_model(a)
-	assert_eq(MeleeZone.enemy_ids_within(state, model), [c] as Array[int], "0.99\" is within, exactly 1\" is not")
-	assert_false(MeleeZone.in_melee(state, state.get_model(b)), "b is exactly 1\" away")
+	var d: int = _place(1, Vector3(10 - 2 * R32 - 1.01, 0, 10))
+	assert_eq(MeleeZone.enemy_ids_within(state, model), [b, c] as Array[int], "0.99\" and exactly 1\" are within (ruling 23 of brief 010)")
+	assert_true(MeleeZone.in_melee(state, state.get_model(b)), "b is exactly 1\" away: in melee")
+	assert_false(MeleeZone.in_melee(state, state.get_model(d)), "1.01\" is not within")
 	assert_true(MeleeZone.in_melee(state, state.get_model(c)))
 	assert_true(MeleeZone.in_melee(state, model))
 
@@ -100,7 +102,9 @@ func test_move_still_may_not_enter_a_zone() -> void:
 	var command: MoveCommand = TurnHelper.move(state, a, [Vector3(16 - 2 * R32 - 0.5, 0, 10)] as Array[Vector3])
 	assert_eq(command.validate(state), MoveLegality.describe(MoveLegality.Result.ENEMY))
 	command = MoveCommand.new(0, a, [Vector3(16 - 2 * R32 - 1.0, 0, 10)] as Array[Vector3])
-	assert_eq(command.validate(state), "", "exactly 1\" is allowed")
+	assert_eq(command.validate(state), MoveLegality.describe(MoveLegality.Result.ENEMY), "exactly 1\" is within: not allowed (ruling 23 of brief 010)")
+	command = MoveCommand.new(0, a, [Vector3(16 - 2 * R32 - 1.01, 0, 10)] as Array[Vector3])
+	assert_eq(command.validate(state), "", "a little more than 1\" is allowed")
 
 
 func test_enemy_zones_open_and_retreat() -> void:

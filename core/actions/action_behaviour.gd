@@ -11,6 +11,19 @@ func unavailable_reason(_state: GameState, _model: ModelState, _action: ActionDe
 	return ""
 
 
+## Whether `model` may take `action` once more although it already took it
+## this activation (a second Shoot with a weapon that gives two; brief 010).
+func repeat_allowed(_state: GameState, _model: ModelState, _action: ActionDef) -> bool:
+	return false
+
+
+## Whether the exclusion between `action` and `other_id` (ActionDef.excludes)
+## does not hold this time; `taken` says whether `action` is the one already
+## taken this activation (ASSAULT, brief 010).
+func lifts_exclusion(_state: GameState, _model: ModelState, _action: ActionDef, _other_id: StringName, _taken: bool) -> bool:
+	return false
+
+
 ## Whether the action is taken against a target model (a charge, a shot).
 func needs_target() -> bool:
 	return false

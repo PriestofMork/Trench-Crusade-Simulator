@@ -72,12 +72,22 @@ func test_armour_counts_at_most_three() -> void:
 	assert_eq(_model(b).marker_count(Markers.BLOOD), 1)
 
 
-func test_a_total_below_two_after_armour_is_still_one_blood_marker() -> void:
+func test_a_total_of_one_or_less_after_armour_has_no_effect() -> void:
+	# Ruling 24 of brief 010: no effect, not even a blood marker.
 	_model(b).armour = 3
 	var injury: RollResult = _injury(_shoot([6, 5, 1, 1]))
 	assert_eq(injury.total, -1)
-	assert_eq(_model(b).marker_count(Markers.BLOOD), 1)
+	assert_eq(_model(b).marker_count(Markers.BLOOD), 0)
 	assert_false(_model(b).down)
+	state.undo()
+	_model(b).armour = 2
+	injury = _injury(_shoot([6, 5, 1, 2]))
+	assert_eq(injury.total, 1, "1 or less")
+	assert_eq(_model(b).marker_count(Markers.BLOOD), 0)
+	state.undo()
+	injury = _injury(_shoot([6, 5, 2, 2]))
+	assert_eq(injury.total, 2, "2 is one blood marker")
+	assert_eq(_model(b).marker_count(Markers.BLOOD), 1)
 
 
 func test_the_bands() -> void:

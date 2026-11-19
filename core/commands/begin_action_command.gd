@@ -5,7 +5,9 @@ extends Command
 ## (ruling 2 of brief 005); a Down model stands up then. Each action at most
 ## once per activation, only one move action, none that melee forbids
 ## (ruling 9 of brief 007), and none that an action already taken excludes
-## (ruling 4 of brief 009: Shoot, and Charge or Fight).
+## (ruling 4 of brief 009: Shoot, and Charge or Fight), unless a behaviour
+## lifts it (brief 010: ASSAULT) or allows a second use (two Shoot actions),
+## and none a keyword of a weapon shot this activation forbids (HEAVY).
 
 var player: int
 var model_id: int
@@ -93,14 +95,22 @@ static func unavailable_reason(state: GameState, model: ModelState, p_action_id:
 		return "No action '%s'." % p_action_id
 	var t: TurnState = state.turn
 	if t.active_model_id == model.id:
-		if t.action_used(p_action_id):
+		if t.action_used(p_action_id) and not action.behaviour.repeat_allowed(state, model, action):
 			return "%s has already been used this activation." % action.label
 		if action.move_action and t.move_action_used:
 			return "Only one move action per activation."
 		for used: StringName in t.actions_used:
 			var other: ActionDef = state.rules.action(used)
-			if action.excludes.has(used) or (other != null and other.excludes.has(p_action_id)):
-				return "%s is not allowed after %s in the same activation." % [action.label, other.label if other != null else String(used)]
+			if not (action.excludes.has(used) or (other != null and other.excludes.has(p_action_id))):
+				continue
+			if action.behaviour.lifts_exclusion(state, model, action, used, false):
+				continue
+			if other != null and other.behaviour.lifts_exclusion(state, model, other, p_action_id, true):
+				continue
+			return "%s is not allowed after %s in the same activation." % [action.label, other.label if other != null else String(used)]
+		var after_shot: String = Keywords.error_after_shots(state, model, action)
+		if after_shot != "":
+			return after_shot
 	elif t.has_activated(model.id):
 		return "Model %d has already activated this turn." % model.id
 	match action.melee:

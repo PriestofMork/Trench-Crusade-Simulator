@@ -250,3 +250,4 @@ static func _clear_activation(t: TurnState) -> void:
 	t.move_action_used = false
 	t.stood_up = false
 	t.charged.clear()
+	t.shots.clear()

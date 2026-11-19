@@ -23,7 +23,9 @@ func modifiers(state: GameState, request: RollRequest) -> Array[RollModifier]:
 		return []
 	var attacker: ModelState = state.get_model(request.actor_id)
 	var target: ModelState = state.get_model(request.target_id)
-	if attacker == null or target == null or not applies_to(state, request, attacker, target):
+	if attacker == null or target == null or Keywords.suppressed(state, request, id):
+		return []
+	if not applies_to(state, request, attacker, target):
 		return []
 	return [RollModifier.new(label, dice, false, id)]
 

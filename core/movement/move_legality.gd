@@ -33,7 +33,8 @@ extends RefCounted
 ## Models: friendly bases may be passed through but not stood on; no point of
 ## the way may come within 1" of an enemy, measured in 3D between the two
 ## cylinders (so a model on a bridge is not held back by an enemy far below).
-## Touching is allowed; overlapping is not. Exactly 1" from an enemy is allowed.
+## Touching is allowed; overlapping is not. Exactly 1" from an enemy is within
+## 1" (ruling 23 of brief 010), so a zone is kept with ZONE_SLACK to spare.
 ## A charge or a retreat changes the enemy rule through EnemyZones (brief 007):
 ## open zones only keep the enemy's base out, and a retreat must still end
 ## outside every zone.
@@ -45,6 +46,10 @@ enum Result {
 const EPSILON: float = 0.0001
 ## A model may only come within this distance of an enemy (edge to edge) by charging.
 const ENEMY_DISTANCE_INCHES: float = 1.0
+## How much more than a zone's width a move keeps from an enemy: "within"
+## includes the exact distance, so exactly 1" away is inside the zone
+## (MeleeZone.is_within() allows MeleeZone.EPSILON on top of 1").
+const ZONE_SLACK: float = 0.001
 ## How exactly a wall crossing must start at the touch point and end above it.
 const TOUCH_SLACK: float = 0.002
 ## A jump must cross at least this much gap (less is a seam between floors).
@@ -775,6 +780,8 @@ func _enemies_clear(a: Vector2, b: Vector2, ya: float, yb: float) -> bool:
 func _enemy_limit(i: int, low: float, high: float, zone: float = ENEMY_DISTANCE_INCHES) -> float:
 	if zone < 0.0:
 		return 0.0
+	if zone > 0.0:
+		zone += ZONE_SLACK
 	var gap: float = 0.0
 	if _enemy_bottoms[i] > high + model_height:
 		gap = _enemy_bottoms[i] - (high + model_height)

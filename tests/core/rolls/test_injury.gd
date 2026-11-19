@@ -89,7 +89,10 @@ func test_each_band_of_the_table() -> void:
 
 func test_the_bands_are_data() -> void:
 	var reaction: InjuryResultReaction = _reaction()
-	assert_eq(reaction.bands.size(), 3)
+	assert_eq(reaction.bands.size(), 4)
+	assert_eq(reaction.band_for(1).blood, 0, "1 or less: no effect (ruling 24 of brief 010)")
+	assert_eq(reaction.band_for(-3).blood, 0)
+	assert_eq(reaction.band_for(2).blood, 1)
 	assert_eq(reaction.band_for(6).blood, 1)
 	assert_true(reaction.band_for(8).down)
 	assert_true(reaction.band_for(12).out_of_action)

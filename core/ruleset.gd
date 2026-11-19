@@ -209,4 +209,6 @@ static func from_data(data: Dictionary) -> Ruleset:
 				bool(band.get("down", false)), bool(band.get("out_of_action", false))
 			))
 		rules.add_reaction(InjuryResultReaction.new(bands, int(table.get("down_on_down_blood", 1))))
+	# Keywords last (brief 010): their reactions run after the injury result.
+	KeywordRegistry.standard().install(rules)
 	return rules

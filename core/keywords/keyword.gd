@@ -1,0 +1,216 @@
+class_name Keyword
+extends RefCounted
+## One keyword (docs/rules/keywords.md; brief 010), as a small rule of its
+## own: each keyword is a subclass in core/keywords/ registered by name in the
+## KeywordRegistry. Weapons, equipment and models list keywords in data; the
+## rest of core never names a keyword, it asks the keywords an item or model
+## has through the hooks below (Keywords walks them). A hook that does
+## nothing for a keyword keeps the default.
+##
+## A keyword plugs in as one or more of:
+## - a roll modifier provider: roll_modifiers() on rolls of an attack made
+##   with an item that has it (install() registers the provider); or its own
+##   provider, registered in install();
+## - a roll reaction: react() after a roll of an attack made with it;
+## - an action availability rule: shot_error(), error_after_shot(),
+##   lifts_shoot_exclusion(), allows_charge_bonus();
+## - a weapon property read by the attack resolution and the hand count:
+##   attack_count(), makes_attack_roll(), and the others below.
+##
+## NEGATE (X) (ruling 25): a keyword is ignored wherever a model involved
+## negates it, on its own items and on attacks against it (Keywords.active()).
+
+## What a keyword's data value is.
+enum Value {
+	## No value: `"assault": true`, or just the name in a list.
+	NONE,
+	## A whole number of at least 1: `"automatic": 3`.
+	NUMBER,
+	## One or more keyword names: `"negate": "fire"` or `["fire", "gas"]`.
+	KEYWORDS,
+}
+
+## Where a keyword may be listed.
+enum Holder { ITEM, MODEL }
+
+## The item kinds of keywords that are only for weapons used with Shoot.
+const RANGED_KINDS: Array[Weapon.Kind] = [Weapon.Kind.RANGED, Weapon.Kind.GRENADE]
+
+var id: StringName
+## As shown: "Armour Piercing".
+var label: String
+## Its effect in one line, for the hover text in the model panel.
+var meaning: String
+var value_kind: Value = Value.NONE
+var holder: Holder = Holder.ITEM
+## Item kinds it may be on (empty: any).
+var kinds: Array[Weapon.Kind] = []
+
+
+func _init(
+	p_id: StringName, p_label: String, p_meaning: String, p_value_kind: Value = Value.NONE,
+	p_holder: Holder = Holder.ITEM, p_kinds: Array[Weapon.Kind] = []
+) -> void:
+	id = p_id
+	label = p_label
+	meaning = p_meaning
+	value_kind = p_value_kind
+	holder = p_holder
+	kinds = p_kinds
+
+
+## Registers what this keyword adds to the rules (nothing by default). A
+## keyword with roll_modifiers() calls add_modifiers(), one with react()
+## add_reaction(); one that needs its own provider registers it here.
+func install(_rules: Ruleset) -> void:
+	pass
+
+
+## Registers a provider asking roll_modifiers() for the rolls of attacks made
+## with an item that has this keyword.
+func add_modifiers(rules: Ruleset) -> void:
+	rules.add_modifier_provider(KeywordModifiers.new(self))
+
+
+## Registers a reaction asking react() after the rolls of attacks made with
+## an item that has this keyword (after the injury result is applied).
+func add_reaction(rules: Ruleset) -> void:
+	rules.add_reaction(KeywordReaction.new(self))
+
+
+# --- Rolls ---------------------------------------------------------------------
+
+
+## Modifiers for `request`, a roll of an attack made with an item that has
+## this keyword (with `value`), not negated by the attacker or target.
+func roll_modifiers(_state: GameState, _request: RollRequest, _value: Variant) -> Array[RollModifier]:
+	return []
+
+
+## After a roll of an attack made with an item that has this keyword (the
+## injury result already applied).
+func react(_state: GameState, _result: RollResult, _value: Variant, _events: Array[GameEvent]) -> void:
+	pass
+
+
+## Armour the target counts as having on an injury roll from this item
+## (`armour` is what it counts as so far).
+func armour_after(armour: int, _value: Variant) -> int:
+	return armour
+
+
+## Whether this keyword takes the place of the provider `provider_id` on
+## rolls of attacks made with its item.
+func suppresses(_provider_id: StringName, _request: RollRequest) -> bool:
+	return false
+
+
+# --- Attacks -------------------------------------------------------------------
+
+
+## How many attacks one use of the item makes (1 unless more).
+func attack_count(_value: Variant) -> int:
+	return 1
+
+
+## Whether the attack makes an attack roll (no roll: it hits automatically,
+## never a critical).
+func makes_attack_roll() -> bool:
+	return true
+
+
+## Further targets for the next of several ranged attacks (`last_id` was the
+## target of the one just made), before the legality check; empty: none.
+func follow_up_targets(_state: GameState, _attacker: ModelState, _last_id: int, _value: Variant) -> Array[int]:
+	return []
+
+
+## Whether the activation ends once the Shoot action with the item is over.
+func ends_activation_after_shoot() -> bool:
+	return false
+
+
+## Whether the item counts as a melee weapon too (a ranged weapon).
+func counts_as_melee() -> bool:
+	return false
+
+
+## Whether the item may be shot while its model is in melee (at an enemy it
+## is in melee with, with no shooting-into-melee d6).
+func shoots_in_melee() -> bool:
+	return false
+
+
+## Other characteristics (ModelState properties) a melee attack with the
+## item may use instead of Melee, the better one counting.
+func other_melee_characteristics() -> Array[StringName]:
+	return []
+
+
+# --- Actions -------------------------------------------------------------------
+
+
+## Whether shooting with the item leaves Charge and Fight allowed in the same
+## activation, and the other way round.
+func lifts_shoot_exclusion() -> bool:
+	return false
+
+
+## Why `model` may not Shoot with the item now, or "".
+func shot_error(_state: GameState, _model: ModelState, _weapon: Weapon) -> String:
+	return ""
+
+
+## Why `model`, having shot with the item this activation, may not take
+## `action` now, or "".
+func error_after_shot(_state: GameState, _model: ModelState, _weapon: Weapon, _action: ActionDef) -> String:
+	return ""
+
+
+## Whether a model with the item adds the charge bonus (the D6) to a charge.
+func allows_charge_bonus() -> bool:
+	return true
+
+
+# --- Hands and loadouts -------------------------------------------------------
+
+
+## The hands the item takes (x melee, y ranged), from what it takes so far.
+func adjust_hands(need: Vector2i, _weapon: Weapon) -> Vector2i:
+	return need
+
+
+## Whether the item always takes two hands, whatever the model.
+func always_two_handed() -> bool:
+	return false
+
+
+## How many items with this keyword a model may carry (0: any number).
+func max_per_model() -> int:
+	return 0
+
+
+# --- Model keywords ------------------------------------------------------------
+
+
+## Keywords a model with this keyword ignores.
+func negated(_value: Variant) -> Array[StringName]:
+	return []
+
+
+## Whether the model may carry one two-handed melee weapon in one melee hand.
+func one_handed_two_hander() -> bool:
+	return false
+
+
+## "Automatic (3)", "Negate (Fire, Gas)", "Deadly".
+func text(value: Variant) -> String:
+	match value_kind:
+		Value.NUMBER:
+			return "%s (%d)" % [label, int(value)]
+		Value.KEYWORDS:
+			var names: PackedStringArray = PackedStringArray()
+			for name: Variant in value:
+				names.append(KeywordRegistry.label_of(StringName(String(name))))
+			return "%s (%s)" % [label, ", ".join(names)]
+	return label

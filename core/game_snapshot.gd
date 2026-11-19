@@ -27,7 +27,7 @@ static func take(state: GameState) -> GameSnapshot:
 		snapshot._models.append({
 			"id": model.id, "player": model.player, "position": model.position, "base_mm": model.base_mm,
 			"movement": model.movement,
-			"profile": Profile.new(model.movement, model.ranged, model.melee, model.armour, model.weapons), "down": model.down, "out_of_action": model.out_of_action, "markers": model.markers.duplicate(),
+			"profile": model.to_profile(), "down": model.down, "out_of_action": model.out_of_action, "markers": model.markers.duplicate(),
 		})
 	snapshot._next_model_id = state._next_model_id
 	snapshot._turn = _copy_turn(state.turn)
@@ -86,6 +86,7 @@ static func _copy_turn(source: TurnState) -> TurnState:
 	copy.move_action_used = source.move_action_used
 	copy.stood_up = source.stood_up
 	copy.charged = source.charged.duplicate()
+	copy.shots = source.shots.duplicate()
 	return copy
 
 

@@ -1,0 +1,55 @@
+class_name Hands
+extends RefCounted
+## What a model's items take in hands (docs/rules/keywords.md, "Hands";
+## rulings 17 to 20 of brief 010). A model has melee hands and ranged hands
+## (profile values, 2 each by default). A melee weapon takes its hands in
+## melee hands, a ranged weapon in ranged hands, a grenade none; keywords
+## change that (Keyword.adjust_hands(): a PISTOL also takes a melee hand, a
+## HELD item one of each, a CUMBERSOME weapon always two). A model whose
+## keywords let it (Keyword.one_handed_two_hander(): STRONG) carries one
+## two-handed melee weapon in one melee hand, unless it always takes two.
+
+
+## The hands `item` takes for `model`, before the model's own keywords: x
+## melee hands, y ranged hands.
+static func of_item(item: Weapon, model: ModelState) -> Vector2i:
+	var need: Vector2i = Vector2i.ZERO
+	match item.kind:
+		Weapon.Kind.MELEE:
+			need.x = item.hands
+		Weapon.Kind.RANGED:
+			need.y = item.hands
+	for entry: KeywordEntry in Keywords.active(item, [model]):
+		need = entry.keyword.adjust_hands(need, item)
+	return need
+
+
+## Hands all of `items` take for `model` (x melee, y ranged), with the
+## model's keywords applied.
+static func total(items: Array[Weapon], model: ModelState) -> Vector2i:
+	var sum: Vector2i = Vector2i.ZERO
+	var one_hander_used: bool = not _carries_two_hander_in_one_hand(model)
+	for item: Weapon in items:
+		var need: Vector2i = of_item(item, model)
+		if not one_hander_used and item.is_melee() and need.x >= 2 and not Keywords.always_two_handed(item, model):
+			need.x -= 1
+			one_hander_used = true
+		sum += need
+	return sum
+
+
+## Why `items` are too much for `model`'s hands, or "".
+static func error(items: Array[Weapon], model: ModelState) -> String:
+	var sum: Vector2i = total(items, model)
+	if sum.x > model.melee_hands:
+		return "Its weapons and equipment take %d melee hands; the model has %d." % [sum.x, model.melee_hands]
+	if sum.y > model.ranged_hands:
+		return "Its weapons and equipment take %d ranged hands; the model has %d." % [sum.y, model.ranged_hands]
+	return ""
+
+
+static func _carries_two_hander_in_one_hand(model: ModelState) -> bool:
+	for entry: KeywordEntry in model.keywords:
+		if entry.keyword.one_handed_two_hander():
+			return true
+	return false

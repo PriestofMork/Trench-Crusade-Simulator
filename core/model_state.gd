@@ -21,6 +21,13 @@ var armour: int = 0
 ## Its weapons, by id (WeaponCatalog), in profile order. An index into this
 ## list is a weapon slot (a model may carry two of the same weapon).
 var weapons: Array[StringName] = []
+## Its equipment (shields), by id (WeaponCatalog; brief 010). Not weapon slots.
+var equipment: Array[StringName] = []
+## Its model keywords (STRONG, NEGATE; brief 010).
+var keywords: Array[KeywordEntry] = []
+## Hands for melee weapons and for ranged weapons (ruling 18 of brief 010).
+var melee_hands: int = Profile.HANDS
+var ranged_hands: int = Profile.HANDS
 ## Whether the model is Down (docs/rules/markers.md).
 var down: bool = false
 ## Taken Out of Action (ruling 3 of brief 006): off the table for good. It no
@@ -52,6 +59,32 @@ func set_profile(profile: Profile) -> void:
 	melee = profile.melee
 	armour = profile.armour
 	weapons = profile.weapons.duplicate()
+	equipment = profile.equipment.duplicate()
+	keywords = profile.keywords.duplicate()
+	melee_hands = profile.melee_hands
+	ranged_hands = profile.ranged_hands
+
+
+## Its profile as it stands (for snapshots).
+func to_profile() -> Profile:
+	return Profile.new(movement, ranged, melee, armour, weapons, equipment, keywords, melee_hands, ranged_hands)
+
+
+## Whether the model ignores keyword `id` (NEGATE (X), ruling 25 of brief 010;
+## STRONG has NEGATE HEAVY): asked of its own keywords.
+func negates(id: StringName) -> bool:
+	for entry: KeywordEntry in keywords:
+		if entry.keyword.negated(entry.value).has(id):
+			return true
+	return false
+
+
+## The entry of model keyword `id`, or null.
+func keyword_entry(id: StringName) -> KeywordEntry:
+	for entry: KeywordEntry in keywords:
+		if entry.id() == id:
+			return entry
+	return null
 
 
 ## The weapon in `slot`, or null.
@@ -61,12 +94,21 @@ func weapon_in(catalog: WeaponCatalog, slot: int) -> Weapon:
 	return catalog.get_weapon(weapons[slot])
 
 
-## The slots of its weapons of `kind`, in profile order.
+## The slots of its weapons of `kind`, in profile order: RANGED gives the
+## weapons used with the Shoot action (ranged weapons and grenades), MELEE
+## the melee weapons and those that count as one (a PISTOL; Keywords).
 func weapon_slots(catalog: WeaponCatalog, kind: Weapon.Kind) -> Array[int]:
 	var slots: Array[int] = []
 	for slot: int in weapons.size():
 		var weapon: Weapon = catalog.get_weapon(weapons[slot])
-		if weapon != null and weapon.kind == kind:
+		if weapon == null:
+			continue
+		var counts: bool = weapon.kind == kind
+		if kind == Weapon.Kind.RANGED:
+			counts = weapon.is_ranged()
+		elif kind == Weapon.Kind.MELEE:
+			counts = Keywords.counts_as_melee(weapon, self)
+		if counts:
 			slots.append(slot)
 	return slots
 
