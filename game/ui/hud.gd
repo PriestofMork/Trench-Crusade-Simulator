@@ -97,6 +97,8 @@ func _init() -> void:
 	_model_title = UiStyle.rich(18)
 	model_box.add_child(_model_title)
 	_model_details = UiStyle.rich(15)
+	# Keywords show their meaning on hover ([hint]), so the label takes the mouse.
+	_model_details.mouse_filter = Control.MOUSE_FILTER_PASS
 	model_box.add_child(_model_details)
 	_actions_box = HBoxContainer.new()
 	_actions_box.name = "Actions"
@@ -302,9 +304,16 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 	lines.append("Movement %s\"   Ranged %s   Melee %s   Armour %d   %d mm base" % [
 		_inches(model.movement), _signed(model.ranged), _signed(model.melee), model.armour, model.base_mm
 	])
+	if model.melee_hands != Profile.HANDS or model.ranged_hands != Profile.HANDS:
+		lines.append("Hands: %d melee, %d ranged" % [model.melee_hands, model.ranged_hands])
+	if not model.keywords.is_empty():
+		lines.append("Keywords: %s" % ", ".join(model.keywords.map(func(entry: KeywordEntry) -> String: return keyword_bb(entry))))
 	for slot: int in model.weapons.size():
 		var weapon: Weapon = model.weapon_in(state.rules.weapons, slot)
-		lines.append("  • %s" % (weapon.describe() if weapon != null else "unknown weapon '%s'" % model.weapons[slot]))
+		lines.append("  • %s" % (item_bb(weapon) if weapon != null else "unknown weapon '%s'" % model.weapons[slot]))
+	for id: StringName in model.equipment:
+		var item: Weapon = state.rules.weapons.get_weapon(id)
+		lines.append("  • %s" % (item_bb(item) if item != null else "unknown equipment '%s'" % id))
 	var markers: PackedStringArray = PackedStringArray()
 	for kind: StringName in Markers.KINDS:
 		markers.append("%s %d" % [Markers.label(kind), model.marker_count(kind)])
@@ -374,6 +383,29 @@ func show_weapon_choice(slots: Array[int], names: PackedStringArray, picked: int
 		button.set_pressed_no_signal(slot == picked)
 		button.pressed.connect(func() -> void: weapon_picked.emit(slot))
 		_weapon_box.add_child(button)
+
+
+## An item's line: its plain description, then its keywords, each with its
+## meaning on hover ("Rivet Gun: ranged, 2 hands, 18" — Automatic (3), ...").
+static func item_bb(item: Weapon) -> String:
+	var plain: Weapon = Weapon.new()
+	plain.name = item.name
+	plain.kind = item.kind
+	plain.hands = item.hands
+	plain.range_inches = item.range_inches
+	plain.attack_dice = item.attack_dice
+	plain.injury_dice = item.injury_dice
+	plain.shoot_actions = item.shoot_actions
+	var text: String = plain.describe()
+	if not item.keywords.is_empty():
+		text += " — " + ", ".join(item.keywords.map(func(entry: KeywordEntry) -> String: return keyword_bb(entry)))
+	return text
+
+
+## A keyword, underlined, with its one-line meaning as the hover text.
+static func keyword_bb(entry: KeywordEntry) -> String:
+	var meaning: String = entry.keyword.meaning.replace("\"", "″").replace("]", ")").replace("[", "(")
+	return "[hint=\"%s\"][u]%s[/u][/hint]" % [meaning, entry.text()]
 
 
 static func _signed(value: int) -> String:

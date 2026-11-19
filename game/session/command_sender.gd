@@ -167,6 +167,8 @@ func _play(event: GameEvent) -> void:
 				_session.deselect()
 		GameEvent.Kind.MARKERS_GAINED:
 			hud.show_message("Model %d: %s (+%d)" % [event.model_id, event.data.get("reason", ""), int(event.data.get("count", 0))])
+			if event.data.has("keyword"):
+				tray.add_effect(String(event.data.get("reason", "")))
 		GameEvent.Kind.MOVE_STOPPED:
 			hud.show_message("Model %d's move stops: %s." % [event.model_id, event.data.get("reason", "")])
 		GameEvent.Kind.LEDGE_ROLL:
@@ -179,6 +181,11 @@ func _play(event: GameEvent) -> void:
 				hud.show_message("Model %d %s: its activation ends." % [
 					event.model_id, "failed a risky roll" if reason == "failed risky roll" else reason
 				])
+			elif reason.contains("(") and not reason.begins_with("ended"):
+				# A weapon keyword ended it after the Shoot ("Reload (Mortar Tube)").
+				tray.note_activation_ended()
+				tray.add_effect(reason)
+				hud.show_message("Model %d: %s, its activation ends." % [event.model_id, reason])
 		GameEvent.Kind.OVERRIDE_APPLIED:
 			hud.show_message("Override: %s" % event.data.get("text", ""))
 		GameEvent.Kind.CHARGE_DECLARED:
@@ -190,6 +197,10 @@ func _play(event: GameEvent) -> void:
 			hud.show_message("%s: %s." % [text, event.data.get("label", "")])
 		GameEvent.Kind.CHARGE_DISTANCE:
 			var reaches: bool = event.data["reaches"]
+			if event.data.has("no_bonus"):
+				tray.show_notes("Charge", PackedStringArray([
+					"%s: no charge D6; the charge is its Movement only." % String(event.data["no_bonus"])
+				]))
 			tray.show_effect("%s %.1f\" of %.1f\" needed" % [
 				"Charge reaches:" if reaches else "Charge falls short:", float(event.data["distance"]), float(event.data["length"])
 			])
@@ -218,6 +229,8 @@ func _play(event: GameEvent) -> void:
 				hud.show_message("Model %d makes a free melee attack against retreating model %d." % [event.model_id, int(event.data["target_id"])])
 		GameEvent.Kind.ATTACK_STARTED:
 			var hand: String = " (off-hand)" if event.data.get("off_hand", false) else ""
+			if int(event.data.get("number", 1)) > 1 or int(event.data.get("left", 0)) > 0:
+				hand += " (attack %d, %d more to come)" % [int(event.data.get("number", 1)), int(event.data.get("left", 0))]
 			hud.show_message("Model %d attacks model %d with the %s%s." % [
 				event.model_id, int(event.data["target_id"]), String(event.data.get("weapon", "")), hand
 			])
@@ -231,6 +244,17 @@ func _play(event: GameEvent) -> void:
 				into = "%d: the shot goes against model %d" % [int(event.data["roll"]), int(event.data["target_id"])]
 			tray.show_effect(into)
 			hud.show_message("Shooting into melee: %s." % into)
+		GameEvent.Kind.ATTACK_AUTO_HIT:
+			var auto: String = "%s: hits model %d automatically (no attack roll, never a critical)" % [
+				String(event.data.get("keyword", "")), int(event.data["target_id"])
+			]
+			tray.set_reason(auto)
+			hud.show_message("Model %d's %s %s." % [event.model_id, String(event.data.get("weapon", "")), auto.get_slice(": ", 1)])
+		GameEvent.Kind.ATTACKS_LOST:
+			tray.add_effect("%d attack%s lost: no legal target left" % [int(event.data["lost"]), "" if int(event.data["lost"]) == 1 else "s"])
+			hud.show_message("Model %d: no legal target left for the %s; %d attack%s lost." % [
+				event.model_id, String(event.data.get("weapon", "")), int(event.data["lost"]), "" if int(event.data["lost"]) == 1 else "s"
+			])
 		GameEvent.Kind.ATTACK_MISSED:
 			var why: String = String(event.data.get("reason", ""))
 			if why != "the attack roll failed":

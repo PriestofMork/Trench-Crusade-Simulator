@@ -97,6 +97,11 @@ func pick_weapon(weapon_slot: int) -> String:
 		return "Not in shoot mode."
 	if not ranged_slots().has(weapon_slot):
 		return "Not a ranged weapon of this model."
+	var shoot_action: ActionDef = session.state.rules.action(&"shoot")
+	var slot_error: String = ShootBehaviour.slot_error(session.state, session.selection.model(), shoot_action, weapon_slot)
+	if slot_error != "":
+		session.message(Session.bad("Shoot: %s" % slot_error))
+		return slot_error
 	_slot = weapon_slot
 	_target = -1
 	_modifiers = []
@@ -145,7 +150,7 @@ func _show_labels() -> void:
 	var usable: Dictionary[int, bool] = {}
 	for id: int in _targets:
 		usable[id] = _targets[id] == ""
-		labels[id] = "can shoot" if _targets[id] == "" else "not visible"
+		labels[id] = "can shoot" if _targets[id] == "" else ("not visible" if _targets[id].contains("cannot see") else "cannot shoot")
 		if id == _target:
 			labels[id] = _target_label()
 	session.melee_view.show_target_labels(session.state, labels, usable, _target)
@@ -160,7 +165,10 @@ func _target_label() -> String:
 			situational.append(modifier.label)
 	if not situational.is_empty():
 		text = "%s: %s" % [", ".join(situational), text]
-	if MeleeZone.in_melee(session.state, session.state.get_model(_target)):
+	var model: ModelState = session.selection.model()
+	if Keywords.no_roll_entry(_weapon(), model, session.state.get_model(_target)) != null:
+		text = "hits automatically"
+	if Attacks.shoots_into_melee(session.state, model, _weapon(), session.state.get_model(_target)):
 		text += " (in melee: d6 first)"
 	return text
 
@@ -216,12 +224,21 @@ func request(target_id: int) -> String:
 	var weapon: Weapon = _weapon()
 	var lines: PackedStringArray = PackedStringArray()
 	lines.append("[b]Shoot model %d with the %s?[/b]" % [target_id, weapon.name])
+	var hits_anyway: bool = Keywords.no_roll_entry(weapon, session.selection.model(), session.state.get_model(target_id)) != null
 	lines.append("%.1f\" away (range %s). Modifiers: %s." % [
 		Attacks.distance(session.selection.model(), session.state.get_model(target_id)), weapon.range_text(),
-		AttackPreview.modifier_text(_modifiers)
+		"none apply (no attack roll)" if hits_anyway else AttackPreview.modifier_text(_modifiers)
 	])
-	lines.append("Attack roll: %s. A hit makes an injury roll." % AttackPreview.dice_text(_request(), _modifiers))
-	if MeleeZone.in_melee(session.state, session.state.get_model(target_id)):
+	var shooter: ModelState = session.selection.model()
+	var no_roll: KeywordEntry = Keywords.no_roll_entry(weapon, shooter, session.state.get_model(target_id))
+	if no_roll != null:
+		lines.append("%s: no attack roll, it hits automatically (never a critical). Then an injury roll." % no_roll.keyword.label)
+	else:
+		lines.append("Attack roll: %s. A hit makes an injury roll." % AttackPreview.dice_text(_request(), _modifiers))
+	var count: int = Keywords.attack_count(weapon, shooter)
+	if count > 1:
+		lines.append("%d attacks in a row; after each you pick the next target among those marked." % count)
+	if Attacks.shoots_into_melee(session.state, shooter, weapon, session.state.get_model(target_id)):
 		lines.append("[color=#%s]Model %d is in melee: a d6 first; on 1-3 the shot goes against one of your own models there.[/color]" % [
 			UiStyle.GOLD_COLOUR.to_html(false), target_id
 		])

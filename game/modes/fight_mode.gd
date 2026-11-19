@@ -41,12 +41,21 @@ func summary() -> PackedStringArray:
 	var state: GameState = session.state
 	var model: ModelState = session.selection.model()
 	var slots: Array[int] = model.weapon_slots(state.rules.weapons, Weapon.Kind.MELEE)
+	# A two-handed melee weapon is the main-hand attack and goes first (brief 010).
+	for s: int in slots:
+		if Keywords.two_handed_melee(model.weapon_in(state.rules.weapons, s), model):
+			slots.erase(s)
+			slots.insert(0, s)
+			break
 	var enemies: Array[ModelState] = MeleeZone.enemies_within(state, model)
 	var lines: PackedStringArray = PackedStringArray()
 	lines.append("[b]Model %d fights?[/b]" % model.id)
 	for i: int in slots.size():
 		var weapon: Weapon = model.weapon_in(state.rules.weapons, slots[i])
 		var hand: String = "main hand" if i == 0 else "off hand, −1 die"
+		var count: int = Keywords.attack_count(weapon, model)
+		if count > 1:
+			hand += ", %d attacks" % count
 		var needs: PackedStringArray = PackedStringArray()
 		for enemy: ModelState in enemies:
 			var request: RollRequest = Attacks.attack_request(state, model, enemy, slots[i], Attacks.MELEE, i > 0, &"fight")

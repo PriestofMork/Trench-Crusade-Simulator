@@ -248,6 +248,20 @@ func show_effect(text: String) -> void:
 		_show_outcome()
 
 
+## Adds to what the roll did (a keyword's extra blood marker after the
+## injury result: "Fire: one more blood marker").
+func add_effect(text: String) -> void:
+	show_effect(text if _effect == "" else "%s; %s" % [_effect, text])
+
+
+## A modifier's name for the total line: what comes before a colon
+## ("Armour Piercing: Armour 2 → 1"), else its first word ("Armour 2").
+static func _short_label(label: String) -> String:
+	if label.contains(":"):
+		return label.get_slice(":", 0)
+	return label.get_slice(" ", 0)
+
+
 ## ROLL_RESOLVED: tumbles, lands on the rolled values, then shows the outcome
 ## and calls `on_done`.
 func show_result(result: RollResult, on_done: Callable) -> void:
@@ -364,7 +378,7 @@ func _show_outcome() -> void:
 	var sum: String = " + ".join(kept)
 	for modifier: RollModifier in _result.modifiers:
 		if modifier.total != 0:
-			sum += " %s %d %s" % ["+" if modifier.total > 0 else "−", absi(modifier.total), modifier.label.get_slice(" ", 0)]
+			sum += " %s %d %s" % ["+" if modifier.total > 0 else "−", absi(modifier.total), _short_label(modifier.label)]
 	_total.text = "Total %d  [color=#%s](%s)[/color]" % [_result.total, UiStyle.DIM_COLOUR.to_html(false), sum]
 	var text: String = ""
 	match _result.outcome:

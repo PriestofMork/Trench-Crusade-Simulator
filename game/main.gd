@@ -30,6 +30,7 @@ var event_log: Array[GameEvent]:
 var move: MoveMode
 var charge: ChargeMode
 var contact: ContactMode
+var next_target: NextTargetMode
 var retreat: RetreatMode
 var shoot: ShootMode
 var fight: FightMode
@@ -271,6 +272,10 @@ func _refresh_all() -> void:
 		_switch_to(contact)
 	elif not ContactMode.is_pending(state) and _mode == contact:
 		_leave_mode()
+	if NextTargetMode.is_pending(state) and _mode != next_target:
+		_switch_to(next_target)
+	elif not NextTargetMode.is_pending(state) and _mode == next_target:
+		_leave_mode()
 	var selection: Selection = _session.selection
 	for model: ModelState in state.models:
 		var view: ModelView = _session.views[model.id]
@@ -314,6 +319,7 @@ func _build_session() -> void:
 	move = MoveMode.new(session)
 	charge = ChargeMode.new(session)
 	contact = ContactMode.new(session)
+	next_target = NextTargetMode.new(session)
 	retreat = RetreatMode.new(session)
 	shoot = ShootMode.new(session)
 	fight = FightMode.new(session)
