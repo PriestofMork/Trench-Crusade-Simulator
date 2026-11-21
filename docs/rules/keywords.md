@@ -49,7 +49,7 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | LEADER | +1 die on morale rolls while a LEADER is on the table and not Down or Out of Action. |
 | NEGATE (X) | The model ignores keyword X (for example FIRE, GAS, FEAR, HEAVY or CUMBERSOME). |
 | REGENERATE (X) | At the start of its activation, before its actions, it may remove up to X blood markers. |
-| SKIRMISHER | Only while not in melee: when it is declared as the target of a charge, before the charge D6 is rolled, its player rolls a D3 and may move it up to that many inches, following the normal movement rules. It must end more than 1" from every enemy. Then the charger rolls and charges as normal, towards the new position; if another model is now in the way, the charger must charge that model instead. |
+| SKIRMISHER | Only while not in melee: when it is declared as the target of a charge, before the charge D6 is rolled, its player rolls a D3 and may move it up to that many inches, following the normal movement rules (climbs, jumps and drops with their rolls). It must end more than 1" from every enemy. Then the charger rolls and charges as normal, towards the new position; if another model is now in the way, the charger must charge that model instead. |
 | STRONG | Has NEGATE HEAVY. May use one two-handed melee weapon as a one-handed one, unless it is CUMBERSOME. |
 | TOUGH | Its first Out of Action result, of any kind (Bloodbath included), counts as Down instead. |
 
@@ -62,6 +62,4 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 
 ## Open questions
 
-1. SKIRMISHER: may its D3" move use climbs, jumps and drops with their rolls, like
-   a normal Move?
-2. Dangerous terrain does not exist yet; FLYING's risky roll waits for it.
+1. Dangerous terrain does not exist yet; FLYING's risky roll waits for it.

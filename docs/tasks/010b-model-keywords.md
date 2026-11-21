@@ -47,9 +47,8 @@ Follow them, and restate them in your report.
    The move is a pending decision for the SKIRMISHER's player (they may also
    not move). Then the charger rolls its D6 and the charge is worked out again
    towards the new position, with interposing checked on the new route. The
-   charger's declaration stands; only its target's position changed. Whether the
-   D3 move may use rolls is still open with the project owner; build it as stated
-   so it is easy to change.
+   charger's declaration stands; only its target's position changed. The D3 move
+   is an ordinary move on the shared movement process, rolls included (confirmed).
 
 ## Build
 
@@ -91,6 +90,15 @@ Follow them, and restate them in your report.
   following it.
 - `core/` has no scene-tree access, the only random calls are in the dice service,
   and the roll resolver names no specific rule.
+
+## Also in this brief
+
+- `tools/capture_charge_008c.gd` fails 3 checks because model 50 (added in brief
+  009) stands in the way of model 15's charge on 38. Fix the tool or move the
+  model so it passes again, without changing what it checks.
+- Registering FEAR lets NEGATE FEAR be used (brief 010's NEGATE only accepts
+  registered names); give the GOLEM test model NEGATE FEAR and NEGATE GAS through
+  the GOLEM keyword, not by hand.
 
 ## Out of scope
 
