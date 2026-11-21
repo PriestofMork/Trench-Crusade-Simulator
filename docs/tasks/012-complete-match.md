@@ -3,7 +3,8 @@
 ## Goal
 
 Two players can play a whole game from start to finish: pick two warbands, deploy
-them on the dummy scenario's table, play 4 turns with morale, and see who won.
+them for the scenario Claim No Man's Land, play 4 turns with morale, objectives and
+glorious deeds, and see who won.
 Scenarios are data with victory points from a registry, so real scenarios can be
 added later without changing code.
 
@@ -23,22 +24,40 @@ Follow them, and restate them in your report.
 2. **Scenario files:** a scenario is a data file in `data/scenarios/`: table size,
    the terrain table file to use, two deployment zones (shapes on the table plane),
    deployment rules (default from `scenarios.md`), number of turns, and a list of
-   VP sources by name with their settings. The dummy scenario is the first one.
+   VP sources by name with their settings. Two scenarios: Claim No Man's Land (the
+   one players use) and the dummy scenario (no VP; for tests and quick games).
 3. **VP registry:** VP sources are small rules registered by name, scored at end of
    turn, at end of game or on an event. Build the registry and the scoring order
-   (end of last turn first, then end of game). The dummy scenario uses none. Add
-   one invented example source used only in tests (for example "1 VP per enemy
-   model Out of Action at the end of the game") to prove the registry works; do not
-   put it in the dummy scenario.
-4. **Table:** the dummy scenario uses a 48" × 48" table. Make a simple new terrain
-   table for it (a few walls, sandbags, a platform; invented layout) rather than
-   the test table, and keep the test table for tests and capture tools.
-5. **Deployment:** per `scenarios.md`: the player with more models places first
+   (end of last turn first, then end of game).
+4. **Table:** a 48" × 48" terrain table for Claim No Man's Land, with its own
+   invented layout: five objective pieces (for example two ruined buildings, a
+   graveyard, a barricade line, a crater rim) at the five locations in
+   `scenarios.md`, plus a few walls, sandbags and a platform between them, and only
+   low cover inside the deployment zones. The dummy scenario uses the same table.
+   Keep the test table for tests and capture tools.
+   - **Objectives:** a scenario marks terrain pieces as objectives. Control per
+     `scenarios.md`: more models on, in or within 1" of the piece than the
+     opponent; if only one player has models on the piece itself, that player
+     controls it. Down models count; Out of Action models do not; a tie controls
+     nothing. "On the piece" means standing on its top (or a floor inside it);
+     "within 1"" is edge to edge to the piece's shape, in 3D.
+   - **Objective VP:** 2 VP per controlled objective at the end of each turn.
+   - **Glorious deeds:** each of the seven in `scenarios.md` is a VP source on the
+     registry, worth 1 VP at the end of the game. Each player can complete each
+     deed once; Hold Your Ground only for the first warband to pass a morale check.
+     They are detected from core events (Out of Action with its cause and the
+     attack's modifiers, falls with their height and who caused them, blood markers
+     placed by attacks, charges with the models charged, morale results, Down at
+     activation start). Add whatever these events lack. Who caused a fall: the
+     model whose attack produced the Down result that triggered the ledge roll.
+5. **Deployment:** per `scenarios.md`: for Claim No Man's Land a roll-off first
+   decides who picks a zone. Then the player with more models places first
    (roll-off on a tie, through the dice service), then alternate one model at a
    time, wholly within their own zone, on a position where the model can stop
    (the same check as the end of a move). When one player is done, the other
    places the rest. Then INFILTRATOR models are placed the same way, starting with
-   the player who did not place the last model.
+   the player who did not place the last model. A scenario can switch this off
+   (Claim No Man's Land does: INFILTRATOR models deploy normally).
 6. **INFILTRATOR placement:** anywhere on the table where the model can stop, out of
    line of sight of every enemy model and at least 8" (edge to edge) from the
    closest enemy model. Not limited to the deployment zone.
@@ -75,13 +94,15 @@ Follow them, and restate them in your report.
 
 **Game**
 - **Start screen:** a plain menu (placeholder look, the designer will redo it):
-  New game → pick a scenario (only the dummy one for now) and a warband for each
+  New game → pick a scenario and a warband for each
   player → Start. A "Test table" entry keeps the current sandbox for development.
 - **Deployment:** the active player's zone shown on the table, the models still to
   place listed in the HUD; click a model, click a spot; illegal spots refused with
   the reason. INFILTRATOR spots shown as allowed or not on hover.
 - **During play:** the HUD shows the turn number of the total, each player's VP,
-  and Shaken state.
+  and Shaken state. Objective pieces are marked on the table with who controls
+  each; glorious deeds are listed with who completed them; VP scoring plays as tray
+  lines.
 - **Morale:** the check plays in the tray with its reason ("3 of 5 Down or Out of
   Action"); the Shaken-or-flee choice is a prompt.
 - **End screen:** winner or draw, VP per player, buttons for New game and Quit.
@@ -97,7 +118,11 @@ Follow them, and restate them in your report.
   only when standing; first failure choice; Shaken makes rolls risky; forced
   check next turn; passing clears Shaken; failing while Shaken flees and loses.
 - Wiped out loses at once.
-- VP registry with the test-only source; scoring order; win, loss, draw.
+- VP scoring order; win, loss, draw.
+- Objective control: more models; on the piece beats within 1"; Down counts, Out of
+  Action does not; ties control nothing; 2 VP each at the end of each turn.
+- Each glorious deed: done, not done, once per player, Hold Your Ground only
+  first.
 - Replay of a complete short game from its seed and commands gives the same result.
 - All existing tests still pass.
 
@@ -106,12 +131,13 @@ Follow them, and restate them in your report.
 - The test command in `CLAUDE.md` passes, with the output in your report.
 - In the running game (capture tooling, real mouse clicks; only the new tools and
   any it touches): start screen → choose warbands → deploy both sides with an
-  INFILTRATOR → play to a morale check → a Shaken warband → the end screen. A short
+  INFILTRATOR (dummy scenario) → play to a morale check → a Shaken warband →
+  objectives scored → a glorious deed → the end screen. A short
   game can be forced with rigged dice.
 - `core/` has no scene-tree access, the only random calls are in the dice service,
   and the roll resolver names no specific rule.
 
 ## Out of scope
 
-Real scenarios, objectives, glorious deeds, the warband builder, campaigns, the
+Other scenarios, the warband builder, campaigns, the
 designer's UI, online play, BLAST and SCATTER.
