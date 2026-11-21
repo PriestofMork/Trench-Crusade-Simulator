@@ -1,13 +1,32 @@
 # Morale
 
-- At the end of every turn, a warband tests morale if only half of it is still
-  standing, counting both Out of Action and Down models as not standing.
-- The test is a 2d6 success roll, at +1 die if the warband has a model with the
-  Leader keyword that is not Down.
-- Success: nothing happens.
-- First failure: all of that warband's success rolls are risky for the rest of the game.
-- Second failure: the warband flees and the match ends.
+Checked against the published Trench Crusade rules (as summarised by Trench
+Companion) and the project owner's answers. In our own words.
 
-## Open questions
+## When
 
-1. Is the threshold "half or fewer standing"? (Assumed yes.)
+- At the end of every turn, after all activations, each warband that has half or
+  more of its models Down or Out of Action makes a morale check. Equivalently: half
+  or fewer of its models are standing. (A 5-model warband checks once 3 are Down
+  or Out of Action.)
+- A Shaken warband (below) must check at the end of the next turn even if it is
+  above the threshold again.
+
+## The check
+
+- A 2d6 success roll for the warband, with dice modifiers like any success roll.
+- +1 die while the warband has at least one model with LEADER that is on the table
+  and not Down.
+- Success: nothing happens, and a Shaken warband stops being Shaken.
+
+## Failure
+
+- **First failure:** the player chooses: the warband becomes **Shaken**, or it
+  flees at once (and loses).
+- **Shaken:** every success roll made by the warband's models is risky (a failure
+  ends the action or activation). It must check again at the end of the next turn.
+- **Failing while Shaken:** the warband flees.
+
+## Fleeing
+
+- A warband that flees loses the game at once. Its opponent wins.
