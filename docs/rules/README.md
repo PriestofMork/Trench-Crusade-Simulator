@@ -28,4 +28,3 @@ rulebook, these files win. Do not paste official rules text here: the repository
 | `morale.md` | morale tests | Open questions |
 | `line-of-sight.md` | cylinders, visibility | Cover deferred |
 | `terrain.md` | tags, slopes, walls, low obstacles, where a model can stand | Mostly confirmed |
-| scenarios | | Not written |
