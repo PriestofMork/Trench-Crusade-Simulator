@@ -16,11 +16,22 @@ extends Node3D
 ## leaves the mode, or deselects); Ctrl+Z / Ctrl+Y undo / redo (also HUD
 ## buttons). While the dice tumble, a click or a key skips to the result.
 ## What hovering and clicking do in each mode is in that mode's script.
+##
+## A match (brief 012): the start screen sets `match_config` before the scene
+## enters the tree; the state is then the scenario's table with the two
+## warbands (MatchSetup), deployment runs in the deploy mode, the match panel
+## shows the turn, VP, Shaken, objectives and deeds, and the end screen the
+## result. Without it the scene is the test table (development).
 
 ## The table set-up loaded at start (terrain and models).
 const TABLE_FILE: String = "res://data/tables/height_test_table.json"
 
 var state: GameState
+## {"scenario": path, "warbands": [two paths], "seed": int} for a match, or
+## empty for the test table. Set before the scene enters the tree.
+var match_config: Dictionary = {}
+## Why the match could not be set up (empty if it was).
+var setup_errors: PackedStringArray = PackedStringArray()
 ## Whether the table's private models (real units from data/private/; brief
 ## 011) are placed. Set before the scene enters the tree; tests set it false
 ## so they see the invented public data only.
@@ -38,6 +49,7 @@ var next_target: NextTargetMode
 var retreat: RetreatMode
 var shoot: ShootMode
 var fight: FightMode
+var deploy: DeployMode
 var sight: SightOverlay
 
 var _session: Session = Session.new()
@@ -50,22 +62,36 @@ var _overrides: OverridePanel
 
 
 func _ready() -> void:
-	state = GameState.new(1)
+	if not match_config.is_empty():
+		state = MatchSetup.from_files(
+			int(match_config.get("seed", 1)), String(match_config["scenario"]), match_config["warbands"], setup_errors
+		)
+		for error: String in setup_errors:
+			push_error("Match set-up: %s" % error)
+	if state == null:
+		state = GameState.new(1)
 	_session.state = state
 	_session.camera = _camera
+	if match_config.is_empty():
+		for command: Command in TableSetup.commands(TableSetup.load_file(TABLE_FILE), true, PackedStringArray(), include_private):
+			var error: String = state.execute(command)
+			if error != "":
+				push_error("Table set-up rejected: %s" % error)
 	TableBuilder.build_table(_table_root, state)
-	for command: Command in TableSetup.commands(TableSetup.load_file(TABLE_FILE), true, PackedStringArray(), include_private):
-		var error: String = state.execute(command)
-		if error != "":
-			push_error("Table set-up rejected: %s" % error)
 	TableBuilder.build_views(_table_root, _models_root, state, _session.views)
 	var layer: CanvasLayer = TableBuilder.build_overlays(self, _session)
 	_overrides = OverridePanel.new()
 	_overrides.send = func(command: Command) -> void: _session.send(command)
 	layer.add_child(_overrides)
+	_build_match_views(layer)
 	_build_session()
 	_camera.set_table_bounds(state.table_width, state.table_depth)
-	_session.send(StartGameCommand.new())
+	if state.match_state == null:
+		_session.send(StartGameCommand.new())
+	else:
+		_session.hud.refresh_status(state)
+		_session.message("%s. %s" % [state.match_state.scenario.name, state.pending.prompt if state.pending != null else ""])
+		_refresh_all()
 
 
 func _exit_tree() -> void:
@@ -136,7 +162,9 @@ func _on_key(key: InputEventKey) -> void:
 
 func _process(_delta: float) -> void:
 	_session.jobs.poll()
-	if _session.selection.id != -1 and not is_busy():
+	if _mode == deploy and not is_busy():
+		deploy.hover()
+	elif _session.selection.id != -1 and not is_busy():
 		if not _mode.hover():
 			move.hover()
 	var view: Vector2 = get_viewport().get_visible_rect().size
@@ -274,6 +302,13 @@ func set_hover_override(point: Variant) -> void:
 func _refresh_all() -> void:
 	if _mode == null or is_busy():
 		return
+	_sync_views()
+	# Deployment (brief 012): the deploy mode while a model is to be placed.
+	if DeployMode.is_pending(state) and _mode != deploy:
+		_session.selection.set_id(-1)
+		_switch_to(deploy)
+	elif not DeployMode.is_pending(state) and _mode == deploy:
+		_leave_mode()
 	if ContactMode.is_pending(state) and _mode != contact:
 		_switch_to(contact)
 	elif not ContactMode.is_pending(state) and _mode == contact:
@@ -297,6 +332,67 @@ func _refresh_all() -> void:
 	var selected: ModelState = selection.model()
 	_session.melee_view.show_zones(state, selected if selected != null and _mode.shows_zones() else null)
 	sight.refresh(_mode.shows_sight())
+	_refresh_match()
+
+
+## The match's own views: zones, objectives, the panel, the end screen.
+func _refresh_match() -> void:
+	if state.match_state == null:
+		return
+	var placing: int = state.pending.player if DeployMode.is_pending(state) else -1
+	_session.deployment_view.show_zones(state, placing)
+	_session.objective_view.refresh(state)
+	_session.match_hud.refresh(state, deploy.entry)
+	_session.end_screen.refresh(state)
+
+
+## A view for every model there is now (deployment places them, undo takes
+## them back), and none for a model that is gone.
+func _sync_views() -> void:
+	var views: Dictionary[int, ModelView] = _session.views
+	var ids: Dictionary[int, bool] = {}
+	for model: ModelState in state.models:
+		ids[model.id] = true
+		if not views.has(model.id):
+			var view: ModelView = ModelView.new()
+			view.state = state
+			view.setup(model)
+			_models_root.add_child(view)
+			views[model.id] = view
+	for id: int in views.keys():
+		if not ids.has(id):
+			if _session.selection.id == id:
+				_session.selection.set_id(-1)
+			var gone: ModelView = views[id]
+			views.erase(id)
+			_models_root.remove_child(gone)
+			gone.queue_free()
+
+
+## The match's views and panels (nothing on the test table).
+func _build_match_views(layer: CanvasLayer) -> void:
+	if state.match_state == null:
+		return
+	_session.deployment_view = DeploymentView.new()
+	_session.deployment_view.setup(state.match_state.scenario)
+	add_child(_session.deployment_view)
+	_session.objective_view = ObjectiveView.new()
+	_session.objective_view.setup(state)
+	add_child(_session.objective_view)
+	_session.match_hud = MatchHud.new()
+	_session.match_hud.tray = _session.tray
+	layer.add_child(_session.match_hud)
+	_session.end_screen = EndScreen.new()
+	layer.add_child(_session.end_screen)
+
+
+## The match panel and the end screen (for scripted runs that press their buttons).
+func match_hud() -> MatchHud:
+	return _session.match_hud
+
+
+func end_screen() -> EndScreen:
+	return _session.end_screen
 
 
 ## Shoot mode with several ranged weapons: the HUD's weapon buttons.
@@ -329,6 +425,8 @@ func _build_session() -> void:
 	retreat = RetreatMode.new(session)
 	shoot = ShootMode.new(session)
 	fight = FightMode.new(session)
+	deploy = DeployMode.new(session)
+	session.set_view_sync(_sync_views)
 	_mode = move
 	move.active = true
 
@@ -367,3 +465,24 @@ func _build_session() -> void:
 		if state.pending != null:
 			session.send(RollChoiceCommand.new(state.pending.player, 0, amounts))
 	)
+	if state.match_state == null:
+		return
+	var match_view: MatchHud = session.match_hud
+	match_view.entry_picked.connect(func(entry: int) -> void: deploy.pick(entry))
+	match_view.zone_chosen.connect(func(zone: int) -> void:
+		if state.pending != null and state.pending.kind == PendingDecision.Kind.CHOOSE_ZONE and not is_busy():
+			session.send(ChooseZoneCommand.new(state.pending.player, zone))
+	)
+	match_view.morale_chosen.connect(func(flee: bool) -> void:
+		if state.pending != null and state.pending.kind == PendingDecision.Kind.MORALE_CHOICE and not is_busy():
+			session.send(MoraleChoiceCommand.new(state.pending.player, flee))
+	)
+	var end: EndScreen = session.end_screen
+	end.new_game_pressed.connect(new_game)
+	end.undo_pressed.connect(func() -> void: sender.undo())
+	end.quit_pressed.connect(func() -> void: get_tree().quit())
+
+
+## Back to the start screen for another game.
+func new_game() -> void:
+	get_tree().change_scene_to_file(StartScreen.START_SCENE)

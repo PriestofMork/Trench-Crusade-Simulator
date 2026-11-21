@@ -23,6 +23,14 @@ var melee_view: MeleeView
 var sight_view: SightView
 ## The label by the cursor (distance, what a charge needs, sight).
 var distance_label: Label
+## A match (brief 012): its zones and ghost base, objective markers, panel
+## and end screen (null on the test table).
+var deployment_view: DeploymentView
+var objective_view: ObjectiveView
+var match_hud: MatchHud
+var end_screen: EndScreen
+
+var _sync_views: Callable = Callable()
 
 var _refresh: Callable
 var _select: Callable
@@ -42,6 +50,18 @@ func set_host(refresh: Callable, select: Callable, unselect: Callable, leave_mod
 ## Brings every view in line with the state (skipped while events play).
 func refresh_all() -> void:
 	_refresh.call()
+
+
+## main.gd's way to give every model on the table a view (models are placed
+## during deployment, and undo takes them back).
+func set_view_sync(sync: Callable) -> void:
+	_sync_views = sync
+
+
+## Brings the model views in line with the models there are now.
+func sync_views() -> void:
+	if _sync_views.is_valid():
+		_sync_views.call()
 
 
 func select_model(id: int) -> void:
@@ -94,3 +114,4 @@ func dispose() -> void:
 	_select = Callable()
 	_deselect = Callable()
 	_leave_mode = Callable()
+	_sync_views = Callable()

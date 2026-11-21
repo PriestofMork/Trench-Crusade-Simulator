@@ -210,6 +210,12 @@ func refresh_status(state: GameState) -> void:
 	_undo_button.tooltip_text = "Take back the last step (back to the start of turn 1)"
 	_redo_button.tooltip_text = "Do the last undone step again (same dice)"
 	_turn_label.text = "[b]Turn %d[/b]" % t.turn if t.turn > 0 else "[b]Set-up[/b]"
+	var m: MatchState = state.match_state
+	if m != null:
+		# A match (brief 012): the turn of the total, or deployment.
+		_turn_label.text = "[b]Deployment[/b]" if m.is_deploying() else "[b]Turn %d of %d[/b]" % [t.turn, m.scenario.turns]
+		if m.is_finished():
+			_turn_label.text = "[b]Game over[/b] after turn %d" % t.turn
 	var pending: PendingDecision = state.pending
 	if pending != null:
 		_decision_label.text = "Decision: %s\n%s" % [UiStyle.player_bb(pending.player), pending.prompt]
@@ -271,8 +277,9 @@ func _refresh_prompt(state: GameState, attack_order: Array[int] = []) -> void:
 			pick.pressed.connect(func() -> void: attacker_picked.emit(id))
 			_prompt_buttons.add_child(pick)
 		return
-	_prompt_label.text = "[center][b]Turn %d[/b]\n%s: %s[/center]" % [
-		state.turn.turn, UiStyle.player_bb(pending.player) if pending.player >= 0 else "Both players", pending.prompt
+	var heading: String = "Turn %d" % state.turn.turn if state.turn.turn > 0 else "Deployment"
+	_prompt_label.text = "[center][b]%s[/b]\n%s: %s[/center]" % [
+		heading, UiStyle.player_bb(pending.player) if pending.player >= 0 else "Both players", pending.prompt
 	]
 	if pending.kind == PendingDecision.Kind.ROLL_OFF:
 		var roll: Button = UiStyle.button("Roll off", "RollOffButton")

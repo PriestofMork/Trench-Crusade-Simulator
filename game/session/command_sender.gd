@@ -21,6 +21,12 @@ var _session: Session
 ## Events waiting to be played back, and whether one is playing (dice, a slide).
 var _queue: Array[GameEvent] = []
 var _playing: bool = false
+## VP scored since the last tray lines for them (brief 012).
+var _vp_lines: PackedStringArray = PackedStringArray()
+## Whether the tray shows a morale check that has just been rolled.
+var _morale_shown: bool = false
+## How long a morale check stays in the tray before the VP lines replace it.
+const MORALE_PAUSE_SECONDS: float = 1.2
 
 
 func _init(session: Session) -> void:
@@ -298,6 +304,70 @@ func _play(event: GameEvent) -> void:
 			hud.show_message("Model %d misses: %s." % [event.model_id, why])
 		GameEvent.Kind.PLAYER_TO_ACT:
 			pass
+		_:
+			_play_match(event)
+
+
+## The events of a match (brief 012): deployment, morale, VP, the end.
+func _play_match(event: GameEvent) -> void:
+	var hud: Hud = _session.hud
+	var tray: DiceTray = _session.tray
+	match event.kind:
+		GameEvent.Kind.MATCH_SET_UP:
+			hud.show_message("%s: deployment." % String(event.data.get("scenario", "")))
+		GameEvent.Kind.ZONE_CHOSEN:
+			if event.player >= 0:
+				hud.show_message("%s deploys %s." % [UiStyle.player_bb(event.player), String(event.data.get("zone", ""))])
+		GameEvent.Kind.DEPLOYMENT_ORDER:
+			hud.show_message("%s: %s" % [UiStyle.player_bb(event.player), String(event.data.get("reason", ""))])
+		GameEvent.Kind.MODEL_DEPLOYED:
+			_session.sync_views()
+			hud.show_message("%s placed model %d." % [UiStyle.player_bb(event.player), event.model_id])
+		GameEvent.Kind.DEPLOYMENT_FINISHED:
+			tray.close()
+			hud.show_message("Every model is placed: turn 1 begins.")
+		GameEvent.Kind.MORALE_CHECK:
+			tray.set_reason(String(event.data.get("reason", "")))
+			hud.show_message(String(event.data.get("reason", "")))
+		GameEvent.Kind.MORALE_RESULT:
+			_morale_shown = true
+			tray.show_effect("Morale check %s" % String(event.data.get("text", "")))
+			hud.show_message("%s's morale check %s." % [UiStyle.player_bb(event.player), String(event.data.get("text", ""))])
+		GameEvent.Kind.WARBAND_SHAKEN:
+			hud.show_message("%s's warband is Shaken: every success roll of its models is risky; it checks again next turn." % UiStyle.player_bb(event.player))
+		GameEvent.Kind.WARBAND_FLED:
+			hud.show_message("%s's warband flees!" % UiStyle.player_bb(event.player))
+		GameEvent.Kind.VP_SCORED:
+			_vp_lines.append("%s +%d VP: %s" % [UiStyle.player_bb(event.player), int(event.data["amount"]), String(event.data.get("text", ""))])
+		GameEvent.Kind.DEED_COMPLETED:
+			hud.show_message("Glorious deed, %s: %s — %s" % [
+				UiStyle.player_bb(event.player), String(event.data.get("label", "")), String(event.data.get("text", ""))
+			])
+		GameEvent.Kind.TURN_SCORED:
+			_show_vp_lines("End of turn %d: victory points" % int(event.data["turn"]))
+		GameEvent.Kind.GAME_ENDED:
+			_show_vp_lines("End of the game: victory points")
+			hud.show_message(String(event.data.get("reason", "")))
+
+
+## The VP scored since the last lines, as tray lines (after a short pause
+## when a morale check was just shown, so it can be read).
+func _show_vp_lines(title: String) -> void:
+	if _vp_lines.is_empty():
+		return
+	var lines: PackedStringArray = _vp_lines.duplicate()
+	_vp_lines.clear()
+	var tray: DiceTray = _session.tray
+	if _morale_shown and tray.is_inside_tree():
+		_morale_shown = false
+		_playing = true
+		tray.get_tree().create_timer(MORALE_PAUSE_SECONDS).timeout.connect(func() -> void:
+			tray.show_notes(title, lines)
+			_resume()
+		)
+		return
+	_morale_shown = false
+	tray.show_notes(title, lines)
 
 
 func _on_decision(decision: PendingDecision) -> void:
