@@ -69,7 +69,7 @@ The first real scenario. Summarised in our own words from the published scenario
   7. **Resist and Bite:** a friendly model that began its activation Down takes an
      enemy model Out of Action in that activation.
 
-### Assumptions to confirm
+### Assumptions (confirmed by the project owner)
 
 1. Table 48" × 48" with 12" zones on opposite edges (the map only shows the 24"
    between the zones and the 6" offsets).
