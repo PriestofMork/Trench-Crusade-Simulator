@@ -16,7 +16,7 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | DEADLY | One extra base die on the injury roll (3d6; 4d6 with a Bloodbath). |
 | FIRE, GAS, SHRAPNEL | After the injury roll, place one extra blood marker on the target, even if the injury roll itself placed none. Nothing if the target went Out of Action. |
 | FLAMETHROWER | The attack needs a target in line of sight and range as usual, but makes no attack roll: it hits automatically, so it can never crit. |
-| HEAVY | Only one per model. No charge bonus: the model charges with its Movement only, without the D6. In one activation the model can either take move actions or shoot with this weapon, not both. Standing up is not moving. |
+| HEAVY | Only one per model. No charge bonus: the model charges with its Movement only, without the D6. In one activation the model can either move or shoot with this weapon, not both. Moving means any move action and Dash; standing up is not moving. |
 | IGNORE ARMOUR | The target's Armour is ignored. |
 | PISTOL | Works as a melee and a ranged weapon. It counts as an equipped melee weapon and takes a hand. A model in melee may shoot it at an enemy it is in melee with. In melee, the attack may use the Melee or the Ranged characteristic. |
 | RELOAD | The activation ends after the attack. |
@@ -55,7 +55,8 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 
 ## Clarifications (confirmed)
 
-- STRONG gives NEGATE HEAVY only. A STRONG model still needs two hands for a
+- STRONG gives NEGATE HEAVY only. Through it a STRONG model also ignores HEAVY's
+  one-per-model limit; its hands still limit what it carries. A STRONG model still needs two hands for a
   CUMBERSOME weapon.
 - A model with NEGATE CUMBERSOME treats a CUMBERSOME weapon as if it had no
   CUMBERSOME keyword (so with STRONG it could carry it in one hand).
