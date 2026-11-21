@@ -39,12 +39,10 @@ own new ones. All of them are run only when a brief asks for it.
 | `009-attacks.md` | Done |
 | `010-weapon-keywords.md` | Done |
 | `010b-model-keywords.md` | Done |
+| `011-units-items-abilities.md` | Ready |
 
 ## Planned next (not yet written)
 
-- 011: units, items and abilities as data (base profiles, armour and equipment,
-  abilities on a registry like keywords), with a few real units kept in a private
-  data folder and invented examples in the public one. No builder yet.
 - 012: a complete match on the dummy scenario (`docs/rules/scenarios.md`): load two
   warbands, deploy, 4 turns, morale, game end, LEADER.
 - 013: BLAST and SCATTER (area attacks, ground targets)
