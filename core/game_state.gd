@@ -34,6 +34,9 @@ var reactions_running: int = 0
 var history: Array[Command] = []
 ## The events of the last command applied.
 var last_events: Array[GameEvent] = []
+## The match being played (brief 012: scenario, deployment, VP, result), or
+## null for a table without one (the test table).
+var match_state: MatchState = null
 
 ## Undo (not a rule command; it sits beside the command log): the state
 ## before each command applied since the game started, and the commands
@@ -75,15 +78,21 @@ func execute(command: Command) -> String:
 ## events of what happened, in order.
 func submit(command: Command) -> CommandResult:
 	var result: CommandResult = CommandResult.new()
-	result.error = command.validate(self)
+	if match_state != null and match_state.is_finished():
+		result.error = "The game is over: %s" % match_state.end_reason
+	else:
+		result.error = command.validate(self)
 	if result.error != "":
 		last_events = []
 		return result
-	# Set-up and the start of the game are not undone: undo goes back to turn 1.
-	if turn.turn > 0:
+	# Set-up and the start of the game are not undone: undo goes back to turn
+	# 1, or in a match to the start of deployment.
+	if turn.turn > 0 or match_state != null:
 		_undo_snapshots.append(GameSnapshot.take(self))
 	_redo_commands.clear()
 	result.events = command.apply(self)
+	if match_state != null:
+		MatchFlow.after_command(self, result.events)
 	history.append(command)
 	last_events = result.events
 	return result

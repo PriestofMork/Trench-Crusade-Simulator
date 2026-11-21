@@ -250,6 +250,20 @@ func react_to_charge(_state: GameState, _model: ModelState, _charge: ChargeResol
 	return false
 
 
+## Deployment (brief 012): whether a model with this keyword is placed after
+## the others, where the scenario allows it (INFILTRATOR).
+func deploys_last(_value: Variant) -> bool:
+	return false
+
+
+## Deployment: why `player` may not place a model of `base_mm` with this
+## keyword at `position` in the late stage (deploys_last()), or "". Asked
+## instead of "wholly within its own zone"; the model must still be able to
+## stop there (DeployModelCommand checks that).
+func late_placement_error(_state: GameState, _player: int, _position: Vector3, _base_mm: int, _value: Variant) -> String:
+	return ""
+
+
 ## "Automatic (3)", "Negate (Fire, Gas)", "Deadly".
 func text(value: Variant) -> String:
 	match value_kind:

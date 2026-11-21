@@ -45,9 +45,10 @@ static func ask(state: GameState, decision: PendingDecision, events: Array[GameE
 ## Answers ROLL_OFF: rolls through the pipeline; the winner then chooses, a
 ## draw asks for another roll-off.
 static func roll_off(state: GameState, events: Array[GameEvent]) -> void:
+	var decision: PendingDecision = state.pending
 	state.pending = null
 	var request: RollRequest = RollRequest.roll_off()
-	request.on_resolved = _on_roll_off
+	request.on_resolved = decision.on_roll_off if decision.on_roll_off.is_valid() else _on_roll_off
 	RollPipeline.start(state, request, events)
 
 
@@ -125,10 +126,11 @@ static func knock_down(state: GameState, model: ModelState, events: Array[GameEv
 
 ## The model is taken Out of Action (ruling 3 of brief 006): removed from the
 ## table, its record kept. During its own activation, that activation ends.
-static func take_out_of_action(state: GameState, model: ModelState, events: Array[GameEvent]) -> void:
+## `cause` (Cause) goes on the event: the attack it came from, if any.
+static func take_out_of_action(state: GameState, model: ModelState, events: Array[GameEvent], cause: Dictionary = {}) -> void:
 	model.out_of_action = true
 	model.down = false
-	events.append(GameEvent.new(GameEvent.Kind.MODEL_OUT_OF_ACTION, model.player, model.id))
+	events.append(GameEvent.new(GameEvent.Kind.MODEL_OUT_OF_ACTION, model.player, model.id, cause.duplicate()))
 	if state.turn.active_model_id == model.id:
 		end_activation_when_done(state, events, "taken Out of Action")
 
@@ -265,6 +267,10 @@ static func _hand_over(state: GameState, preferred: int, events: Array[GameEvent
 			events.append(GameEvent.new(GameEvent.Kind.PLAYER_TO_ACT, player))
 			return
 	events.append(GameEvent.new(GameEvent.Kind.TURN_ENDED, -1, -1, {"turn": state.turn.turn}))
+	if state.match_state != null:
+		# A match: morale, VP, then the next turn or the end (MatchFlow).
+		MatchFlow.turn_over(state, events)
+		return
 	start_turn(state, events)
 
 

@@ -29,6 +29,8 @@ var ledge_normal: Vector2 = Vector2.ZERO
 var drop: float = 0.0
 var distance: float = 0.0
 var waiting: StringName = ROLL
+## Who caused the Down result (Cause; brief 012): the fall is theirs.
+var cause: Dictionary = {}
 
 
 func copy() -> Resolution:
@@ -39,6 +41,7 @@ func copy() -> Resolution:
 	result.drop = drop
 	result.distance = distance
 	result.waiting = waiting
+	result.cause = cause.duplicate()
 	return result
 
 
@@ -70,12 +73,16 @@ static func _on_roll(state: GameState, result: RollResult, events: Array[GameEve
 		Vector2(roll.ledge_point.x, roll.ledge_point.z) + roll.ledge_normal * (model.base_radius_inches() + OVER_SLACK)
 	)
 	var over: Vector3 = Vector3(over_2d.x, roll.ledge_point.y, over_2d.y)
-	var height: float = Falling.fall(state, model, over, events, "failed ledge roll")
+	var fall_cause: Dictionary = Cause.via_fall(roll.cause)
+	var height: float = Falling.fall(state, model, over, events, "failed ledge roll", fall_cause)
 	if not Falling.hurts(height):
 		_down_and_finish(state, roll, events)
 		return
 	roll.waiting = FALL_INJURY
-	var request: RollRequest = Falling.injury_request(model, height, "falling %.1f\" over a ledge" % height, {NO_LEDGE_ROLL: true})
+	var context: Dictionary = {NO_LEDGE_ROLL: true}
+	if not fall_cause.is_empty():
+		context[Cause.CONTEXT] = fall_cause
+	var request: RollRequest = Falling.injury_request(model, height, "falling %.1f\" over a ledge" % height, context)
 	request.on_resolved = _on_fall_injury
 	RollPipeline.start(state, request, events)
 

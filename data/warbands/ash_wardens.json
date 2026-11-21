@@ -1,0 +1,12 @@
+{
+	"name": "Ash Wardens",
+	"description": "Invented example warband (public): a LEADER, an INFILTRATOR, an ELITE veteran and three troopers.",
+	"models": [
+		{"unit": "field_captain", "items": ["burst_carbine", "trench_maul"]},
+		{"unit": "drill_veteran", "items": ["bolt_carbine", "hook_blade"]},
+		{"unit": "ironclad", "items": ["bolt_carbine", "hook_blade"]},
+		{"unit": "courier", "items": ["bolt_carbine", "hook_blade"]},
+		{"unit": "trench_infiltrator", "items": ["snub_pistol", "hook_blade"]},
+		{"unit": "tunnel_runner", "items": ["bolt_carbine", "hook_blade"]}
+	]
+}

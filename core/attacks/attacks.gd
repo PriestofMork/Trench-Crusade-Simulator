@@ -29,6 +29,9 @@ const RANGED: StringName = &"ranged"
 const MELEE: StringName = &"melee"
 ## Context ids on attack and injury requests.
 const ATTACK_KIND: StringName = &"attack_kind"
+## Context id on an attack's injury roll: the sources of the attack roll's
+## modifiers (brief 012: the Sniper deed needs long range and cover).
+const ATTACK_MODIFIERS: StringName = &"attack_modifiers"
 const OFF_HAND: StringName = &"off_hand"
 const CRITICAL: StringName = &"critical"
 const FREE_ATTACK: StringName = &"free_attack"
@@ -332,6 +335,7 @@ static func _begin_attack(state: GameState, slot: int, target_id: int, events: A
 	var attacker: ModelState = state.get_model(attack.attacker_id)
 	var weapon: Weapon = attacker.weapon_in(state.rules.items, slot)
 	attack.slot = slot
+	attack.attack_modifiers.clear()
 	attack.declared_target_id = target_id
 	attack.target_id = target_id
 	attack.slots_left.erase(slot)
@@ -410,6 +414,10 @@ static func _on_attack_roll(state: GameState, result: RollResult, events: Array[
 		_miss(state, attack, "the attack roll failed", events)
 		_attack_over(state, events)
 		return
+	attack.attack_modifiers.clear()
+	for modifier: RollModifier in result.modifiers:
+		if modifier.source != &"" and not attack.attack_modifiers.has(modifier.source):
+			attack.attack_modifiers.append(modifier.source)
 	_injury_roll(state, result.is_critical(), events)
 
 
@@ -421,7 +429,10 @@ static func _injury_roll(state: GameState, critical: bool, events: Array[GameEve
 	request.action_id = attack.action_id
 	request.weapon_id = weapon.id
 	request.label = "Injury roll: %s against model %d" % [weapon.name, target.id]
-	request.context = {ATTACK_KIND: attack.attack_kind, CRITICAL: critical, SLOT: attack.slot, FREE_ATTACK: attack.free}
+	request.context = {
+		ATTACK_KIND: attack.attack_kind, CRITICAL: critical, SLOT: attack.slot, FREE_ATTACK: attack.free,
+		ATTACK_MODIFIERS: attack.attack_modifiers.duplicate(),
+	}
 	request.on_resolved = _on_injury
 	RollPipeline.start(state, request, events)
 

@@ -2,7 +2,7 @@ class_name GameSnapshot
 extends RefCounted
 ## A copy of everything a command can change, taken before it runs, so it can
 ## be undone: the models, the turn and activation state, warband flags, the
-## pending decision, the roll under way, the resolution under way (a move
+## pending decision, the roll under way, the match (brief 012), the resolution under way (a move
 ## with rolls in it), the dice service's position and the length of the
 ## command log. Restoring the dice too means that repeating a
 ## command after undoing it rolls the same dice.
@@ -19,6 +19,7 @@ var _resolution: Resolution
 var _interrupts: Array[Interrupt] = []
 var _dice_state: int
 var _history_size: int
+var _match: MatchState = null
 
 
 static func take(state: GameState) -> GameSnapshot:
@@ -41,6 +42,7 @@ static func take(state: GameState) -> GameSnapshot:
 	snapshot._interrupts = _copy_interrupts(state.interrupts)
 	snapshot._dice_state = state.dice.get_state()
 	snapshot._history_size = state.history.size()
+	snapshot._match = state.match_state.copy() if state.match_state != null else null
 	return snapshot
 
 
@@ -75,6 +77,7 @@ func restore(state: GameState) -> void:
 	state.interrupts = _copy_interrupts(_interrupts)
 	state.dice.set_state(_dice_state)
 	state.history.resize(_history_size)
+	state.match_state = _match.copy() if _match != null else null
 
 
 static func _copy_turn(source: TurnState) -> TurnState:

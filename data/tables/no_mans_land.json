@@ -1,0 +1,47 @@
+{
+	"description": "Brief 012: a 48in x 48in table for Claim No Man's Land, with an invented layout (no models). The deployment zones are the strips x 0..12 (west) and x 36..48 (east); only low cover (0.6in sandbags, 1in crates) stands in them. The five objectives sit at the centre (24, 24) and at (18, 6), (30, 6), (18, 42), (30, 42): a ruined chapel in the centre (a 0.25in floor with broken walls), a graveyard (low walls and headstones), a crater rim (four 1in ramps rising to the crest), a barricade line and a ruined farmhouse. Between them: two 3in walls running north-south, sandbags, and two 3in watch platforms with ladders. Sizes are [own x, height, own z] in inches; centre is the footprint centre [x, z]; turn is degrees about the vertical axis; base is the underside height. Pieces are named; scenarios list objectives by these names.",
+	"terrain": [
+		{"name": "chapel floor", "center": [24, 24], "size": [6, 0.25, 6]},
+		{"name": "chapel wall north", "center": [23, 21.25], "size": [4, 3, 0.5], "base": 0.25},
+		{"name": "chapel wall east", "center": [26.75, 23], "size": [0.5, 3, 4], "base": 0.25},
+		{"name": "chapel wall south", "center": [25, 26.75], "size": [4, 2, 0.5], "base": 0.25},
+		{"name": "chapel wall west", "center": [21.25, 25], "size": [0.5, 2, 4], "base": 0.25},
+
+		{"name": "graveyard wall west", "center": [14.7, 6], "size": [0.4, 0.75, 7]},
+		{"name": "graveyard wall east", "center": [21.3, 6], "size": [0.4, 0.75, 7]},
+		{"name": "headstone 1", "center": [17, 4.5], "size": [1.2, 1.2, 0.4]},
+		{"name": "headstone 2", "center": [19, 4.5], "size": [1.2, 1.2, 0.4]},
+		{"name": "headstone 3", "center": [17, 7.5], "size": [1.2, 1.2, 0.4]},
+		{"name": "headstone 4", "center": [19, 7.5], "size": [1.2, 1.2, 0.4]},
+
+		{"name": "crater rim west", "center": [27, 6], "size": [2, 1, 4], "shape": "ramp"},
+		{"name": "crater rim east", "center": [33, 6], "size": [2, 1, 4], "shape": "ramp", "turn": 180},
+		{"name": "crater rim south", "center": [30, 3], "size": [2, 1, 4], "shape": "ramp", "turn": -90},
+		{"name": "crater rim north", "center": [30, 9], "size": [2, 1, 4], "shape": "ramp", "turn": 90},
+
+		{"name": "barricade 1", "center": [14.8, 42], "size": [3, 1.2, 0.6]},
+		{"name": "barricade 2", "center": [18, 42], "size": [3, 1.2, 0.6]},
+		{"name": "barricade 3", "center": [21.2, 42], "size": [3, 1.2, 0.6]},
+
+		{"name": "farmhouse floor", "center": [30, 42], "size": [5, 0.25, 5]},
+		{"name": "farmhouse wall west", "center": [27.75, 41.5], "size": [0.5, 2.5, 4], "base": 0.25},
+		{"name": "farmhouse wall north", "center": [30.5, 39.75], "size": [4, 2.5, 0.5], "base": 0.25},
+		{"name": "farmhouse wall south", "center": [31, 44.25], "size": [3, 2, 0.5], "base": 0.25},
+
+		{"name": "long wall north", "center": [25, 14], "size": [0.5, 3, 5]},
+		{"name": "long wall south", "center": [23, 34], "size": [0.5, 3, 5]},
+		{"name": "sandbags centre west", "center": [19, 30], "size": [2.5, 0.6, 0.8], "turn": 90},
+		{"name": "sandbags centre east", "center": [29, 18], "size": [2.5, 0.6, 0.8], "turn": 90},
+		{"name": "watch platform west", "center": [16, 24], "size": [3, 3, 3]},
+		{"name": "watch ladder west", "center": [14.3, 24], "size": [0.4, 3, 2], "tag": "ladder"},
+		{"name": "watch platform east", "center": [32, 24], "size": [3, 3, 3]},
+		{"name": "watch ladder east", "center": [33.7, 24], "size": [0.4, 3, 2], "tag": "ladder"},
+
+		{"name": "sandbags west 1", "center": [7, 12], "size": [2.5, 0.6, 0.8]},
+		{"name": "sandbags west 2", "center": [7, 36], "size": [2.5, 0.6, 0.8]},
+		{"name": "crate west", "center": [5, 24], "size": [2, 1, 2]},
+		{"name": "sandbags east 1", "center": [41, 12], "size": [2.5, 0.6, 0.8]},
+		{"name": "sandbags east 2", "center": [41, 36], "size": [2.5, 0.6, 0.8]},
+		{"name": "crate east", "center": [43, 24], "size": [2, 1, 2]}
+	]
+}

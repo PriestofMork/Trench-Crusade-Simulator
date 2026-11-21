@@ -33,6 +33,9 @@ var off_hand: bool = false
 var slot: int = -1
 var declared_target_id: int = -1
 var target_id: int = -1
+## The sources of the modifiers of the attack roll being made (brief 012),
+## empty for a hit with no roll.
+var attack_modifiers: Array[StringName] = []
 ## The resolution this one sits inside (a Retreat), or null.
 var parent: Resolution = null
 ## A free attack: called as done(state, events) once it is over
@@ -55,6 +58,7 @@ func copy() -> Resolution:
 	result.slot = slot
 	result.declared_target_id = declared_target_id
 	result.target_id = target_id
+	result.attack_modifiers = attack_modifiers.duplicate()
 	result.parent = parent.copy() if parent != null else null
 	result.done = done
 	return result

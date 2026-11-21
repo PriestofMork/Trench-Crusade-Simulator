@@ -1,0 +1,12 @@
+{
+	"name": "Iron Vanguard",
+	"description": "Invented example warband (public): a LEADER, an INFILTRATOR and four troopers.",
+	"models": [
+		{"unit": "field_captain", "items": ["bolt_carbine", "hook_blade", "padded_coat"]},
+		{"unit": "drill_trooper", "items": ["bolt_carbine", "hook_blade"]},
+		{"unit": "drill_trooper", "items": ["bolt_carbine", "hook_blade"]},
+		{"unit": "marksman", "items": ["bolt_carbine", "hook_blade"]},
+		{"unit": "duelist", "items": ["hook_blade", "parry_blade"]},
+		{"unit": "trench_infiltrator", "items": ["snub_pistol", "hook_blade"]}
+	]
+}

@@ -23,6 +23,9 @@ func react(state: GameState, result: RollResult, _value: Variant, events: Array[
 	var reason: String = "%s: one more blood marker" % label
 	if gained == 0:
 		reason += " (at the cap of %d)" % Markers.CAP
-	events.append(GameEvent.new(GameEvent.Kind.MARKERS_GAINED, target.player, target.id, {
+	var data: Dictionary = {
 		"marker": Markers.BLOOD, "count": gained, "reason": reason, "keyword": id,
-	}))
+		"blood_before": before, "blood_after": target.marker_count(Markers.BLOOD),
+	}
+	data.merge(Cause.of_request(result.request))
+	events.append(GameEvent.new(GameEvent.Kind.MARKERS_GAINED, target.player, target.id, data))

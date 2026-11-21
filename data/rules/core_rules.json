@@ -13,7 +13,7 @@
 		{"id": "blessing", "markers": ["blessing"], "decider": "owner", "success_dice": 1, "injury_dice": -1}
 	],
 	"warband_flags": [
-		{"flag": "all_success_rolls_risky", "label": "All success rolls are risky", "roll_kinds": ["success"], "dice": 0, "makes_risky": true}
+		{"flag": "all_success_rolls_risky", "label": "Shaken: all success rolls are risky", "roll_kinds": ["success"], "dice": 0, "makes_risky": true, "models_only": true}
 	],
 	"context_dice": [
 		{"id": "fall", "context": "fall_inches", "label": "Fall of %.1f\"", "roll_kinds": ["injury"], "step": 3.0, "dice": 1}

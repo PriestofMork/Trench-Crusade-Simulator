@@ -7,6 +7,8 @@ extends Command
 func validate(state: GameState) -> String:
 	if state.turn.turn != 0:
 		return "The game has already started."
+	if state.match_state != null:
+		return "A match starts when deployment is over."
 	if state.models.is_empty():
 		return "There are no models on the table."
 	return ""

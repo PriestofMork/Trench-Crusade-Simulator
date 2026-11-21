@@ -8,7 +8,7 @@ extends RefCounted
 ##
 ## Model keywords (core/keywords/model/) share the registry: STRONG and
 ## NEGATE (brief 010), BLESSED, DEMONIC, FEAR, GOLEM, REGENERATE, TOUGH and
-## SKIRMISHER (brief 010b).
+## SKIRMISHER (brief 010b), LEADER and INFILTRATOR (brief 012).
 
 static var _standard: KeywordRegistry = null
 
@@ -43,6 +43,7 @@ func _build() -> void:
 	for keyword: Keyword in [
 		StrongKeyword.new(), NegateKeyword.new(), BlessedKeyword.new(), DemonicKeyword.new(), FearKeyword.new(),
 		GolemKeyword.new(), RegenerateKeyword.new(), ToughKeyword.new(), SkirmisherKeyword.new(),
+		LeaderKeyword.new(), InfiltratorKeyword.new(),
 	]:
 		add(keyword)
 

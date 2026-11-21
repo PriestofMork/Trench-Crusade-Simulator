@@ -167,7 +167,7 @@ static func from_data(data: Dictionary) -> Ruleset:
 			kinds.append(ROLL_KINDS[kind])
 		rules.add_modifier_provider(WarbandFlagModifier.new(
 			StringName(entry["flag"]), String(entry["label"]), kinds, int(entry.get("dice", 0)),
-			bool(entry.get("makes_risky", false))
+			bool(entry.get("makes_risky", false)), bool(entry.get("models_only", false))
 		))
 	for entry: Dictionary in data.get("context_dice", []):
 		var kinds: Array[RollRequest.Kind] = []

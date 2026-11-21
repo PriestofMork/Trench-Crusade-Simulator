@@ -1,0 +1,28 @@
+{
+	"name": "Claim No Man's Land",
+	"description": "docs/rules/scenarios.md: zones 12in deep on the west and east edges; a roll-off decides who picks a zone; INFILTRATOR models deploy normally; 4 turns; 2 VP per objective controlled at the end of each turn; 1 VP per glorious deed at the end of the game.",
+	"table": {"width": 48, "depth": 48, "file": "res://data/tables/no_mans_land.json"},
+	"zones": [
+		{"name": "West", "rect": [0, 0, 12, 48]},
+		{"name": "East", "rect": [36, 0, 48, 48]}
+	],
+	"deployment": {"zone_roll_off": true, "infiltrators_last": false},
+	"turns": 4,
+	"objectives": [
+		{"name": "Ruined chapel", "pieces": ["chapel floor", "chapel wall north", "chapel wall east", "chapel wall south", "chapel wall west"]},
+		{"name": "Graveyard", "pieces": ["graveyard wall west", "graveyard wall east", "headstone 1", "headstone 2", "headstone 3", "headstone 4"]},
+		{"name": "Crater rim", "pieces": ["crater rim west", "crater rim east", "crater rim south", "crater rim north"]},
+		{"name": "Barricade line", "pieces": ["barricade 1", "barricade 2", "barricade 3"]},
+		{"name": "Ruined farmhouse", "pieces": ["farmhouse floor", "farmhouse wall west", "farmhouse wall north", "farmhouse wall south"]}
+	],
+	"vp": [
+		{"source": "objective_control", "vp": 2},
+		{"source": "sniper"},
+		{"source": "lord_of_war"},
+		{"source": "cast_them_down"},
+		{"source": "bloodletting"},
+		{"source": "hold_your_ground"},
+		{"source": "suicidal_bravery"},
+		{"source": "resist_and_bite"}
+	]
+}

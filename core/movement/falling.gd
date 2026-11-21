@@ -10,8 +10,9 @@ extends RefCounted
 
 ## Makes `model` fall from `over` (a point in the air at the height it fell
 ## from): moves it to where it lands and reports it (MODEL_FELL). Returns
-## how far it fell.
-static func fall(state: GameState, model: ModelState, over: Vector3, events: Array[GameEvent], why: String = "") -> float:
+## how far it fell. `cause` (Cause) goes on the event: whose attack made it
+## fall, if any (brief 012).
+static func fall(state: GameState, model: ModelState, over: Vector3, events: Array[GameEvent], why: String = "", cause: Dictionary = {}) -> float:
 	var legality: MoveLegality = MoveLegality.new(state, model)
 	var over_2d: Vector2 = Vector2(over.x, over.z)
 	var below: int = legality.surface_below(over_2d, over.y)
@@ -23,9 +24,16 @@ static func fall(state: GameState, model: ModelState, over: Vector3, events: Arr
 	var data: Dictionary = {"from": model.position, "over": over, "to": landing, "height": height}
 	if why != "":
 		data["reason"] = why
+	data.merge(cause)
 	events.append(GameEvent.new(GameEvent.Kind.MODEL_FELL, model.player, model.id, data))
 	model.position = landing
 	return height
+
+
+## Whether `event` reports a fall (for rules that react to falls, such as
+## the Cast Them Down deed of brief 012; only this file reports them).
+static func is_fall(event: GameEvent) -> bool:
+	return event.kind == GameEvent.Kind.MODEL_FELL
 
 
 ## Whether a fall of `height` inches calls for an injury roll.

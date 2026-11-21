@@ -30,6 +30,14 @@ enum Kind {
 	## (the attacker's owner) picks one of `attack_options`, each a weapon
 	## slot of `model_id` (x) and a target model id (y) (ChooseAttackCommand).
 	ATTACK_CHOICE,
+	## Brief 012: `player` (who won the roll-off) picks a deployment zone
+	## (ChooseZoneCommand).
+	CHOOSE_ZONE,
+	## `player` places one of their models still to place (DeployModelCommand).
+	DEPLOY,
+	## `player`'s warband failed its first morale check: Shaken or flee
+	## (MoraleChoiceCommand).
+	MORALE_CHOICE,
 }
 
 ## Means either player may answer.
@@ -69,6 +77,10 @@ var on_end: Callable = Callable()
 var on_finish: Callable = Callable()
 ## MOVE: what the button that finishes the move says ("Finish move" if empty).
 var finish_label: String = ""
+## ROLL_OFF: what the roll-off decides, as on_resolved(state, result, events)
+## (a static function, so kept across undo and replay; brief 012: a zone, who
+## deploys first). Empty: who chooses the first player of the turn.
+var on_roll_off: Callable = Callable()
 
 
 func _init(p_kind: Kind, p_player: int, p_prompt: String = "") -> void:

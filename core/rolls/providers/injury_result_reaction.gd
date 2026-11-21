@@ -136,14 +136,18 @@ func react(state: GameState, result: RollResult, events: Array[GameEvent]) -> vo
 	var data: Dictionary = {
 		"text": "Model %d: %s" % [target.id, summary], "short": summary.left(1).to_upper() + summary.substr(1),
 		"blood": target.marker_count(Markers.BLOOD) - before, "down": went_down, "out_of_action": band.out_of_action,
+		"blood_before": before, "blood_after": target.marker_count(Markers.BLOOD),
 	}
+	# Who caused it (brief 012, glorious deeds): the attack, or a fall it caused.
+	var cause: Dictionary = Cause.of_request(request)
+	data.merge(cause)
 	if converted_text != "":
 		data["converted"] = converted_text
 		data["text"] = "Model %d: %s; %s" % [target.id, converted_text, summary]
 	events.append(GameEvent.new(GameEvent.Kind.INJURY_APPLIED, target.player, target.id, data))
 	if band.out_of_action:
-		TurnFlow.take_out_of_action(state, target, events)
+		TurnFlow.take_out_of_action(state, target, events, cause)
 	elif went_down:
 		# Through the one Down step: the ledge roll first if there is a ledge
 		# (not for the injury roll of a ledge roll's own fall).
-		GoingDown.result(state, target, events, Callable(), not request.context.get(LedgeRoll.NO_LEDGE_ROLL, false))
+		GoingDown.result(state, target, events, Callable(), not request.context.get(LedgeRoll.NO_LEDGE_ROLL, false), cause)

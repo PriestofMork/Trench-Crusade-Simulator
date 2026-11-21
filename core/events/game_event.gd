@@ -79,6 +79,35 @@ enum Kind {
 	## A charge was worked out again after its target moved (SKIRMISHER):
 	## data as CHARGE_DECLARED.
 	CHARGE_REROUTED,
+	## Brief 012, a match. The match is set up ("scenario").
+	MATCH_SET_UP,
+	## The deployment zones are decided ("zones": per player, "zone": the
+	## name of the zone `player` took).
+	ZONE_CHOSEN,
+	## Who places the next model first, and why ("reason"; "late": the
+	## models that deploy last).
+	DEPLOYMENT_ORDER,
+	## A model was placed in deployment ("entry", "at", "late").
+	MODEL_DEPLOYED,
+	## Every model is placed: the game starts.
+	DEPLOYMENT_FINISHED,
+	## A warband makes its morale check ("reason": the tray line, "why",
+	## "shaken").
+	MORALE_CHECK,
+	## Its result ("passed", "was_shaken", "text").
+	MORALE_RESULT,
+	## The warband chose to be Shaken after a failed morale check.
+	WARBAND_SHAKEN,
+	## The warband flees (and loses).
+	WARBAND_FLED,
+	## VP were scored ("amount", "source", "text", "total").
+	VP_SCORED,
+	## The end-of-turn VP are scored ("turn", "vp": per player).
+	TURN_SCORED,
+	## A glorious deed was completed ("deed", "label", "text").
+	DEED_COMPLETED,
+	## The game is over (`player`: the winner, -1 for a draw; "reason", "vp").
+	GAME_ENDED,
 }
 
 var kind: Kind

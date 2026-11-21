@@ -24,9 +24,11 @@ const LEDGE_DISTANCE: float = 1.0
 ## is applied (at once, or after the ledge roll and its fall); while roll
 ## reactions run, the roll that caused it is held instead (Interrupt).
 ## `ledge_roll` false skips the ledge roll (a Down from the injury roll of a
-## ledge roll's own fall).
+## ledge roll's own fall). `cause` (Cause) is who caused the Down result: a
+## fall it leads to is theirs (ruling 4 of brief 012).
 static func result(
-	state: GameState, model: ModelState, events: Array[GameEvent], done: Callable = Callable(), ledge_roll: bool = true
+	state: GameState, model: ModelState, events: Array[GameEvent], done: Callable = Callable(), ledge_roll: bool = true,
+	cause: Dictionary = {}
 ) -> void:
 	if model.down or not model.on_table():
 		if done.is_valid():
@@ -45,6 +47,7 @@ static func result(
 	roll.ledge_normal = ledge["normal"]
 	roll.drop = ledge["drop"]
 	roll.distance = ledge["distance"]
+	roll.cause = cause.duplicate()
 	Interrupt.push(state, roll, events)
 
 

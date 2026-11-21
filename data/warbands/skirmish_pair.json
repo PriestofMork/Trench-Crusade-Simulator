@@ -1,0 +1,8 @@
+{
+	"name": "Skirmish Pair",
+	"description": "Invented example warband (public): two models, for short games and tests.",
+	"models": [
+		{"unit": "field_captain", "items": ["bolt_carbine", "hook_blade"]},
+		{"unit": "trench_infiltrator", "items": ["snub_pistol", "hook_blade"]}
+	]
+}
