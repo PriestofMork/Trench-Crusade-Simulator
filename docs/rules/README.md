@@ -22,7 +22,8 @@ rulebook, these files win. Do not paste official rules text here: the repository
 | `turn-structure.md` | turns, activation, action list | Mostly confirmed |
 | `movement.md` | move, climb, jump, dash, charge, retreat | Open questions |
 | `attacks.md` | shoot and fight actions, cover, injury, bloodbath | Confirmed |
-| `keywords.md` | weapon keywords, hands | Open questions |
+| `keywords.md` | weapon and model keywords, hands | Open questions |
+| `scenarios.md` | scenarios, the dummy scenario | Open questions |
 | `markers.md` | blood, blessing, Down | Open questions |
 | `morale.md` | morale tests | Open questions |
 | `line-of-sight.md` | cylinders, visibility | Cover deferred |
