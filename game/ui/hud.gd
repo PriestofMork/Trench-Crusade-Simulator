@@ -20,8 +20,6 @@ signal attacker_picked(attacker_id: int)
 signal attack_chosen(slot: int, target_id: int)
 ## Shoot mode: a ranged weapon was picked.
 signal weapon_picked(slot: int)
-## ACTIVATION_CHOICE (REGENERATE): the number picked.
-signal activation_choice_picked(amount: int)
 signal sight_overview_pressed
 signal sight_debug_pressed
 
@@ -232,33 +230,20 @@ func _refresh_prompt(state: GameState, attack_order: Array[int] = []) -> void:
 	var pending: PendingDecision = state.pending
 	var order_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.FREE_ATTACK_ORDER
 	var attack_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.ATTACK_CHOICE
-	var activation_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.ACTIVATION_CHOICE
 	var turn_prompt: bool = pending != null and (
 		pending.kind == PendingDecision.Kind.CHOOSE_FIRST_PLAYER or pending.kind == PendingDecision.Kind.ROLL_OFF
 	)
-	_prompt_panel.visible = turn_prompt or order_prompt or attack_prompt or activation_prompt
+	_prompt_panel.visible = turn_prompt or order_prompt or attack_prompt
 	if not _prompt_panel.visible:
 		return
 	for child: Node in _prompt_buttons.get_children():
 		_prompt_buttons.remove_child(child)
 		child.queue_free()
-	if activation_prompt:
-		var entry: KeywordEntry = state.get_model(pending.model_id).keyword_entry(pending.action_id)
-		_prompt_label.text = "[center][b]%s[/b]\n%s: %s[/center]" % [
-			entry.text() if entry != null else "Activation", UiStyle.player_bb(pending.player), pending.prompt
-		]
-		for amount: int in pending.amount_max + 1:
-			var pick: Button = UiStyle.button("Remove %d" % amount if amount > 0 else "Remove none", "ActivationChoice%d" % amount)
-			pick.add_theme_color_override("font_color", UiStyle.player_colour(pending.player))
-			pick.custom_minimum_size = Vector2(140, 38)
-			pick.pressed.connect(func() -> void: activation_choice_picked.emit(amount))
-			_prompt_buttons.add_child(pick)
-		return
 	if attack_prompt:
 		_prompt_label.text = "[center][b]Attack[/b]\n%s: %s[/center]" % [UiStyle.player_bb(pending.player), pending.prompt]
 		var attacker: ModelState = state.get_model(pending.model_id)
 		for option: Vector2i in pending.attack_options:
-			var weapon: Weapon = attacker.weapon_in(state.rules.weapons, option.x)
+			var weapon: Weapon = attacker.weapon_in(state.rules.items, option.x)
 			var pick: Button = UiStyle.button("%s → model %d" % [weapon.name if weapon != null else "?", option.y], "Attack%d_%d" % [option.x, option.y])
 			pick.add_theme_color_override("font_color", UiStyle.player_colour(pending.player))
 			pick.custom_minimum_size = Vector2(200, 38)
@@ -314,27 +299,47 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 		status = "[color=#%s]activating[/color]" % UiStyle.GOLD_COLOUR.to_html(false)
 	elif t.has_activated(model.id):
 		status = "[color=#%s]activated[/color]" % UiStyle.DIM_COLOUR.to_html(false)
-	_model_title.text = "[b]Model %d[/b]  %s  —  %s" % [model.id, UiStyle.player_bb(model.player), status]
+	var unit_name: String = model.unit_name()
+	_model_title.text = "[b]Model %d%s[/b]  %s  —  %s" % [
+		model.id, "  %s" % unit_name if unit_name != "" else "", UiStyle.player_bb(model.player), status
+	]
 	var lines: PackedStringArray = PackedStringArray()
-	lines.append("Movement %s\"   Ranged %s   Melee %s   Armour %d   %d mm base" % [
-		_inches(model.movement), _signed(model.ranged), _signed(model.melee), model.armour, model.base_mm
+	var movement_type: String = " (%s)" % model.unit.movement_type if model.unit != null else ""
+	lines.append("Movement %s\"%s   Ranged %s   Melee %s   Armour %s   %d mm base" % [
+		_inches(model.movement), movement_type, _signed(model.ranged), _signed(model.melee),
+		armour_text(model, state.rules.items), model.base_mm
 	])
 	if model.melee_hands != Profile.HANDS or model.ranged_hands != Profile.HANDS:
 		lines.append("Hands: %d melee, %d ranged" % [model.melee_hands, model.ranged_hands])
-	if not model.keywords.is_empty():
+	var tags: PackedStringArray = PackedStringArray()
+	if model.unit != null:
+		tags.append_array(model.unit.factions)
+		if model.unit.rank != "":
+			tags.append(model.unit.rank)
+	if not model.keywords.is_empty() or not tags.is_empty():
 		var active: Array[KeywordEntry] = model.active_keywords()
-		lines.append("Keywords: %s" % ", ".join(model.keywords.map(func(entry: KeywordEntry) -> String:
+		var shown: Array = Array(tags)
+		shown.append_array(model.keywords.map(func(entry: KeywordEntry) -> String:
 			# One that yields to another it has (GOLEM with TOUGH) is struck through.
 			return keyword_bb(entry) if active.has(entry) else "[s]%s[/s] (does not apply)" % keyword_bb(entry)
-		)))
+		))
+		lines.append("Keywords: %s" % ", ".join(shown))
 		if model.spent_keywords.size() > 0:
 			lines.append("Used: %s" % ", ".join(model.spent_keywords.map(func(id: StringName) -> String: return KeywordRegistry.label_of(id))))
+	if not model.abilities.is_empty():
+		lines.append("Abilities: %s" % ", ".join(model.abilities.map(func(ability: Ability) -> String: return ability_bb(ability))))
+	if state.turn.active_model_id == model.id and not state.turn.effects.is_empty():
+		var effects: PackedStringArray = PackedStringArray()
+		for effect: StringName in state.turn.effects:
+			var ability: Ability = AbilityRegistry.standard().get_ability(effect)
+			effects.append(ability_bb(ability) if ability != null else String(effect))
+		lines.append("[color=#%s]In effect this activation:[/color] %s" % [UiStyle.GOLD_COLOUR.to_html(false), ", ".join(effects)])
 	for slot: int in model.weapons.size():
-		var weapon: Weapon = model.weapon_in(state.rules.weapons, slot)
+		var weapon: Weapon = model.weapon_in(state.rules.items, slot)
 		lines.append("  • %s" % (item_bb(weapon) if weapon != null else "unknown weapon '%s'" % model.weapons[slot]))
 	for id: StringName in model.equipment:
-		var item: Weapon = state.rules.weapons.get_weapon(id)
-		lines.append("  • %s" % (item_bb(item) if item != null else "unknown equipment '%s'" % id))
+		var item: Weapon = state.rules.items.get_item(id)
+		lines.append("  • %s" % (item_bb(item) if item != null else "unknown item '%s'" % id))
 	var markers: PackedStringArray = PackedStringArray()
 	for kind: StringName in Markers.KINDS:
 		markers.append("%s %d" % [Markers.label(kind), model.marker_count(kind)])
@@ -378,9 +383,11 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 		var reason: String = TurnFlow.activation_error(state, model.player, model)
 		if reason == "":
 			reason = BeginActionCommand.unavailable_reason(state, model, action.id)
+		# An action of an ability (Aim) only for a model that has it.
+		button.visible = action.ability == &"" or model.has_ability(action.ability)
 		button.disabled = reason != ""
 		button.tooltip_text = reason if reason != "" else "%s%s" % [action.label, " (risky)" if action.risky else ""]
-		var hotkey: String = {&"charge": " (G)", &"retreat": " (R)", &"shoot": " (T)", &"fight": " (F)"}.get(action.id, "")
+		var hotkey: String = {&"charge": " (G)", &"retreat": " (R)", &"shoot": " (T)", &"fight": " (F)", AimAbility.ACTION: " (I)"}.get(action.id, "")
 		button.text = action.label + hotkey
 		if action.id == &"charge":
 			button.toggle_mode = true
@@ -426,10 +433,33 @@ static func item_bb(item: Weapon) -> String:
 	plain.attack_dice = item.attack_dice
 	plain.injury_dice = item.injury_dice
 	plain.shoot_actions = item.shoot_actions
+	plain.armour = item.armour
 	var text: String = plain.describe()
+	if not item.restrictions.is_empty():
+		text += " (%s)" % item.restrictions.text()
 	if not item.keywords.is_empty():
 		text += " — " + ", ".join(item.keywords.map(func(entry: KeywordEntry) -> String: return keyword_bb(entry)))
 	return text
+
+
+## The model's Armour with its items folded in (ruling 14 of brief 011):
+## "0", "1 (Standard Armour)", "3 (own 1, Padded Coat, Plank Shield)".
+static func armour_text(model: ModelState, catalog: ItemCatalog) -> String:
+	var items: Array[Weapon] = model.armour_items(catalog)
+	if items.is_empty():
+		return str(model.armour)
+	var parts: PackedStringArray = PackedStringArray()
+	if model.armour != 0:
+		parts.append("own %d" % model.armour)
+	for item: Weapon in items:
+		parts.append(item.name)
+	return "%d (%s)" % [model.total_armour(catalog), ", ".join(parts)]
+
+
+## An ability, underlined, with its rule text as the hover text.
+static func ability_bb(ability: Ability) -> String:
+	var meaning: String = ability.meaning.replace("\"", "″").replace("]", ")").replace("[", "(")
+	return "[hint=\"%s\"][u]%s[/u][/hint]" % [meaning, ability.label]
 
 
 ## A keyword, underlined, with its one-line meaning as the hover text.

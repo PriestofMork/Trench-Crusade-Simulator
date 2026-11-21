@@ -8,6 +8,7 @@ var main: Node3D
 
 func before_each() -> void:
 	main = load("res://game/main.tscn").instantiate()
+	main.include_private = false
 	add_child_autoqfree(main)
 
 
@@ -60,6 +61,8 @@ func test_fight_mode_lists_the_weapons_in_order() -> void:
 func test_the_panel_shows_the_profile_and_weapons() -> void:
 	_ready_to_act(45)
 	var details: RichTextLabel = main.hud().find_child("ModelPanel", true, false).find_children("*", "RichTextLabel", true, false)[1]
-	assert_string_contains(details.get_parsed_text(), "Armour 1")
+	assert_string_contains(details.get_parsed_text(), "Armour 1 (Padded Coat)", "item bonuses folded in")
+	assert_string_contains(details.get_parsed_text(), "Padded Coat: armour, Armour +1")
+	assert_string_contains(main.hud().find_child("ModelPanel", true, false).find_children("*", "RichTextLabel", true, false)[0].get_parsed_text(), "Drill Trooper")
 	assert_string_contains(details.get_parsed_text(), "Snub Pistol: ranged, 1 hand, 10\"")
 	assert_string_contains(details.get_parsed_text(), "Hook Blade: melee, 1 hand")

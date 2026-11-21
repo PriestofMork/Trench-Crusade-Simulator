@@ -173,11 +173,27 @@ func _play(event: GameEvent) -> void:
 			hud.show_message("Model %d: %s (+%d)" % [event.model_id, event.data.get("reason", ""), int(event.data.get("count", 0))])
 			if event.data.has("keyword"):
 				tray.add_effect(String(event.data.get("reason", "")))
+			elif event.data.has("ability"):
+				# Blessed Stigmata after Regenerate: a line under Regenerate's.
+				tray.add_note("%s: +%d %s marker%s" % [
+					String(event.data.get("reason", "")), int(event.data.get("count", 0)),
+					Markers.label(StringName(event.data.get("marker", ""))).to_lower(), "" if int(event.data.get("count", 0)) == 1 else "s"
+				])
 		GameEvent.Kind.MARKERS_REMOVED:
+			if event.data.has("keyword"):
+				# REGENERATE at the start of the activation: automatic, a tray line.
+				tray.show_notes("Start of activation", PackedStringArray(["%s: −%d %s marker%s" % [
+					String(event.data.get("reason", "")), int(event.data.get("count", 0)),
+					Markers.label(StringName(event.data.get("marker", ""))).to_lower(), "" if int(event.data.get("count", 0)) == 1 else "s"
+				]]))
 			hud.show_message("Model %d: %s removes %d %s marker%s." % [
 				event.model_id, event.data.get("reason", ""), int(event.data.get("count", 0)),
 				Markers.label(StringName(event.data.get("marker", ""))).to_lower(), "" if int(event.data.get("count", 0)) == 1 else "s"
 			])
+		GameEvent.Kind.EFFECT_GAINED:
+			# Aim after a successful Aim roll.
+			tray.add_effect(String(event.data.get("text", "")))
+			hud.show_message("Model %d: %s." % [event.model_id, event.data.get("text", "")])
 		GameEvent.Kind.CHARGE_REACTION:
 			hud.show_message("Model %d is %s: it rolls a D3 and may move before model %d's charge." % [
 				event.model_id, String(event.data.get("keyword", "")).to_upper(), int(event.data.get("charger_id", -1))
@@ -297,9 +313,6 @@ func _on_decision(decision: PendingDecision) -> void:
 				_session.message("%s: click inside its area to move it, or %s." % [
 					UiStyle.player_bb(decision.player), decision.finish_label if decision.finish_label != "" else "Finish move"
 				])
-		PendingDecision.Kind.ACTIVATION_CHOICE:
-			if _session.selection.id != decision.model_id:
-				_session.select_model(decision.model_id)
 		PendingDecision.Kind.CHARGE_CONTACT:
 			if _session.selection.id != decision.model_id:
 				_session.select_model(decision.model_id)

@@ -235,6 +235,13 @@ func show_notes(title: String, lines: PackedStringArray) -> void:
 	visible = true
 
 
+## One more line under the notes shown (show_notes()).
+func add_note(text: String) -> void:
+	if _roll != null or _breakdown.text == "":
+		return
+	_breakdown.text += "\n" + text
+
+
 ## The tray's text, for scripted checks.
 func text() -> String:
 	return "%s | %s | %s | %s" % [_title.get_parsed_text(), _breakdown.get_parsed_text(), _total.get_parsed_text(), _outcome.get_parsed_text()]

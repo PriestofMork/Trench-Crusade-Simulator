@@ -52,7 +52,7 @@ func ranged_slots() -> Array[int]:
 	var model: ModelState = session.selection.model()
 	if model == null:
 		return []
-	return model.weapon_slots(session.state.rules.weapons, Weapon.Kind.RANGED)
+	return model.weapon_slots(session.state.rules.items, Weapon.Kind.RANGED)
 
 
 func enter_error() -> String:
@@ -127,7 +127,7 @@ func pick_weapon(weapon_slot: int) -> String:
 
 func _weapon() -> Weapon:
 	var model: ModelState = session.selection.model()
-	return model.weapon_in(session.state.rules.weapons, _slot) if model != null else null
+	return model.weapon_in(session.state.rules.items, _slot) if model != null else null
 
 
 ## Enemies on the table within range (cheap, first), then sight for those.
@@ -235,7 +235,7 @@ func request(target_id: int) -> String:
 		lines.append("%s: no attack roll, it hits automatically (never a critical). Then an injury roll." % no_roll.keyword.label)
 	else:
 		lines.append("Attack roll: %s. A hit makes an injury roll." % AttackPreview.dice_text(_request(), _modifiers))
-	var count: int = Keywords.attack_count(weapon, shooter)
+	var count: int = Keywords.attack_count(weapon, shooter, Attacks.RANGED)
 	if count > 1:
 		lines.append("%d attacks in a row; after each you pick the next target among those marked." % count)
 	if Attacks.shoots_into_melee(session.state, shooter, weapon, session.state.get_model(target_id)):

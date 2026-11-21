@@ -44,7 +44,7 @@ func refresh() -> void:
 		labels[id] = "same target" if id == attack.declared_target_id else "next target"
 		usable[id] = true
 	session.melee_view.show_target_labels(state, labels, usable, _hover)
-	var weapon: Weapon = state.get_model(attack.attacker_id).weapon_in(state.rules.weapons, attack.slot)
+	var weapon: Weapon = state.get_model(attack.attacker_id).weapon_in(state.rules.items, attack.slot)
 	session.message("%s: %d more attack%s. Click a marked enemy for the next one." % [
 		weapon.name if weapon != null else "Shoot", attack.slots_left.size(), "" if attack.slots_left.size() == 1 else "s"
 	])

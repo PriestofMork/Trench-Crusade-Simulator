@@ -10,6 +10,7 @@ var main: Node3D
 
 func before_each() -> void:
 	main = load("res://game/main.tscn").instantiate()
+	main.include_private = false
 	add_child_autoqfree(main)
 	await wait_frames(3)
 	TurnHelper.settle(main.state)

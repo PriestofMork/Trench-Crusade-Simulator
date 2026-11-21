@@ -10,7 +10,7 @@ extends Node3D
 ##
 ## Keys: G (or the Charge button) charge mode; R (or the Retreat button)
 ## retreat; T (or the Shoot button) shoot mode; F (or the Fight button)
-## fight; C (or the HUD button) the selected model's descent mode, Drop or
+## fight; I (or the Aim button, for a model with Aim) aim; C (or the HUD button) the selected model's descent mode, Drop or
 ## Climb down; V the sight overview; L the sight debug view; O the override
 ## panel; Enter / Esc confirm or cancel the confirmation panel (Esc otherwise
 ## leaves the mode, or deselects); Ctrl+Z / Ctrl+Y undo / redo (also HUD
@@ -21,6 +21,10 @@ extends Node3D
 const TABLE_FILE: String = "res://data/tables/height_test_table.json"
 
 var state: GameState
+## Whether the table's private models (real units from data/private/; brief
+## 011) are placed. Set before the scene enters the tree; tests set it false
+## so they see the invented public data only.
+var include_private: bool = true
 ## Every event played, for logs and scripted checks.
 var event_log: Array[GameEvent]:
 	get:
@@ -50,7 +54,7 @@ func _ready() -> void:
 	_session.state = state
 	_session.camera = _camera
 	TableBuilder.build_table(_table_root, state)
-	for command: Command in TableSetup.commands(TableSetup.load_file(TABLE_FILE)):
+	for command: Command in TableSetup.commands(TableSetup.load_file(TABLE_FILE), true, PackedStringArray(), include_private):
 		var error: String = state.execute(command)
 		if error != "":
 			push_error("Table set-up rejected: %s" % error)
@@ -120,6 +124,8 @@ func _on_key(key: InputEventKey) -> void:
 		enter_mode(shoot)
 	elif code == KEY_F:
 		enter_mode(fight)
+	elif code == KEY_I:
+		_take_action(AimAbility.ACTION)
 	elif code == KEY_C:
 		toggle_descent_mode()
 	elif code == KEY_V:
@@ -301,7 +307,7 @@ func _show_weapon_choice() -> void:
 	var names: PackedStringArray = PackedStringArray()
 	var model: ModelState = _session.selection.model()
 	for slot: int in slots:
-		names.append(model.weapon_in(state.rules.weapons, slot).name)
+		names.append(model.weapon_in(state.rules.items, slot).name)
 	_session.hud.show_weapon_choice(slots, names, shoot.slot())
 
 
@@ -355,11 +361,6 @@ func _build_session() -> void:
 			session.send(ChooseAttackCommand.new(pending.player, slot, target_id))
 	)
 	hud_view.weapon_picked.connect(func(slot: int) -> void: shoot.pick_weapon(slot))
-	hud_view.activation_choice_picked.connect(func(amount: int) -> void:
-		var pending: PendingDecision = state.pending
-		if pending != null and pending.kind == PendingDecision.Kind.ACTIVATION_CHOICE and not is_busy():
-			session.send(ActivationChoiceCommand.new(pending.player, amount))
-	)
 	hud_view.sight_overview_pressed.connect(sight.toggle_overview)
 	hud_view.sight_debug_pressed.connect(sight.toggle_debug)
 	session.tray.choice_answered.connect(func(amounts: Array[int]) -> void:

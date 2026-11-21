@@ -22,6 +22,7 @@ var _done: Array[Variant] = []
 
 func before_each() -> void:
 	main = load("res://game/main.tscn").instantiate()
+	main.include_private = false
 	add_child_autoqfree(main)
 	_done.clear()
 
