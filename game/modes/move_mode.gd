@@ -123,6 +123,10 @@ func move_selected_to(point: Vector3) -> String:
 		var error: String = session.send(BeginActionCommand.new(model.player, model.id, CLICK_ACTION))
 		if error != "":
 			return error
+		if not _move_pending_for(id):
+			# An activation-start prompt came first (REGENERATE): the move
+			# is open once it is answered, and the next click makes it.
+			return ""
 	return session.send(MoveCommand.new(state.pending.player, model.id, path, _reach.descent_mode))
 
 

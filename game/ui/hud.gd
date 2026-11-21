@@ -20,6 +20,8 @@ signal attacker_picked(attacker_id: int)
 signal attack_chosen(slot: int, target_id: int)
 ## Shoot mode: a ranged weapon was picked.
 signal weapon_picked(slot: int)
+## ACTIVATION_CHOICE (REGENERATE): the number picked.
+signal activation_choice_picked(amount: int)
 signal sight_overview_pressed
 signal sight_debug_pressed
 
@@ -230,15 +232,28 @@ func _refresh_prompt(state: GameState, attack_order: Array[int] = []) -> void:
 	var pending: PendingDecision = state.pending
 	var order_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.FREE_ATTACK_ORDER
 	var attack_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.ATTACK_CHOICE
+	var activation_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.ACTIVATION_CHOICE
 	var turn_prompt: bool = pending != null and (
 		pending.kind == PendingDecision.Kind.CHOOSE_FIRST_PLAYER or pending.kind == PendingDecision.Kind.ROLL_OFF
 	)
-	_prompt_panel.visible = turn_prompt or order_prompt or attack_prompt
+	_prompt_panel.visible = turn_prompt or order_prompt or attack_prompt or activation_prompt
 	if not _prompt_panel.visible:
 		return
 	for child: Node in _prompt_buttons.get_children():
 		_prompt_buttons.remove_child(child)
 		child.queue_free()
+	if activation_prompt:
+		var entry: KeywordEntry = state.get_model(pending.model_id).keyword_entry(pending.action_id)
+		_prompt_label.text = "[center][b]%s[/b]\n%s: %s[/center]" % [
+			entry.text() if entry != null else "Activation", UiStyle.player_bb(pending.player), pending.prompt
+		]
+		for amount: int in pending.amount_max + 1:
+			var pick: Button = UiStyle.button("Remove %d" % amount if amount > 0 else "Remove none", "ActivationChoice%d" % amount)
+			pick.add_theme_color_override("font_color", UiStyle.player_colour(pending.player))
+			pick.custom_minimum_size = Vector2(140, 38)
+			pick.pressed.connect(func() -> void: activation_choice_picked.emit(amount))
+			_prompt_buttons.add_child(pick)
+		return
 	if attack_prompt:
 		_prompt_label.text = "[center][b]Attack[/b]\n%s: %s[/center]" % [UiStyle.player_bb(pending.player), pending.prompt]
 		var attacker: ModelState = state.get_model(pending.model_id)
@@ -307,7 +322,13 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 	if model.melee_hands != Profile.HANDS or model.ranged_hands != Profile.HANDS:
 		lines.append("Hands: %d melee, %d ranged" % [model.melee_hands, model.ranged_hands])
 	if not model.keywords.is_empty():
-		lines.append("Keywords: %s" % ", ".join(model.keywords.map(func(entry: KeywordEntry) -> String: return keyword_bb(entry))))
+		var active: Array[KeywordEntry] = model.active_keywords()
+		lines.append("Keywords: %s" % ", ".join(model.keywords.map(func(entry: KeywordEntry) -> String:
+			# One that yields to another it has (GOLEM with TOUGH) is struck through.
+			return keyword_bb(entry) if active.has(entry) else "[s]%s[/s] (does not apply)" % keyword_bb(entry)
+		)))
+		if model.spent_keywords.size() > 0:
+			lines.append("Used: %s" % ", ".join(model.spent_keywords.map(func(id: StringName) -> String: return KeywordRegistry.label_of(id))))
 	for slot: int in model.weapons.size():
 		var weapon: Weapon = model.weapon_in(state.rules.weapons, slot)
 		lines.append("  • %s" % (item_bb(weapon) if weapon != null else "unknown weapon '%s'" % model.weapons[slot]))
@@ -325,11 +346,15 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 	elif t.active_model_id == model.id and t.stood_up:
 		lines.append("Stood up this activation: half movement")
 	var melee: Array[int] = MeleeZone.enemy_ids_within(state, model)
-	var retreating: bool = (
-		state.pending != null and state.pending.kind == PendingDecision.Kind.MOVE
-		and state.pending.model_id == model.id and state.pending.zones != null
+	var own_move: bool = (
+		state.pending != null and state.pending.kind == PendingDecision.Kind.MOVE and state.pending.model_id == model.id
 	)
-	if retreating:
+	# A move inside something else (a SKIRMISHER's move before a charge) says what it is.
+	var nested: bool = own_move and state.pending.on_end.is_valid()
+	var retreating: bool = own_move and not nested and state.pending.zones != null
+	if nested:
+		lines.append("[color=#%s]%s[/color]" % [UiStyle.GOLD_COLOUR.to_html(false), state.pending.prompt])
+	elif retreating:
 		lines.append("[color=#%s]Retreating[/color]: the move must end more than 1\" from every enemy." % UiStyle.GOLD_COLOUR.to_html(false))
 	elif not melee.is_empty():
 		lines.append("[color=#%s]In melee[/color] with %s: it cannot Move, Dash or Charge; it can only leave by Retreating." % [
@@ -364,6 +389,11 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 	var pending: PendingDecision = state.pending
 	var moving: bool = pending != null and pending.kind == PendingDecision.Kind.MOVE and pending.model_id == model.id
 	_stay_button.visible = moving
+	_stay_button.text = pending.finish_label if moving and pending.finish_label != "" else "Finish move"
+	_stay_button.tooltip_text = (
+		"Do not move: the charge goes on" if moving and pending.finish_label == "Don't move"
+		else "End the move here; movement left over is lost"
+	)
 	var end_error: String = EndActivationCommand.new(model.player, model.id).validate(state)
 	_end_button.disabled = end_error != ""
 	_end_button.tooltip_text = end_error if end_error != "" else "End this model's activation"

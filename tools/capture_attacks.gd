@@ -112,7 +112,7 @@ func _run() -> void:
 	# 3. 50 gets 6 blood markers (override panel); 49 on the tower shoots
 	#    it, elevated; the attacker's player spends them on a Bloodbath and
 	#    50 is taken Out of Action.
-	_look(Vector3(44, 0, 26.5), deg_to_rad(-30), deg_to_rad(50), 13.0)
+	_look(Vector3(46.3, 0, 27.3), 0.0, deg_to_rad(55), 13.0)
 	await _click_model(50)
 	await _frames(3)
 	_key(KEY_O)

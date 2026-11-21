@@ -376,6 +376,8 @@ func _show_outcome() -> void:
 	for value: int in _result.kept_dice():
 		kept.append(str(value))
 	var sum: String = " + ".join(kept)
+	if request.kind == RollRequest.Kind.D3:
+		sum = "%s halved, rounding up" % sum
 	for modifier: RollModifier in _result.modifiers:
 		if modifier.total != 0:
 			sum += " %s %d %s" % ["+" if modifier.total > 0 else "−", absi(modifier.total), _short_label(modifier.label)]
@@ -388,7 +390,7 @@ func _show_outcome() -> void:
 			text = "[color=#%s]Success[/color]" % UiStyle.GOOD_COLOUR.to_html(false)
 		RollResult.Outcome.FAILURE:
 			text = "[color=#%s]Failure[/color]" % UiStyle.BAD_COLOUR.to_html(false)
-	if (request.kind == RollRequest.Kind.INJURY or request.kind == RollRequest.Kind.D6) and _effect != "":
+	if (request.kind == RollRequest.Kind.INJURY or request.kind == RollRequest.Kind.D6 or request.kind == RollRequest.Kind.D3) and _effect != "":
 		text = "[color=#%s]%s[/color]" % [UiStyle.GOLD_COLOUR.to_html(false), _effect]
 	elif _effect != "":
 		text += "  [color=#%s]— %s[/color]" % [UiStyle.BAD_COLOUR.to_html(false), _effect]
@@ -410,6 +412,8 @@ func _show_breakdown(modifiers: Array[RollModifier]) -> void:
 	match request.kind:
 		RollRequest.Kind.ROLL_OFF:
 			lines.append("One d6 each, the higher wins")
+		RollRequest.Kind.D3:
+			lines.append("D3: one d6, halved rounding up")
 		RollRequest.Kind.SUCCESS:
 			lines.append("%dd6, %d+ succeeds%s" % [
 				kept_count, RollRequest.SUCCESS_TARGET, ", 12+ is a critical" if request.allows_critical else ""

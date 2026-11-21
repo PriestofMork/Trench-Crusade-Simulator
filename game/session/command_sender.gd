@@ -157,7 +157,11 @@ func _play(event: GameEvent) -> void:
 		GameEvent.Kind.MOVE_ROLL_POINT:
 			hud.show_message("Model %d: %s" % [event.model_id, event.data.get("roll", "")])
 		GameEvent.Kind.INJURY_APPLIED:
-			tray.show_effect(String(event.data.get("short", "")))
+			var short: String = String(event.data.get("short", ""))
+			if event.data.has("converted"):
+				# A model keyword changed the result (GOLEM, TOUGH).
+				short = "%s; %s" % [String(event.data["converted"]), short]
+			tray.show_effect(short)
 			hud.show_message(String(event.data.get("text", "")))
 		GameEvent.Kind.MODEL_WENT_DOWN:
 			views[event.model_id].sync(_session.state.get_model(event.model_id))
@@ -169,6 +173,22 @@ func _play(event: GameEvent) -> void:
 			hud.show_message("Model %d: %s (+%d)" % [event.model_id, event.data.get("reason", ""), int(event.data.get("count", 0))])
 			if event.data.has("keyword"):
 				tray.add_effect(String(event.data.get("reason", "")))
+		GameEvent.Kind.MARKERS_REMOVED:
+			hud.show_message("Model %d: %s removes %d %s marker%s." % [
+				event.model_id, event.data.get("reason", ""), int(event.data.get("count", 0)),
+				Markers.label(StringName(event.data.get("marker", ""))).to_lower(), "" if int(event.data.get("count", 0)) == 1 else "s"
+			])
+		GameEvent.Kind.CHARGE_REACTION:
+			hud.show_message("Model %d is %s: it rolls a D3 and may move before model %d's charge." % [
+				event.model_id, String(event.data.get("keyword", "")).to_upper(), int(event.data.get("charger_id", -1))
+			])
+		GameEvent.Kind.CHARGE_REROUTED:
+			var rerouted: String = "Model %d's charge follows model %d" % [event.model_id, int(event.data["declared_id"])]
+			if event.data.get("interposed", false):
+				rerouted = "Model %d's charge now runs into model %d (in the way of model %d)" % [
+					event.model_id, int(event.data["target_id"]), int(event.data["declared_id"])
+				]
+			hud.show_message("%s: %s." % [rerouted, event.data.get("label", "")])
 		GameEvent.Kind.MOVE_STOPPED:
 			hud.show_message("Model %d's move stops: %s." % [event.model_id, event.data.get("reason", "")])
 		GameEvent.Kind.LEDGE_ROLL:
@@ -269,6 +289,15 @@ func _on_decision(decision: PendingDecision) -> void:
 		PendingDecision.Kind.ROLL_CHOICE:
 			_session.tray.ask_choice(decision)
 		PendingDecision.Kind.MOVE:
+			if _session.selection.id != decision.model_id:
+				_session.select_model(decision.model_id)
+			if decision.on_end.is_valid():
+				# A move inside something else (a SKIRMISHER before a charge).
+				_session.tray.show_effect("may move up to %.1f\"" % decision.budget)
+				_session.message("%s: click inside its area to move it, or %s." % [
+					UiStyle.player_bb(decision.player), decision.finish_label if decision.finish_label != "" else "Finish move"
+				])
+		PendingDecision.Kind.ACTIVATION_CHOICE:
 			if _session.selection.id != decision.model_id:
 				_session.select_model(decision.model_id)
 		PendingDecision.Kind.CHARGE_CONTACT:
