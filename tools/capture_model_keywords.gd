@@ -1,7 +1,7 @@
 extends SceneTree
 ## Checks for brief 010b (model keywords), played through the game's own
 ## input and saved as screenshots: selection, the action buttons, clicking
-## targets, the confirmation panel, the REGENERATE prompt, the charge mode
+## targets, the confirmation panel, REGENERATE (automatic since brief 011), the charge mode
 ## and the SKIRMISHER's move are real mouse clicks (and keys) pushed into the
 ## window; only the dice are rigged so each case comes out the way it is
 ## meant to show.
@@ -105,20 +105,19 @@ func _run() -> void:
 	await _end_activation(74)
 	await _pass_with(17)
 
-	# 3. 76 (REGENERATE 2, 3 blood markers) takes the Move action: the
-	#    prompt first, then the move is open.
+	# 3. 76 (REGENERATE 2, 3 blood markers) takes the Move action: two blood
+	#    markers go at once, with no prompt (brief 011), then the move is open.
 	_look(Vector3(26, 0, 1.5), PI, deg_to_rad(58), 10.0)
 	await _click_model(76)
 	await _idle()
 	_check(state.get_model(76).marker_count(Markers.BLOOD) == 3, "76 has 3 blood markers")
 	await _click_control(_main.hud().find_child("Action_move", true, false))
 	await _idle()
-	_check(state.pending != null and state.pending.kind == PendingDecision.Kind.ACTIVATION_CHOICE, "the Regenerate prompt")
-	_check(_main.hud().find_child("ActivationChoice2", true, false) != null and _main.hud().find_child("ActivationChoice3", true, false) == null, "0 to 2 offered")
-	await _shot("05_regenerate_prompt")
-	await _click_control(_main.hud().find_child("ActivationChoice2", true, false))
-	await _idle()
+	_check(not _main.hud().find_child("TurnPrompt", true, false).visible, "no prompt")
 	_check(state.get_model(76).marker_count(Markers.BLOOD) == 1, "two removed")
+	print("tray: ", _main.tray().text())
+	_check(_main.tray().text().contains("Regenerate (2): −2 blood markers"), "the tray shows the Regenerate line")
+	await _shot("05_regenerate_automatic")
 	_check(state.pending != null and state.pending.kind == PendingDecision.Kind.MOVE and state.pending.model_id == 76, "then the Move is open")
 	await _reach()
 	await _shot("06_regenerate_then_move")

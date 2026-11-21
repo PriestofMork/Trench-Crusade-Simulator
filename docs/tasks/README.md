@@ -39,7 +39,7 @@ own new ones. All of them are run only when a brief asks for it.
 | `009-attacks.md` | Done |
 | `010-weapon-keywords.md` | Done |
 | `010b-model-keywords.md` | Done |
-| `011-units-items-abilities.md` | Ready |
+| `011-units-items-abilities.md` | Done |
 
 ## Planned next (not yet written)
 

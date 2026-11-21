@@ -158,7 +158,9 @@ func _refresh_reach() -> void:
 	var mode: Transitions.DescentMode = session.selection.descent_mode()
 	var zones: EnemyZones = state.pending.zones if _move_pending_for(id) else null
 	var key: String = "%d|%.3f|%s|%d|%s" % [id, budget, str(model.position), mode, zones.describe() if zones != null else ""]
-	if key == _reach_key:
+	# Same key: nothing to do, unless its build was dropped unfinished (sending
+	# a command waits for running jobs and drops them).
+	if key == _reach_key and (_reach != null or session.jobs.is_running(JOB)):
 		return
 	_clear_reach()
 	_reach_key = key
