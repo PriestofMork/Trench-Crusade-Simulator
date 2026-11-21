@@ -5,5 +5,5 @@ extends AttackModifier
 
 
 func applies_to(state: GameState, request: RollRequest, attacker: ModelState, target: ModelState) -> bool:
-	var weapon: Weapon = state.rules.weapons.get_weapon(request.weapon_id)
+	var weapon: Weapon = state.rules.items.get_item(request.weapon_id)
 	return weapon != null and weapon.is_ranged() and Attacks.is_long_range(weapon, attacker, target)

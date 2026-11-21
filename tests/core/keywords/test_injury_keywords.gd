@@ -16,11 +16,11 @@ var b: int
 
 func before_each() -> void:
 	state = GameState.new(1)
-	state.rules.weapons = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"crit_gun", {"name": "Crit Gun", "kind": "ranged", "hands": 2, "range": 24, "keywords": ["critical"]}),
-		AttackHelper.weapon(&"deadly_gun", {"name": "Deadly Gun", "kind": "ranged", "hands": 2, "range": 24, "keywords": ["deadly"]}),
-		AttackHelper.weapon(&"fire_gun", {"name": "Fire Gun", "kind": "ranged", "hands": 2, "range": 24, "keywords": ["fire"]}),
-		AttackHelper.weapon(&"fire_gas_gun", {"name": "Fire Gas Gun", "kind": "ranged", "hands": 2, "range": 24, "keywords": ["fire", "gas"]}),
+	state.rules.items = AttackHelper.catalog_with([
+		AttackHelper.weapon(&"crit_gun", {"name": "Crit Gun", "category": "ranged", "hands": 2, "range": 24, "keywords": ["critical"]}),
+		AttackHelper.weapon(&"deadly_gun", {"name": "Deadly Gun", "category": "ranged", "hands": 2, "range": 24, "keywords": ["deadly"]}),
+		AttackHelper.weapon(&"fire_gun", {"name": "Fire Gun", "category": "ranged", "hands": 2, "range": 24, "keywords": ["fire"]}),
+		AttackHelper.weapon(&"fire_gas_gun", {"name": "Fire Gas Gun", "category": "ranged", "hands": 2, "range": 24, "keywords": ["fire", "gas"]}),
 	] as Array[Weapon])
 	a = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"crit_gun"] as Array[StringName])
 	b = AttackHelper.place(state, 1, Vector3(16, 0, 7), [&"hook_blade"] as Array[StringName])

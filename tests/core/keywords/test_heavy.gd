@@ -14,9 +14,9 @@ var b: int
 
 func before_each() -> void:
 	state = GameState.new(1)
-	state.rules.weapons = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"heavy_gun", {"name": "Heavy Gun", "kind": "ranged", "hands": 2, "range": 30, "keywords": ["heavy"]}),
-		AttackHelper.weapon(&"heavy_pistol", {"name": "Heavy Pistol", "kind": "ranged", "hands": 1, "range": 8, "keywords": ["heavy"]}),
+	state.rules.items = AttackHelper.catalog_with([
+		AttackHelper.weapon(&"heavy_gun", {"name": "Heavy Gun", "category": "ranged", "hands": 2, "range": 30, "keywords": ["heavy"]}),
+		AttackHelper.weapon(&"heavy_pistol", {"name": "Heavy Pistol", "category": "ranged", "hands": 1, "range": 8, "keywords": ["heavy"]}),
 	] as Array[Weapon])
 	a = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"heavy_gun", &"hook_blade"] as Array[StringName])
 	b = AttackHelper.place(state, 1, Vector3(20, 0, 10), [&"hook_blade"] as Array[StringName])
@@ -62,7 +62,7 @@ func test_strong_lifts_the_dash_rule_both_ways() -> void:
 
 
 func test_another_weapon_is_not_held_back() -> void:
-	state.rules.weapons.add(AttackHelper.weapon(&"light_gun", {"name": "Light Gun", "kind": "ranged", "hands": 1, "range": 12}))
+	state.rules.items.add(AttackHelper.weapon(&"light_gun", {"name": "Light Gun", "category": "ranged", "hands": 1, "range": 12}))
 	state.get_model(a).weapons = [&"heavy_pistol", &"light_gun"] as Array[StringName]
 	assert_eq(state.execute(BeginActionCommand.new(0, a, &"move")), "")
 	assert_eq(_reason(&"shoot"), "", "the light gun may still be shot")

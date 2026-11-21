@@ -1,7 +1,8 @@
 class_name ArmourModifier
 extends RollModifierProvider
 ## docs/rules/attacks.md, "Injury roll" (ruling 11 of brief 009): the target's
-## Armour is taken off the total of an injury roll against it, after the dice
+## Armour (its own plus its armour item and shield, ruling 4 of brief 011:
+## ModelState.total_armour()) is taken off the total of an injury roll against it, after the dice
 ## are added up, at most `cap` (3). Keywords of the attack's weapon change the
 ## Armour it counts as first (Keyword.armour_after(): ARMOUR PIERCING, IGNORE
 ## ARMOUR; brief 010), each shown as a line of its own ("Armour Piercing:
@@ -22,14 +23,16 @@ func modifiers(state: GameState, request: RollRequest) -> Array[RollModifier]:
 	if request.kind != RollRequest.Kind.INJURY:
 		return []
 	var target: ModelState = state.get_model(request.target_id)
-	if target == null or target.armour <= 0:
+	if target == null:
 		return []
-	var taken: int = mini(target.armour, cap)
-	var text: String = "%s %d" % [label, target.armour]
-	if taken < target.armour:
+	var armour: int = target.total_armour(state.rules.items)
+	if armour <= 0:
+		return []
+	var taken: int = mini(armour, cap)
+	var text: String = "%s %d" % [label, armour]
+	if taken < armour:
 		text += " (at most %d)" % cap
 	var result: Array[RollModifier] = [RollModifier.to_total(text, -taken, id)]
-	var armour: int = target.armour
 	for entry: KeywordEntry in Keywords.of_request(state, request):
 		var after: int = entry.keyword.armour_after(armour, entry.value)
 		if after == armour:

@@ -25,6 +25,9 @@ enum Kind {
 	## A model's markers were removed by a rule ("marker", "count", "reason";
 	## REGENERATE, brief 010b).
 	MARKERS_REMOVED,
+	## A rule now applies to the model for the rest of its activation
+	## ("effect": its id, "text"; Aim after a successful Aim roll, brief 011).
+	EFFECT_GAINED,
 	## An injury roll's result was applied ("text", "blood", "down", "out_of_action").
 	INJURY_APPLIED,
 	MODEL_WENT_DOWN,

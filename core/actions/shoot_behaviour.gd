@@ -13,7 +13,7 @@ extends ActionBehaviour
 
 
 func unavailable_reason(state: GameState, model: ModelState, action: ActionDef) -> String:
-	var slots: Array[int] = model.weapon_slots(state.rules.weapons, Weapon.Kind.RANGED)
+	var slots: Array[int] = model.weapon_slots(state.rules.items, Weapon.Kind.RANGED)
 	if slots.is_empty():
 		return "Model %d has no ranged weapon." % model.id
 	var first: String = ""
@@ -30,7 +30,7 @@ func repeat_allowed(state: GameState, model: ModelState, _action: ActionDef) -> 
 	var shots: Array[int] = state.turn.shots
 	if state.turn.active_model_id != model.id or shots.is_empty():
 		return false
-	var weapon: Weapon = model.weapon_in(state.rules.weapons, shots[0])
+	var weapon: Weapon = model.weapon_in(state.rules.items, shots[0])
 	return weapon != null and shots.size() < weapon.shoot_actions
 
 
@@ -38,12 +38,12 @@ func lifts_exclusion(state: GameState, model: ModelState, _action: ActionDef, _o
 	if taken:
 		# Shot already: every weapon shot this activation must lift it.
 		for slot: int in state.turn.shots:
-			if not Keywords.lifts_shoot_exclusion(model.weapon_in(state.rules.weapons, slot), model):
+			if not Keywords.lifts_shoot_exclusion(model.weapon_in(state.rules.items, slot), model):
 				return false
 		return true
 	# About to shoot: if some weapon lifts it; the chosen one is checked by slot_error().
-	for slot: int in model.weapon_slots(state.rules.weapons, Weapon.Kind.RANGED):
-		if Keywords.lifts_shoot_exclusion(model.weapon_in(state.rules.weapons, slot), model):
+	for slot: int in model.weapon_slots(state.rules.items, Weapon.Kind.RANGED):
+		if Keywords.lifts_shoot_exclusion(model.weapon_in(state.rules.items, slot), model):
 			return true
 	return false
 
@@ -51,7 +51,7 @@ func lifts_exclusion(state: GameState, model: ModelState, _action: ActionDef, _o
 ## Why `model` may not Shoot with the weapon in `slot` now (the weapon's own
 ## conditions; not the target), or "".
 static func slot_error(state: GameState, model: ModelState, action: ActionDef, slot: int) -> String:
-	var weapon: Weapon = model.weapon_in(state.rules.weapons, slot)
+	var weapon: Weapon = model.weapon_in(state.rules.items, slot)
 	if weapon == null:
 		return "Model %d has no weapon %d." % [model.id, slot]
 	if not weapon.is_ranged():
@@ -59,7 +59,7 @@ static func slot_error(state: GameState, model: ModelState, action: ActionDef, s
 	var t: TurnState = state.turn
 	if t.active_model_id == model.id:
 		if not t.shots.is_empty() and slot != t.shots[0]:
-			var first: Weapon = model.weapon_in(state.rules.weapons, t.shots[0])
+			var first: Weapon = model.weapon_in(state.rules.items, t.shots[0])
 			return "The second Shoot must be with the %s." % (first.name if first != null else "same weapon")
 		for used: StringName in t.actions_used:
 			var other: ActionDef = state.rules.action(used)

@@ -25,7 +25,7 @@ class Provider:
 		var attacker: ModelState = state.get_model(request.actor_id)
 		if target == null or attacker == null:
 			return []
-		for item: Weapon in Keywords.items_of(state.rules.weapons, target):
+		for item: Weapon in Keywords.items_of(state.rules.items, target):
 			if Keywords.entry_of(item, keyword.id, [attacker, target]) != null:
 				return [RollModifier.new("%s: charged model %d (%s)" % [keyword.label, target.id, item.name], -1, false, keyword.id)]
 		return []

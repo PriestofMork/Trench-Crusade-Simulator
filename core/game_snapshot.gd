@@ -89,6 +89,7 @@ static func _copy_turn(source: TurnState) -> TurnState:
 	copy.stood_up = source.stood_up
 	copy.charged = source.charged.duplicate()
 	copy.shots = source.shots.duplicate()
+	copy.effects = source.effects.duplicate()
 	return copy
 
 

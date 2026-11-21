@@ -17,9 +17,9 @@ var c: int
 
 func before_each() -> void:
 	state = GameState.new(1)
-	state.rules.weapons = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"plain_pistol", {"name": "Plain Pistol", "kind": "ranged", "hands": 1, "range": 8, "keywords": ["pistol"]}),
-		AttackHelper.weapon(&"assault_rifle", {"name": "Assault Rifle", "kind": "ranged", "hands": 2, "range": 18, "keywords": ["assault"]}),
+	state.rules.items = AttackHelper.catalog_with([
+		AttackHelper.weapon(&"plain_pistol", {"name": "Plain Pistol", "category": "ranged", "hands": 1, "range": 8, "keywords": ["pistol"]}),
+		AttackHelper.weapon(&"assault_rifle", {"name": "Assault Rifle", "category": "ranged", "hands": 2, "range": 18, "keywords": ["assault"]}),
 	] as Array[Weapon])
 	# a and b in melee; c an enemy 4" away.
 	a = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"spur_pistol", &"hook_blade"] as Array[StringName], 32, 2, 0)
@@ -64,7 +64,7 @@ func test_a_pistol_out_of_melee_still_rolls_the_d6_into_melee() -> void:
 
 func test_a_pistol_counts_as_a_melee_weapon_using_the_better_characteristic() -> void:
 	var model: ModelState = state.get_model(a)
-	assert_eq(model.weapon_slots(state.rules.weapons, Weapon.Kind.MELEE), [0, 1] as Array[int], "the pistol and the blade")
+	assert_eq(model.weapon_slots(state.rules.items, Weapon.Kind.MELEE), [0, 1] as Array[int], "the pistol and the blade")
 	model.weapons = [&"spur_pistol"] as Array[StringName]
 	var request: RollRequest = Attacks.attack_request(state, model, state.get_model(b), 0, Attacks.MELEE)
 	var line: RollModifier = AttackHelper.modifier(RollPipeline.modifiers_for(state, request), &"melee_characteristic")

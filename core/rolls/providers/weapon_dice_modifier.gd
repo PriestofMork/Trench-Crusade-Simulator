@@ -13,7 +13,7 @@ func _init(p_id: StringName) -> void:
 func modifiers(state: GameState, request: RollRequest) -> Array[RollModifier]:
 	if not request.context.has(Attacks.ATTACK_KIND):
 		return []
-	var weapon: Weapon = state.rules.weapons.get_weapon(request.weapon_id)
+	var weapon: Weapon = state.rules.items.get_item(request.weapon_id)
 	if weapon == null:
 		return []
 	var dice: int = 0

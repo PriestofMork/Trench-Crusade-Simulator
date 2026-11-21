@@ -1,7 +1,7 @@
 extends GutTest
-## Profiles and weapons from data (rulings 1 and 2 of brief 009): the weapon
-## files, a model's profile in table data, missing fields refused with a
-## clear error, and the simple hands check.
+## Profiles and weapons from data (rulings 1 and 2 of brief 009): the item
+## files, a model's profile from its unit (brief 011), missing fields refused
+## with a clear error, and the simple hands check.
 
 
 func _parse(data: Dictionary) -> Array:
@@ -11,29 +11,29 @@ func _parse(data: Dictionary) -> Array:
 
 
 func test_the_standard_weapons_include_the_four_plain_test_weapons() -> void:
-	var catalog: WeaponCatalog = WeaponCatalog.standard()
+	var catalog: ItemCatalog = ItemCatalog.standard()
 	assert_eq(catalog.errors, PackedStringArray())
 	for id: StringName in [&"bolt_carbine", &"hook_blade", &"snub_pistol", &"trench_maul"]:
 		assert_true(catalog.has(id), String(id))
-	var pistol: Weapon = catalog.get_weapon(&"snub_pistol")
+	var pistol: Weapon = catalog.get_item(&"snub_pistol")
 	assert_true(pistol.is_ranged())
 	assert_eq(pistol.hands, 1)
 	assert_almost_eq(pistol.range_inches, 10.0, 0.0001)
-	var carbine: Weapon = catalog.get_weapon(&"bolt_carbine")
+	var carbine: Weapon = catalog.get_item(&"bolt_carbine")
 	assert_eq(carbine.hands, 2)
 	assert_eq(carbine.attack_dice, 1)
-	var blade: Weapon = catalog.get_weapon(&"hook_blade")
+	var blade: Weapon = catalog.get_item(&"hook_blade")
 	assert_true(blade.is_melee())
 	assert_eq(blade.hands, 1)
-	var maul: Weapon = catalog.get_weapon(&"trench_maul")
+	var maul: Weapon = catalog.get_item(&"trench_maul")
 	assert_eq(maul.hands, 2)
 	assert_eq(maul.injury_dice, 1)
 	for id: StringName in [&"bolt_carbine", &"hook_blade", &"snub_pistol", &"trench_maul"]:
-		assert_eq(catalog.get_weapon(id).keyword_ids(), [] as Array[StringName], "the plain weapons have no keywords")
+		assert_eq(catalog.get_item(id).keyword_ids(), [] as Array[StringName], "the plain weapons have no keywords")
 
 
 func test_a_weapon_reads_every_field() -> void:
-	var parsed: Array = _parse({"name": "Gun", "kind": "ranged", "hands": 2, "range": 18, "attack_dice": -1, "injury_dice": 2, "keywords": ["deadly", {"automatic": 2}]})
+	var parsed: Array = _parse({"name": "Gun", "category": "ranged", "hands": 2, "range": 18, "attack_dice": -1, "injury_dice": 2, "keywords": ["deadly", {"automatic": 2}]})
 	var weapon: Weapon = parsed[0]
 	assert_eq(weapon.name, "Gun")
 	assert_eq(weapon.attack_dice, -1)
@@ -43,56 +43,54 @@ func test_a_weapon_reads_every_field() -> void:
 
 
 func test_missing_weapon_fields_are_refused_with_a_clear_error() -> void:
-	for missing: String in ["name", "kind", "hands"]:
-		var data: Dictionary = {"name": "Gun", "kind": "ranged", "hands": 1, "range": 10}
+	for missing: String in ["name", "category", "hands"]:
+		var data: Dictionary = {"name": "Gun", "category": "ranged", "hands": 1, "range": 10}
 		data.erase(missing)
 		var parsed: Array = _parse(data)
 		assert_null(parsed[0])
 		assert_string_contains((parsed[1] as PackedStringArray)[0], "has no \"%s\"" % missing)
-	var no_range: Array = _parse({"name": "Gun", "kind": "ranged", "hands": 1})
+	var no_range: Array = _parse({"name": "Gun", "category": "ranged", "hands": 1})
 	assert_null(no_range[0])
 	assert_string_contains((no_range[1] as PackedStringArray)[0], "no \"range\"")
-	assert_null(_parse({"name": "Gun", "kind": "thrown", "hands": 1})[0], "kind must be ranged or melee")
-	assert_null(_parse({"name": "Gun", "kind": "melee", "hands": 3})[0], "1 or 2 hands")
-	assert_null(_parse({"name": "Blade", "kind": "melee", "hands": 1, "range": 2})[0], "a melee weapon has no range")
+	assert_null(_parse({"name": "Gun", "category": "thrown", "hands": 1})[0], "an unknown category")
+	assert_null(_parse({"name": "Gun", "category": "melee", "hands": 3})[0], "1 or 2 hands")
+	assert_null(_parse({"name": "Blade", "category": "melee", "hands": 1, "range": 2})[0], "a melee weapon has no range")
 
 
-func test_a_profile_is_read_from_table_data() -> void:
+func test_a_profile_comes_from_the_unit() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var profile: Profile = Profile.parse({
-		"profile": {"movement": 5, "ranged": 1, "melee": -1, "armour": 2}, "weapons": ["snub_pistol", "hook_blade"]
-	}, "model", errors)
+	var unit: Unit = AttackHelper.unit({"movement": 5, "ranged": 1, "melee": -1, "armour": 2}, errors)
 	assert_eq(errors, PackedStringArray())
+	var profile: Profile = unit.profile([&"snub_pistol", &"hook_blade"], ItemCatalog.standard())
 	assert_almost_eq(profile.movement, 5.0, 0.0001)
 	assert_eq(profile.ranged, 1)
 	assert_eq(profile.melee, -1)
 	assert_eq(profile.armour, 2)
 	assert_eq(profile.weapons, [&"snub_pistol", &"hook_blade"] as Array[StringName])
+	assert_eq(profile.unit, unit)
 
 
-func test_missing_profile_fields_are_refused_with_a_clear_error() -> void:
-	for missing: String in ["movement", "ranged", "melee", "armour"]:
-		var fields: Dictionary = {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}
-		fields.erase(missing)
+func test_missing_unit_fields_are_refused_with_a_clear_error() -> void:
+	for missing: String in ["name", "base", "movement", "ranged", "melee", "armour"]:
+		var data: Dictionary = {"name": "U", "base": 32, "movement": 6, "ranged": 0, "melee": 0, "armour": 0}
+		data.erase(missing)
 		var errors: PackedStringArray = PackedStringArray()
-		assert_null(Profile.parse({"profile": fields, "weapons": []}, "Model 3", errors))
-		assert_eq(errors, PackedStringArray(["Model 3: the profile has no \"%s\"." % missing]))
-	var no_weapons: PackedStringArray = PackedStringArray()
-	assert_null(Profile.parse({"profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}}, "Model 3", no_weapons))
-	assert_string_contains(no_weapons[0], "no \"weapons\"")
-	var no_profile: PackedStringArray = PackedStringArray()
-	assert_null(Profile.parse({"weapons": []}, "Model 3", no_profile))
-	assert_string_contains(no_profile[0], "no \"profile\"")
+		assert_null(Unit.parse(&"u", data, ItemCatalog.standard(), "u.json", errors))
+		assert_eq(errors, PackedStringArray(["u.json: unit 'u' has no \"%s\"." % missing]))
 
 
-func test_a_table_model_without_a_profile_is_left_out_with_the_reason() -> void:
+func test_a_table_model_giving_its_own_profile_is_refused() -> void:
 	var errors: PackedStringArray = PackedStringArray()
 	var commands: Array[Command] = TableSetup.commands({"models": [
-		{"name": "fine", "player": 0, "at": [10, 0, 10], "base": 32, "profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}, "weapons": []},
-		{"name": "old style", "player": 0, "at": [20, 0, 10], "base": 32, "movement": 6},
+		{"name": "fine", "player": 0, "at": [10, 0, 10], "unit": "drill_trooper", "items": []},
+		{"name": "old style", "player": 0, "at": [20, 0, 10], "base": 32, "profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}, "weapons": []},
+		{"name": "no unit", "player": 0, "at": [30, 0, 10], "items": []},
 	]}, true, errors)
 	assert_eq(commands.size(), 1)
-	assert_eq(errors, PackedStringArray(["Model 2 (old style) has no \"profile\"."]))
+	assert_eq(errors.size(), 2)
+	assert_string_contains(errors[0], "Model 2 (old style) has \"profile\"")
+	assert_string_contains(errors[0], "come from its unit")
+	assert_eq(errors[1], "Model 3 (no unit) has no \"unit\".")
 
 
 func test_the_test_table_gives_every_model_a_profile_and_weapons() -> void:
@@ -102,7 +100,10 @@ func test_the_test_table_gives_every_model_a_profile_and_weapons() -> void:
 		assert_false(model.weapons.is_empty(), "model %d has weapons" % model.id)
 	var shooter: ModelState = state.get_model(44)
 	assert_eq(shooter.ranged, 1)
-	assert_eq(state.get_model(45).armour, 1)
+	assert_eq(state.get_model(45).armour, 0, "its unit's own Armour")
+	assert_eq(state.get_model(45).total_armour(state.rules.items), 1, "with its Padded Coat")
+	assert_eq(state.get_model(54).total_armour(state.rules.items), 1, "the Ironclad's own Armour")
+	assert_eq(state.get_model(56).total_armour(state.rules.items), 2, "a Plate Harness")
 	assert_eq(state.get_model(53).weapons, [&"snub_pistol", &"hook_blade", &"hook_blade"] as Array[StringName])
 	assert_eq(state.get_model(54).weapons, [&"trench_maul"] as Array[StringName])
 	assert_eq(state.terrain[state.terrain.size() - 2].cover_max_base_mm, 40, "the narrow post covers 40 mm bases only")
@@ -111,7 +112,7 @@ func test_the_test_table_gives_every_model_a_profile_and_weapons() -> void:
 func test_unknown_weapons_and_too_many_hands_are_refused() -> void:
 	var state: GameState = GameState.new(1)
 	var unknown: PlaceModelCommand = PlaceModelCommand.new(0, Vector3(10, 0, 10), 32, 6.0, Profile.new(6.0, 0, 0, 0, [&"laser"]))
-	assert_eq(state.execute(unknown), "Unknown weapon 'laser'.")
+	assert_eq(state.execute(unknown), "Unknown item 'laser'.")
 	var melee: PlaceModelCommand = PlaceModelCommand.new(0, Vector3(10, 0, 10), 32, 6.0, Profile.new(6.0, 0, 0, 0, [&"trench_maul", &"hook_blade"]))
 	assert_string_contains(state.execute(melee), "take 3 melee hands")
 	var ranged: PlaceModelCommand = PlaceModelCommand.new(0, Vector3(10, 0, 10), 32, 6.0, Profile.new(6.0, 0, 0, 0, [&"bolt_carbine", &"snub_pistol"]))

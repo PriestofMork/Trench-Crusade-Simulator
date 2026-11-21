@@ -55,7 +55,7 @@ func test_the_roll_resolver_names_no_rule() -> void:
 		names.append(keyword.label.to_lower().replace(" ", "") + "keyword")
 	for action: ActionDef in state.rules.actions:
 		names.append("\"%s\"" % action.id)
-	for id: StringName in WeaponCatalog.standard().ids():
+	for id: StringName in ItemCatalog.standard().ids():
 		names.append("\"%s\"" % id)
 	names.append_array(["keyword", "weapon", "bloodbath", "armour", "charge", "melee"])
 	for path: String in RESOLVER_FILES:

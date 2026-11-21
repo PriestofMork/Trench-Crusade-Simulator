@@ -8,7 +8,7 @@ extends ActionBehaviour
 
 
 func unavailable_reason(state: GameState, model: ModelState, _action: ActionDef) -> String:
-	if model.weapon_slots(state.rules.weapons, Weapon.Kind.MELEE).is_empty():
+	if model.weapon_slots(state.rules.items, Weapon.Kind.MELEE).is_empty():
 		return "Model %d has no melee weapon." % model.id
 	return ""
 

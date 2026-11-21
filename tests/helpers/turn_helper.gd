@@ -26,8 +26,6 @@ static func grant_move(state: GameState, model_id: int) -> void:
 					_run(state, ChooseFirstPlayerCommand.new(pending.player, model.player))
 				PendingDecision.Kind.ROLL_CHOICE:
 					_run(state, RollChoiceCommand.new(pending.player, 0))
-				PendingDecision.Kind.ACTIVATION_CHOICE:
-					_run(state, ActivationChoiceCommand.new(pending.player, 0))
 			continue
 		var t: TurnState = state.turn
 		if t.active_model_id != -1 and t.active_model_id != model_id:
@@ -67,8 +65,6 @@ static func ready_to_act(state: GameState, model_id: int) -> void:
 					_run(state, ChooseFirstPlayerCommand.new(pending.player, model.player))
 				PendingDecision.Kind.ROLL_CHOICE:
 					_run(state, RollChoiceCommand.new(pending.player, 0))
-				PendingDecision.Kind.ACTIVATION_CHOICE:
-					_run(state, ActivationChoiceCommand.new(pending.player, 0))
 				PendingDecision.Kind.MOVE:
 					_run(state, EndActivationCommand.new(pending.player, pending.model_id))
 				_:

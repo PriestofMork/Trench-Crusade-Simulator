@@ -33,18 +33,18 @@ func test_other_hand_counts_from_the_profile() -> void:
 	assert_string_contains(_error([&"snub_pistol"], [], [], 2, 0), "1 ranged hands; the model has 0")
 
 
-func test_the_profile_reads_hand_counts() -> void:
+func test_the_unit_gives_hand_counts() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var profile: Profile = Profile.parse({
-		"profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0, "melee_hands": 4, "ranged_hands": 1},
-		"weapons": [], "equipment": ["trench_shield"], "keywords": ["strong"],
-	}, "Model", errors)
+	var unit: Unit = AttackHelper.unit({
+		"melee_hands": 4, "ranged_hands": 1, "pre_equipped": ["plank_shield"], "keywords": ["strong"],
+	}, errors)
 	assert_eq(errors, PackedStringArray())
+	var profile: Profile = unit.profile([], ItemCatalog.standard())
 	assert_eq(profile.melee_hands, 4)
 	assert_eq(profile.ranged_hands, 1)
-	assert_eq(profile.equipment, [&"trench_shield"] as Array[StringName])
+	assert_eq(profile.equipment, [&"plank_shield"] as Array[StringName])
 	assert_eq(profile.keywords[0].id(), &"strong")
-	var defaults: Profile = Profile.parse({"profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}, "weapons": []}, "Model", errors)
+	var defaults: Unit = AttackHelper.unit({}, errors)
 	assert_eq([defaults.melee_hands, defaults.ranged_hands], [2, 2])
 
 
@@ -53,13 +53,13 @@ func test_grenades_take_no_hand() -> void:
 
 
 func test_held_takes_one_of_each() -> void:
-	assert_eq(_error([&"hook_blade", &"snub_pistol"], [&"trench_shield"]), "")
-	assert_string_contains(_error([&"trench_maul"], [&"trench_shield"]), "3 melee hands")
-	assert_string_contains(_error([&"bolt_carbine"], [&"trench_shield"]), "3 ranged hands")
+	assert_eq(_error([&"hook_blade", &"snub_pistol"], [&"plank_shield"]), "")
+	assert_string_contains(_error([&"trench_maul"], [&"plank_shield"]), "3 melee hands")
+	assert_string_contains(_error([&"bolt_carbine"], [&"plank_shield"]), "3 ranged hands")
 
 
 func test_equipment_and_weapons_go_in_their_own_lists() -> void:
-	assert_string_contains(_error([&"trench_shield"]), "is equipment")
+	assert_string_contains(_error([&"plank_shield"]), "is equipment")
 	assert_string_contains(_error([], [&"hook_blade"]), "is a weapon")
 
 
@@ -88,7 +88,7 @@ func test_table_data_with_too_many_hands_is_refused() -> void:
 	assert_eq(errors, PackedStringArray())
 	var bad: GameState = GameState.new(1)
 	var commands: Array[Command] = TableSetup.commands({"models": [
-		{"player": 0, "at": [10, 0, 10], "base": 32, "profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}, "weapons": ["trench_maul"], "equipment": ["trench_shield"]},
+		{"player": 0, "at": [10, 0, 10], "unit": "drill_trooper", "items": ["trench_maul", "plank_shield"]},
 	]})
 	assert_string_contains(bad.execute(commands[0]), "3 melee hands")
 

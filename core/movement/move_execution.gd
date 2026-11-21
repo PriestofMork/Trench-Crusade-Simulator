@@ -40,6 +40,10 @@ extends RefCounted
 ##
 ## The roll resolver knows nothing of this: the rolls are ordinary requests.
 
+## The context of a move's risky roll before a climb or jump: its kind
+## (&"climb" or &"jump"; MoveSegment.rolls()). Abilities read it (Agile).
+const MOVE_ROLL: StringName = &"move_roll"
+
 
 ## Carries out `path` for the open move `decision` answered.
 static func start(state: GameState, path: MovePath, decision: PendingDecision, events: Array[GameEvent]) -> void:
@@ -203,7 +207,7 @@ static func _start_risky_roll(state: GameState, staged: StagedMove, segment: Mov
 		"roll": roll["label"], "at": segment.from,
 	}))
 	var request: RollRequest = RollRequest.success(staged.player, staged.model_id, staged.action_id, true, label)
-	request.context = {&"move_roll": roll["kind"]}
+	request.context = {MOVE_ROLL: roll["kind"]}
 	request.on_resolved = _on_roll
 	RollPipeline.start(state, request, events)
 

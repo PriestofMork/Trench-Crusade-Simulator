@@ -25,7 +25,7 @@ func suppresses(provider_id: StringName, request: RollRequest) -> bool:
 func roll_modifiers(state: GameState, request: RollRequest, _value: Variant) -> Array[RollModifier]:
 	if request.kind != RollRequest.Kind.INJURY or request.context.get(Attacks.ATTACK_KIND, &"") != Attacks.RANGED:
 		return []
-	var weapon: Weapon = state.rules.weapons.get_weapon(request.weapon_id)
+	var weapon: Weapon = state.rules.items.get_item(request.weapon_id)
 	var attacker: ModelState = state.get_model(request.actor_id)
 	var target: ModelState = state.get_model(request.target_id)
 	if weapon == null or attacker == null or target == null or not Attacks.is_long_range(weapon, attacker, target):

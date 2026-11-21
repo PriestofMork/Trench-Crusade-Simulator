@@ -1,0 +1,89 @@
+class_name ItemCatalog
+extends RefCounted
+## Every item the game knows (weapons, grenades, armour, shields and other
+## equipment; ruling 3 of brief 011), by id: one JSON file per item in
+## data/items/ (invented examples, public) and, when that folder exists, in
+## data/private/items/ (the real items; gitignored). The file name is the id;
+## the same id in both folders is refused. standard() reads the folders once.
+
+const FOLDER: String = "res://data/items"
+const PRIVATE_FOLDER: String = "res://data/private/items"
+
+static var _standard: ItemCatalog = null
+
+var _items: Dictionary[StringName, Weapon] = {}
+var _private: Dictionary[StringName, bool] = {}
+## Why files were refused when the catalog was read (empty if all were fine).
+var errors: PackedStringArray = PackedStringArray()
+
+
+## The item with this id, or null.
+func get_item(id: StringName) -> Weapon:
+	return _items.get(id)
+
+
+func has(id: StringName) -> bool:
+	return _items.has(id)
+
+
+## Whether item `id` came from private data.
+func is_private(id: StringName) -> bool:
+	return _private.has(id)
+
+
+func add(item: Weapon, private: bool = false) -> void:
+	_items[item.id] = item
+	if private:
+		_private[item.id] = true
+
+
+func ids() -> Array[StringName]:
+	var result: Array[StringName] = []
+	result.assign(_items.keys())
+	result.sort_custom(func(x: StringName, y: StringName) -> bool: return String(x) < String(y))
+	return result
+
+
+## The items of data/items/ and data/private/items/ (read once; never
+## changed by callers).
+static func standard() -> ItemCatalog:
+	if _standard == null:
+		_standard = from_folders(FOLDER, PRIVATE_FOLDER)
+		for error: String in _standard.errors:
+			push_error("ItemCatalog: %s" % error)
+	return _standard
+
+
+## The items in `folder` (which must hold some) and in `private_folder` if
+## it exists (missing is fine: a fresh clone has none).
+static func from_folders(folder: String, private_folder: String = "") -> ItemCatalog:
+	var catalog: ItemCatalog = ItemCatalog.new()
+	if DirAccess.get_files_at(folder).is_empty():
+		catalog.errors.append("no item files in %s" % folder)
+	catalog._read(folder, false)
+	if private_folder != "" and DirAccess.dir_exists_absolute(private_folder):
+		catalog._read(private_folder, true)
+	return catalog
+
+
+## The items in one folder only.
+static func from_folder(folder: String) -> ItemCatalog:
+	return from_folders(folder)
+
+
+func _read(folder: String, private: bool) -> void:
+	for file: String in DirAccess.get_files_at(folder):
+		if file.get_extension() != "json":
+			continue
+		var path: String = folder.path_join(file)
+		var id: StringName = StringName(file.get_basename())
+		if has(id):
+			errors.append("%s: item id '%s' is already taken." % [path, id])
+			continue
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if not parsed is Dictionary:
+			errors.append("%s is not a JSON object" % path)
+			continue
+		var item: Weapon = Weapon.parse(id, parsed, path, errors)
+		if item != null:
+			add(item, private)

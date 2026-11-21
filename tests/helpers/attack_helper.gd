@@ -96,11 +96,11 @@ static func sources(modifiers: Array[RollModifier]) -> Array[StringName]:
 
 
 ## The standard weapons plus `extra`.
-static func catalog_with(extra: Array[Weapon]) -> WeaponCatalog:
-	var catalog: WeaponCatalog = WeaponCatalog.new()
-	var standard: WeaponCatalog = WeaponCatalog.standard()
+static func catalog_with(extra: Array[Weapon]) -> ItemCatalog:
+	var catalog: ItemCatalog = ItemCatalog.new()
+	var standard: ItemCatalog = ItemCatalog.standard()
 	for id: StringName in standard.ids():
-		catalog.add(standard.get_weapon(id))
+		catalog.add(standard.get_item(id))
 	for weapon: Weapon in extra:
 		catalog.add(weapon)
 	return catalog
@@ -108,7 +108,15 @@ static func catalog_with(extra: Array[Weapon]) -> WeaponCatalog:
 
 static func melee_weapon(id: StringName, hands: int = 1, attack_dice: int = 0, injury_dice: int = 0) -> Weapon:
 	var errors: PackedStringArray = PackedStringArray()
-	return Weapon.parse(id, {"name": String(id).capitalize(), "kind": "melee", "hands": hands, "attack_dice": attack_dice, "injury_dice": injury_dice}, "test", errors)
+	return Weapon.parse(id, {"name": String(id).capitalize(), "category": "melee", "hands": hands, "attack_dice": attack_dice, "injury_dice": injury_dice}, "test", errors)
+
+
+## A unit from data (brief 011): `extra` over a plain 32 mm, Movement 6
+## unit's fields; null with the reasons in `errors` if refused.
+static func unit(extra: Dictionary, errors: PackedStringArray = PackedStringArray(), catalog: ItemCatalog = null) -> Unit:
+	var data: Dictionary = {"name": "Test Unit", "base": 32, "movement": 6, "ranged": 0, "melee": 0, "armour": 0}
+	data.merge(extra, true)
+	return Unit.parse(&"test_unit", data, catalog if catalog != null else ItemCatalog.standard(), "test", errors)
 
 
 ## A model keyword entry (brief 010): `id` with `value` (null for none).

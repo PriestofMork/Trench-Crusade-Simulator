@@ -53,4 +53,4 @@ func test_a_grenade_is_shot_with_its_range() -> void:
 	state.undo()
 	state.get_model(b).position = Vector3(22, 0, 10)
 	assert_string_contains(_shoot(2), "out of range")
-	assert_eq(state.get_model(a).weapon_slots(state.rules.weapons, Weapon.Kind.RANGED), [0, 1, 2] as Array[int], "grenades are shot like ranged weapons")
+	assert_eq(state.get_model(a).weapon_slots(state.rules.items, Weapon.Kind.RANGED), [0, 1, 2] as Array[int], "grenades are shot like ranged weapons")

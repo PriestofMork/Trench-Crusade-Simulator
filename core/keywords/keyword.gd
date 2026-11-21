@@ -112,8 +112,9 @@ func suppresses(_provider_id: StringName, _request: RollRequest) -> bool:
 # --- Attacks -------------------------------------------------------------------
 
 
-## How many attacks one use of the item makes (1 unless more).
-func attack_count(_value: Variant) -> int:
+## How many attacks one use of the item makes in an attack of
+## `attack_kind` (Attacks.RANGED or MELEE): 1 unless more.
+func attack_count(_value: Variant, _attack_kind: StringName) -> int:
 	return 1
 
 

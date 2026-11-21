@@ -71,13 +71,9 @@ static func choose_first(state: GameState, first: int, events: Array[GameEvent])
 
 
 ## Starts `model`'s activation; a Down model stands up first, then the
-## activation-start rules run in order. Returns false if one of them asks a
-## decision first (REGENERATE, brief 010b): then `held` (what the activation
-## goes on with: its first action, or ending it) waits on
-## GameState.resolution until ActivationChoiceCommand answers
-## (answer_activation_choice()). Without `held`, the activation just ends
-## once answered.
-static func begin_activation(state: GameState, model: ModelState, events: Array[GameEvent], held: ActivationStart = null) -> bool:
+## activation-start rules run in order (infection markers, REGENERATE; none
+## of them asks anything: ruling 10 of brief 011).
+static func begin_activation(state: GameState, model: ModelState, events: Array[GameEvent]) -> void:
 	var t: TurnState = state.turn
 	_clear_activation(t)
 	t.active_model_id = model.id
@@ -87,42 +83,8 @@ static func begin_activation(state: GameState, model: ModelState, events: Array[
 		model.down = false
 		t.stood_up = true
 		events.append(GameEvent.new(GameEvent.Kind.MODEL_STOOD_UP, model.player, model.id))
-	if held == null:
-		held = ActivationStart.new()
-		held.player = model.player
-	held.model_id = model.id
-	return _run_activation_rules(state, held, 0, events)
-
-
-## Runs the activation-start rules from `from`; false if one asked a decision.
-static func _run_activation_rules(state: GameState, held: ActivationStart, from: int, events: Array[GameEvent]) -> bool:
-	var model: ModelState = state.get_model(held.model_id)
-	var rules: Array[ActivationRule] = state.rules.activation_rules
-	for i: int in range(from, rules.size()):
-		rules[i].on_activation_start(state, model, events)
-		if state.pending != null:
-			held.rule_index = i
-			state.resolution = held
-			return false
-	return true
-
-
-## Answers ACTIVATION_CHOICE: the rule that asked gets `amount`, the other
-## activation-start rules run, then the activation goes on with what was held.
-static func answer_activation_choice(state: GameState, amount: int, events: Array[GameEvent]) -> void:
-	var held: ActivationStart = state.resolution as ActivationStart
-	var model: ModelState = state.get_model(held.model_id)
-	state.pending = null
-	state.resolution = null
-	state.rules.activation_rules[held.rule_index].answer(state, model, amount, events)
-	if not _run_activation_rules(state, held, held.rule_index + 1, events):
-		return
-	if held.action_id == &"":
-		end_activation(state, events, "ended by the player")
-		return
-	BeginActionCommand.carry_out(
-		state, held.player, model, held.action_id, held.target_id, held.allow_rolls, held.descent_mode, held.weapon_slot, null, events
-	)
+	for rule: ActivationRule in state.rules.activation_rules:
+		rule.on_activation_start(state, model, events)
 
 
 ## Ends the active model's activation (an unanswered move is dropped) and
@@ -313,3 +275,4 @@ static func _clear_activation(t: TurnState) -> void:
 	t.stood_up = false
 	t.charged.clear()
 	t.shots.clear()
+	t.effects.clear()

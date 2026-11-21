@@ -46,12 +46,11 @@ func test_capped_at_six() -> void:
 	assert_eq(reasons, ["Blessed (8) (at the cap of 6)", "Blessed (3) (at the cap of 6)"])
 
 
-func test_model_keywords_read_from_table_data_with_values() -> void:
+func test_model_keywords_read_from_unit_data_with_values() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var profile: Profile = Profile.parse({
-		"profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}, "weapons": ["hook_blade"],
+	var profile: Unit = AttackHelper.unit({
 		"keywords": [{"blessed": 2}, {"regenerate": 1}, "fear", "tough", "skirmisher", "demonic", {"negate": "fear"}],
-	}, "test", errors)
+	}, errors)
 	assert_eq(errors, PackedStringArray())
 	var ids: Array = profile.keywords.map(func(entry: KeywordEntry) -> StringName: return entry.id())
 	assert_eq(ids, [&"blessed", &"regenerate", &"fear", &"tough", &"skirmisher", &"demonic", &"negate"])
@@ -62,16 +61,14 @@ func test_model_keywords_read_from_table_data_with_values() -> void:
 func test_unknown_or_bad_model_keywords_are_refused() -> void:
 	for keywords: Variant in [["flying"], [{"blessed": 0}], ["blessed"], [{"fear": 2}], [{"negate": "nonsense"}]]:
 		var errors: PackedStringArray = PackedStringArray()
-		var profile: Profile = Profile.parse({
-			"profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}, "weapons": [], "keywords": keywords,
-		}, "test", errors)
+		var profile: Unit = AttackHelper.unit({"keywords": keywords}, errors)
 		assert_null(profile, str(keywords))
 		assert_eq(errors.size(), 1, str(keywords))
 
 
 func test_model_keywords_are_not_for_weapons() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var weapon: Weapon = Weapon.parse(&"bad", {"name": "Bad", "kind": "melee", "hands": 1, "keywords": ["fear"]}, "test", errors)
+	var weapon: Weapon = Weapon.parse(&"bad", {"name": "Bad", "category": "melee", "hands": 1, "keywords": ["fear"]}, "test", errors)
 	assert_null(weapon)
 	assert_string_contains(errors[0], "model keyword")
 

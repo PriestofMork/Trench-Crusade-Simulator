@@ -12,5 +12,5 @@ func _init() -> void:
 		[Weapon.Kind.MELEE] as Array[Weapon.Kind])
 
 
-func attack_count(value: Variant) -> int:
+func attack_count(value: Variant, _attack_kind: StringName) -> int:
 	return int(value)

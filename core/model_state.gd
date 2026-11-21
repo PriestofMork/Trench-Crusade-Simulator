@@ -16,12 +16,15 @@ var movement: float
 ## melee attack rolls (ruling 1 of brief 009).
 var ranged: int = 0
 var melee: int = 0
-## Taken off the total of injury rolls against it, at most 3 (ArmourModifier).
+## Its own Armour (its unit's), before items: total_armour() adds its armour
+## item and shield (ruling 4 of brief 011); that is taken off the total of
+## injury rolls against it, at most 3 (ArmourModifier).
 var armour: int = 0
-## Its weapons, by id (WeaponCatalog), in profile order. An index into this
+## Its weapons, by id (ItemCatalog), in profile order. An index into this
 ## list is a weapon slot (a model may carry two of the same weapon).
 var weapons: Array[StringName] = []
-## Its equipment (shields), by id (WeaponCatalog; brief 010). Not weapon slots.
+## Its other items (armour, shields, equipment), by id (ItemCatalog; brief
+## 010, 011). Not weapon slots.
 var equipment: Array[StringName] = []
 ## Its model keywords (STRONG, NEGATE; brief 010), as data gave them. The
 ## ones that apply are active_keywords().
@@ -29,6 +32,10 @@ var keywords: Array[KeywordEntry] = []
 ## Model keywords whose once-a-game effect it has used (TOUGH; ruling 7 of
 ## brief 010b), by id. Undo snapshots copy it.
 var spent_keywords: Array[StringName] = []
+## The unit it is (brief 011), or null for a model given a profile directly.
+var unit: Unit = null
+## Its abilities (AbilityRegistry), from its unit.
+var abilities: Array[Ability] = []
 ## Hands for melee weapons and for ranged weapons (ruling 18 of brief 010).
 var melee_hands: int = Profile.HANDS
 var ranged_hands: int = Profile.HANDS
@@ -67,11 +74,48 @@ func set_profile(profile: Profile) -> void:
 	keywords = profile.keywords.duplicate()
 	melee_hands = profile.melee_hands
 	ranged_hands = profile.ranged_hands
+	unit = profile.unit
+	abilities = profile.abilities.duplicate()
 
 
 ## Its profile as it stands (for snapshots).
 func to_profile() -> Profile:
-	return Profile.new(movement, ranged, melee, armour, weapons, equipment, keywords, melee_hands, ranged_hands)
+	var profile: Profile = Profile.new(movement, ranged, melee, armour, weapons, equipment, keywords, melee_hands, ranged_hands)
+	profile.unit = unit
+	profile.abilities = abilities.duplicate()
+	return profile
+
+
+## Its unit's name, or "" for a model given a profile directly.
+func unit_name() -> String:
+	return unit.name if unit != null else ""
+
+
+func has_ability(ability_id: StringName) -> bool:
+	for ability: Ability in abilities:
+		if ability.id == ability_id:
+			return true
+	return false
+
+
+## The items that add to its Armour (its armour item, its shield), in order.
+func armour_items(catalog: ItemCatalog) -> Array[Weapon]:
+	var result: Array[Weapon] = []
+	for id: StringName in equipment:
+		var item: Weapon = catalog.get_item(id)
+		if item != null and item.adds_armour():
+			result.append(item)
+	return result
+
+
+## Its Armour with items (ruling 4 of brief 011): its own, plus its armour
+## item, plus its shield. Keywords (ARMOUR PIERCING) and the cap of 3 apply
+## to this afterwards (ArmourModifier).
+func total_armour(catalog: ItemCatalog) -> int:
+	var total: int = armour
+	for item: Weapon in armour_items(catalog):
+		total += item.armour
+	return total
 
 
 ## Whether the model ignores keyword `id` (NEGATE (X), ruling 25 of brief 010;
@@ -114,19 +158,19 @@ func keyword_entry(id: StringName) -> KeywordEntry:
 
 
 ## The weapon in `slot`, or null.
-func weapon_in(catalog: WeaponCatalog, slot: int) -> Weapon:
+func weapon_in(catalog: ItemCatalog, slot: int) -> Weapon:
 	if slot < 0 or slot >= weapons.size():
 		return null
-	return catalog.get_weapon(weapons[slot])
+	return catalog.get_item(weapons[slot])
 
 
 ## The slots of its weapons of `kind`, in profile order: RANGED gives the
 ## weapons used with the Shoot action (ranged weapons and grenades), MELEE
 ## the melee weapons and those that count as one (a PISTOL; Keywords).
-func weapon_slots(catalog: WeaponCatalog, kind: Weapon.Kind) -> Array[int]:
+func weapon_slots(catalog: ItemCatalog, kind: Weapon.Kind) -> Array[int]:
 	var slots: Array[int] = []
 	for slot: int in weapons.size():
-		var weapon: Weapon = catalog.get_weapon(weapons[slot])
+		var weapon: Weapon = catalog.get_item(weapons[slot])
 		if weapon == null:
 			continue
 		var counts: bool = weapon.kind == kind

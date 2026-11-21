@@ -13,8 +13,8 @@ var state: GameState
 
 func before_each() -> void:
 	state = GameState.new(1)
-	state.rules.weapons = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"cleave_blade", {"name": "Cleave Blade", "kind": "melee", "hands": 1, "keywords": {"cleave": 2}}),
+	state.rules.items = AttackHelper.catalog_with([
+		AttackHelper.weapon(&"cleave_blade", {"name": "Cleave Blade", "category": "melee", "hands": 1, "keywords": {"cleave": 2}}),
 	] as Array[Weapon])
 
 
@@ -162,7 +162,7 @@ func test_no_block_without_a_charge() -> void:
 
 func test_a_shield_has_no_effect_on_attacks() -> void:
 	var a: int = _place(0, Vector3(10, 0, 10), [&"hook_blade"] as Array[StringName])
-	var b: int = AttackHelper.place_full(state, 1, Vector3(10 + 2 * R32 + 0.5, 0, 10), [&"hook_blade"] as Array[StringName], [&"trench_shield"] as Array[StringName])
+	var b: int = AttackHelper.place_full(state, 1, Vector3(10 + 2 * R32 + 0.5, 0, 10), [&"hook_blade"] as Array[StringName], [&"plank_shield"] as Array[StringName])
 	assert_ne(b, -1)
 	TurnHelper.ready_to_act(state, a)
 	state.dice = AttackHelper.LoadedDice.new([1, 1])

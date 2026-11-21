@@ -48,7 +48,7 @@ func test_unknown_keywords_are_refused() -> void:
 
 func test_an_unknown_keyword_in_a_weapon_file_refuses_the_weapon() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var weapon: Weapon = Weapon.parse(&"odd", {"name": "Odd", "kind": "melee", "hands": 1, "keywords": ["sharpish"]}, "odd.json", errors)
+	var weapon: Weapon = Weapon.parse(&"odd", {"name": "Odd", "category": "melee", "hands": 1, "keywords": ["sharpish"]}, "odd.json", errors)
 	assert_null(weapon)
 	assert_eq(errors.size(), 1)
 	assert_string_contains(errors[0], "unknown keyword 'sharpish'")
@@ -57,9 +57,7 @@ func test_an_unknown_keyword_in_a_weapon_file_refuses_the_weapon() -> void:
 
 func test_an_unknown_model_keyword_refuses_the_model() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var profile: Profile = Profile.parse({
-		"profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}, "weapons": [], "keywords": ["mighty"]
-	}, "Model 9", errors)
+	var profile: Unit = AttackHelper.unit({"keywords": ["mighty"]}, errors)
 	assert_null(profile)
 	assert_string_contains(errors[0], "unknown keyword 'mighty'")
 
@@ -83,13 +81,13 @@ func test_negate_takes_one_name_or_several() -> void:
 
 
 func test_the_test_weapons_and_the_shield_load() -> void:
-	var catalog: WeaponCatalog = WeaponCatalog.standard()
+	var catalog: ItemCatalog = ItemCatalog.standard()
 	assert_eq(catalog.errors, PackedStringArray())
-	assert_eq(catalog.get_weapon(&"rivet_gun").keyword_ids(), [&"automatic", &"armour_piercing"] as Array[StringName])
-	assert_true(catalog.get_weapon(&"trench_shield").is_equipment())
-	assert_eq(catalog.get_weapon(&"choke_grenade").kind, Weapon.Kind.GRENADE)
-	assert_eq(catalog.get_weapon(&"choke_grenade").hands, 0)
-	assert_eq(catalog.get_weapon(&"burst_carbine").shoot_actions, 2)
+	assert_eq(catalog.get_item(&"rivet_gun").keyword_ids(), [&"automatic", &"armour_piercing"] as Array[StringName])
+	assert_true(catalog.get_item(&"plank_shield").is_equipment())
+	assert_eq(catalog.get_item(&"choke_grenade").kind, Weapon.Kind.GRENADE)
+	assert_eq(catalog.get_item(&"choke_grenade").hands, 0)
+	assert_eq(catalog.get_item(&"burst_carbine").shoot_actions, 2)
 
 
 func test_the_test_table_loadouts_load() -> void:
@@ -97,7 +95,7 @@ func test_the_test_table_loadouts_load() -> void:
 	assert_eq(TableSetup.apply_file(state, "res://data/tables/height_test_table.json"), PackedStringArray())
 	assert_true(state.get_model(63).keyword_entry(&"strong") != null, "the STRONG model")
 	assert_eq(state.get_model(63).weapons, [&"reaping_axe", &"burr_flail"] as Array[StringName], "a two-handed and a one-handed weapon")
-	assert_eq(state.get_model(64).equipment, [&"trench_shield"] as Array[StringName], "the shield bearer")
+	assert_eq(state.get_model(64).equipment, [&"plank_shield"] as Array[StringName], "the shield bearer")
 	assert_eq(state.get_model(66).weapons, [&"hook_blade", &"parry_blade"] as Array[StringName], "two different one-handed blades")
 	assert_true(MeleeZone.in_melee(state, state.get_model(61)), "the PISTOL model starts in melee")
-	assert_true(state.get_model(60).weapon_in(state.rules.weapons, 0).has_keyword(&"heavy"), "the HEAVY shooter")
+	assert_true(state.get_model(60).weapon_in(state.rules.items, 0).has_keyword(&"heavy"), "the HEAVY shooter")

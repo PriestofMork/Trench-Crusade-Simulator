@@ -24,7 +24,7 @@ func modifiers(state: GameState, request: RollRequest) -> Array[RollModifier]:
 	var value: int = int(attacker.get(characteristic))
 	var text: String = label
 	if attack_kind == Attacks.MELEE:
-		var weapon: Weapon = state.rules.weapons.get_weapon(request.weapon_id)
+		var weapon: Weapon = state.rules.items.get_item(request.weapon_id)
 		for entry: KeywordEntry in Keywords.active(weapon, Keywords.involved(state, request)):
 			for other: StringName in entry.keyword.other_melee_characteristics():
 				var other_value: int = int(attacker.get(other))

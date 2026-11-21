@@ -10,10 +10,15 @@ extends RefCounted
 ## impassable), "shape" (box, ramp), "blocks_sight" (default true).
 ## and (brief 009) "cover_max_base_mm" (40, 50 or 60: the largest base it gives
 ## cover to; missing: every base size).
-## Models: "player", "at" [x, y, z] (y is the floor height), "base" (mm),
-## "profile" {"movement" (inches), "ranged", "melee", "armour"} and "weapons"
-## [weapon ids] (Profile.parse(); a model missing any of them is refused),
-## optional "markers" {"blood": 3} it is placed with (brief 010b).
+## Models (ruling 5 of brief 011): "player", "at" [x, y, z] (y is the floor
+## height), "unit" (a UnitCatalog id) and "items" [item ids] it carries on
+## top of its unit's pre-equipped ones; its base and profile come from the
+## unit, so a model giving "profile", "base", "weapons", "equipment" or
+## "keywords" is refused. Optional "name" (for messages), "markers"
+## {"blood": 3} it is placed with (brief 010b), and "private": true for a
+## model of a real unit from data/private/: placed only when asked for
+## (include_private, the game) and skipped with a warning when that unit is
+## missing (a fresh clone).
 
 const TAGS: Dictionary[String, TerrainPiece.Tag] = {
 	"none": TerrainPiece.Tag.NONE,
@@ -43,7 +48,13 @@ static func load_file(path: String) -> Dictionary:
 ## Commands that place the terrain, then (unless include_models is false) the
 ## models, in file order. Entries that cannot be read are left out, with the
 ## reason added to `errors`.
-static func commands(data: Dictionary, include_models: bool = true, errors: PackedStringArray = PackedStringArray()) -> Array[Command]:
+## Models marked "private" are left out unless `include_private`.
+static func commands(
+	data: Dictionary, include_models: bool = true, errors: PackedStringArray = PackedStringArray(),
+	include_private: bool = false, units: UnitCatalog = null
+) -> Array[Command]:
+	if units == null:
+		units = UnitCatalog.standard()
 	var result: Array[Command] = []
 	for entry: Dictionary in data.get("terrain", []):
 		var center: Array = entry["center"]
@@ -65,23 +76,53 @@ static func commands(data: Dictionary, include_models: bool = true, errors: Pack
 	for i: int in models.size():
 		var entry: Dictionary = models[i]
 		var source: String = "Model %d (%s)" % [i + 1, String(entry.get("name", "unnamed"))]
-		var profile: Profile = Profile.parse(entry, source, errors)
-		if profile == null:
-			continue
-		var at: Array = entry["at"]
-		var place: PlaceModelCommand = PlaceModelCommand.new(
-			int(entry["player"]), Vector3(at[0], at[1], at[2]), int(entry["base"]), profile.movement, profile
-		)
-		place.markers = entry.get("markers", {})
-		result.append(place)
+		var place: PlaceModelCommand = model_command(entry, source, errors, include_private, units)
+		if place != null:
+			result.append(place)
 	return result
+
+
+## The command placing one model entry, or null: refused (the reason naming
+## `source` added to `errors`), or a private model left out.
+static func model_command(
+	entry: Dictionary, source: String, errors: PackedStringArray, include_private: bool, units: UnitCatalog
+) -> PlaceModelCommand:
+	for key: String in ["profile", "base", "weapons", "equipment", "keywords"]:
+		if entry.has(key):
+			errors.append("%s has \"%s\": a model's profile, base and keywords come from its unit; give \"unit\" and \"items\"." % [source, key])
+			return null
+	for key: String in ["player", "at", "unit"]:
+		if not entry.has(key):
+			errors.append("%s has no \"%s\"." % [source, key])
+			return null
+	var unit_id: StringName = StringName(String(entry["unit"]))
+	if bool(entry.get("private", false)):
+		if not include_private:
+			return null
+		if not units.has(unit_id):
+			push_warning("TableSetup: %s is skipped: its unit '%s' is private data, and data/private/ does not have it." % [source, unit_id])
+			return null
+	if not units.has(unit_id):
+		errors.append("%s: unknown unit '%s'." % [source, unit_id])
+		return null
+	var items: Array[StringName] = []
+	var raw_items: Variant = entry.get("items", [])
+	if not raw_items is Array:
+		errors.append("%s: \"items\" must be a list of item ids." % source)
+		return null
+	for item: Variant in raw_items:
+		items.append(StringName(String(item)))
+	var at: Array = entry["at"]
+	var place: PlaceModelCommand = PlaceModelCommand.for_unit(int(entry["player"]), Vector3(at[0], at[1], at[2]), unit_id, items)
+	place.markers = entry.get("markers", {})
+	return place
 
 
 ## Builds the table from a file into `state`. Returns the errors of any
 ## commands that were rejected (empty if all went well).
-static func apply_file(state: GameState, path: String, include_models: bool = true) -> PackedStringArray:
+static func apply_file(state: GameState, path: String, include_models: bool = true, include_private: bool = false) -> PackedStringArray:
 	var errors: PackedStringArray = PackedStringArray()
-	for command: Command in commands(load_file(path), include_models, errors):
+	for command: Command in commands(load_file(path), include_models, errors, include_private, state.rules.units):
 		var error: String = state.execute(command)
 		if error != "":
 			errors.append(error)

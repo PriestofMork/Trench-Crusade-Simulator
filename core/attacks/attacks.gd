@@ -61,7 +61,7 @@ static func shot_slot(state: GameState, model: ModelState, slot: int) -> int:
 		return slot
 	if state.turn.active_model_id == model.id and not state.turn.shots.is_empty():
 		return state.turn.shots[0]
-	var slots: Array[int] = model.weapon_slots(state.rules.weapons, Weapon.Kind.RANGED)
+	var slots: Array[int] = model.weapon_slots(state.rules.items, Weapon.Kind.RANGED)
 	return slots[0] if slots.size() == 1 else -1
 
 
@@ -80,7 +80,7 @@ static func shot_error(state: GameState, attacker: ModelState, slot: int, target
 		var error: String = ShootBehaviour.slot_error(state, attacker, action, used)
 		if error != "":
 			return error
-	var weapon: Weapon = attacker.weapon_in(state.rules.weapons, used)
+	var weapon: Weapon = attacker.weapon_in(state.rules.items, used)
 	if weapon == null:
 		return "Model %d has no weapon %d." % [attacker.id, used]
 	if not weapon.is_ranged():
@@ -139,7 +139,7 @@ static func attack_request(
 	state: GameState, attacker: ModelState, target: ModelState, slot: int, attack_kind: StringName,
 	off_hand: bool = false, action_id: StringName = &"", free: bool = false
 ) -> RollRequest:
-	var weapon: Weapon = attacker.weapon_in(state.rules.weapons, slot)
+	var weapon: Weapon = attacker.weapon_in(state.rules.items, slot)
 	var what: String = "Free attack" if free else ("Shoot" if attack_kind == RANGED else "Melee attack")
 	var request: RollRequest = RollRequest.success(
 		attacker.player, attacker.id, action_id, false,
@@ -170,8 +170,8 @@ static func start_shoot(
 ## there is a choice. A two-handed melee weapon goes first (ruling 20).
 static func start_fight(state: GameState, model: ModelState, action: ActionDef, events: Array[GameEvent]) -> void:
 	var attack: AttackResolution = _new_resolution(state, model, action.id, MELEE)
-	for slot: int in model.weapon_slots(state.rules.weapons, Weapon.Kind.MELEE):
-		for i: int in Keywords.attack_count(model.weapon_in(state.rules.weapons, slot), model):
+	for slot: int in model.weapon_slots(state.rules.items, Weapon.Kind.MELEE):
+		for i: int in Keywords.attack_count(model.weapon_in(state.rules.items, slot), model, MELEE):
 			attack.slots_left.append(slot)
 	state.resolution = attack
 	_next_fight_attack(state, events)
@@ -204,7 +204,7 @@ static func start_free_attack(
 
 
 static func model_melee_slots(state: GameState, model: ModelState) -> Array[int]:
-	return model.weapon_slots(state.rules.weapons, Weapon.Kind.MELEE)
+	return model.weapon_slots(state.rules.items, Weapon.Kind.MELEE)
 
 
 ## Why `player` may not answer ATTACK_CHOICE with `slot` against `target_id`, or "".
@@ -261,7 +261,7 @@ static func fight_options(state: GameState, attack: AttackResolution) -> Array[V
 	elif attack.main_slot == -1:
 		var two_handed: Array[int] = []
 		for slot: int in slots:
-			if Keywords.two_handed_melee(attacker.weapon_in(state.rules.weapons, slot), attacker):
+			if Keywords.two_handed_melee(attacker.weapon_in(state.rules.items, slot), attacker):
 				two_handed.append(slot)
 		if not two_handed.is_empty():
 			slots = two_handed
@@ -291,7 +291,7 @@ static func _next_fight_attack(state: GameState, events: Array[GameEvent]) -> vo
 static func _next_shot(state: GameState, events: Array[GameEvent]) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
 	var attacker: ModelState = state.get_model(attack.attacker_id)
-	var weapon: Weapon = attacker.weapon_in(state.rules.weapons, attack.slot)
+	var weapon: Weapon = attacker.weapon_in(state.rules.items, attack.slot)
 	var candidates: Array[int] = []
 	for entry: KeywordEntry in Keywords.active(weapon, [attacker]):
 		for id: int in entry.keyword.follow_up_targets(state, attacker, attack.declared_target_id, entry.value):
@@ -330,7 +330,7 @@ static func _choose_or_begin(
 static func _begin_attack(state: GameState, slot: int, target_id: int, events: Array[GameEvent]) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
 	var attacker: ModelState = state.get_model(attack.attacker_id)
-	var weapon: Weapon = attacker.weapon_in(state.rules.weapons, slot)
+	var weapon: Weapon = attacker.weapon_in(state.rules.items, slot)
 	attack.slot = slot
 	attack.declared_target_id = target_id
 	attack.target_id = target_id
@@ -339,7 +339,7 @@ static func _begin_attack(state: GameState, slot: int, target_id: int, events: A
 		attack.main_slot = slot
 		if attack.free or attack.attack_kind == RANGED:
 			# The further attacks of the one weapon used (AUTOMATIC, CLEAVE).
-			for i: int in Keywords.attack_count(weapon, attacker) - 1:
+			for i: int in Keywords.attack_count(weapon, attacker, attack.attack_kind) - 1:
 				attack.slots_left.append(slot)
 	attack.off_hand = attack.attack_kind == MELEE and slot != attack.main_slot
 	attack.attacks_made += 1
@@ -375,7 +375,7 @@ static func _on_into_melee(state: GameState, result: RollResult, events: Array[G
 		"own": attack.target_id != declared.id, "picked_from": own.size(),
 	}))
 	if attack.target_id != declared.id:
-		var weapon: Weapon = attacker.weapon_in(state.rules.weapons, attack.slot)
+		var weapon: Weapon = attacker.weapon_in(state.rules.items, attack.slot)
 		var error: String = target_error(state, attacker, weapon, state.get_model(attack.target_id), attack.target_id, false)
 		if error != "":
 			_miss(state, attack, "the shot goes towards model %d, not a legal target (%s)" % [attack.target_id, error.trim_suffix(".")], events)
@@ -388,7 +388,7 @@ static func _attack_roll(state: GameState, events: Array[GameEvent]) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
 	var attacker: ModelState = state.get_model(attack.attacker_id)
 	var target: ModelState = state.get_model(attack.target_id)
-	var weapon: Weapon = attacker.weapon_in(state.rules.weapons, attack.slot)
+	var weapon: Weapon = attacker.weapon_in(state.rules.items, attack.slot)
 	var no_roll: KeywordEntry = Keywords.no_roll_entry(weapon, attacker, target)
 	if no_roll != null:
 		events.append(GameEvent.new(GameEvent.Kind.ATTACK_AUTO_HIT, attack.player, attacker.id, {
@@ -416,7 +416,7 @@ static func _on_attack_roll(state: GameState, result: RollResult, events: Array[
 static func _injury_roll(state: GameState, critical: bool, events: Array[GameEvent]) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
 	var target: ModelState = state.get_model(attack.target_id)
-	var weapon: Weapon = state.get_model(attack.attacker_id).weapon_in(state.rules.weapons, attack.slot)
+	var weapon: Weapon = state.get_model(attack.attacker_id).weapon_in(state.rules.items, attack.slot)
 	var request: RollRequest = RollRequest.injury(attack.player, attack.attacker_id, target.id)
 	request.action_id = attack.action_id
 	request.weapon_id = weapon.id
@@ -476,7 +476,7 @@ static func _finish(state: GameState, events: Array[GameEvent]) -> void:
 		return
 	if attack.end_reason == "" and attack.attack_kind == RANGED and attack.main_slot != -1:
 		var attacker: ModelState = state.get_model(attack.attacker_id)
-		var weapon: Weapon = attacker.weapon_in(state.rules.weapons, attack.main_slot)
+		var weapon: Weapon = attacker.weapon_in(state.rules.items, attack.main_slot)
 		var ends: KeywordEntry = Keywords.ends_activation_entry(weapon, attacker)
 		if ends != null and attacker.on_table():
 			attack.end_reason = "%s (%s)" % [ends.keyword.label, weapon.name]

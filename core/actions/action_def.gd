@@ -27,6 +27,9 @@ var melee: Melee = Melee.ANY
 ## Actions that may not be taken in the same activation as this one, either
 ## way round (ruling 4 of brief 009: Shoot excludes Charge and Fight).
 var excludes: Array[StringName] = []
+## The ability a model needs to take it (Aim; ruling 6 of brief 011), or &""
+## for an action every model has.
+var ability: StringName = &""
 
 
 func _init(

@@ -55,7 +55,7 @@ func test_a_down_result_ends_the_retreat() -> void:
 
 
 func test_the_attackers_player_chooses_among_different_weapons() -> void:
-	state.rules.weapons = AttackHelper.catalog_with([AttackHelper.melee_weapon(&"test_knife")] as Array[Weapon])
+	state.rules.items = AttackHelper.catalog_with([AttackHelper.melee_weapon(&"test_knife")] as Array[Weapon])
 	state.get_model(b).weapons = [&"hook_blade", &"test_knife"] as Array[StringName]
 	_retreat([1, 1, 1])
 	var pending: PendingDecision = state.pending

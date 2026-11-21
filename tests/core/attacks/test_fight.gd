@@ -88,7 +88,7 @@ func test_the_player_chooses_targets_among_several_enemies() -> void:
 
 
 func test_the_player_chooses_the_order_of_different_weapons() -> void:
-	state.rules.weapons = AttackHelper.catalog_with([AttackHelper.melee_weapon(&"test_knife", 1, 1)] as Array[Weapon])
+	state.rules.items = AttackHelper.catalog_with([AttackHelper.melee_weapon(&"test_knife", 1, 1)] as Array[Weapon])
 	state.get_model(a).weapons = [&"hook_blade", &"test_knife"] as Array[StringName]
 	state.dice = AttackHelper.LoadedDice.new([1, 1, 1, 1, 1])
 	_fight()

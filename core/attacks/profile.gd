@@ -2,10 +2,12 @@ class_name Profile
 extends RefCounted
 ## A model's characteristics and equipment (ruling 1 of brief 009, brief
 ## 010): Movement in inches; Ranged and Melee, the plus or minus dice on its
-## ranged and melee attack rolls; Armour, taken off the total of injury rolls
-## against it (at most 3, see ArmourModifier); its melee and ranged hands (2
-## each unless the profile says otherwise); its weapons and equipment, by id;
-## and its model keywords (KeywordRegistry).
+## ranged and melee attack rolls; Armour, its own (its unit's), before items
+## (ModelState.total_armour()); its melee and ranged hands (2 each unless
+## the profile says otherwise); its weapons and equipment (armour, shields
+## and other items), by id; its model keywords (KeywordRegistry); and since
+## brief 011 the unit it comes from and its abilities. Unit.profile() builds
+## one from a unit and its items; tests may build one directly.
 
 ## Hands for melee weapons, and separately for ranged weapons, unless the
 ## profile says otherwise.
@@ -20,6 +22,9 @@ var melee_hands: int = HANDS
 var ranged_hands: int = HANDS
 var equipment: Array[StringName] = []
 var keywords: Array[KeywordEntry] = []
+## The unit it comes from (brief 011), or null for one built directly.
+var unit: Unit = null
+var abilities: Array[Ability] = []
 
 
 func _init(
@@ -39,58 +44,18 @@ func _init(
 
 
 func copy() -> Profile:
-	return Profile.new(movement, ranged, melee, armour, weapons, equipment, keywords, melee_hands, ranged_hands)
-
-
-## A profile from table data: "profile" {"movement", "ranged", "melee",
-## "armour", optional "melee_hands" and "ranged_hands"}, "weapons" [ids],
-## optional "equipment" [ids] and "keywords" (model keywords, as for
-## weapons: KeywordRegistry.parse()). Missing fields and unknown keywords
-## are refused: null, with the reason (naming `source`) added to `errors`.
-static func parse(entry: Dictionary, source: String, errors: PackedStringArray) -> Profile:
-	if not entry.has("profile"):
-		errors.append("%s has no \"profile\"." % source)
-		return null
-	var data: Variant = entry["profile"]
-	if not data is Dictionary:
-		errors.append("%s: \"profile\" must be an object." % source)
-		return null
-	var fields: Dictionary = data
-	for key: String in ["movement", "ranged", "melee", "armour"]:
-		if not fields.has(key):
-			errors.append("%s: the profile has no \"%s\"." % [source, key])
-			return null
-	if not entry.has("weapons") or not entry["weapons"] is Array:
-		errors.append("%s has no \"weapons\" list." % source)
-		return null
-	var ids: Array[StringName] = []
-	for id: Variant in entry["weapons"]:
-		ids.append(StringName(String(id)))
-	var items: Array[StringName] = []
-	if entry.has("equipment"):
-		if not entry["equipment"] is Array:
-			errors.append("%s: \"equipment\" must be a list." % source)
-			return null
-		for id: Variant in entry["equipment"]:
-			items.append(StringName(String(id)))
-	var keyword_errors: PackedStringArray = PackedStringArray()
-	var model_keywords: Array[KeywordEntry] = KeywordRegistry.standard().parse(
-		entry.get("keywords", []), Keyword.Holder.MODEL, -1, source, keyword_errors
-	)
-	if not keyword_errors.is_empty():
-		errors.append_array(keyword_errors)
-		return null
-	return Profile.new(
-		float(fields["movement"]), int(fields["ranged"]), int(fields["melee"]), int(fields["armour"]), ids, items,
-		model_keywords, int(fields.get("melee_hands", HANDS)), int(fields.get("ranged_hands", HANDS))
-	)
+	var result: Profile = Profile.new(movement, ranged, melee, armour, weapons, equipment, keywords, melee_hands, ranged_hands)
+	result.unit = unit
+	result.abilities = abilities.duplicate()
+	return result
 
 
 ## Why this profile cannot be a model's, or "": no negative Movement, Armour
 ## or hands, every weapon and item known and of the right sort (weapons in
-## "weapons", equipment in "equipment"), no more of a keyword's items than it
-## allows (HEAVY: one), and its items fitting its hands (Hands).
-func error(catalog: WeaponCatalog) -> String:
+## "weapons", other items in "equipment"), at most one armour item (ruling 4
+## of brief 011), no more of a keyword's items than it allows (HEAVY: one),
+## and its items fitting its hands (Hands).
+func error(catalog: ItemCatalog) -> String:
 	if movement < 0.0:
 		return "Movement must not be negative, got %s." % movement
 	if armour < 0:
@@ -101,19 +66,25 @@ func error(catalog: WeaponCatalog) -> String:
 	model.set_profile(self)
 	var items: Array[Weapon] = []
 	for id: StringName in weapons:
-		var weapon: Weapon = catalog.get_weapon(id)
+		var weapon: Weapon = catalog.get_item(id)
 		if weapon == null:
-			return "Unknown weapon '%s'." % id
+			return "Unknown item '%s'." % id
 		if weapon.is_equipment():
 			return "'%s' is equipment: list it under \"equipment\", not \"weapons\"." % id
 		items.append(weapon)
 	for id: StringName in equipment:
-		var item: Weapon = catalog.get_weapon(id)
+		var item: Weapon = catalog.get_item(id)
 		if item == null:
-			return "Unknown equipment '%s'." % id
+			return "Unknown item '%s'." % id
 		if not item.is_equipment():
 			return "'%s' is a weapon: list it under \"weapons\", not \"equipment\"." % id
 		items.append(item)
+	var armour_items: PackedStringArray = PackedStringArray()
+	for item: Weapon in items:
+		if item.kind == Weapon.Kind.ARMOUR:
+			armour_items.append(item.name)
+	if armour_items.size() > 1:
+		return "A model wears at most one armour item, not %s." % " and ".join(armour_items)
 	var counts: Dictionary[StringName, int] = {}
 	for item: Weapon in items:
 		for entry: KeywordEntry in Keywords.active(item, [model]):

@@ -9,7 +9,7 @@ extends GutTest
 const E = GameEvent.Kind
 ## A gun with no dice of its own, so a shot rolls exactly two attack dice.
 static var PLAIN_GUN: Callable = func() -> Weapon:
-	return AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "kind": "ranged", "hands": 2, "range": 24})
+	return AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "category": "ranged", "hands": 2, "range": 24})
 
 var state: GameState
 var a: int
@@ -18,7 +18,7 @@ var b: int
 
 func before_each() -> void:
 	state = GameState.new(1)
-	state.rules.weapons = AttackHelper.catalog_with([PLAIN_GUN.call()] as Array[Weapon])
+	state.rules.items = AttackHelper.catalog_with([PLAIN_GUN.call()] as Array[Weapon])
 	a = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"plain_gun"] as Array[StringName])
 	b = AttackHelper.place_full(state, 1, Vector3(14, 0, 10), [&"hook_blade"] as Array[StringName], [], [AttackHelper.keyword(&"golem")] as Array[KeywordEntry])
 	TurnHelper.ready_to_act(state, a)
@@ -119,16 +119,14 @@ func test_with_tough_golem_does_not_apply() -> void:
 
 func test_golem_and_tough_in_data_is_a_warning_not_a_refusal() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var profile: Profile = Profile.parse({
-		"profile": {"movement": 6, "ranged": 0, "melee": 0, "armour": 0}, "weapons": [], "keywords": ["golem", "tough"],
-	}, "test", errors)
+	var profile: Unit = AttackHelper.unit({"keywords": ["golem", "tough"]}, errors)
 	assert_not_null(profile)
 	assert_eq(errors, PackedStringArray())
 
 
 func test_a_converted_down_next_to_a_ledge_makes_the_ledge_roll() -> void:
 	state = GameState.new(1)
-	state.rules.weapons = AttackHelper.catalog_with([PLAIN_GUN.call()] as Array[Weapon])
+	state.rules.items = AttackHelper.catalog_with([PLAIN_GUN.call()] as Array[Weapon])
 	AttackHelper.piece(state, Vector2(20, 20), Vector3(6, 3, 6))
 	a = AttackHelper.place(state, 0, Vector3(17.7, 3, 20), [&"plain_gun"] as Array[StringName])
 	b = AttackHelper.place_full(state, 1, Vector3(22.2, 3, 20), [&"hook_blade"] as Array[StringName], [], [AttackHelper.keyword(&"golem")] as Array[KeywordEntry])

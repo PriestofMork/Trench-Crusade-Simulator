@@ -37,8 +37,10 @@ var reactions: Array[RollReaction] = []
 var activation_rules: Array[ActivationRule] = []
 ## Whether one model can see another (docs/rules/line-of-sight.md).
 var sight: Sight = LineOfSight.new()
-## Every weapon in the game (data/weapons/).
-var weapons: WeaponCatalog = WeaponCatalog.standard()
+## Every item in the game (data/items/, data/private/items/; brief 011).
+var items: ItemCatalog = ItemCatalog.standard()
+## Every unit in the game (data/units/, data/private/units/; brief 011).
+var units: UnitCatalog = UnitCatalog.standard()
 ## Resolves free melee attacks (Retreat; brief 009: real melee attacks).
 var free_attack: FreeAttackHook = MeleeFreeAttack.new()
 
@@ -212,4 +214,6 @@ static func from_data(data: Dictionary) -> Ruleset:
 		rules.add_reaction(InjuryResultReaction.new(bands, int(table.get("down_on_down_blood", 1))))
 	# Keywords last (brief 010): their reactions run after the injury result.
 	KeywordRegistry.standard().install(rules)
+	# Then abilities (brief 011): their actions come after the actions of data.
+	AbilityRegistry.standard().install(rules)
 	return rules

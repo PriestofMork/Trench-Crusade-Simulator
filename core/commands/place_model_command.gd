@@ -4,6 +4,12 @@ extends Command
 ## end (see HeightField.stoppable(): on a floor, half the base supported,
 ## headroom, no overlap with terrain), or if its cylinder would overlap another
 ## model's or its base reach past the table edge. Touching is allowed.
+##
+## A model is a unit plus the items it carries (ruling 5 of brief 011:
+## for_unit()): its base, Movement and the rest of its profile come from the
+## unit (Unit.profile()), and it is refused if the unit is unknown or the items
+## are not a loadout the unit may have (Unit.loadout_error()). Tests may still
+## give a profile directly (the constructor).
 
 const EPSILON: float = 0.0001
 
@@ -18,6 +24,10 @@ var profile: Profile = null
 ## Markers it is placed with, by kind (a test table's model with blood
 ## markers; brief 010b), each 0..Markers.CAP.
 var markers: Dictionary = {}
+## The unit (UnitCatalog) and the items it takes on top of its pre-equipped
+## ones (ItemCatalog), or &"" for a model given its profile directly.
+var unit_id: StringName = &""
+var item_ids: Array[StringName] = []
 ## Id of the placed model, set by apply().
 var placed_model_id: int = -1
 
@@ -34,7 +44,26 @@ func _init(
 		profile.movement = p_movement
 
 
+## A model of unit `p_unit_id` carrying `p_items` (ruling 5 of brief 011).
+static func for_unit(p_player: int, p_position: Vector3, p_unit_id: StringName, p_items: Array[StringName] = []) -> PlaceModelCommand:
+	var command: PlaceModelCommand = PlaceModelCommand.new(p_player, p_position, 32)
+	command.unit_id = p_unit_id
+	command.item_ids = p_items.duplicate()
+	return command
+
+
 func validate(state: GameState) -> String:
+	if unit_id != &"":
+		var unit: Unit = state.rules.units.get_unit(unit_id)
+		if unit == null:
+			return "Unknown unit '%s'." % unit_id
+		var loadout: String = unit.loadout_error(item_ids, state.rules.items)
+		if loadout != "":
+			return "%s: %s" % [unit.name, loadout]
+		# Everything about the model comes from its unit and items.
+		base_mm = unit.base_mm
+		movement = unit.movement
+		profile = unit.profile(item_ids, state.rules.items)
 	if player != 0 and player != 1:
 		return "Player must be 0 or 1, got %d." % player
 	if not BaseSizes.is_known(base_mm):
@@ -42,7 +71,7 @@ func validate(state: GameState) -> String:
 	if movement < 0.0:
 		return "Movement must not be negative, got %s." % movement
 	if profile != null:
-		var profile_error: String = profile.error(state.rules.weapons)
+		var profile_error: String = profile.error(state.rules.items)
 		if profile_error != "":
 			return profile_error
 
@@ -77,6 +106,8 @@ func validate(state: GameState) -> String:
 
 
 func apply(state: GameState) -> Array[GameEvent]:
+	if unit_id != &"" and profile == null:
+		validate(state)
 	var model: ModelState = state.add_model(player, position, base_mm, movement, profile)
 	for kind: Variant in markers:
 		model.set_markers(StringName(String(kind)), int(markers[kind]))

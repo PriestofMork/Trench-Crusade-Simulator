@@ -83,7 +83,7 @@ func test_an_illegal_new_target_means_a_miss() -> void:
 	state.get_model(enemy).position = Vector3(10 + 2 * R32 + 9.5, 0, 10)
 	state.get_model(friend).position = Vector3(10 + 2 * R32 + 9.5 + 0.9, 0, 10 + 1.0)
 	assert_true(MeleeZone.in_melee(state, state.get_model(enemy)))
-	assert_false(Attacks.in_range(state.rules.weapons.get_weapon(&"snub_pistol"), state.get_model(shooter), state.get_model(friend)))
+	assert_false(Attacks.in_range(state.rules.items.get_item(&"snub_pistol"), state.get_model(shooter), state.get_model(friend)))
 	state.dice = AttackHelper.LoadedDice.new([2])
 	var result: CommandResult = _shoot()
 	var missed: Array[GameEvent] = AttackHelper.of_kind(result.events, E.ATTACK_MISSED)

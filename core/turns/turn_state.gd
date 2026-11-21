@@ -26,10 +26,17 @@ var charged: Array[int] = []
 ## The weapon slots the active model has shot with this activation, one per
 ## Shoot action (brief 010: a second Shoot, HEAVY, ASSAULT, RELOAD).
 var shots: Array[int] = []
+## Rules in effect for the active model for the rest of this activation, by
+## id (Aim after a successful Aim roll; ruling 7 of brief 011).
+var effects: Array[StringName] = []
 
 
 func has_activated(model_id: int) -> bool:
 	return activated.has(model_id)
+
+
+func has_effect(effect_id: StringName) -> bool:
+	return effects.has(effect_id)
 
 
 func action_used(action_id: StringName) -> bool:

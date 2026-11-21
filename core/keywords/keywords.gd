@@ -48,7 +48,7 @@ static func involved(state: GameState, request: RollRequest) -> Array[ModelState
 static func of_request(state: GameState, request: RollRequest) -> Array[KeywordEntry]:
 	if not request.context.has(Attacks.ATTACK_KIND):
 		return []
-	return active(state.rules.weapons.get_weapon(request.weapon_id), involved(state, request))
+	return active(state.rules.items.get_item(request.weapon_id), involved(state, request))
 
 
 ## Keyword `id` of the weapon of an attack roll, or null.
@@ -69,20 +69,21 @@ static func suppressed(state: GameState, request: RollRequest, provider_id: Stri
 
 
 ## Every item `model` carries: its weapons, then its equipment.
-static func items_of(catalog: WeaponCatalog, model: ModelState) -> Array[Weapon]:
+static func items_of(catalog: ItemCatalog, model: ModelState) -> Array[Weapon]:
 	var items: Array[Weapon] = []
 	for id: StringName in model.weapons + model.equipment:
-		var item: Weapon = catalog.get_weapon(id)
+		var item: Weapon = catalog.get_item(id)
 		if item != null:
 			items.append(item)
 	return items
 
 
-## How many attacks one use of `item` by `wielder` makes.
-static func attack_count(item: Weapon, wielder: ModelState) -> int:
+## How many attacks one use of `item` by `wielder` makes, in an attack of
+## `attack_kind` (Attacks.RANGED or MELEE).
+static func attack_count(item: Weapon, wielder: ModelState, attack_kind: StringName) -> int:
 	var count: int = 1
 	for entry: KeywordEntry in active(item, [wielder]):
-		count = maxi(count, entry.keyword.attack_count(entry.value))
+		count = maxi(count, entry.keyword.attack_count(entry.value, attack_kind))
 	return count
 
 
@@ -152,7 +153,7 @@ static func error_after_shots(state: GameState, model: ModelState, action: Actio
 	if state.turn.active_model_id != model.id:
 		return ""
 	for slot: int in state.turn.shots:
-		var item: Weapon = model.weapon_in(state.rules.weapons, slot)
+		var item: Weapon = model.weapon_in(state.rules.items, slot)
 		for entry: KeywordEntry in active(item, [model]):
 			var error: String = entry.keyword.error_after_shot(state, model, item, action)
 			if error != "":
@@ -162,7 +163,7 @@ static func error_after_shots(state: GameState, model: ModelState, action: Actio
 
 ## Whether `model` adds the charge bonus (the D6) to a charge.
 static func allows_charge_bonus(state: GameState, model: ModelState) -> bool:
-	for item: Weapon in items_of(state.rules.weapons, model):
+	for item: Weapon in items_of(state.rules.items, model):
 		for entry: KeywordEntry in active(item, [model]):
 			if not entry.keyword.allows_charge_bonus():
 				return false
@@ -171,7 +172,7 @@ static func allows_charge_bonus(state: GameState, model: ModelState) -> bool:
 
 ## The keyword of `model`'s items that takes the charge bonus away, or null.
 static func no_charge_bonus_entry(state: GameState, model: ModelState) -> KeywordEntry:
-	for item: Weapon in items_of(state.rules.weapons, model):
+	for item: Weapon in items_of(state.rules.items, model):
 		for entry: KeywordEntry in active(item, [model]):
 			if not entry.keyword.allows_charge_bonus():
 				return entry

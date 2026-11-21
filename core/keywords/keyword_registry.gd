@@ -36,6 +36,7 @@ func _build() -> void:
 		BlockKeyword.new(), CleaveKeyword.new(), CriticalKeyword.new(), CumbersomeKeyword.new(), DeadlyKeyword.new(),
 		FireKeyword.new(), GasKeyword.new(), ShrapnelKeyword.new(), FlamethrowerKeyword.new(), HeavyKeyword.new(),
 		PistolKeyword.new(), ReloadKeyword.new(), RiskyKeyword.new(), ShotgunKeyword.new(), HeldKeyword.new(),
+		IgnoreLongRangeKeyword.new(),
 	]:
 		add(keyword)
 	# Model keywords.

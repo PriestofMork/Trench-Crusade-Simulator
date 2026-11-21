@@ -73,23 +73,14 @@ func apply(state: GameState) -> Array[GameEvent]:
 	# Doing anything else finishes an open move (ruling 1 of brief 005).
 	TurnFlow.finish_open_move(state, events, "another action")
 	if state.turn.active_model_id != model_id:
-		# The first action starts the activation; an activation-start rule
-		# may ask something first (REGENERATE), holding the action till then.
-		var held: ActivationStart = ActivationStart.new()
-		held.player = player
-		held.action_id = action_id
-		held.target_id = target_id
-		held.allow_rolls = allow_rolls
-		held.descent_mode = descent_mode
-		held.weapon_slot = weapon_slot
-		if not TurnFlow.begin_activation(state, model, events, held):
-			return events
+		# The first action starts the activation.
+		TurnFlow.begin_activation(state, model, events)
 	carry_out(state, player, model, action_id, target_id, allow_rolls, descent_mode, weapon_slot, plan_used, events)
 	return events
 
 
-## Takes the action with an activation under way (from apply(), or once an
-## activation-start decision is answered: `plan` null, worked out again).
+## Takes the action with an activation under way (`plan` null: worked out
+## again here).
 static func carry_out(
 	state: GameState, p_player: int, model: ModelState, p_action_id: StringName, p_target_id: int, p_allow_rolls: bool,
 	p_descent_mode: Transitions.DescentMode, p_weapon_slot: int, plan: ActionPlan, events: Array[GameEvent]
@@ -115,6 +106,8 @@ static func unavailable_reason(state: GameState, model: ModelState, p_action_id:
 	var action: ActionDef = state.rules.action(p_action_id)
 	if action == null:
 		return "No action '%s'." % p_action_id
+	if action.ability != &"" and not model.has_ability(action.ability):
+		return "Model %d does not have %s." % [model.id, action.label]
 	var t: TurnState = state.turn
 	if t.active_model_id == model.id:
 		if t.action_used(p_action_id) and not action.behaviour.repeat_allowed(state, model, action):

@@ -1,24 +1,39 @@
 class_name Weapon
 extends RefCounted
-## One item a model carries, as data (data/weapons/<id>.json and
-## data/equipment/<id>.json; ruling 2 of brief 009, brief 010): a name, its
-## kind (ranged, melee, grenade, or equipment such as a shield), how many
-## hands it takes, its range in inches (ranged weapons and grenades), optional
-## attack and injury dice modifiers, how many Shoot actions it gives per
-## activation, and its keywords (KeywordRegistry; unknown ones are refused).
+## One item a model carries, as data (data/items/<id>.json, and
+## data/private/items/ when present; ruling 2 of brief 009, brief 010,
+## ruling 3 of brief 011): a name, its category ("category" in data: ranged weapon,
+## melee weapon, grenade, armour, shield or other equipment), how many hands
+## it takes, its range in inches (ranged weapons and grenades), its Armour
+## (armour and shields), optional attack and injury dice modifiers, how many
+## Shoot actions it gives per activation, its keywords (KeywordRegistry;
+## unknown ones are refused), and for the warband builder later a cost and
+## restrictions (ItemRestrictions; the cost may be empty).
+##
+## The class keeps its old name (Weapon): every item, armour included, is one.
 
-enum Kind { RANGED, MELEE, GRENADE, EQUIPMENT }
+enum Kind { RANGED, MELEE, GRENADE, EQUIPMENT, ARMOUR, SHIELD }
 
 const KINDS: Dictionary[String, Kind] = {
 	"ranged": Kind.RANGED, "melee": Kind.MELEE, "grenade": Kind.GRENADE, "equipment": Kind.EQUIPMENT,
+	"armour": Kind.ARMOUR, "shield": Kind.SHIELD,
 }
+## A shield must have this keyword (ruling 4 of brief 011).
+const SHIELD_KEYWORD: StringName = &"held"
 
 var id: StringName
 var name: String
 var kind: Kind
 ## 1 or 2 for weapons; 0 for grenades (ruling 18 of brief 010) and for
-## equipment, whose keywords say what it takes (HELD).
+## equipment, armour and shields, whose keywords say what they take (HELD).
 var hands: int = 1
+## What an armour item or shield adds to the model's Armour (ruling 4 of
+## brief 011); 0 for everything else.
+var armour: int = 0
+## For the warband builder later: ducats, or null when not given.
+var cost: Variant = null
+## Who may carry it (ELITE only), checked when a model is placed.
+var restrictions: ItemRestrictions = ItemRestrictions.new()
 ## Inches; 0 for melee weapons and equipment.
 var range_inches: float = 0.0
 ## Plus or minus dice on the attack's success roll.
@@ -47,8 +62,15 @@ func is_melee() -> bool:
 	return kind == Kind.MELEE
 
 
+## Whether it is no weapon: armour, a shield or other equipment (not a
+## weapon slot of its model).
 func is_equipment() -> bool:
-	return kind == Kind.EQUIPMENT
+	return kind == Kind.EQUIPMENT or kind == Kind.ARMOUR or kind == Kind.SHIELD
+
+
+## Whether it adds to its model's Armour (an armour item or a shield).
+func adds_armour() -> bool:
+	return kind == Kind.ARMOUR or kind == Kind.SHIELD
 
 
 func keyword_ids() -> Array[StringName]:
@@ -66,10 +88,12 @@ func has_keyword(keyword_id: StringName) -> bool:
 func describe() -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	parts.append(kind_name(kind))
-	if kind != Kind.GRENADE and kind != Kind.EQUIPMENT:
+	if kind == Kind.RANGED or kind == Kind.MELEE:
 		parts.append("%d hand%s" % [hands, "" if hands == 1 else "s"])
 	if is_ranged():
 		parts.append(range_text())
+	if adds_armour():
+		parts.append("Armour %+d" % armour)
 	if attack_dice != 0:
 		parts.append("%+d attack" % attack_dice)
 	if injury_dice != 0:
@@ -92,20 +116,20 @@ func range_text() -> String:
 static func parse(p_id: StringName, data: Dictionary, source: String, errors: PackedStringArray) -> Weapon:
 	var weapon: Weapon = Weapon.new()
 	weapon.id = p_id
-	for key: String in ["name", "kind"]:
+	for key: String in ["name", "category"]:
 		if not data.has(key):
-			errors.append("%s: weapon '%s' has no \"%s\"." % [source, p_id, key])
+			errors.append("%s: item '%s' has no \"%s\"." % [source, p_id, key])
 			return null
 	weapon.name = String(data["name"])
-	var kind_text: String = String(data["kind"])
+	var kind_text: String = String(data["category"])
 	if not KINDS.has(kind_text):
-		errors.append("%s: weapon '%s' has kind \"%s\"; it must be ranged, melee, grenade or equipment." % [source, p_id, kind_text])
+		errors.append("%s: item '%s' has category \"%s\"; it must be one of %s." % [source, p_id, kind_text, ", ".join(KINDS.keys())])
 		return null
 	weapon.kind = KINDS[kind_text]
 	var handed: bool = weapon.kind == Kind.RANGED or weapon.kind == Kind.MELEE
 	if handed:
 		if not data.has("hands"):
-			errors.append("%s: weapon '%s' has no \"hands\"." % [source, p_id])
+			errors.append("%s: item '%s' has no \"hands\"." % [source, p_id])
 			return null
 		weapon.hands = int(data["hands"])
 		if weapon.hands != 1 and weapon.hands != 2:
@@ -113,9 +137,17 @@ static func parse(p_id: StringName, data: Dictionary, source: String, errors: Pa
 			return null
 	else:
 		if data.has("hands"):
-			errors.append("%s: %s '%s' has \"hands\"; grenades take none and equipment's keywords say what it takes." % [source, kind_text, p_id])
+			errors.append("%s: %s '%s' has \"hands\"; grenades take none, and the keywords of other items say what they take (HELD)." % [source, kind_text, p_id])
 			return null
 		weapon.hands = 0
+	if weapon.adds_armour():
+		if not data.has("armour") or not (data["armour"] is int or data["armour"] is float) or int(data["armour"]) < 1:
+			errors.append("%s: %s '%s' needs \"armour\", a whole number of at least 1." % [source, kind_text, p_id])
+			return null
+		weapon.armour = int(data["armour"])
+	elif data.has("armour"):
+		errors.append("%s: %s '%s' has \"armour\"; only armour and shields do." % [source, kind_text, p_id])
+		return null
 	if weapon.is_ranged():
 		if not data.has("range"):
 			errors.append("%s: %s weapon '%s' has no \"range\"." % [source, kind_text, p_id])
@@ -140,4 +172,16 @@ static func parse(p_id: StringName, data: Dictionary, source: String, errors: Pa
 	if not keyword_errors.is_empty():
 		errors.append_array(keyword_errors)
 		return null
+	if weapon.kind == Kind.SHIELD and not weapon.has_keyword(SHIELD_KEYWORD):
+		errors.append("%s: shield '%s' must have %s." % [source, p_id, KeywordRegistry.label_of(SHIELD_KEYWORD).to_upper()])
+		return null
+	var cost: Variant = data.get("cost", null)
+	if cost != null and not ((cost is int or cost is float) and float(cost) >= 0.0):
+		errors.append("%s: item '%s' has \"cost\" %s; it must be a number or null." % [source, p_id, str(cost)])
+		return null
+	weapon.cost = cost
+	var restrictions: ItemRestrictions = ItemRestrictions.parse(data.get("restrictions", {}), "%s: item '%s'" % [source, p_id], errors)
+	if restrictions == null:
+		return null
+	weapon.restrictions = restrictions
 	return weapon

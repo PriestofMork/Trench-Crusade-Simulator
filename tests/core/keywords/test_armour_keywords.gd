@@ -10,12 +10,12 @@ var b: int
 
 func before_each() -> void:
 	state = GameState.new(1)
-	var stacked: Weapon = AttackHelper.weapon(&"double_pierce", {"name": "Double Pierce", "kind": "ranged", "hands": 1, "range": 24, "keywords": ["armour_piercing"]})
+	var stacked: Weapon = AttackHelper.weapon(&"double_pierce", {"name": "Double Pierce", "category": "ranged", "hands": 1, "range": 24, "keywords": ["armour_piercing"]})
 	stacked.keywords.append(AttackHelper.keyword(&"armour_piercing"))
-	state.rules.weapons = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"pierce", {"name": "Pierce", "kind": "ranged", "hands": 1, "range": 24, "keywords": ["armour_piercing"]}),
-		AttackHelper.weapon(&"ignore", {"name": "Ignore", "kind": "ranged", "hands": 1, "range": 24, "keywords": ["ignore_armour"]}),
-		AttackHelper.weapon(&"both", {"name": "Both", "kind": "ranged", "hands": 1, "range": 24, "keywords": ["armour_piercing", "ignore_armour"]}),
+	state.rules.items = AttackHelper.catalog_with([
+		AttackHelper.weapon(&"pierce", {"name": "Pierce", "category": "ranged", "hands": 1, "range": 24, "keywords": ["armour_piercing"]}),
+		AttackHelper.weapon(&"ignore", {"name": "Ignore", "category": "ranged", "hands": 1, "range": 24, "keywords": ["ignore_armour"]}),
+		AttackHelper.weapon(&"both", {"name": "Both", "category": "ranged", "hands": 1, "range": 24, "keywords": ["armour_piercing", "ignore_armour"]}),
 		stacked,
 	] as Array[Weapon])
 	a = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"pierce", &"ignore"] as Array[StringName])

@@ -1,0 +1,1 @@
+{"name": "Siege Beast", "base": 60, "movement": 6, "movement_type": "infantry", "ranged": 0, "melee": 0, "armour": 0, "melee_hands": 2, "ranged_hands": 2, "faction": ["TEST LEAGUE"], "rank": "ELITE", "keywords": [], "abilities": [], "equipment_rules": [], "pre_equipped": [], "cost": null, "limit": null, "restrictions": []}
