@@ -13,3 +13,6 @@ assets/private/
 # OS
 Thumbs.db
 .DS_Store
+
+# Private game data (real units and items). Never commit while the repo is public.
+data/private/

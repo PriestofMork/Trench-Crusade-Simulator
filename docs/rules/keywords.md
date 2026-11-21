@@ -7,7 +7,7 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 |---|---|
 | ARMOUR PIERCING | The target's Armour counts as 1 lower. |
 | ASSAULT | The model can shoot and still charge or fight in the same activation. |
-| AUTOMATIC (X) | The Shoot action makes X ranged attacks, one after another. After the first, each further attack may switch to a target within 6" of the last target attacked, including an earlier one. Every attack needs its own line of sight and range. |
+| AUTOMATIC (X) | Ranged attacks only (in melee a weapon makes one attack). The Shoot action makes X ranged attacks, one after another. After the first, each further attack may switch to a target within 6" of the last target attacked, including an earlier one. Every attack needs its own line of sight and range. |
 | BLAST (X) | The attack targets a point: either a point on the ground, or a model, in which case the point is the centre of its base. Roll to hit against that point. On a hit, every model within X" of the point that the point can see is hit, friendly ones too, and each gets its own injury roll. |
 | BLOCK | Attackers that charged this model this activation get -1 die. |
 | CLEAVE (X) | Makes X melee attacks. |
@@ -23,6 +23,7 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | RISKY | A failed attack roll ends the activation. |
 | SCATTER | On a missed attack, the enemy may move the target point by as many inches as the roll fell short of 7 (a 4 moves it 3"). The blast then hits around the new point. |
 | HELD | The item always takes one melee hand and one ranged hand (shields). |
+| IGNORE LONG RANGE | The long range penalty does not apply to this weapon. |
 | SHOTGUN | At long range, -1 injury die instead of -1 die on the attack roll. |
 
 ## Hands
@@ -48,13 +49,18 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | INFILTRATOR | Deploys after the other models, anywhere out of every enemy's line of sight and at least 8" from the closest enemy. |
 | LEADER | +1 die on morale rolls while a LEADER is on the table and not Down or Out of Action. |
 | NEGATE (X) | The model ignores keyword X (for example FIRE, GAS, FEAR, HEAVY or CUMBERSOME). |
-| REGENERATE (X) | At the start of its activation, before its actions, it may remove up to X blood markers. |
+| REGENERATE (X) | At the start of its activation, before its actions, it removes up to X of its blood markers. Automatic, no choice. |
 | SKIRMISHER | Only while not in melee: when it is declared as the target of a charge, before the charge D6 is rolled, its player rolls a D3 and may move it up to that many inches, following the normal movement rules (climbs, jumps and drops with their rolls). It must end more than 1" from every enemy. Then the charger rolls and charges as normal, towards the new position; if another model is now in the way, the charger must charge that model instead. |
 | STRONG | Has NEGATE HEAVY. May use one two-handed melee weapon as a one-handed one, unless it is CUMBERSOME. |
-| TOUGH | Its first Out of Action result, of any kind (Bloodbath included), counts as Down instead. |
+| TOUGH | Its first Out of Action result, of any kind (Bloodbath included), counts as Down instead. Once per game. |
 
 ## Clarifications (confirmed)
 
+- A SKIRMISHER reacts only when it is the declared charge target, not when it
+  interposes. A Down SKIRMISHER does not move. If it goes Out of Action during its
+  move, the charge fails without the D6.
+- Blood markers spent one by one on a GOLEM never take it Out of Action; only a
+  Bloodbath with a total of 9 or more does.
 - STRONG gives NEGATE HEAVY only. Through it a STRONG model also ignores HEAVY's
   one-per-model limit; its hands still limit what it carries. A STRONG model still needs two hands for a
   CUMBERSOME weapon.
