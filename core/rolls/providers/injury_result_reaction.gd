@@ -7,10 +7,24 @@ extends RollReaction
 ## Out of Action. A Down result on a model already Down places
 ## `down_on_down_blood` extra blood markers instead. Markers stop at the cap.
 ## Going Down or Out of Action during the model's own activation ends it.
+##
+## One hook (brief 010b, rulings 5, 7 and 8): the result a band gives is then
+## offered to the target's model keywords (Keywords.convert_injury()), which
+## may make it another result (GOLEM, TOUGH: Out of Action becomes Down). A
+## converted result is applied as that result's band (the first band of the
+## table giving it), with everything that band does: a Down result places
+## its blood marker, Down on Down its extra one, and goes through the one
+## Down step (the ledge roll, the activation ending if it is the model's own).
 
 
 ## A band's min when it has no lower end (a total below 2 after Armour).
 const NO_LOWER_END: int = -1000
+
+## What a band's result is, for the result converters.
+const NONE: StringName = &"none"
+const BLOOD: StringName = &"blood"
+const DOWN: StringName = &"down"
+const OUT_OF_ACTION: StringName = &"out_of_action"
 
 
 ## One band of the table: totals min..max (max -1: no upper end).
@@ -32,6 +46,14 @@ class Band:
 	func covers(total: int) -> bool:
 		return total >= min_total and (max_total < 0 or total <= max_total)
 
+	## NONE, BLOOD, DOWN or OUT_OF_ACTION.
+	func outcome() -> StringName:
+		if out_of_action:
+			return OUT_OF_ACTION
+		if down:
+			return DOWN
+		return BLOOD if blood > 0 else NONE
+
 
 var bands: Array[Band] = []
 var down_on_down_blood: int = 1
@@ -51,6 +73,26 @@ func band_for(total: int) -> Band:
 	return null
 
 
+## The first band giving `outcome`, or null.
+func band_of(outcome: StringName) -> Band:
+	for band: Band in bands:
+		if band.outcome() == outcome:
+			return band
+	return null
+
+
+## "Out of Action", "Down", "blood marker", "no effect".
+static func outcome_label(outcome: StringName) -> String:
+	match outcome:
+		OUT_OF_ACTION:
+			return "Out of Action"
+		DOWN:
+			return "Down"
+		BLOOD:
+			return "blood marker"
+	return "no effect"
+
+
 func react(state: GameState, result: RollResult, events: Array[GameEvent]) -> void:
 	var request: RollRequest = result.request
 	if request.kind != RollRequest.Kind.INJURY:
@@ -61,6 +103,12 @@ func react(state: GameState, result: RollResult, events: Array[GameEvent]) -> vo
 	var band: Band = band_for(result.total)
 	if band == null:
 		return
+	var converted_text: String = ""
+	var conversion: Array = Keywords.convert_injury(state, target, result, band.outcome())
+	if conversion[1] != null and band_of(conversion[0]) != null:
+		var by: Keyword = conversion[1]
+		converted_text = by.converted_text(band.outcome(), conversion[0])
+		band = band_of(conversion[0])
 	var parts: PackedStringArray = PackedStringArray()
 	var blood: int = band.blood
 	var went_down: bool = false
@@ -85,10 +133,14 @@ func react(state: GameState, result: RollResult, events: Array[GameEvent]) -> vo
 	if parts.is_empty():
 		parts.append("no effect")
 	var summary: String = ", ".join(parts)
-	events.append(GameEvent.new(GameEvent.Kind.INJURY_APPLIED, target.player, target.id, {
+	var data: Dictionary = {
 		"text": "Model %d: %s" % [target.id, summary], "short": summary.left(1).to_upper() + summary.substr(1),
 		"blood": target.marker_count(Markers.BLOOD) - before, "down": went_down, "out_of_action": band.out_of_action,
-	}))
+	}
+	if converted_text != "":
+		data["converted"] = converted_text
+		data["text"] = "Model %d: %s; %s" % [target.id, converted_text, summary]
+	events.append(GameEvent.new(GameEvent.Kind.INJURY_APPLIED, target.player, target.id, data))
 	if band.out_of_action:
 		TurnFlow.take_out_of_action(state, target, events)
 	elif went_down:

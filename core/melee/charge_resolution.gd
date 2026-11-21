@@ -6,6 +6,9 @@ extends Resolution
 ## spare, waiting for the choice of where around the target's base it ends,
 ## and sliding there. Undo snapshots copy it.
 
+## Waiting for the declared target's reaction (a SKIRMISHER's move, brief
+## 010b) before the D6; the charge is worked out again after it.
+const REACTION: StringName = &"reaction"
 ## Waiting for the charge D6.
 const ROLL: StringName = &"roll"
 ## Moving along the route (the StagedMove is on GameState.resolution).

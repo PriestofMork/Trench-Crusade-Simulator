@@ -49,7 +49,7 @@ static func error(items: Array[Weapon], model: ModelState) -> String:
 
 
 static func _carries_two_hander_in_one_hand(model: ModelState) -> bool:
-	for entry: KeywordEntry in model.keywords:
+	for entry: KeywordEntry in model.active_keywords():
 		if entry.keyword.one_handed_two_hander():
 			return true
 	return false

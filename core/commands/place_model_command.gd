@@ -15,6 +15,9 @@ var movement: float
 ## The rest of the profile and the weapons (brief 009), or null for none
 ## (no weapons, Ranged, Melee and Armour 0). Its Movement is `movement`.
 var profile: Profile = null
+## Markers it is placed with, by kind (a test table's model with blood
+## markers; brief 010b), each 0..Markers.CAP.
+var markers: Dictionary = {}
 ## Id of the placed model, set by apply().
 var placed_model_id: int = -1
 
@@ -43,6 +46,11 @@ func validate(state: GameState) -> String:
 		if profile_error != "":
 			return profile_error
 
+	for kind: Variant in markers:
+		if not Markers.KINDS.has(StringName(String(kind))):
+			return "Unknown marker kind '%s'." % kind
+		if int(markers[kind]) < 0 or int(markers[kind]) > Markers.CAP:
+			return "Markers must be between 0 and %d." % Markers.CAP
 	var radius: float = BaseSizes.mm_to_inches(base_mm) / 2.0
 	if (
 		position.x - radius < -EPSILON
@@ -69,7 +77,10 @@ func validate(state: GameState) -> String:
 
 
 func apply(state: GameState) -> Array[GameEvent]:
-	placed_model_id = state.add_model(player, position, base_mm, movement, profile).id
+	var model: ModelState = state.add_model(player, position, base_mm, movement, profile)
+	for kind: Variant in markers:
+		model.set_markers(StringName(String(kind)), int(markers[kind]))
+	placed_model_id = model.id
 	return []
 
 

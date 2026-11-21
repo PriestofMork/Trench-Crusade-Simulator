@@ -7,7 +7,8 @@ extends RefCounted
 ## holder, or a bad value is refused with a clear error.
 ##
 ## Model keywords (core/keywords/model/) share the registry: STRONG and
-## NEGATE now, the rest in brief 010b.
+## NEGATE (brief 010), BLESSED, DEMONIC, FEAR, GOLEM, REGENERATE, TOUGH and
+## SKIRMISHER (brief 010b).
 
 static var _standard: KeywordRegistry = null
 
@@ -38,7 +39,10 @@ func _build() -> void:
 	]:
 		add(keyword)
 	# Model keywords.
-	for keyword: Keyword in [StrongKeyword.new(), NegateKeyword.new()]:
+	for keyword: Keyword in [
+		StrongKeyword.new(), NegateKeyword.new(), BlessedKeyword.new(), DemonicKeyword.new(), FearKeyword.new(),
+		GolemKeyword.new(), RegenerateKeyword.new(), ToughKeyword.new(), SkirmisherKeyword.new(),
+	]:
 		add(keyword)
 
 
@@ -110,6 +114,12 @@ func parse(data: Variant, holder: Keyword.Holder, kind: int, source: String, err
 			return []
 		seen.append(entry.id())
 		result.append(entry)
+	# A keyword that yields to another listed with it does not apply (GOLEM
+	# with TOUGH, ruling 5 of brief 010b): warned about, not refused.
+	for entry: KeywordEntry in result:
+		for other: StringName in entry.keyword.yields_to():
+			if seen.has(other):
+				push_warning("%s: '%s' and '%s' together; '%s' does not apply." % [source, entry.id(), other, entry.id()])
 	return result
 
 

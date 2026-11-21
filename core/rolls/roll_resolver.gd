@@ -6,8 +6,9 @@ extends RefCounted
 ## (plus) or lowest (minus) of the dice kept (the request's, changed by any
 ## modifier's `kept`, at least 1 and at most MAX_KEPT); the kept dice are
 ## added up, then every modifier's `total`; success rolls succeed on 7+ and
-## are critical on 12+ (of the kept dice) when the request allows it. It
-## never looks at what the modifiers are for.
+## are critical on 12+ (of the kept dice) when the request allows it. A D3
+## is one die, halved rounding up. It never looks at what the modifiers are
+## for.
 
 ## The most dice a roll keeps (docs/rules/rolls.md: up to 4).
 const MAX_KEPT: int = 4
@@ -47,7 +48,7 @@ static func resolve(request: RollRequest, modifiers: Array[RollModifier], dice: 
 	result.dice = dice.roll(result.dice_kept + absi(result.net_dice))
 	result.kept = keep(result.dice, result.dice_kept, result.net_dice >= 0)
 	for value: int in result.kept_dice():
-		result.dice_total += value
+		result.dice_total += ceili(value / 2.0) if request.kind == RollRequest.Kind.D3 else value
 	result.total = result.dice_total
 	for modifier: RollModifier in modifiers:
 		result.total += modifier.total

@@ -23,8 +23,12 @@ var armour: int = 0
 var weapons: Array[StringName] = []
 ## Its equipment (shields), by id (WeaponCatalog; brief 010). Not weapon slots.
 var equipment: Array[StringName] = []
-## Its model keywords (STRONG, NEGATE; brief 010).
+## Its model keywords (STRONG, NEGATE; brief 010), as data gave them. The
+## ones that apply are active_keywords().
 var keywords: Array[KeywordEntry] = []
+## Model keywords whose once-a-game effect it has used (TOUGH; ruling 7 of
+## brief 010b), by id. Undo snapshots copy it.
+var spent_keywords: Array[StringName] = []
 ## Hands for melee weapons and for ranged weapons (ruling 18 of brief 010).
 var melee_hands: int = Profile.HANDS
 var ranged_hands: int = Profile.HANDS
@@ -73,15 +77,37 @@ func to_profile() -> Profile:
 ## Whether the model ignores keyword `id` (NEGATE (X), ruling 25 of brief 010;
 ## STRONG has NEGATE HEAVY): asked of its own keywords.
 func negates(id: StringName) -> bool:
-	for entry: KeywordEntry in keywords:
+	for entry: KeywordEntry in active_keywords():
 		if entry.keyword.negated(entry.value).has(id):
 			return true
 	return false
 
 
-## The entry of model keyword `id`, or null.
-func keyword_entry(id: StringName) -> KeywordEntry:
+## Its model keywords that apply: all of them but one that yields to another
+## it also has (GOLEM with TOUGH; ruling 5 of brief 010b).
+func active_keywords() -> Array[KeywordEntry]:
+	var result: Array[KeywordEntry] = []
 	for entry: KeywordEntry in keywords:
+		var yields: bool = false
+		for other: StringName in entry.keyword.yields_to():
+			if has_keyword_listed(other):
+				yields = true
+		if not yields:
+			result.append(entry)
+	return result
+
+
+## Whether data lists model keyword `id` for it (whether or not it applies).
+func has_keyword_listed(id: StringName) -> bool:
+	for entry: KeywordEntry in keywords:
+		if entry.id() == id:
+			return true
+	return false
+
+
+## The entry of model keyword `id` if it applies, or null.
+func keyword_entry(id: StringName) -> KeywordEntry:
+	for entry: KeywordEntry in active_keywords():
 		if entry.id() == id:
 			return entry
 	return null

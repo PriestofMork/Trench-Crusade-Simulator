@@ -6,8 +6,11 @@ extends RefCounted
 ## on the way, exactly as for a Move (brief 008b, "one movement process").
 ##
 ## 1. Declared (ruling 3 of 008b): CHARGE_DECLARED with the target and route
-##    choice, and a ChargeResolution on GameState.resolution. The plain D6 is
-##    started through the roll pipeline.
+##    choice, and a ChargeResolution on GameState.resolution. The declared
+##    target may react first, before the D6 (a model keyword's
+##    react_to_charge(): SKIRMISHER, ruling 9 of brief 010b); the charge is
+##    then worked out again towards where it is now (after_reaction()). The
+##    plain D6 is started through the roll pipeline.
 ## 2. Its on_resolved callback (_on_roll) works out the distance: Movement +
 ##    D6, halved as a whole after standing up.
 ##    - Enough: the whole route.
@@ -54,14 +57,51 @@ static func start(state: GameState, model: ModelState, action: ActionDef, plan: 
 	charge.path = plan.path
 	charge.length = plan.length
 	charge.contact = plan.contact
-	charge.waiting = ChargeResolution.ROLL
+	charge.waiting = ChargeResolution.REACTION
 	state.resolution = charge
-	events.append(GameEvent.new(GameEvent.Kind.CHARGE_DECLARED, model.player, model.id, {
+	events.append(GameEvent.new(GameEvent.Kind.CHARGE_DECLARED, model.player, model.id, _plan_data(plan)))
+	if Keywords.charge_reaction(state, charge, events):
+		return
+	_roll_bonus(state, events)
+
+
+## The declared target's reaction is over (it may have moved): the charge
+## is worked out again towards where the target is now, interposing checked
+## on the new route (the declaration stands: ChargePlanner.replan()), then
+## the D6.
+static func after_reaction(state: GameState, events: Array[GameEvent]) -> void:
+	var charge: ChargeResolution = state.resolution as ChargeResolution
+	if charge == null:
+		return
+	var planner: ChargePlanner = ChargePlanner.new(state, charge.model_id, charge.descent_mode)
+	var plan: ChargePlan = planner.replan(charge.declared_id, charge.allow_rolls)
+	if plan.error != "":
+		_failed(state, charge, events, plan.error.trim_suffix(".").to_lower())
+		return
+	var changed: bool = plan.path != charge.path or plan.target_id != charge.target_id
+	charge.target_id = plan.target_id
+	charge.path = plan.path
+	charge.length = plan.length
+	charge.contact = plan.contact
+	if changed:
+		events.append(GameEvent.new(GameEvent.Kind.CHARGE_REROUTED, charge.player, charge.model_id, _plan_data(plan)))
+	_roll_bonus(state, events)
+
+
+static func _plan_data(plan: ChargePlan) -> Dictionary:
+	return {
 		"declared_id": plan.declared_id, "target_id": plan.target_id, "interposed": plan.interposed(),
 		"interposers": plan.interposers.duplicate(), "path": plan.path.duplicate(), "length": plan.length,
 		"needed": plan.needed, "allow_rolls": plan.allow_rolls, "rolls": plan.rolls.duplicate(), "contact": plan.contact,
 		"label": plan.label(),
-	}))
+	}
+
+
+## The charge D6, or none.
+static func _roll_bonus(state: GameState, events: Array[GameEvent]) -> void:
+	var charge: ChargeResolution = state.resolution as ChargeResolution
+	var model: ModelState = state.get_model(charge.model_id)
+	charge.waiting = ChargeResolution.ROLL
 	# This D6 is the charge bonus (docs/rules/keywords.md, "Charge bonus";
 	# ruling 15 of brief 009). A keyword that takes it away (HEAVY, ruling 12
 	# of brief 010) means no D6: the charge is Movement only.
@@ -69,7 +109,7 @@ static func start(state: GameState, model: ModelState, action: ActionDef, plan: 
 	if no_bonus != null:
 		_charge_with(state, 0, events, no_bonus.keyword.label)
 		return
-	var request: RollRequest = RollRequest.d6(model.player, model.id, plan.target_id, action.id, "Charge")
+	var request: RollRequest = RollRequest.d6(model.player, model.id, charge.target_id, charge.action_id, "Charge")
 	request.on_resolved = _on_roll
 	RollPipeline.start(state, request, events)
 

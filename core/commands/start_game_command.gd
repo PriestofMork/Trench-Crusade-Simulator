@@ -1,6 +1,7 @@
 class_name StartGameCommand
 extends Command
 ## Ends set-up and starts turn 1 (which begins with the first-player choice).
+## Model keywords with a game-start rule apply first (BLESSED; brief 010b).
 
 
 func validate(state: GameState) -> String:
@@ -13,5 +14,6 @@ func validate(state: GameState) -> String:
 
 func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
+	Keywords.on_game_start(state, events)
 	TurnFlow.start_turn(state, events)
 	return events

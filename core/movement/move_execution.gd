@@ -51,6 +51,10 @@ static func start(state: GameState, path: MovePath, decision: PendingDecision, e
 	staged.segments = path.segments
 	staged.surcharge = path.surcharge
 	staged.zones = decision.zones
+	if decision.on_end.is_valid():
+		# A move inside something else (TurnFlow.offer_nested_move()).
+		staged.parent = state.resolution
+		staged.on_end = decision.on_end
 	state.pending = null
 	run(state, staged, events)
 

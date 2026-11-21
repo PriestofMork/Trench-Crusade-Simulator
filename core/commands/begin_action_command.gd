@@ -70,21 +70,43 @@ func apply(state: GameState) -> Array[GameEvent]:
 		validate(state)
 	var plan_used: ActionPlan = _plan
 	_plan = null
-	var t: TurnState = state.turn
 	# Doing anything else finishes an open move (ruling 1 of brief 005).
 	TurnFlow.finish_open_move(state, events, "another action")
-	if t.active_model_id != model_id:
-		TurnFlow.begin_activation(state, model, events)
-	t.actions_used.append(action_id)
+	if state.turn.active_model_id != model_id:
+		# The first action starts the activation; an activation-start rule
+		# may ask something first (REGENERATE), holding the action till then.
+		var held: ActivationStart = ActivationStart.new()
+		held.player = player
+		held.action_id = action_id
+		held.target_id = target_id
+		held.allow_rolls = allow_rolls
+		held.descent_mode = descent_mode
+		held.weapon_slot = weapon_slot
+		if not TurnFlow.begin_activation(state, model, events, held):
+			return events
+	carry_out(state, player, model, action_id, target_id, allow_rolls, descent_mode, weapon_slot, plan_used, events)
+	return events
+
+
+## Takes the action with an activation under way (from apply(), or once an
+## activation-start decision is answered: `plan` null, worked out again).
+static func carry_out(
+	state: GameState, p_player: int, model: ModelState, p_action_id: StringName, p_target_id: int, p_allow_rolls: bool,
+	p_descent_mode: Transitions.DescentMode, p_weapon_slot: int, plan: ActionPlan, events: Array[GameEvent]
+) -> void:
+	var action: ActionDef = state.rules.action(p_action_id)
+	if action.behaviour.needs_target() and plan == null:
+		plan = action.behaviour.plan_for(state, model, action, p_target_id, p_allow_rolls, p_descent_mode, p_weapon_slot)
+	var t: TurnState = state.turn
+	t.actions_used.append(p_action_id)
 	if action.move_action:
 		t.move_action_used = true
-	var data: Dictionary = {"action_id": action_id}
-	if target_id != -1:
-		data["target_id"] = target_id
-		data["allow_rolls"] = allow_rolls
-	events.append(GameEvent.new(GameEvent.Kind.ACTION_STARTED, player, model_id, data))
-	action.behaviour.begin(state, model, action, events, plan_used)
-	return events
+	var data: Dictionary = {"action_id": p_action_id}
+	if p_target_id != -1:
+		data["target_id"] = p_target_id
+		data["allow_rolls"] = p_allow_rolls
+	events.append(GameEvent.new(GameEvent.Kind.ACTION_STARTED, p_player, model.id, data))
+	action.behaviour.begin(state, model, action, events, plan)
 
 
 ## Why `model` cannot take `p_action_id` in its current or next activation

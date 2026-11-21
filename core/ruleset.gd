@@ -22,6 +22,7 @@ const ROLL_KINDS: Dictionary[String, RollRequest.Kind] = {
 	"success": RollRequest.Kind.SUCCESS,
 	"injury": RollRequest.Kind.INJURY,
 	"d6": RollRequest.Kind.D6,
+	"d3": RollRequest.Kind.D3,
 	"roll_off": RollRequest.Kind.ROLL_OFF,
 }
 

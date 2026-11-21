@@ -28,6 +28,8 @@ var all_open: bool = false
 var stop_in_open: bool = false
 ## Enemies left out of every check, base included.
 var ignored_ids: Array[int] = []
+## What the setting is for, in describe() ("skirmish"), or "".
+var label: String = ""
 
 
 ## A charge: every zone open, for passing and for ending.
@@ -35,6 +37,16 @@ static func charge() -> EnemyZones:
 	var zones: EnemyZones = EnemyZones.new()
 	zones.all_open = true
 	zones.stop_in_open = true
+	return zones
+
+
+## A SKIRMISHER's move before a charge (ruling 9 of brief 010b): the normal
+## Move rules, every zone holding for passing and for where the move ends,
+## so it ends more than 1" from every enemy (MoveLegality keeps its slack
+## beyond a zone). A setting of its own so the move says what it is.
+static func skirmish() -> EnemyZones:
+	var zones: EnemyZones = EnemyZones.new()
+	zones.label = "skirmish"
 	return zones
 
 
@@ -70,4 +82,6 @@ func stop_distance(enemy_id: int, normal: float) -> float:
 func describe() -> String:
 	if all_open:
 		return "charge (zones open)"
+	if label != "":
+		return label
 	return "open %s, ignored %s" % [str(open_ids), str(ignored_ids)]

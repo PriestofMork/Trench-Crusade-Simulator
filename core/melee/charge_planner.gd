@@ -208,6 +208,23 @@ func plan(target_id: int, allow_rolls: bool = false) -> ChargePlan:
 	return result
 
 
+## The charge against `target_id` worked out again for a charge already
+## declared (its target moved: SKIRMISHER, ruling 9 of brief 010b): the
+## declaration stands, so range and sight are not checked again, only the
+## route and interposing on it. Cached like plan().
+func replan(target_id: int, allow_rolls: bool = false) -> ChargePlan:
+	var key: String = "declared:" + _key(target_id, allow_rolls)
+	var cache: ChargeRouteCache = state.charge_routes()
+	var cached: ChargePlan = cache.get_plan(state, key)
+	if cached != null:
+		return cached
+	var target: ModelState = state.get_model(target_id)
+	var error: String = "" if target != null and target.on_table() else "Model %d is no longer on the table." % target_id
+	var result: ChargePlan = _plan_with(target_id, allow_rolls, error)
+	cache.put_plan(state, key, result)
+	return result
+
+
 func _key(target_id: int, allow_rolls: bool) -> String:
 	return "%d>%d:%d:%d:%s" % [charger.id if charger != null else -1, target_id, int(allow_rolls), descent_mode, str(max_distance)]
 

@@ -15,7 +15,11 @@ extends RefCounted
 ## - an action availability rule: shot_error(), error_after_shot(),
 ##   lifts_shoot_exclusion(), allows_charge_bonus();
 ## - a weapon property read by the attack resolution and the hand count:
-##   attack_count(), makes_attack_roll(), and the others below.
+##   attack_count(), makes_attack_roll(), and the others below;
+## - for a model keyword (brief 010b): a result converter on the injury
+##   result (convert_injury()), a game-start rule (on_game_start()), a charge
+##   reaction (react_to_charge()), or an activation-start rule or roll
+##   modifier provider of its own, registered in install().
 ##
 ## NEGATE (X) (ruling 25): a keyword is ignored wherever a model involved
 ## negates it, on its own items and on attacks against it (Keywords.active()).
@@ -200,6 +204,48 @@ func negated(_value: Variant) -> Array[StringName]:
 
 ## Whether the model may carry one two-handed melee weapon in one melee hand.
 func one_handed_two_hander() -> bool:
+	return false
+
+
+## Model keywords that, on the same model, make this one not apply (GOLEM
+## yields to TOUGH; ruling 5 of brief 010b). Data giving a model both is
+## warned about, not refused (KeywordRegistry.parse()).
+func yields_to() -> Array[StringName]:
+	return []
+
+
+## At the start of the game (StartGameCommand), for a model with this
+## keyword (BLESSED: its blessing markers).
+func on_game_start(_state: GameState, _model: ModelState, _value: Variant, _events: Array[GameEvent]) -> void:
+	pass
+
+
+## The result of an injury roll against a model with this keyword, given the
+## result so far (InjuryResultReaction.OUT_OF_ACTION, DOWN, BLOOD or NONE):
+## the result it becomes instead (GOLEM, TOUGH: Out of Action becomes Down),
+## or the same. A keyword that changes it may record that it did (TOUGH,
+## once a game) and says so in converted_text().
+func convert_injury(_state: GameState, _model: ModelState, _result: RollResult, outcome: StringName, _value: Variant) -> StringName:
+	return outcome
+
+
+## What the tray says when this keyword changed an injury result
+## ("Tough: Out of Action becomes Down").
+func converted_text(from: StringName, to: StringName) -> String:
+	return "%s: %s becomes %s" % [label, InjuryResultReaction.outcome_label(from), InjuryResultReaction.outcome_label(to)]
+
+
+## Whether the model's own player can never remove its blood markers (GOLEM:
+## REGENERATE and anything later removes none).
+func locks_own_blood_removal() -> bool:
+	return false
+
+
+## When the model with this keyword is declared as the target of a charge
+## (`charge` on GameState.resolution, before the charge D6): starts its
+## reaction and returns true (SKIRMISHER), or returns false. A reaction
+## that starts calls ChargeExecution.after_reaction() once it is over.
+func react_to_charge(_state: GameState, _model: ModelState, _charge: ChargeResolution, _value: Variant, _events: Array[GameEvent]) -> bool:
 	return false
 
 

@@ -191,3 +191,58 @@ static func always_two_handed(item: Weapon, model: ModelState) -> bool:
 static func two_handed_melee(item: Weapon, model: ModelState) -> bool:
 	return counts_as_melee(item, model) and (item.hands >= 2 or always_two_handed(item, model))
 
+
+
+# --- Model keywords (brief 010b) ----------------------------------------------
+
+
+## The model keyword `id` of `model` if it applies to it, or null.
+static func model_entry(model: ModelState, id: StringName) -> KeywordEntry:
+	return model.keyword_entry(id) if model != null else null
+
+
+## Runs the game-start rule of every model keyword of every model (BLESSED).
+static func on_game_start(state: GameState, events: Array[GameEvent]) -> void:
+	for model: ModelState in state.models_on_table():
+		for entry: KeywordEntry in model.active_keywords():
+			entry.keyword.on_game_start(state, model, entry.value, events)
+
+
+## The result an injury roll against `model` comes to after its model
+## keywords (GOLEM, TOUGH): [outcome, the keyword that changed it or null].
+## The first keyword that changes it decides.
+static func convert_injury(state: GameState, model: ModelState, result: RollResult, outcome: StringName) -> Array:
+	for entry: KeywordEntry in model.active_keywords():
+		var converted: StringName = entry.keyword.convert_injury(state, model, result, outcome, entry.value)
+		if converted != outcome:
+			return [converted, entry.keyword]
+	return [outcome, null]
+
+
+## Whether `model`'s own player may remove its blood markers (not a GOLEM).
+static func owner_may_remove_blood(model: ModelState) -> bool:
+	for entry: KeywordEntry in model.active_keywords():
+		if entry.keyword.locks_own_blood_removal():
+			return false
+	return true
+
+
+## The model keyword of `model` that blocks its own player removing its
+## blood markers, or null.
+static func blood_lock_entry(model: ModelState) -> KeywordEntry:
+	for entry: KeywordEntry in model.active_keywords():
+		if entry.keyword.locks_own_blood_removal():
+			return entry
+	return null
+
+
+## The declared target of `charge` reacts to it, if a model keyword of its
+## has a reaction (SKIRMISHER): true if one started.
+static func charge_reaction(state: GameState, charge: ChargeResolution, events: Array[GameEvent]) -> bool:
+	var target: ModelState = state.get_model(charge.declared_id)
+	if target == null or not target.on_table():
+		return false
+	for entry: KeywordEntry in target.active_keywords():
+		if entry.keyword.react_to_charge(state, target, charge, entry.value, events):
+			return true
+	return false

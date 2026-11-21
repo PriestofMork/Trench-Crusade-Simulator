@@ -22,6 +22,9 @@ enum Kind {
 	OVERRIDE_APPLIED,
 	## A model gained markers from a rule ("marker", "count", "reason").
 	MARKERS_GAINED,
+	## A model's markers were removed by a rule ("marker", "count", "reason";
+	## REGENERATE, brief 010b).
+	MARKERS_REMOVED,
 	## An injury roll's result was applied ("text", "blood", "down", "out_of_action").
 	INJURY_APPLIED,
 	MODEL_WENT_DOWN,
@@ -67,6 +70,12 @@ enum Kind {
 	## The rest of a Shoot's attacks are lost: no legal target is left
 	## (AUTOMATIC; brief 010): data "lost".
 	ATTACKS_LOST,
+	## The declared target of a charge reacts to it before the D6 (brief 010b,
+	## SKIRMISHER): data "keyword" (its label), "charger_id".
+	CHARGE_REACTION,
+	## A charge was worked out again after its target moved (SKIRMISHER):
+	## data as CHARGE_DECLARED.
+	CHARGE_REROUTED,
 }
 
 var kind: Kind

@@ -30,6 +30,11 @@ enum Kind {
 	## (the attacker's owner) picks one of `attack_options`, each a weapon
 	## slot of `model_id` (x) and a target model id (y) (ChooseAttackCommand).
 	ATTACK_CHOICE,
+	## An activation-start rule asks `player` for a number from 0 to
+	## `amount_max` before the activation of `model_id` goes on (REGENERATE:
+	## blood markers to remove; brief 010b). `action_id` names the rule's
+	## keyword (ActivationChoiceCommand).
+	ACTIVATION_CHOICE,
 }
 
 ## Means either player may answer.
@@ -59,6 +64,18 @@ var charged_ids: Array = []
 var model_ids: Array[int] = []
 ## ATTACK_CHOICE: (weapon slot, target id) pairs that may be picked.
 var attack_options: Array[Vector2i] = []
+## ACTIVATION_CHOICE: the largest number that may be chosen.
+var amount_max: int = 0
+## MOVE inside something else (a SKIRMISHER's move before a charge; brief
+## 010b): each step's StagedMove takes GameState.resolution (what it is part
+## of) as its parent and calls `on_end` instead of keeping the move open
+## (MoveExecution.start()); finishing the move without a step, or after one,
+## calls `on_finish(state, events)` (TurnFlow.finish_open_move()). Static
+## functions, so they are kept across undo and replay. Empty for a normal move.
+var on_end: Callable = Callable()
+var on_finish: Callable = Callable()
+## MOVE: what the button that finishes the move says ("Finish move" if empty).
+var finish_label: String = ""
 
 
 func _init(p_kind: Kind, p_player: int, p_prompt: String = "") -> void:

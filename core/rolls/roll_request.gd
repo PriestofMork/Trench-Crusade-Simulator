@@ -12,6 +12,8 @@ enum Kind {
 	INJURY,
 	## A plain die.
 	D6,
+	## A D3: one die, halved rounding up (1-2: 1, 3-4: 2, 5-6: 3).
+	D3,
 	## One d6 per player; the higher wins, a tie is a draw.
 	ROLL_OFF,
 }
@@ -76,6 +78,18 @@ static func d6(
 	p_roller: int, p_actor_id: int, p_target_id: int, p_action_id: StringName, p_label: String
 ) -> RollRequest:
 	var request: RollRequest = RollRequest.new(Kind.D6, p_roller, 1)
+	request.actor_id = p_actor_id
+	request.target_id = p_target_id
+	request.action_id = p_action_id
+	request.label = p_label
+	return request
+
+
+## A plain D3 by `p_roller` (a SKIRMISHER's move, brief 010b).
+static func d3(
+	p_roller: int, p_actor_id: int, p_target_id: int, p_action_id: StringName, p_label: String
+) -> RollRequest:
+	var request: RollRequest = RollRequest.new(Kind.D3, p_roller, 1)
 	request.actor_id = p_actor_id
 	request.target_id = p_target_id
 	request.action_id = p_action_id

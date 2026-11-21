@@ -12,7 +12,8 @@ extends RefCounted
 ## cover to; missing: every base size).
 ## Models: "player", "at" [x, y, z] (y is the floor height), "base" (mm),
 ## "profile" {"movement" (inches), "ranged", "melee", "armour"} and "weapons"
-## [weapon ids] (Profile.parse(); a model missing any of them is refused).
+## [weapon ids] (Profile.parse(); a model missing any of them is refused),
+## optional "markers" {"blood": 3} it is placed with (brief 010b).
 
 const TAGS: Dictionary[String, TerrainPiece.Tag] = {
 	"none": TerrainPiece.Tag.NONE,
@@ -68,9 +69,11 @@ static func commands(data: Dictionary, include_models: bool = true, errors: Pack
 		if profile == null:
 			continue
 		var at: Array = entry["at"]
-		result.append(PlaceModelCommand.new(
+		var place: PlaceModelCommand = PlaceModelCommand.new(
 			int(entry["player"]), Vector3(at[0], at[1], at[2]), int(entry["base"]), profile.movement, profile
-		))
+		)
+		place.markers = entry.get("markers", {})
+		result.append(place)
 	return result
 
 

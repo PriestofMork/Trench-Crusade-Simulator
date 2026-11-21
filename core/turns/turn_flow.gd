@@ -70,8 +70,14 @@ static func choose_first(state: GameState, first: int, events: Array[GameEvent])
 	_hand_over(state, first, events)
 
 
-## Starts `model`'s activation; a Down model stands up first.
-static func begin_activation(state: GameState, model: ModelState, events: Array[GameEvent]) -> void:
+## Starts `model`'s activation; a Down model stands up first, then the
+## activation-start rules run in order. Returns false if one of them asks a
+## decision first (REGENERATE, brief 010b): then `held` (what the activation
+## goes on with: its first action, or ending it) waits on
+## GameState.resolution until ActivationChoiceCommand answers
+## (answer_activation_choice()). Without `held`, the activation just ends
+## once answered.
+static func begin_activation(state: GameState, model: ModelState, events: Array[GameEvent], held: ActivationStart = null) -> bool:
 	var t: TurnState = state.turn
 	_clear_activation(t)
 	t.active_model_id = model.id
@@ -81,8 +87,42 @@ static func begin_activation(state: GameState, model: ModelState, events: Array[
 		model.down = false
 		t.stood_up = true
 		events.append(GameEvent.new(GameEvent.Kind.MODEL_STOOD_UP, model.player, model.id))
-	for rule: ActivationRule in state.rules.activation_rules:
-		rule.on_activation_start(state, model, events)
+	if held == null:
+		held = ActivationStart.new()
+		held.player = model.player
+	held.model_id = model.id
+	return _run_activation_rules(state, held, 0, events)
+
+
+## Runs the activation-start rules from `from`; false if one asked a decision.
+static func _run_activation_rules(state: GameState, held: ActivationStart, from: int, events: Array[GameEvent]) -> bool:
+	var model: ModelState = state.get_model(held.model_id)
+	var rules: Array[ActivationRule] = state.rules.activation_rules
+	for i: int in range(from, rules.size()):
+		rules[i].on_activation_start(state, model, events)
+		if state.pending != null:
+			held.rule_index = i
+			state.resolution = held
+			return false
+	return true
+
+
+## Answers ACTIVATION_CHOICE: the rule that asked gets `amount`, the other
+## activation-start rules run, then the activation goes on with what was held.
+static func answer_activation_choice(state: GameState, amount: int, events: Array[GameEvent]) -> void:
+	var held: ActivationStart = state.resolution as ActivationStart
+	var model: ModelState = state.get_model(held.model_id)
+	state.pending = null
+	state.resolution = null
+	state.rules.activation_rules[held.rule_index].answer(state, model, amount, events)
+	if not _run_activation_rules(state, held, held.rule_index + 1, events):
+		return
+	if held.action_id == &"":
+		end_activation(state, events, "ended by the player")
+		return
+	BeginActionCommand.carry_out(
+		state, held.player, model, held.action_id, held.target_id, held.allow_rolls, held.descent_mode, held.weapon_slot, null, events
+	)
 
 
 ## Ends the active model's activation (an unanswered move is dropped) and
@@ -153,6 +193,26 @@ static func offer_move(
 	_open_move(state, model, action_id, movement_budget(state, model), events, zones)
 
 
+## Opens a move inside something else that is under way (on
+## GameState.resolution): `model` (its player answers) may move up to
+## `budget`, in steps, with `zones`; each step calls `on_end` instead of
+## keeping the move open, and finishing it calls `on_finish` (see
+## PendingDecision). A SKIRMISHER's move before a charge (brief 010b).
+static func offer_nested_move(
+	state: GameState, model: ModelState, action_id: StringName, budget: float, zones: EnemyZones,
+	on_end: Callable, on_finish: Callable, finish_label: String, prompt: String, events: Array[GameEvent]
+) -> void:
+	var decision: PendingDecision = PendingDecision.new(PendingDecision.Kind.MOVE, model.player, prompt)
+	decision.model_id = model.id
+	decision.budget = budget
+	decision.action_id = action_id
+	decision.zones = zones
+	decision.on_end = on_end
+	decision.on_finish = on_finish
+	decision.finish_label = finish_label
+	ask(state, decision, events)
+
+
 ## After a step of an open move: keeps it open with what is left, if anything.
 static func continue_move(
 	state: GameState, model: ModelState, action_id: StringName, left: float, events: Array[GameEvent],
@@ -171,6 +231,8 @@ static func finish_open_move(state: GameState, events: Array[GameEvent], reason:
 	events.append(GameEvent.new(GameEvent.Kind.MOVE_FINISHED, pending.player, pending.model_id, {
 		"reason": reason, "left": pending.budget, "action_id": pending.action_id
 	}))
+	if pending.on_finish.is_valid():
+		pending.on_finish.call(state, events)
 
 
 static func _open_move(
