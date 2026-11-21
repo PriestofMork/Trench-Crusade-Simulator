@@ -1,8 +1,8 @@
 extends GutTest
 ## HEAVY (ruling 12 of brief 010): at most one per model; no charge bonus (no
 ## D6, Movement only); move actions or shooting the HEAVY weapon in one
-## activation, not both, both ways round; standing up and Dash are not move
-## actions. STRONG has NEGATE HEAVY (ruling 19).
+## activation, not both, both ways round; Dash counts as moving (confirmed
+## for brief 010b), standing up does not. STRONG has NEGATE HEAVY (ruling 19).
 
 const R32: float = 0.62992126
 const E = GameEvent.Kind
@@ -29,7 +29,7 @@ func _reason(action: StringName, model: int = -1) -> String:
 
 func test_no_shoot_with_it_after_a_move_action() -> void:
 	assert_eq(state.execute(BeginActionCommand.new(0, a, &"move")), "")
-	assert_string_contains(_reason(&"shoot"), "HEAVY: no Shoot with it after a move action")
+	assert_string_contains(_reason(&"shoot"), "HEAVY: no Shoot with it after Move")
 
 
 func test_no_move_action_after_shooting_it() -> void:
@@ -37,7 +37,28 @@ func test_no_move_action_after_shooting_it() -> void:
 	assert_eq(state.execute(BeginActionCommand.new(0, a, &"shoot", b)), "")
 	assert_string_contains(_reason(&"move"), "HEAVY: no Move after shooting it")
 	assert_ne(_reason(&"charge"), "", "Charge is a move action (and Shoot excludes it anyway)")
-	assert_eq(_reason(&"dash"), "", "Dash is not a move action")
+	assert_string_contains(_reason(&"dash"), "HEAVY: no Dash after shooting it", "Dash counts as moving")
+
+
+func test_no_shoot_with_it_after_a_dash() -> void:
+	state.dice = AttackHelper.LoadedDice.new([6, 6])
+	assert_eq(state.execute(BeginActionCommand.new(0, a, &"dash")), "")
+	assert_string_contains(_reason(&"shoot"), "HEAVY: no Shoot with it after Dash")
+	assert_string_contains(Attacks.shot_error(state, state.get_model(a), 0, b), "HEAVY")
+
+
+func test_strong_lifts_the_dash_rule_both_ways() -> void:
+	state.get_model(a).keywords = [AttackHelper.keyword(&"strong")] as Array[KeywordEntry]
+	state.dice = AttackHelper.LoadedDice.new([6, 6])
+	assert_eq(state.execute(BeginActionCommand.new(0, a, &"dash")), "")
+	assert_eq(_reason(&"shoot"), "", "no HEAVY for a STRONG model")
+	state.dice = AttackHelper.LoadedDice.new([1, 1])
+	assert_eq(state.execute(BeginActionCommand.new(0, a, &"shoot", b)), "")
+	var other: int = AttackHelper.place_full(state, 0, Vector3(10, 0, 20), [&"heavy_gun"] as Array[StringName], [], [AttackHelper.keyword(&"strong")] as Array[KeywordEntry])
+	TurnHelper.ready_to_act(state, other)
+	state.dice = AttackHelper.LoadedDice.new([1, 1])
+	assert_eq(state.execute(BeginActionCommand.new(0, other, &"shoot", b)), "")
+	assert_eq(_reason(&"dash", other), "", "a STRONG model may Dash after shooting a HEAVY weapon")
 
 
 func test_another_weapon_is_not_held_back() -> void:

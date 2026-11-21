@@ -24,3 +24,7 @@ func begin(state: GameState, model: ModelState, action: ActionDef, events: Array
 
 func move_budget_preview(state: GameState, model: ModelState) -> float:
 	return TurnFlow.movement_budget(state, model, model.movement + ChargePlanner.bonus(state, model, ChargePlanner.DIE_SIDES))
+
+
+func moves_model() -> bool:
+	return true

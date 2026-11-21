@@ -53,6 +53,19 @@ func test_three_attacks_switching_targets() -> void:
 	assert_eq(AttackHelper.of_kind(third.events, E.ATTACKS_FINISHED).size(), 1)
 
 
+func test_the_chain_keeps_the_declared_weapon() -> void:
+	state.get_model(a).weapons = [&"rivet_gun", &"choke_grenade"] as Array[StringName]
+	state.dice = AttackHelper.LoadedDice.new([1, 1, 1, 1, 1, 1])
+	assert_eq(state.execute(BeginActionCommand.new(0, a, &"shoot", b, false, Transitions.DescentMode.DROP, 0)), "", "the Rivet Gun declared")
+	for step: int in 2:
+		assert_eq(state.pending.kind, PendingDecision.Kind.ATTACK_CHOICE)
+		for option: Vector2i in state.pending.attack_options:
+			assert_eq(option.x, 0, "only the Rivet Gun, never the grenade")
+		assert_ne(state.execute(ChooseAttackCommand.new(0, 1, b)), "", "the grenade is refused")
+		assert_eq(state.execute(ChooseAttackCommand.new(0, 0, c)), "")
+	assert_null(state.pending)
+
+
 func test_each_attack_is_a_full_attack_with_no_off_hand() -> void:
 	_shoot([1, 1])
 	var second: CommandResult = state.submit(ChooseAttackCommand.new(0, 0, c))

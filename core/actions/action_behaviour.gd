@@ -24,6 +24,13 @@ func lifts_exclusion(_state: GameState, _model: ModelState, _action: ActionDef, 
 	return false
 
 
+## Whether taking the action moves the model (Move, Charge, Retreat, and
+## Dash, which is no move action but moves: HEAVY counts it as moving).
+## Standing up is not an action, so never moving.
+func moves_model() -> bool:
+	return false
+
+
 ## Whether the action is taken against a target model (a charge, a shot).
 func needs_target() -> bool:
 	return false

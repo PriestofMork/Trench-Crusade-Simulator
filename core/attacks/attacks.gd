@@ -254,7 +254,11 @@ static func fight_options(state: GameState, attack: AttackResolution) -> Array[V
 	var attacker: ModelState = state.get_model(attack.attacker_id)
 	var enemies: Array[int] = MeleeZone.enemy_ids_within(state, attacker)
 	var slots: Array[int] = attack.slots_left
-	if attack.main_slot == -1:
+	if attack.slot != -1 and slots.has(attack.slot):
+		# The weapon just used has attacks left (CLEAVE (X)): they are all
+		# made with it, only their targets are chosen.
+		slots = [attack.slot] as Array[int]
+	elif attack.main_slot == -1:
 		var two_handed: Array[int] = []
 		for slot: int in slots:
 			if Keywords.two_handed_melee(attacker.weapon_in(state.rules.weapons, slot), attacker):

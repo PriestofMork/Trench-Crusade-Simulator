@@ -13,3 +13,7 @@ func begin(state: GameState, model: ModelState, action: ActionDef, events: Array
 		if result.is_success() and s.turn.active_model_id == model_id:
 			TurnFlow.offer_move(s, s.get_model(model_id), action_id, e)
 	RollPipeline.start(state, request, events)
+
+
+func moves_model() -> bool:
+	return true

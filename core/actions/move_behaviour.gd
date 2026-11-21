@@ -10,3 +10,7 @@ func begin(state: GameState, model: ModelState, action: ActionDef, events: Array
 
 func move_budget_preview(state: GameState, model: ModelState) -> float:
 	return TurnFlow.movement_budget(state, model)
+
+
+func moves_model() -> bool:
+	return true

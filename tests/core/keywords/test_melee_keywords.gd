@@ -90,13 +90,31 @@ func test_a_strong_model_attacks_with_its_two_handed_weapon_first() -> void:
 	TurnHelper.ready_to_act(state, a)
 	state.dice = AttackHelper.LoadedDice.new([1, 1, 1, 1, 1, 1])
 	assert_eq(state.execute(BeginActionCommand.new(0, a, &"fight")), "")
-	# Only one enemy and the axe must go first: no choice is asked.
+	# Only one enemy, the axe must go first and its CLEAVE attacks stay with
+	# it: no choice is asked at all.
 	var started: Array[GameEvent] = _started(state.last_events)
-	assert_eq(int(started[0].data["slot"]), 1, "the Reaping Axe is the main-hand attack")
-	assert_eq(state.pending.attack_options, [Vector2i(0, b), Vector2i(1, b)] as Array[Vector2i], "then the flail or the axe's second attack")
-	var rest: Array[GameEvent] = _started(state.submit(ChooseAttackCommand.new(0, 0, b)).events)
-	assert_true(rest[0].data["off_hand"], "the flail is off-hand")
-	assert_false(rest[1].data["off_hand"], "the axe's second attack is main-hand")
+	assert_null(state.pending)
+	assert_eq(started.map(func(event: GameEvent) -> int: return int(event.data["slot"])), [1, 1, 0], "the axe twice, then the flail")
+	assert_false(started[1].data["off_hand"], "the axe's second attack is main-hand")
+	assert_true(started[2].data["off_hand"], "the flail is off-hand")
+
+
+func test_a_cleave_sequence_keeps_its_weapon_only_the_target_is_chosen() -> void:
+	var a: int = _place(0, Vector3(10, 0, 10), [&"hook_blade", &"cleave_blade"] as Array[StringName])
+	var b: int = _place(1, Vector3(10 + 2 * R32 + 0.5, 0, 10), [&"hook_blade"] as Array[StringName])
+	var c: int = _place(1, Vector3(10, 0, 10 + 2 * R32 + 0.5), [&"hook_blade"] as Array[StringName])
+	TurnHelper.ready_to_act(state, a)
+	state.dice = AttackHelper.LoadedDice.new([1, 1, 1, 1, 1, 1, 1, 1])
+	assert_eq(state.execute(BeginActionCommand.new(0, a, &"fight")), "")
+	assert_eq(state.pending.attack_options, [Vector2i(0, b), Vector2i(0, c), Vector2i(1, b), Vector2i(1, c)] as Array[Vector2i], "the first attack: any weapon")
+	assert_eq(state.execute(ChooseAttackCommand.new(0, 1, b)), "", "the Cleave Blade first")
+	assert_eq(state.pending.attack_options, [Vector2i(1, b), Vector2i(1, c)] as Array[Vector2i], "its second attack: the Cleave Blade, any target")
+	assert_ne(state.execute(ChooseAttackCommand.new(0, 0, b)), "", "not the Hook Blade in the middle of the CLEAVE attacks")
+	assert_eq(state.execute(ChooseAttackCommand.new(0, 1, c)), "")
+	assert_eq(state.pending.attack_options, [Vector2i(0, b), Vector2i(0, c)] as Array[Vector2i], "then the Hook Blade's own attack")
+	var last: Array[GameEvent] = _started(state.submit(ChooseAttackCommand.new(0, 0, b)).events)
+	assert_true(last[0].data["off_hand"], "off-hand: the Cleave Blade was the main hand")
+	assert_null(state.pending)
 
 
 func test_cleave_applies_to_a_free_attack() -> void:

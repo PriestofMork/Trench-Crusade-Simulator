@@ -86,3 +86,7 @@ static func _next_attack(state: GameState, events: Array[GameEvent]) -> void:
 static func _attack_done(state: GameState, events: Array[GameEvent]) -> void:
 	if state.resolution is RetreatResolution:
 		_next_attack(state, events)
+
+
+func moves_model() -> bool:
+	return true
