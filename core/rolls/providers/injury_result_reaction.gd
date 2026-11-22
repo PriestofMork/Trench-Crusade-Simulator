@@ -109,6 +109,13 @@ func react(state: GameState, result: RollResult, events: Array[GameEvent]) -> vo
 		var by: Keyword = conversion[1]
 		converted_text = by.converted_text(band.outcome(), conversion[0])
 		band = band_of(conversion[0])
+	else:
+		# Then the target's abilities (Steadfast: Down becomes a minor hit; brief 013).
+		var by_ability: Array = Abilities.convert_injury(state, target, result, band.outcome())
+		if by_ability[1] != null and band_of(by_ability[0]) != null:
+			var ability: Ability = by_ability[1]
+			converted_text = "%s: %s becomes %s" % [ability.label, outcome_label(band.outcome()), outcome_label(by_ability[0])]
+			band = band_of(by_ability[0])
 	var parts: PackedStringArray = PackedStringArray()
 	var blood: int = band.blood
 	var went_down: bool = false

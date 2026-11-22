@@ -38,6 +38,11 @@ enum Kind {
 	## `player`'s warband failed its first morale check: Shaken or flee
 	## (MoraleChoiceCommand).
 	MORALE_CHOICE,
+	## Brief 013: `player` picks one of `options` (ChooseOptionCommand), each a
+	## model id (x) and what to do to it (y, the asking rule's own code), shown
+	## as `option_labels`; `on_choice(state, option, events)` (static) carries on.
+	## For an ability's effect after its roll (Treat, God is With Us!).
+	OPTION_CHOICE,
 }
 
 ## Means either player may answer.
@@ -81,6 +86,10 @@ var finish_label: String = ""
 ## (a static function, so kept across undo and replay; brief 012: a zone, who
 ## deploys first). Empty: who chooses the first player of the turn.
 var on_roll_off: Callable = Callable()
+## OPTION_CHOICE: what may be picked, how each is shown, and what carries on.
+var options: Array[Vector2i] = []
+var option_labels: PackedStringArray = PackedStringArray()
+var on_choice: Callable = Callable()
 
 
 func _init(p_kind: Kind, p_player: int, p_prompt: String = "") -> void:

@@ -85,7 +85,7 @@ func _init(p_state: GameState, charger_id: int, p_descent_mode: Transitions.Desc
 	charger = state.get_model(charger_id)
 	descent_mode = p_descent_mode
 	if charger != null:
-		max_distance = distance_for(DIE_SIDES)
+		max_distance = distance_for(Abilities.charge_bonus_sides(charger))
 
 
 ## How far the charger charges on a D6 result of `roll` (its Movement only
@@ -272,7 +272,7 @@ func _plan_with(target_id: int, allow_rolls: bool, error: String) -> ChargePlan:
 ## The smallest D6 result whose charge distance covers `length`: 0 if no die
 ## is needed, 1 to 6, or ChargePlan.CANNOT_REACH.
 func needed_roll(length: float) -> int:
-	for roll: int in DIE_SIDES + 1:
+	for roll: int in (Abilities.charge_bonus_sides(charger) if charger != null else DIE_SIDES) + 1:
 		if distance_for(roll) + EPSILON >= length:
 			return roll
 	return ChargePlan.CANNOT_REACH

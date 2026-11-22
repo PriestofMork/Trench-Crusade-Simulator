@@ -42,6 +42,8 @@ const ARC_STEP: float = 0.1
 ## Spacing of the points tried along the route when a charge falls short.
 const STOP_STEP: float = 0.05
 const EPSILON: float = 0.0001
+## Context id on the charge bonus roll (brief 013: Shock Charge reads it).
+const CHARGE_BONUS: StringName = &"charge_bonus"
 
 
 ## Declares the charge `plan` describes and rolls its D6.
@@ -110,6 +112,10 @@ static func _roll_bonus(state: GameState, events: Array[GameEvent]) -> void:
 		_charge_with(state, 0, events, no_bonus.keyword.label)
 		return
 	var request: RollRequest = RollRequest.d6(model.player, model.id, charge.target_id, charge.action_id, "Charge")
+	# Its die may be smaller (Bulky: a D3; brief 013); abilities read CHARGE_BONUS (Shock Charge).
+	if Abilities.charge_bonus_sides(model) == 3:
+		request = RollRequest.d3(model.player, model.id, charge.target_id, charge.action_id, "Charge")
+	request.context = {CHARGE_BONUS: true}
 	request.on_resolved = _on_roll
 	RollPipeline.start(state, request, events)
 

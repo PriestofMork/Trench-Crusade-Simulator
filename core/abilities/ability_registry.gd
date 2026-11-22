@@ -19,7 +19,15 @@ static func standard() -> AbilityRegistry:
 
 
 func _build() -> void:
-	for ability: Ability in [AimAbility.new(), AgileAbility.new(), BlessedStigmataAbility.new()]:
+	for ability: Ability in [
+		AimAbility.new(), AgileAbility.new(), BlessedStigmataAbility.new(),
+		# Brief 013 (New Antioch).
+		AbsoluteFaithAbility.new(), OnwardChristianSoldiersAbility.new(), GodIsWithUsAbility.new(),
+		ShockChargeAbility.new(), AssaultDrillAbility.new(), FinishTheFallenAbility.new(), ExpertMedicAbility.new(),
+		TreatAbility.new(), RopesAndPitonsAbility.new(), FanfareAbility.new(), InuredToPainAbility.new(),
+		BullsEyeAbility.new(), LiquidFireAbility.new(), AlloyShotAbility.new(), FocusedFireAbility.new(),
+		QuickBurstsAbility.new(), SteadfastAbility.new(), BulkyAbility.new(),
+	]:
 		add(ability)
 
 

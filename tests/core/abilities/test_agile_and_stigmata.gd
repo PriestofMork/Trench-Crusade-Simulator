@@ -133,7 +133,8 @@ func test_nothing_for_blood_markers_removed_another_way() -> void:
 
 func test_the_registry_knows_the_three_abilities() -> void:
 	var registry: AbilityRegistry = AbilityRegistry.standard()
-	assert_eq(registry.ids(), [&"agile", &"aim", &"blessed_stigmata"] as Array[StringName])
+	for id: StringName in [&"agile", &"aim", &"blessed_stigmata"]:
+		assert_true(registry.has(id), "brief 013 added more")
 	for id: StringName in registry.ids():
 		assert_ne(registry.get_ability(id).meaning, "", "a rule text for the panel's hover")
 	var errors: PackedStringArray = PackedStringArray()

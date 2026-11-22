@@ -46,6 +46,9 @@ func offer(state: GameState, request: RollRequest) -> RollChoice:
 	var per_marker: int = _dice_per_marker(request)
 	if marked == null or per_marker == 0:
 		return null
+	# An ability may forbid it (Absolute Faith; brief 013).
+	if Abilities.refuses_spending(state, request, marked, id, decider == Decider.OPPONENT):
+		return null
 	var options: Array[RollChoice.Option] = []
 	var names: PackedStringArray = PackedStringArray()
 	for kind: StringName in markers:

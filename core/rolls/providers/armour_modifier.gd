@@ -43,4 +43,17 @@ func modifiers(state: GameState, request: RollRequest) -> Array[RollModifier]:
 		))
 		armour = after
 		taken = now_taken
+	# The attacker's abilities (Bull's Eye, Liquid Fire: IGNORE ARMOUR on a critical; brief 013).
+	var attacker: ModelState = state.get_model(request.actor_id)
+	if attacker != null:
+		for ability: Ability in attacker.abilities:
+			var after: int = ability.armour_after(state, request, attacker, armour)
+			if after == armour:
+				continue
+			var now_taken: int = mini(after, cap)
+			result.append(RollModifier.to_total(
+				"%s: %s %d → %d" % [ability.label, label, armour, after], taken - now_taken, ability.id
+			))
+			armour = after
+			taken = now_taken
 	return result

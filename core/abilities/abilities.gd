@@ -11,3 +11,73 @@ static func on_markers_removed(
 ) -> void:
 	for ability: Ability in model.abilities:
 		ability.on_markers_removed(state, model, marker, count, source, events)
+
+
+## The result an injury roll against `model` comes to after its abilities
+## (Steadfast): [outcome, the ability that changed it or null].
+static func convert_injury(state: GameState, model: ModelState, result: RollResult, outcome: StringName) -> Array:
+	for ability: Ability in model.abilities:
+		var converted: StringName = ability.convert_injury(state, model, result, outcome)
+		if converted != outcome:
+			return [converted, ability]
+	return [outcome, null]
+
+
+## The die of `model`'s charge bonus: 6, or less by an ability (Bulky: 3).
+static func charge_bonus_sides(model: ModelState) -> int:
+	var sides: int = 6
+	for ability: Ability in model.abilities:
+		var own: int = ability.charge_bonus_sides()
+		if own > 0:
+			sides = mini(sides, own)
+	return sides
+
+
+## Whether `model` ignores the penalties of keyword `keyword_id` on `item`.
+static func ignores_penalty(state: GameState, model: ModelState, item: Weapon, keyword_id: StringName) -> bool:
+	for ability: Ability in model.abilities:
+		if ability.ignores_penalty(state, model, item, keyword_id):
+			return true
+	return false
+
+
+## The targets of the next attack of a Shoot with `weapon`, narrowed by the
+## attacker's abilities.
+static func follow_up_targets(
+	state: GameState, attacker: ModelState, weapon: Weapon, earlier: Array[int], candidates: Array[int]
+) -> Array[int]:
+	var result: Array[int] = candidates
+	for ability: Ability in attacker.abilities:
+		result = ability.follow_up_targets(state, attacker, weapon, earlier, result)
+	return result
+
+
+## Whether any ability of the roll's actor or of the marked model refuses
+## markers spent on `request` by provider `provider_id`, the decider being
+## the opponent of the marked model or not (Absolute Faith).
+static func refuses_spending(
+	state: GameState, request: RollRequest, marked: ModelState, provider_id: StringName, by_opponent: bool
+) -> bool:
+	for model: ModelState in [state.get_model(request.actor_id), marked]:
+		if model == null:
+			continue
+		for ability: Ability in model.abilities:
+			if ability.refuses_spending(state, request, model, provider_id, by_opponent):
+				return true
+	return false
+
+
+## Whether `model` ignores keyword `id` by its own keywords or an aura of a
+## model on the table (Onward, Christian Soldiers!).
+static func negates(state: GameState, model: ModelState, id: StringName) -> bool:
+	if model == null:
+		return false
+	if model.negates(id):
+		return true
+	for holder: ModelState in state.models:
+		if not holder.on_table():
+			continue
+		for ability: Ability in holder.abilities:
+			if ability.aura_negates(state, holder, model).has(id):
+				return true
+	return false
