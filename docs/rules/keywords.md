@@ -7,8 +7,8 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 |---|---|
 | ARMOUR PIERCING | The target's Armour counts as 1 lower. |
 | ASSAULT | The model can shoot and still charge or fight in the same activation. |
-| AUTOMATIC (X) | Ranged attacks only (in melee a weapon makes one attack). The Shoot action makes X ranged attacks, one after another. After the first, each further attack may switch to a target within 6" of the last target attacked, including an earlier one. Every attack needs its own line of sight and range. |
-| BLAST (X) | The attack targets a point: either a point on the ground, or a model, in which case the point is the centre of its base. Roll to hit against that point. On a hit, every model within X" of the point that the point can see is hit, friendly ones too, and each gets its own injury roll. |
+| AUTOMATIC (X) | Ranged attacks only (in melee a weapon makes one attack). The Shoot action makes X ranged attacks, one after another. The targets may differ, as long as all targets of one Shoot action are within 6" of each other (earlier targets included). Every attack needs its own line of sight and range. |
+| BLAST (X) | The attack targets a point: either a point on the ground, or a model, in which case the point is the centre of its base. Roll to hit against that point. On a hit, every model within X" of the point that the point can see is hit, friendly ones too, plus friendly models within 1" of a hit enemy; each gets its own injury roll. Only the chosen target gets the extra critical injury die. |
 | BLOCK | Attackers that charged this model this activation get -1 die. |
 | CLEAVE (X) | Makes X melee attacks. |
 | CRITICAL | A critical gives +2 injury dice instead of +1. |
@@ -22,7 +22,7 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | RELOAD | The activation ends after the attack. |
 | RISKY | A failed attack roll ends the activation. |
 | SCATTER | On a missed attack, the enemy may move the target point by as many inches as the roll fell short of 7 (a 4 moves it 3"). The blast then hits around the new point. |
-| HELD | The item always takes one melee hand and one ranged hand (shields). |
+| HELD | The item always takes one melee hand and one ranged hand (shields). With two hands of each, the model can then only also use a one-handed weapon of each kind. |
 | IGNORE LONG RANGE | The long range penalty does not apply to this weapon. |
 | SHOTGUN | At long range, -1 injury die instead of -1 die on the attack roll. |
 
@@ -35,6 +35,18 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 ## Charge bonus
 
 - The D6 added to a charge's distance is the charge bonus.
+
+## Sources
+
+- Where the published rules (the Trench Companion data) and these files differ, the
+  published rules win unless the project owner has stated a house rule here.
+- The Synod of Strategic Prophecy files are homebrew and are not a source.
+
+## Injury result names
+
+- 1 or less: no effect. 2–6: a **minor hit** (one blood marker). 7–8: Down. 9+: Out
+  of Action. "Down results become minor hits" (Steadfast) means a 7–8 result places
+  only the one blood marker.
 
 ## Model keywords
 

@@ -51,8 +51,14 @@ catch rule mistakes cheaply, not to prove every case.
 | `010b-model-keywords.md` | Done |
 | `011-units-items-abilities.md` | Done |
 | `012-complete-match.md` | Done |
+| `013-new-antioch-core.md` | Ready |
 
 ## Planned next (not yet written)
 
-- 013: BLAST and SCATTER (area attacks, ground targets)
-- 014: import the TTS models and show them on their bases
+- 014: BLAST and SCATTER (area attacks, ground targets)
+- 015: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
+  Fire, mines (Combat Engineer), Fortify, Dug In, Field Shrine, Heavy Ballistic
+  Shield, Binoculars
+- 016: online multiplayer (host and join, command sync)
+- 017: Heretic Legion through the importer
+- later: import the TTS models, warband builder, map import
