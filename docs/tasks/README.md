@@ -51,7 +51,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `010b-model-keywords.md` | Done |
 | `011-units-items-abilities.md` | Done |
 | `012-complete-match.md` | Done |
-| `013-new-antioch-core.md` | Ready |
+| `013-new-antioch-core.md` | Done |
 
 ## Planned next (not yet written)
 
