@@ -17,7 +17,7 @@ func _init() -> void:
 
 func configure(settings: Dictionary, source: String, errors: PackedStringArray) -> void:
 	super(settings, source, errors)
-	keyword = ItemRestrictions.normalised(String(settings.get("keyword", keyword)))
+	keyword = LoadoutRule.normalised(String(settings.get("keyword", keyword)))
 	if settings.has("modifiers"):
 		modifiers.clear()
 		for each: Variant in settings["modifiers"]:

@@ -6,7 +6,7 @@ extends RefCounted
 ## melee and ranged hands (2 each unless stated), its faction and rank
 ## keywords (stored and shown; they only matter where an item restriction
 ## names them), its model keywords (KeywordRegistry), its abilities
-## (AbilityRegistry), its equipment rules (EquipmentRule), the items it
+## (AbilityRegistry), its equipment rules (LoadoutRule), the items it
 ## always comes with, and builder fields (cost, limit, restrictions) that
 ## may be empty. Never changed once read.
 ##
@@ -34,15 +34,23 @@ var melee: int = 0
 var armour: int = 0
 var melee_hands: int = Profile.HANDS
 var ranged_hands: int = Profile.HANDS
-## Faction keywords ("NEW ANTIOCH"), normalised (ItemRestrictions).
+## Faction keywords ("NEW ANTIOCH"), normalised (LoadoutRule.normalised()).
 var factions: PackedStringArray = PackedStringArray()
 ## Rank keyword ("ELITE", "TROOPER"), normalised, or "".
 var rank: String = ""
 var keywords: Array[KeywordEntry] = []
 var abilities: Array[Ability] = []
 ## Empty: it may take everything.
-var equipment_rules: Array[EquipmentRule] = []
+var equipment_rules: Array[LoadoutRule] = []
 var pre_equipped: Array[StringName] = []
+## Fixed kit to choose (ruling 4 of brief 013; the Mechanised Heavy Infantry's
+## armour): each option a list of items and its extra cost. A model of this
+## unit carries exactly one option's items, listed with its items; they are
+## its fixed kit, so neither its equipment rules nor the items' own
+## restrictions apply to them. Empty: no choice.
+var kit_options: Array[Dictionary] = []
+## What it has that the game does not implement yet (NotImplemented).
+var not_implemented: Array[Dictionary] = []
 ## For the warband builder later; null (or empty) when not given.
 var cost: Variant = null
 var limit: Variant = null
@@ -56,7 +64,7 @@ func tags() -> PackedStringArray:
 	if rank != "":
 		result.append(rank)
 	for entry: KeywordEntry in keywords:
-		result.append(ItemRestrictions.normalised(String(entry.id())))
+		result.append(LoadoutRule.normalised(String(entry.id())))
 	return result
 
 
@@ -64,20 +72,80 @@ func tags() -> PackedStringArray:
 ## not a loadout this unit may have, or "": every item known, each one allowed
 ## by the item's own restriction and the unit's equipment rules, then what
 ## Profile.error() checks (at most one armour item, HEAVY, hands).
-func loadout_error(item_ids: Array[StringName], catalog: ItemCatalog) -> String:
-	var tags_now: PackedStringArray = tags()
-	for item_id: StringName in item_ids:
+##
+## Brief 013: the rules are LoadoutRule lists (the unit's on each item it
+## takes, each item's own on itself), with everything the model carries and
+## `costs` (an item's cost by id, for the warband's faction; else its own)
+## as their context. With kit options, exactly one option's items must be
+## among `item_ids` (fixed kit, like pre-equipped items: not checked). The
+## abilities its items give may refuse the loadout (Bulky: no Trench Shield).
+## Fixed armour fills the one armour slot, so no other armour fits
+## (Profile.error()).
+func loadout_error(item_ids: Array[StringName], catalog: ItemCatalog, costs: Dictionary = {}) -> String:
+	var kit: Array[StringName] = kit_items(item_ids)
+	if not kit_options.is_empty() and kit.is_empty():
+		var texts: PackedStringArray = PackedStringArray()
+		for option: Dictionary in kit_options:
+			var names: PackedStringArray = PackedStringArray()
+			for id: Variant in option["items"]:
+				var item: Weapon = catalog.get_item(StringName(String(id)))
+				names.append(item.name if item != null else String(id))
+			texts.append(" + ".join(names))
+		return "%s always has exactly one of: %s." % [name, ", ".join(texts)]
+	var carried: Array[Weapon] = []
+	for item_id: StringName in pre_equipped + item_ids:
 		var item: Weapon = catalog.get_item(item_id)
 		if item == null:
 			return "Unknown item '%s'." % item_id
-		var error: String = item.restrictions.error(tags_now, item.name, name)
+		carried.append(item)
+	var context: LoadoutRule.Context = LoadoutRule.Context.new(self, carried, catalog, costs)
+	for item_id: StringName in item_ids:
+		if kit.has(item_id):
+			continue
+		var item: Weapon = catalog.get_item(item_id)
+		var error: String = LoadoutRule.first_error(item.restrictions, context, item)
+		if error == "":
+			error = LoadoutRule.first_error(equipment_rules, context, item)
 		if error != "":
 			return error
-		for rule: EquipmentRule in equipment_rules:
-			error = rule.error(item, catalog, name)
+	for item: Weapon in carried:
+		for ability: Ability in item.abilities:
+			var error: String = ability.loadout_error(item, carried)
 			if error != "":
 				return error
 	return profile(item_ids, catalog).error(catalog)
+
+
+## The items of `item_ids` that are this unit's chosen kit option: the
+## items of the one option all of whose items are there; empty if none is,
+## or if several are.
+func kit_items(item_ids: Array[StringName]) -> Array[StringName]:
+	var chosen: Array[StringName] = []
+	var count: int = 0
+	for option: Dictionary in kit_options:
+		var all_in: bool = true
+		for id: Variant in option["items"]:
+			if not item_ids.has(StringName(String(id))):
+				all_in = false
+		if all_in:
+			count += 1
+			chosen.clear()
+			for id: Variant in option["items"]:
+				chosen.append(StringName(String(id)))
+	return chosen if count == 1 else ([] as Array[StringName])
+
+
+## The base a model of this unit carrying `item_ids` stands on, in mm: the
+## unit's, or larger if an ability of its items says so (Bulky: 40 mm).
+func base_for(item_ids: Array[StringName], catalog: ItemCatalog) -> int:
+	var result: int = base_mm
+	for item_id: StringName in pre_equipped + item_ids:
+		var item: Weapon = catalog.get_item(item_id)
+		if item == null:
+			continue
+		for ability: Ability in item.abilities:
+			result = ability.base_mm(result)
+	return result
 
 
 ## The profile of a model of this unit carrying `item_ids` (after the
@@ -95,9 +163,26 @@ func profile(item_ids: Array[StringName], catalog: ItemCatalog) -> Profile:
 			equipment.append(item_id)
 		else:
 			weapons.append(item_id)
-	var result: Profile = Profile.new(movement, ranged, melee, armour, weapons, equipment, keywords, melee_hands, ranged_hands)
+	# The model keywords and abilities its items give it (brief 013).
+	var model_keywords: Array[KeywordEntry] = keywords.duplicate()
+	var model_abilities: Array[Ability] = abilities.duplicate()
+	for item_id: StringName in pre_equipped + item_ids:
+		var item: Weapon = catalog.get_item(item_id)
+		if item == null:
+			continue
+		for entry: KeywordEntry in item.model_keywords:
+			var listed: bool = false
+			for other: KeywordEntry in model_keywords:
+				if other.id() == entry.id() and str(other.value) == str(entry.value):
+					listed = true
+			if not listed:
+				model_keywords.append(entry)
+		for ability: Ability in item.abilities:
+			if not model_abilities.has(ability):
+				model_abilities.append(ability)
+	var result: Profile = Profile.new(movement, ranged, melee, armour, weapons, equipment, model_keywords, melee_hands, ranged_hands)
 	result.unit = self
-	result.abilities = abilities.duplicate()
+	result.abilities = model_abilities
 	return result
 
 
@@ -138,12 +223,12 @@ static func parse(p_id: StringName, data: Dictionary, catalog: ItemCatalog, sour
 		errors.append("%s: \"faction\" must be a keyword or a list of them." % where)
 		return null
 	for faction: Variant in raw_factions:
-		unit.factions.append(ItemRestrictions.normalised(String(faction)))
+		unit.factions.append(LoadoutRule.normalised(String(faction)))
 	if data.has("rank"):
 		if not data["rank"] is String:
 			errors.append("%s: \"rank\" must be one keyword (ELITE, TROOPER)." % where)
 			return null
-		unit.rank = ItemRestrictions.normalised(String(data["rank"]))
+		unit.rank = LoadoutRule.normalised(String(data["rank"]))
 	var keyword_errors: PackedStringArray = PackedStringArray()
 	unit.keywords = KeywordRegistry.standard().parse(data.get("keywords", []), Keyword.Holder.MODEL, -1, where, keyword_errors)
 	if not keyword_errors.is_empty():
@@ -154,15 +239,11 @@ static func parse(p_id: StringName, data: Dictionary, catalog: ItemCatalog, sour
 	if not ability_errors.is_empty():
 		errors.append_array(ability_errors)
 		return null
-	var raw_rules: Variant = data.get("equipment_rules", [])
-	if not raw_rules is Array:
-		errors.append("%s: \"equipment_rules\" must be a list (empty: it may take everything)." % where)
+	var rule_errors: PackedStringArray = PackedStringArray()
+	unit.equipment_rules = LoadoutRule.parse_list(data.get("equipment_rules", []), catalog, where, rule_errors)
+	if not rule_errors.is_empty():
+		errors.append_array(rule_errors)
 		return null
-	for raw: Variant in raw_rules:
-		var rule: EquipmentRule = EquipmentRule.parse(raw, catalog, where, errors)
-		if rule == null:
-			return null
-		unit.equipment_rules.append(rule)
 	var raw_items: Variant = data.get("pre_equipped", [])
 	if not raw_items is Array:
 		errors.append("%s: \"pre_equipped\" must be a list of item ids." % where)
@@ -173,6 +254,22 @@ static func parse(p_id: StringName, data: Dictionary, catalog: ItemCatalog, sour
 			errors.append("%s: pre-equipped item '%s' is unknown." % [where, item_id])
 			return null
 		unit.pre_equipped.append(item_id)
+	var raw_kit: Variant = data.get("kit_options", [])
+	if not raw_kit is Array:
+		errors.append("%s: \"kit_options\" must be a list of {\"items\": [...], \"cost\": n}." % where)
+		return null
+	for option: Variant in raw_kit:
+		if not option is Dictionary or not (option as Dictionary).get("items") is Array or (option["items"] as Array).is_empty():
+			errors.append("%s: a kit option needs \"items\", a list of item ids." % where)
+			return null
+		for item: Variant in option["items"]:
+			if not catalog.has(StringName(String(item))):
+				errors.append("%s: kit option item '%s' is unknown." % [where, item])
+				return null
+		unit.kit_options.append({"items": (option["items"] as Array).duplicate(), "cost": option.get("cost", 0)})
+	unit.not_implemented = NotImplemented.parse(data.get("not_implemented", []), where, errors)
+	if unit.not_implemented.size() == 1 and unit.not_implemented[0].has(NotImplemented.ERROR):
+		return null
 	unit.cost = data.get("cost", null)
 	unit.limit = data.get("limit", null)
 	unit.restrictions = data.get("restrictions", null)

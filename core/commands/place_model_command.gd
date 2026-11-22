@@ -61,7 +61,7 @@ func validate(state: GameState) -> String:
 		if loadout != "":
 			return "%s: %s" % [unit.name, loadout]
 		# Everything about the model comes from its unit and items.
-		base_mm = unit.base_mm
+		base_mm = unit.base_for(item_ids, state.rules.items)
 		movement = unit.movement
 		profile = unit.profile(item_ids, state.rules.items)
 	if player != 0 and player != 1:

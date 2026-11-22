@@ -167,11 +167,13 @@ func weapon_in(catalog: ItemCatalog, slot: int) -> Weapon:
 ## The slots of its weapons of `kind`, in profile order: RANGED gives the
 ## weapons used with the Shoot action (ranged weapons and grenades), MELEE
 ## the melee weapons and those that count as one (a PISTOL; Keywords).
+## Weapons that cannot be used yet (Weapon.unusable_reason()) are left out.
 func weapon_slots(catalog: ItemCatalog, kind: Weapon.Kind) -> Array[int]:
 	var slots: Array[int] = []
 	for slot: int in weapons.size():
 		var weapon: Weapon = catalog.get_item(weapons[slot])
-		if weapon == null:
+		# A weapon the game cannot use yet (BLAST; brief 013) is carried, not used.
+		if weapon == null or weapon.unusable_reason() != "":
 			continue
 		var counts: bool = weapon.kind == kind
 		if kind == Weapon.Kind.RANGED:

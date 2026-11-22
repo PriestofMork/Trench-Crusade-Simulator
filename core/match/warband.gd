@@ -8,6 +8,9 @@ extends RefCounted
 ##
 ## Format: {"name": "...", "models": [{"unit": "drill_trooper", "items":
 ## ["bolt_carbine", "hook_blade"]}, ...]}, with an optional "name" per model.
+## Brief 013: an optional "faction" (a Faction id, data/private/factions/)
+## checks the warband against that faction's roster and armoury (units,
+## min and max, items bought, restrictions, item limits) when it loads.
 
 const FOLDER: String = "res://data/warbands"
 const PRIVATE_FOLDER: String = "res://data/private/warbands"
@@ -27,6 +30,8 @@ var path: String = ""
 ## Whether it came from data/private/.
 var private: bool = false
 var entries: Array[Entry] = []
+## The faction it was checked against, or null.
+var faction: Faction = null
 
 
 ## The warband files there are: public ones first, then private ones (when
@@ -110,13 +115,31 @@ static func parse(
 			errors.append("%s: unknown unit '%s'." % [where, entry.unit_id])
 			failed = true
 			continue
-		var loadout: String = unit.loadout_error(entry.items, items)
+		var loadout: String = unit.loadout_error(entry.items, items, _faction_costs(data))
 		if loadout != "":
 			errors.append("%s (%s): %s" % [where, unit.name, loadout])
 			failed = true
 			continue
 		warband.entries.append(entry)
-	return null if failed else warband
+	if failed:
+		return null
+	if data.has("faction"):
+		warband.faction = Faction.find(StringName(String(data["faction"])), errors)
+		if warband.faction == null:
+			return null
+		var error: String = warband.faction.warband_error(warband.entries, units, items)
+		if error != "":
+			errors.append("%s: %s" % [source, error])
+			return null
+	return warband
+
+
+## The item costs of the warband's faction, if it names one (for max_cost rules).
+static func _faction_costs(data: Dictionary) -> Dictionary:
+	if not data.has("faction"):
+		return {}
+	var faction: Faction = Faction.find(StringName(String(data["faction"])), PackedStringArray())
+	return faction.costs() if faction != null else {}
 
 
 func size() -> int:

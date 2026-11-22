@@ -145,7 +145,8 @@ static func deploy_error(state: GameState, player: int, entry: int, position: Ve
 	var unit: Unit = state.rules.units.get_unit(m.warbands[player].entries[entry].unit_id)
 	if unit != null and not m.late_stage:
 		var zone: DeploymentZone = m.scenario.zones[m.zones[player]]
-		if not zone.contains_base(Vector2(position.x, position.z), BaseSizes.mm_to_inches(unit.base_mm) / 2.0):
+		var base: int = unit.base_for(m.warbands[player].entries[entry].items, state.rules.items)
+		if not zone.contains_base(Vector2(position.x, position.z), BaseSizes.mm_to_inches(base) / 2.0):
 			return "The model must be placed wholly within your deployment zone (%s)." % zone.name
 	error = place.validate(state)
 	if error != "":
@@ -153,7 +154,9 @@ static func deploy_error(state: GameState, player: int, entry: int, position: Ve
 	if m.late_stage:
 		var late: KeywordEntry = late_entry(unit)
 		if late != null:
-			return late.keyword.late_placement_error(state, player, position, unit.base_mm, late.value)
+			return late.keyword.late_placement_error(
+				state, player, position, unit.base_for(m.warbands[player].entries[entry].items, state.rules.items), late.value
+			)
 	return ""
 
 

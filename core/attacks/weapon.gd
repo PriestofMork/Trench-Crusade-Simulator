@@ -8,7 +8,7 @@ extends RefCounted
 ## (armour and shields), optional attack and injury dice modifiers, how many
 ## Shoot actions it gives per activation, its keywords (KeywordRegistry;
 ## unknown ones are refused), and for the warband builder later a cost and
-## restrictions (ItemRestrictions; the cost may be empty).
+## restrictions (LoadoutRule list; the cost may be empty).
 ##
 ## The class keeps its old name (Weapon): every item, armour included, is one.
 
@@ -33,7 +33,7 @@ var armour: int = 0
 ## For the warband builder later: ducats, or null when not given.
 var cost: Variant = null
 ## Who may carry it (ELITE only), checked when a model is placed.
-var restrictions: ItemRestrictions = ItemRestrictions.new()
+var restrictions: Array[LoadoutRule] = []
 ## Inches; 0 for melee weapons and equipment.
 var range_inches: float = 0.0
 ## Plus or minus dice on the attack's success roll.
@@ -44,6 +44,13 @@ var injury_dice: int = 0
 ## 2 gives a second Shoot, with this weapon only).
 var shoot_actions: int = 1
 var keywords: Array[KeywordEntry] = []
+## Brief 013: abilities the item gives its model (AbilityRegistry; Bull's Eye,
+## Treat, Steadfast), model keywords it gives its model (the Troop Flag:
+## LEADER, a Gas Mask: NEGATE GAS), and what it has that the game does not
+## implement yet (NotImplemented entries, shown greyed, never applied).
+var abilities: Array[Ability] = []
+var model_keywords: Array[KeywordEntry] = []
+var not_implemented: Array[Dictionary] = []
 
 
 static func kind_name(p_kind: int) -> String:
@@ -82,6 +89,21 @@ func keyword_ids() -> Array[StringName]:
 
 func has_keyword(keyword_id: StringName) -> bool:
 	return keyword_ids().has(keyword_id)
+
+
+## Why the item cannot be used for attacks yet, or "": a weapon with a
+## keyword the game does not implement (BLAST, SCATTER: brief 014). It is
+## still carried (hands, HEAVY), just not offered for Shoot or Fight.
+func unusable_reason() -> String:
+	if is_equipment():
+		return ""
+	var names: PackedStringArray = PackedStringArray()
+	for entry: Dictionary in not_implemented:
+		if String(entry.get("kind", "")) == NotImplemented.KEYWORD:
+			names.append(String(entry.get("name", entry.get("id", "?"))))
+	if names.is_empty():
+		return ""
+	return "%s cannot be used yet: %s not implemented." % [name, ", ".join(names)]
 
 
 ## "Bolt Carbine: ranged, 2 hands, 22", +1 attack, Armour Piercing".
@@ -141,8 +163,10 @@ static func parse(p_id: StringName, data: Dictionary, source: String, errors: Pa
 			return null
 		weapon.hands = 0
 	if weapon.adds_armour():
-		if not data.has("armour") or not (data["armour"] is int or data["armour"] is float) or int(data["armour"]) < 1:
-			errors.append("%s: %s '%s' needs \"armour\", a whole number of at least 1." % [source, kind_text, p_id])
+		# A shield may add none (the Heavy Ballistic Shield gives COVER instead; brief 013).
+		var least: int = 0 if weapon.kind == Kind.SHIELD else 1
+		if not data.has("armour") or not (data["armour"] is int or data["armour"] is float) or int(data["armour"]) < least:
+			errors.append("%s: %s '%s' needs \"armour\", a whole number of at least %d." % [source, kind_text, p_id, least])
 			return null
 		weapon.armour = int(data["armour"])
 	elif data.has("armour"):
@@ -172,6 +196,21 @@ static func parse(p_id: StringName, data: Dictionary, source: String, errors: Pa
 	if not keyword_errors.is_empty():
 		errors.append_array(keyword_errors)
 		return null
+	var item_source: String = "%s: item '%s'" % [source, p_id]
+	weapon.model_keywords = KeywordRegistry.standard().parse(
+		data.get("model_keywords", []), Keyword.Holder.MODEL, -1, item_source, keyword_errors
+	)
+	if not keyword_errors.is_empty():
+		errors.append_array(keyword_errors)
+		return null
+	var ability_errors: PackedStringArray = PackedStringArray()
+	weapon.abilities = AbilityRegistry.standard().parse(data.get("abilities", []), item_source, ability_errors)
+	if not ability_errors.is_empty():
+		errors.append_array(ability_errors)
+		return null
+	weapon.not_implemented = NotImplemented.parse(data.get("not_implemented", []), item_source, errors)
+	if weapon.not_implemented.size() == 1 and weapon.not_implemented[0].has(NotImplemented.ERROR):
+		return null
 	if weapon.kind == Kind.SHIELD and not weapon.has_keyword(SHIELD_KEYWORD):
 		errors.append("%s: shield '%s' must have %s." % [source, p_id, KeywordRegistry.label_of(SHIELD_KEYWORD).to_upper()])
 		return null
@@ -180,8 +219,10 @@ static func parse(p_id: StringName, data: Dictionary, source: String, errors: Pa
 		errors.append("%s: item '%s' has \"cost\" %s; it must be a number or null." % [source, p_id, str(cost)])
 		return null
 	weapon.cost = cost
-	var restrictions: ItemRestrictions = ItemRestrictions.parse(data.get("restrictions", {}), "%s: item '%s'" % [source, p_id], errors)
-	if restrictions == null:
+	var rule_errors: PackedStringArray = PackedStringArray()
+	var restrictions: Array[LoadoutRule] = LoadoutRule.parse_list(data.get("restrictions", []), null, "%s: item '%s'" % [source, p_id], rule_errors)
+	if not rule_errors.is_empty():
+		errors.append_array(rule_errors)
 		return null
 	weapon.restrictions = restrictions
 	return weapon

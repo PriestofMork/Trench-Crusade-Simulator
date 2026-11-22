@@ -66,7 +66,7 @@ func test_the_public_units_and_items_load_without_errors() -> void:
 	assert_null(runner.cost, "builder fields may be empty")
 	assert_eq(items.get_item(&"padded_coat").kind, Weapon.Kind.ARMOUR)
 	assert_eq(items.get_item(&"plank_shield").kind, Weapon.Kind.SHIELD)
-	assert_eq(items.get_item(&"plate_harness").restrictions.only_keywords, PackedStringArray(["ELITE"]))
+	assert_eq((items.get_item(&"plate_harness").restrictions[0] as ModelKeywordRule).keywords, PackedStringArray(["ELITE"]))
 
 
 func test_a_missing_private_folder_is_fine() -> void:
