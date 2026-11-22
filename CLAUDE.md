@@ -46,7 +46,8 @@ docs/     design, rules, task briefs (ignored by the Godot importer)
    resumes when a command answers it.
 5. **Units: 1 Godot unit = 1 inch.** Base sizes are stored in millimetres in data and
    converted once.
-6. **Every rule implemented in `core/` gets a test.**
+6. **Every rule implemented in `core/` gets a test**: a short one. Keep testing lean
+   (see "Keep testing lean" in `docs/tasks/README.md`); the owner tests by hand.
 
 ## Running
 

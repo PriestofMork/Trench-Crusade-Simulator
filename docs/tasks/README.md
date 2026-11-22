@@ -9,11 +9,21 @@ Open a new session in this folder and say:
 
 > Implement `docs/tasks/NNN-name.md`. Read `CLAUDE.md` and `docs/design.md` first.
 
-## Checking in the running game
+## Keep testing lean
 
-Capture tools (`tools/capture_*.gd`) are slow (all of them together take 15 to 20
-minutes). A session runs only the tools for the area its brief touches, plus its
-own new ones. All of them are run only when a brief asks for it.
+The project owner play-tests every brief by hand. Automated checks are there to
+catch rule mistakes cheaply, not to prove every case.
+
+- **GUT tests:** one short test per rule behaviour and its main edge. No exhaustive
+  combinations, no long scripted games, no timing checks, no tests of layout or
+  styling. Prefer small hand-built states over the big test table.
+- **Capture tools** (`tools/capture_*.gd`, scripted clicks with screenshots): do not
+  write new ones and do not run them, unless the brief explicitly asks. Instead, end
+  the report with a short "How to test by hand" list: what to click and what should
+  happen.
+- **Test data:** only what the brief needs. Do not build generators or large
+  fixtures.
+- Run the full GUT suite once at the end, not repeatedly.
 
 ## What a session reports back
 
