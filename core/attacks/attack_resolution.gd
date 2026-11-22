@@ -33,6 +33,9 @@ var off_hand: bool = false
 var slot: int = -1
 var declared_target_id: int = -1
 var target_id: int = -1
+## The declared targets of a Shoot's attacks so far, in order (AUTOMATIC:
+## all within 6" of each other; brief 013).
+var targets: Array[int] = []
 ## The sources of the modifiers of the attack roll being made (brief 012),
 ## empty for a hit with no roll.
 var attack_modifiers: Array[StringName] = []
@@ -58,6 +61,7 @@ func copy() -> Resolution:
 	result.slot = slot
 	result.declared_target_id = declared_target_id
 	result.target_id = target_id
+	result.targets = targets.duplicate()
 	result.attack_modifiers = attack_modifiers.duplicate()
 	result.parent = parent.copy() if parent != null else null
 	result.done = done

@@ -25,7 +25,7 @@ class Provider:
 		if Keywords.model_entry(target, id) == null:
 			return []
 		var attacker: ModelState = state.get_model(request.actor_id)
-		if attacker != null and (Keywords.model_entry(attacker, id) != null or attacker.negates(id)):
+		if attacker != null and (Keywords.model_entry(attacker, id) != null or Abilities.negates(state, attacker, id)):
 			return []
 		return [RollModifier.new(keyword.label, DICE, false, id)]
 

@@ -32,6 +32,8 @@ enum Value {
 	NUMBER,
 	## One or more keyword names: `"negate": "fire"` or `["fire", "gas"]`.
 	KEYWORDS,
+	## A whole number other than 0, plus or minus (brief 013): `"dice": -1`.
+	SIGNED,
 }
 
 ## Where a keyword may be listed.
@@ -124,9 +126,10 @@ func makes_attack_roll() -> bool:
 	return true
 
 
-## Further targets for the next of several ranged attacks (`last_id` was the
-## target of the one just made), before the legality check; empty: none.
-func follow_up_targets(_state: GameState, _attacker: ModelState, _last_id: int, _value: Variant) -> Array[int]:
+## Further targets for the next of several ranged attacks (`earlier` are
+## the declared targets of this Shoot so far, the last one just attacked),
+## before the legality check; empty: none.
+func follow_up_targets(_state: GameState, _attacker: ModelState, _earlier: Array[int], _value: Variant) -> Array[int]:
 	return []
 
 
@@ -193,6 +196,17 @@ func always_two_handed() -> bool:
 ## How many items with this keyword a model may carry (0: any number).
 func max_per_model() -> int:
 	return 0
+
+
+## The hands (x melee, y ranged) a shield carried with `weapon`, an item
+## with this keyword, does not take (SHIELD COMBO; brief 013).
+func shield_hands_freed(_weapon: Weapon, _model: ModelState) -> Vector2i:
+	return Vector2i.ZERO
+
+
+## Whether a model with this keyword always counts as in cover (COVER).
+func always_in_cover() -> bool:
+	return false
 
 
 # --- Model keywords ------------------------------------------------------------
@@ -269,6 +283,8 @@ func text(value: Variant) -> String:
 	match value_kind:
 		Value.NUMBER:
 			return "%s (%d)" % [label, int(value)]
+		Value.SIGNED:
+			return "%+d %s" % [int(value), label]
 		Value.KEYWORDS:
 			var names: PackedStringArray = PackedStringArray()
 			for name: Variant in value:

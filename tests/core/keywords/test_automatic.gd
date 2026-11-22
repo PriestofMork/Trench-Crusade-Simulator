@@ -120,3 +120,13 @@ func test_undo_and_redo_across_the_chain() -> void:
 func test_the_shoot_records_its_weapon() -> void:
 	_shoot([1, 1, 1, 1, 1, 1])
 	assert_eq(state.turn.shots, [0] as Array[int])
+
+
+func test_a_target_more_than_6_from_an_earlier_target_is_refused() -> void:
+	# Ruling 6 of brief 013: all targets of one Shoot within 6" of each other.
+	# d is within 6" of c, but more than 6" from b, the first target.
+	var d: int = AttackHelper.place(state, 1, Vector3(20, 0, 19.5), [&"hook_blade"] as Array[StringName])
+	_shoot([1, 1, 1, 1, 1, 1])
+	assert_eq(state.execute(ChooseAttackCommand.new(0, 0, c)), "")
+	assert_false(state.pending.attack_options.has(Vector2i(0, d)), "d is too far from b")
+	assert_ne(state.execute(ChooseAttackCommand.new(0, 0, d)), "", "refused")

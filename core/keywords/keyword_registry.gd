@@ -36,14 +36,16 @@ func _build() -> void:
 		BlockKeyword.new(), CleaveKeyword.new(), CriticalKeyword.new(), CumbersomeKeyword.new(), DeadlyKeyword.new(),
 		FireKeyword.new(), GasKeyword.new(), ShrapnelKeyword.new(), FlamethrowerKeyword.new(), HeavyKeyword.new(),
 		PistolKeyword.new(), ReloadKeyword.new(), RiskyKeyword.new(), ShotgunKeyword.new(), HeldKeyword.new(),
-		IgnoreLongRangeKeyword.new(),
+		IgnoreLongRangeKeyword.new(), DiceKeyword.new(), InjuryDiceKeyword.new(), InjuryModifierKeyword.new(),
+		IgnoreCoverKeyword.new(), GrenadeKeyword.new(), ShieldComboKeyword.new(), BayonetLugKeyword.new(),
+		ConsumableKeyword.new(),
 	]:
 		add(keyword)
 	# Model keywords.
 	for keyword: Keyword in [
 		StrongKeyword.new(), NegateKeyword.new(), BlessedKeyword.new(), DemonicKeyword.new(), FearKeyword.new(),
 		GolemKeyword.new(), RegenerateKeyword.new(), ToughKeyword.new(), SkirmisherKeyword.new(),
-		LeaderKeyword.new(), InfiltratorKeyword.new(),
+		LeaderKeyword.new(), InfiltratorKeyword.new(), CoverKeyword.new(),
 	]:
 		add(keyword)
 
@@ -147,6 +149,11 @@ func _entry(id: StringName, value: Variant, holder: Keyword.Holder, kind: int, s
 		Keyword.Value.NUMBER:
 			if not (value is int or value is float) or float(value) != floorf(float(value)) or int(value) < 1:
 				errors.append("%s: keyword '%s' needs a whole number of at least 1, got %s." % [source, id, str(value)])
+				return null
+			return KeywordEntry.new(keyword, int(value))
+		Keyword.Value.SIGNED:
+			if not (value is int or value is float) or float(value) != floorf(float(value)) or int(value) == 0:
+				errors.append("%s: keyword '%s' needs a whole number other than 0 (+ or -), got %s." % [source, id, str(value)])
 				return null
 			return KeywordEntry.new(keyword, int(value))
 		Keyword.Value.KEYWORDS:

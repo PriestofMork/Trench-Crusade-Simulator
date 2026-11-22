@@ -163,20 +163,27 @@ static func error_after_shots(state: GameState, model: ModelState, action: Actio
 
 ## Whether `model` adds the charge bonus (the D6) to a charge.
 static func allows_charge_bonus(state: GameState, model: ModelState) -> bool:
-	for item: Weapon in items_of(state.rules.items, model):
-		for entry: KeywordEntry in active(item, [model]):
-			if not entry.keyword.allows_charge_bonus():
-				return false
-	return true
+	return no_charge_bonus_entry(state, model) == null
 
 
 ## The keyword of `model`'s items that takes the charge bonus away, or null.
+## An ability of the model may lift that for an item (Assault Drill, brief 013).
 static func no_charge_bonus_entry(state: GameState, model: ModelState) -> KeywordEntry:
 	for item: Weapon in items_of(state.rules.items, model):
 		for entry: KeywordEntry in active(item, [model]):
-			if not entry.keyword.allows_charge_bonus():
+			if not entry.keyword.allows_charge_bonus() and not Abilities.ignores_penalty(state, model, item, entry.id()):
 				return entry
 	return null
+
+
+## Whether `model` always counts as in cover by its model keywords (COVER).
+static func always_in_cover(model: ModelState) -> bool:
+	if model == null:
+		return false
+	for entry: KeywordEntry in model.active_keywords():
+		if entry.keyword.always_in_cover():
+			return true
+	return false
 
 
 ## Whether `item` takes two hands whatever its model (unless `model` negates that).

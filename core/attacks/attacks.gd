@@ -297,9 +297,11 @@ static func _next_shot(state: GameState, events: Array[GameEvent]) -> void:
 	var weapon: Weapon = attacker.weapon_in(state.rules.items, attack.slot)
 	var candidates: Array[int] = []
 	for entry: KeywordEntry in Keywords.active(weapon, [attacker]):
-		for id: int in entry.keyword.follow_up_targets(state, attacker, attack.declared_target_id, entry.value):
+		for id: int in entry.keyword.follow_up_targets(state, attacker, attack.targets, entry.value):
 			if not candidates.has(id):
 				candidates.append(id)
+	# An ability of the weapon may narrow them (Focused Fire: the same target).
+	candidates = Abilities.follow_up_targets(state, attacker, weapon, attack.targets, candidates)
 	candidates.sort()
 	var options: Array[Vector2i] = []
 	for id: int in candidates:
@@ -338,6 +340,8 @@ static func _begin_attack(state: GameState, slot: int, target_id: int, events: A
 	attack.attack_modifiers.clear()
 	attack.declared_target_id = target_id
 	attack.target_id = target_id
+	if attack.attack_kind == RANGED:
+		attack.targets.append(target_id)
 	attack.slots_left.erase(slot)
 	if attack.main_slot == -1:
 		attack.main_slot = slot
