@@ -1,0 +1,9 @@
+[
+ {"id": "eq_testrifle", "name": "Test Rifle", "category": "ranged", "distance": 24, "stats": {"hands_ranged": 2, "ranged": true},
+  "keywords": ["kw_bayonetlug", "kw_wobbly"], "contextdata": {"get_weapon": {}, "plus_dice": {"val": [1]}}},
+ {"id": "eq_testplate", "name": "Test Plate", "category": "armour", "stats": {}, "keywords": [],
+  "contextdata": {"upgrade_stat": {"upgrades": [{"stat": "armour", "value": -2}]}, "injury_flat_mod": {"modifiers": [-2]}}},
+ {"id": "eq_testbomb", "name": "Test Bomb", "category": "grenade", "distance": 6, "stats": {"ranged": true},
+  "keywords": ["kw_grenade"], "contextdata": {"get_weapon": {}, "blast_mod": {"modifiers": [2]}}},
+ {"id": "eq_testlore", "name": "Test Lore", "category": "special", "stats": {}, "keywords": [], "contextdata": {}}
+]

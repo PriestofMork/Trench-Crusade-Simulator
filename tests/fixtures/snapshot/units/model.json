@@ -1,0 +1,7 @@
+[
+ {"id": "md_testcaptain", "name": "Test Captain", "stats": {"movement": 6, "melee": 1, "ranged": 0, "base": [32], "armour": 0, "movetype": 0},
+  "keywords": ["kw_testers", "kw_elite", "kw_tough"], "abilities": ["ab_aim", "ab_mystery"],
+  "contextdata": {"keyword_ignore": {"value": ["kw_fear"]}}},
+ {"id": "md_testhireling", "name": "Test Hireling", "stats": {"movement": 6, "melee": 0, "ranged": 0, "base": [25], "armour": 0},
+  "keywords": [], "abilities": []}
+]

@@ -1,0 +1,7 @@
+[
+ {"id": "rel_rifle", "tags": {}, "contextdata": {}, "faction_id": ["fc_testers"], "equipment_id": "eq_testrifle", "cost": 10, "costtype": 0, "limit": 2},
+ {"id": "rel_plate", "tags": {}, "contextdata": {"faction_eq_restriction": {"permitted": [{"res_type": "keyword", "value": "kw_elite"}]}},
+  "faction_id": ["fc_testers"], "equipment_id": "eq_testplate", "cost": 20, "costtype": 0, "limit": 0},
+ {"id": "rel_bomb", "tags": {}, "contextdata": {"faction_eq_restriction": {"banned": [{"res_type": "keyword", "value": "kw_testers"}]}}, "faction_id": ["fc_testers"], "equipment_id": "eq_testbomb", "cost": 5, "costtype": 0, "limit": 0},
+ {"id": "rel_lore", "tags": {"exploration_only": true}, "contextdata": {}, "faction_id": ["fc_testers"], "equipment_id": "eq_testlore", "cost": 1, "costtype": 1, "limit": 1}
+]

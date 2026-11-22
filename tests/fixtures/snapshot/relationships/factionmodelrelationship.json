@@ -1,0 +1,4 @@
+[
+ {"id": "rel_captain", "faction_id": ["fc_testers"], "model_id": "md_testcaptain", "captain": true, "mercenary": false, "cost": 60, "warband_minimum": 1, "warband_maximum": 1},
+ {"id": "rel_hireling", "faction_id": ["fc_testers"], "model_id": "md_testhireling", "captain": false, "mercenary": true, "cost": 2, "warband_minimum": 0, "warband_maximum": 1}
+]
