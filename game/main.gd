@@ -458,6 +458,11 @@ func _build_session() -> void:
 		if pending != null and pending.kind == PendingDecision.Kind.ATTACK_CHOICE and not is_busy():
 			session.send(ChooseAttackCommand.new(pending.player, slot, target_id))
 	)
+	hud_view.option_chosen.connect(func(index: int) -> void:
+		var pending: PendingDecision = state.pending
+		if pending != null and pending.kind == PendingDecision.Kind.OPTION_CHOICE and not is_busy():
+			session.send(ChooseOptionCommand.new(pending.player, index))
+	)
 	hud_view.weapon_picked.connect(func(slot: int) -> void: shoot.pick_weapon(slot))
 	hud_view.sight_overview_pressed.connect(sight.toggle_overview)
 	hud_view.sight_debug_pressed.connect(sight.toggle_debug)

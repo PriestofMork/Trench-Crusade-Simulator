@@ -18,6 +18,8 @@ signal charge_rolls_pressed
 signal attacker_picked(attacker_id: int)
 ## ATTACK_CHOICE: the attacker's player picked a weapon slot and target.
 signal attack_chosen(slot: int, target_id: int)
+## An option of OPTION_CHOICE (Treat, God is With Us!; brief 013), by index.
+signal option_chosen(index: int)
 ## Shoot mode: a ranged weapon was picked.
 signal weapon_picked(slot: int)
 signal sight_overview_pressed
@@ -236,15 +238,26 @@ func _refresh_prompt(state: GameState, attack_order: Array[int] = []) -> void:
 	var pending: PendingDecision = state.pending
 	var order_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.FREE_ATTACK_ORDER
 	var attack_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.ATTACK_CHOICE
+	var option_prompt: bool = pending != null and pending.kind == PendingDecision.Kind.OPTION_CHOICE
 	var turn_prompt: bool = pending != null and (
 		pending.kind == PendingDecision.Kind.CHOOSE_FIRST_PLAYER or pending.kind == PendingDecision.Kind.ROLL_OFF
 	)
-	_prompt_panel.visible = turn_prompt or order_prompt or attack_prompt
+	_prompt_panel.visible = turn_prompt or order_prompt or attack_prompt or option_prompt
 	if not _prompt_panel.visible:
 		return
 	for child: Node in _prompt_buttons.get_children():
 		_prompt_buttons.remove_child(child)
 		child.queue_free()
+	if option_prompt:
+		_prompt_label.text = "[center][b]Choose[/b]\n%s: %s[/center]" % [UiStyle.player_bb(pending.player), pending.prompt]
+		for i: int in pending.options.size():
+			var pick: Button = UiStyle.button(pending.option_labels[i], "Option%d" % i)
+			pick.add_theme_color_override("font_color", UiStyle.player_colour(pending.player))
+			pick.custom_minimum_size = Vector2(220, 38)
+			var index: int = i
+			pick.pressed.connect(func() -> void: option_chosen.emit(index))
+			_prompt_buttons.add_child(pick)
+		return
 	if attack_prompt:
 		_prompt_label.text = "[center][b]Attack[/b]\n%s: %s[/center]" % [UiStyle.player_bb(pending.player), pending.prompt]
 		var attacker: ModelState = state.get_model(pending.model_id)
@@ -335,6 +348,13 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 			lines.append("Used: %s" % ", ".join(model.spent_keywords.map(func(id: StringName) -> String: return KeywordRegistry.label_of(id))))
 	if not model.abilities.is_empty():
 		lines.append("Abilities: %s" % ", ".join(model.abilities.map(func(ability: Ability) -> String: return ability_bb(ability))))
+	# What its unit and items have that the game does not implement yet (brief 013): greyed, not applied.
+	var missing: PackedStringArray = PackedStringArray()
+	if model.unit != null:
+		for entry: Dictionary in model.unit.not_implemented:
+			missing.append(not_implemented_bb(entry))
+	if not missing.is_empty():
+		lines.append("[color=#%s]Not implemented yet: %s[/color]" % [UiStyle.DIM_COLOUR.to_html(false), ", ".join(missing)])
 	if state.turn.active_model_id == model.id and not state.turn.effects.is_empty():
 		var effects: PackedStringArray = PackedStringArray()
 		for effect: StringName in state.turn.effects:
@@ -347,6 +367,11 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 	for id: StringName in model.equipment:
 		var item: Weapon = state.rules.items.get_item(id)
 		lines.append("  • %s" % (item_bb(item) if item != null else "unknown item '%s'" % id))
+	if model.unit != null:
+		for id: StringName in model.unit.pre_equipped:
+			var item: Weapon = state.rules.items.get_item(id)
+			if item != null:
+				lines.append("  [color=#%s](fixed kit: %s)[/color]" % [UiStyle.DIM_COLOUR.to_html(false), item.name])
 	var markers: PackedStringArray = PackedStringArray()
 	for kind: StringName in Markers.KINDS:
 		markers.append("%s %d" % [Markers.label(kind), model.marker_count(kind)])
@@ -443,10 +468,29 @@ static func item_bb(item: Weapon) -> String:
 	plain.armour = item.armour
 	var text: String = plain.describe()
 	if not item.restrictions.is_empty():
-		text += " (%s)" % item.restrictions.text()
+		text += " (%s)" % LoadoutRule.texts(item.restrictions, null)
 	if not item.keywords.is_empty():
 		text += " — " + ", ".join(item.keywords.map(func(entry: KeywordEntry) -> String: return keyword_bb(entry)))
+	# Brief 013: what it gives its model, and what is not implemented (greyed; a
+	# weapon with a keyword not implemented cannot be used).
+	if not item.model_keywords.is_empty():
+		text += "; gives " + ", ".join(item.model_keywords.map(func(entry: KeywordEntry) -> String: return keyword_bb(entry)))
+	if not item.abilities.is_empty():
+		text += "; " + ", ".join(item.abilities.map(func(ability: Ability) -> String: return ability_bb(ability)))
+	if not item.not_implemented.is_empty():
+		var dim: String = UiStyle.DIM_COLOUR.to_html(false)
+		text += " [color=#%s](not implemented: %s)[/color]" % [dim, ", ".join(item.not_implemented.map(func(entry: Dictionary) -> String: return not_implemented_bb(entry)))]
+		if item.unusable_reason() != "":
+			text += " [color=#%s]— cannot be used yet[/color]" % dim
 	return text
+
+
+## A not-implemented ability or keyword, with its rule text on hover.
+static func not_implemented_bb(entry: Dictionary) -> String:
+	var meaning: String = String(entry.get("text", "")).replace("\"", "″").replace("]", ")").replace("[", "(")
+	if meaning == "":
+		meaning = "Not implemented yet."
+	return "[hint=\"%s\"][u]%s[/u][/hint]" % [meaning, String(entry.get("name", "?"))]
 
 
 ## The model's Armour with its items folded in (ruling 14 of brief 011):
