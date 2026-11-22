@@ -9,13 +9,18 @@ var state: GameState
 ## tests that go over every model (the table is the same for all of them;
 ## each still checks against its own fresh state): {id: [field, build ms]}.
 static var _table_fields: Dictionary = {}
+## The test table those fields are built on, set up once (brief 013: building
+## it once per model made the consistency test take minutes).
+static var _table_state: GameState = null
 
 
 ## The shared reach field of `model_id` on the test table (see _table_fields).
 func _table_field(model_id: int) -> ReachField:
 	if not _table_fields.has(model_id):
-		var built: GameState = GameState.new(1)
-		TableSetup.apply_file(built, TEST_TABLE)
+		if _table_state == null:
+			_table_state = GameState.new(1)
+			TableSetup.apply_file(_table_state, TEST_TABLE)
+		var built: GameState = _table_state
 		var started: int = Time.get_ticks_usec()
 		var field: ReachField = ReachField.new(built, model_id)
 		_table_fields[model_id] = [field, (Time.get_ticks_usec() - started) / 1000.0]
