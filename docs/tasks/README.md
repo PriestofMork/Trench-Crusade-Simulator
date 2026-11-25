@@ -52,10 +52,10 @@ catch rule mistakes cheaply, not to prove every case.
 | `011-units-items-abilities.md` | Done |
 | `012-complete-match.md` | Done |
 | `013-new-antioch-core.md` | Done |
+| `014-blast-and-scatter.md` | Ready |
 
 ## Planned next (not yet written)
 
-- 014: BLAST and SCATTER (area attacks, ground targets)
 - 015: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
   Fire, mines (Combat Engineer), Fortify, Dug In, Field Shrine, Heavy Ballistic
   Shield, Binoculars
