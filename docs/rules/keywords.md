@@ -24,8 +24,8 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | SCATTER | On a missed attack, the enemy may move the target point by as many inches as the roll fell short of 7 (a 4 moves it 3"). The blast then hits around the new point. |
 | HELD | The item always takes one melee hand and one ranged hand (shields). With two hands of each, the model can then only also use a one-handed weapon of each kind. |
 | IGNORE LONG RANGE | The long range penalty does not apply to this weapon. |
-| FUMBLE | If the kept dice of the attack roll are two 1s, the attack lands at the attacker's feet: it is resolved as a hit against the attacker itself (for a BLAST weapon, the point is the centre of the attacker's base). No critical die. |
-| GRENADE | Takes no hand, does not count as a weapon carried, can be used any number of times. Has FUMBLE. A GRENADE with BLAST must target a model; it cannot target a point on the ground. |
+| FUMBLE | If the attack roll totals 2 (two 1s; success rolls have no flat modifiers, so nothing else gives 2), the attack lands at the attacker's feet: it is resolved as a hit against the attacker itself (for a BLAST weapon, the point is the centre of the attacker's base). No critical die. |
+| GRENADE | Takes no hand, does not count as a weapon carried, can be used any number of times. A GRENADE with BLAST must target a model; it cannot target a point on the ground. |
 | SHOTGUN | At long range, -1 injury die instead of -1 die on the attack roll. |
 
 ## Hands
@@ -43,6 +43,13 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 - Where the published rules (the Trench Companion data) and these files differ, the
   published rules win unless the project owner has stated a house rule here.
 - The Synod of Strategic Prophecy files are homebrew and are not a source.
+
+## Keywords are listed, never implied
+
+Items and units carry exactly the keywords written on them. A keyword never adds
+another keyword automatically (FUMBLE is common on grenades, but only grenades that
+list it have it). The exceptions are keywords whose own rule text says "has X"
+(DEMONIC, GOLEM, STRONG).
 
 ## Injury result names
 

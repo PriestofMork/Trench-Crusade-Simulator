@@ -7,7 +7,8 @@ ground, and hits everything around the point; SCATTER moves a missed blast. This
 unlocks New Antioch's Frag Grenades, Grenade Launcher and Satchel Charge, which
 brief 013 imported as "cannot be used yet".
 
-Rules reference: BLAST, SCATTER in `docs/rules/keywords.md`; "Shooting into melee"
+Built on brief 013b (items as tag lists). Rules reference: BLAST, SCATTER, FUMBLE,
+GRENADE in `docs/rules/keywords.md`; "Shooting into melee"
 in `docs/rules/attacks.md`. Read "Keep testing lean" in `docs/tasks/README.md`
 and follow "Compute on demand" in `docs/design.md`.
 
@@ -47,12 +48,13 @@ Follow them, and restate them in your report.
    position. Then ruling 4 applies at the new point, with no further attack roll
    (the models there are hit), and no one gets the critical die. If the point would
    leave the table, it stops at the edge.
-8a. **FUMBLE** (new keyword, see `keywords.md`; every GRENADE has it): if the kept
-   dice of the attack roll are two 1s, the attack lands at the attacker's feet. It
+8a. **FUMBLE** (new keyword, see `keywords.md`; only on items that list it): if the
+   attack roll totals 2, the attack lands at the attacker's feet. It
    is resolved as a hit against the attacker itself: for a BLAST grenade, ruling 4
    at the centre of the attacker's base; otherwise one injury roll against the
-   attacker. No critical die, no scatter. This applies to every grenade, with or
-   without BLAST.
+   attacker. No critical die, no scatter. Works on any item that lists FUMBLE, with
+   or without BLAST. FUMBLE is not in the Trench Companion data: it is added to
+   items through the private overrides file from brief 013b.
 9. **Once per game:** an item property `uses_per_game` (the Satchel Charge's Heavy
    Explosive is 1). Register Heavy Explosive as that property in the importer's
    mapping. After its use the weapon is shown as spent.
@@ -93,8 +95,8 @@ Follow them, and restate them in your report.
   roll, stops at the table edge; no scatter on a hit.
 - `uses_per_game` 1: a second use is refused.
 - Grenade with BLAST cannot target the ground.
-- FUMBLE: two 1s kept hits the attacker (blast at its feet); a total of 2 from
-  other dice does not count; grenades without BLAST fumble too.
+- FUMBLE: a total of 2 hits the attacker (blast at its feet); an item without
+  FUMBLE never fumbles; a FUMBLE item without BLAST fumbles too.
 
 ## Done when
 
