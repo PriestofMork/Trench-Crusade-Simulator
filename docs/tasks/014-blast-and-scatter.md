@@ -18,7 +18,8 @@ Follow them, and restate them in your report.
 1. **Two kinds of target:** a BLAST weapon may target an enemy model as usual (the
    point is then the centre of its base, at its floor) or a point on any floor of
    the table (the point is on that floor). The player switches between the two in
-   Shoot mode.
+   Shoot mode. **Grenades cannot target the ground:** a GRENADE with BLAST always
+   targets a model.
 2. **Ground point needs sight and range:** the attacker must see the point (a sight
    line to a spot 0.1" above the floor) and the point must be within the weapon's
    range, measured from the attacker's base edge to the point.
@@ -46,6 +47,12 @@ Follow them, and restate them in your report.
    position. Then ruling 4 applies at the new point, with no further attack roll
    (the models there are hit), and no one gets the critical die. If the point would
    leave the table, it stops at the edge.
+8a. **FUMBLE** (new keyword, see `keywords.md`; every GRENADE has it): if the kept
+   dice of the attack roll are two 1s, the attack lands at the attacker's feet. It
+   is resolved as a hit against the attacker itself: for a BLAST grenade, ruling 4
+   at the centre of the attacker's base; otherwise one injury roll against the
+   attacker. No critical die, no scatter. This applies to every grenade, with or
+   without BLAST.
 9. **Once per game:** an item property `uses_per_game` (the Satchel Charge's Heavy
    Explosive is 1). Register Heavy Explosive as that property in the importer's
    mapping. After its use the weapon is shown as spent.
@@ -85,6 +92,9 @@ Follow them, and restate them in your report.
 - SCATTER: distance 7 - total, opponent chooses, hits at the new point without a
   roll, stops at the table edge; no scatter on a hit.
 - `uses_per_game` 1: a second use is refused.
+- Grenade with BLAST cannot target the ground.
+- FUMBLE: two 1s kept hits the attacker (blast at its feet); a total of 2 from
+  other dice does not count; grenades without BLAST fumble too.
 
 ## Done when
 
