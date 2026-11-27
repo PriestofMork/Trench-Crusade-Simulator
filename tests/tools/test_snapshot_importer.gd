@@ -44,7 +44,7 @@ func test_the_files_come_out_in_our_format() -> void:
 	assert_eq(rifle["tags"], ["RANGED(24)", "2-HANDED", "+1 DICE", "BAYONET LUG"], "type, hands, range and numbers, then keywords")
 	assert_false(rifle.has("keywords"), "no old fields")
 	assert_eq(_read("items/test_plate.json")["tags"], ["ARMOUR(2)"])
-	assert_eq(_read("items/test_bomb.json")["tags"], ["GRENADE", "RANGED(6)"])
+	assert_eq(_read("items/test_bomb.json")["tags"], ["GRENADE", "RANGED(6)", "USES PER GAME(1)", "SCATTER", "BLAST(2)"], "Heavy Explosive is USES PER GAME(1)")
 	var faction: Dictionary = _read("factions/testers.json")
 	assert_eq(faction["units"]["test_captain"], {"cost": 60.0, "min": 1.0, "max": 1.0})
 	assert_eq(faction["items"]["test_rifle"]["restrictions"], [{"rule": "warband_limit", "count": 2.0}])
@@ -58,7 +58,8 @@ func test_the_files_load_as_units_and_items() -> void:
 	var units: UnitCatalog = UnitCatalog.from_folders(OUT.path_join("units"), "", items)
 	assert_eq(units.errors, PackedStringArray())
 	assert_eq(units.get_unit(&"test_captain").base_mm, 32)
-	assert_ne(items.get_item(&"test_bomb").unusable_reason(), "", "BLAST is not implemented: the bomb cannot be used yet")
+	var bomb: Weapon = items.get_item(&"test_bomb")
+	assert_eq(bomb.unusable_reason(), "", "BLAST and SCATTER are implemented (brief 014)")
 	assert_eq(items.get_item(&"test_plate").unusable_reason(), "", "armour is never unusable")
 
 
@@ -70,7 +71,6 @@ func test_unknown_keywords_and_abilities_are_marked_and_reported() -> void:
 	assert_eq(rifle["not_implemented"][0]["name"], "WOBBLY")
 	assert_eq(report.not_implemented_abilities, PackedStringArray(["Test Captain: Mystery Move (ab_mystery)"]))
 	assert_true(report.not_implemented_keywords.has("Test Rifle: WOBBLY (kw_wobbly)"))
-	assert_true(report.not_implemented_keywords.has("Test Bomb: BLAST (2\") (kw_blast)"))
 	assert_true(report.text().contains("Mystery Move"))
 
 

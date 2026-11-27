@@ -28,8 +28,8 @@ const KEYWORDS: Dictionary[String, String] = {
 	"kw_cover": "cover", "kw_critical": "critical", "kw_cumbersome": "cumbersome", "kw_deadly": "deadly",
 	"kw_fire": "fire", "kw_flamethrower": "flamethrower", "kw_gas": "gas", "kw_grenade": "grenade",
 	"kw_heavy": "heavy", "kw_held": "held", "kw_ignorearmour": "ignore_armour", "kw_pistol": "pistol",
-	"kw_reload": "reload", "kw_riskyaction": "risky", "kw_shieldcombo": "shield_combo", "kw_shotgun": "shotgun",
-	"kw_shrapnel": "shrapnel",
+	"kw_reload": "reload", "kw_riskyaction": "risky", "kw_scatter": "scatter", "kw_shieldcombo": "shield_combo",
+	"kw_shotgun": "shotgun", "kw_shrapnel": "shrapnel",
 	"kw_blessed": "blessed", "kw_demonic": "demonic", "kw_fear": "fear", "kw_golem": "golem",
 	"kw_infiltrator": "infiltrator", "kw_leader": "leader", "kw_regenerate": "regenerate",
 	"kw_skirmisher": "skirmisher", "kw_strong": "strong", "kw_tough": "tough",
@@ -45,6 +45,9 @@ const ABILITIES: Dictionary[String, String] = {
 	"ab_bullseye": "bulls_eye", "ab_liquidfire": "liquid_fire", "ab_tungstenorichalcumalloyshot": "alloy_shot",
 	"ab_focusedfire": "focused_fire", "ab_quickbursts": "quick_bursts", "ab_steadfast": "steadfast", "ab_bulky": "bulky",
 }
+## Snapshot ability id -> an item property it stands for (brief 014): the
+## Satchel Charge's Heavy Explosive is USES PER GAME(1).
+const ABILITY_PROPERTIES: Dictionary[String, Dictionary] = {"ab_heavyexplosive": {"uses_per_game": 1}}
 ## Item property keys (an item's "contextdata") that change nothing for us:
 ## bookkeeping of the snapshot's own app, or what an ability already covers
 ## (ignore_armour: the Misericordia's Despatch, IGNORE ARMOUR only against Down).
@@ -251,8 +254,7 @@ func _import_item(item: Dictionary, out_dir: String) -> String:
 			"automatic_mod":
 				_add_value(keywords, "automatic", _first(value, "val"))
 			"blast_mod":
-				var size: int = _first(value, "modifiers")
-				_not_implemented(not_implemented, "keyword", "blast", "BLAST (%d\")" % size, _description("kw_blast"), name, "kw_blast")
+				_add_value(keywords, "blast", _first(value, "modifiers"))
 			"ignore_mod":
 				for what: Variant in (value as Dictionary).get("modifiers", []):
 					if IGNORE_MODIFIERS.has(String(what)):
@@ -281,6 +283,9 @@ func _import_item(item: Dictionary, out_dir: String) -> String:
 		model_keywords.append({"negate": negated})
 	var abilities: Array = []
 	for ab: Variant in item.get("abilities", []):
+		if ABILITY_PROPERTIES.has(String(ab)):
+			data.merge(ABILITY_PROPERTIES[String(ab)], true)
+			continue
 		_add_ability(String(ab), name, abilities, not_implemented)
 	var tags: Array = _item_tags(data, _deduped(keywords) + _deduped(model_keywords), abilities)
 	var out: Dictionary = {"name": name, "tags": tags}
@@ -548,7 +553,7 @@ static func _flatten(description: Variant) -> String:
 
 
 ## The tags of an item from its fields (`data`: category, hands, range,
-## armour, shoot_actions), its keywords and model keywords (our ids, with
+## armour, shoot_actions, uses_per_game), its keywords and model keywords (our ids, with
 ## values as {id: value}) and abilities (our ids).
 static func _item_tags(data: Dictionary, keywords: Array, abilities: Array) -> Array:
 	var tags: TagRegistry = TagRegistry.standard()
@@ -572,6 +577,8 @@ static func _item_tags(data: Dictionary, keywords: Array, abilities: Array) -> A
 		result.append(tags.property(&"one_handed" if int(data["hands"]) == 1 else &"two_handed").text())
 	if int(data.get("shoot_actions", 1)) > 1:
 		result.append(tags.property(&"shoot_actions").text(data["shoot_actions"]))
+	if int(data.get("uses_per_game", 0)) > 0:
+		result.append(tags.property(&"uses_per_game").text(data["uses_per_game"]))
 	for entry: Variant in keywords:
 		result.append(_keyword_tag(entry))
 	for id: Variant in abilities:
