@@ -53,7 +53,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `012-complete-match.md` | Done |
 | `013-new-antioch-core.md` | Done |
 | `013b-items-as-tag-lists.md` | Done |
-| `014-blast-and-scatter.md` | Ready |
+| `014-blast-and-scatter.md` | Done |
 
 ## Planned next (not yet written)
 
