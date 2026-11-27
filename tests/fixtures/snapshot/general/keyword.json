@@ -1,5 +1,5 @@
 [
- {"id": "kw_testers", "name": "TESTERS", "tags": {"category": "faction"}},
+ {"id": "kw_testers", "name": "TEST LEAGUE", "tags": {"category": "faction"}},
  {"id": "kw_elite", "name": "ELITE", "tags": {"category": "model"}},
  {"id": "kw_tough", "name": "TOUGH", "tags": {"category": "model"}},
  {"id": "kw_bayonetlug", "name": "BAYONET LUG", "tags": {"category": "equipment"}},

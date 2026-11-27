@@ -20,7 +20,8 @@ extends RefCounted
 # --- The mapping table --------------------------------------------------------
 
 ## Snapshot keyword id -> our keyword id. Model keywords (LEADER, COVER) on
-## an item become the item's "model_keywords". Missing: not implemented.
+## an item are tags of the item too (they go to its model). Missing: not
+## implemented.
 const KEYWORDS: Dictionary[String, String] = {
 	"kw_armourpiercing": "armour_piercing", "kw_assault": "assault", "kw_automatic": "automatic",
 	"kw_bayonetlug": "bayonet_lug", "kw_block": "block", "kw_cleave": "cleave", "kw_consumable": "consumable",
@@ -55,13 +56,6 @@ const IGNORED_PROPERTIES: Array[String] = [
 ## What ignore_mod names -> our keyword.
 const IGNORE_MODIFIERS: Dictionary[String, String] = {
 	"cover": "ignore_cover", "long_range": "ignore_long_range", "armour": "ignore_armour",
-}
-## Per item, by snapshot id: fields that replace what the snapshot gives (a
-## documented simplification). The Shovel is "equipment" taking no hand in
-## the snapshot and "can also be used as a 2-Handed Melee Weapon": here it is
-## a two-handed melee weapon.
-const ITEM_OVERRIDES: Dictionary[String, Dictionary] = {
-	"eq_shovel": {"category": "melee", "hands": 2},
 }
 ## Snapshot categories we import (others, such as "special", are left out).
 const CATEGORIES: Array[String] = ["ranged", "melee", "grenade", "armour", "shield", "equipment"]
@@ -212,8 +206,7 @@ func run(snapshot_dir: String, faction_id: String, out_dir: String) -> Report:
 
 
 func _importable(item: Dictionary) -> bool:
-	var category: String = String(ITEM_OVERRIDES.get(String(item.get("id", "")), {}).get("category", item.get("category", "")))
-	return CATEGORIES.has(category)
+	return CATEGORIES.has(String(item.get("category", "")))
 
 
 ## Writes one item; returns its id (or "" on an error, reported).
@@ -223,17 +216,17 @@ func _import_item(item: Dictionary, out_dir: String) -> String:
 		return _item_ids[eq_id]
 	var our_id: String = _snake(String(item.get("name", eq_id)))
 	var name: String = String(item.get("name", eq_id))
-	var overrides: Dictionary = ITEM_OVERRIDES.get(eq_id, {})
-	var category: String = String(overrides.get("category", item.get("category")))
+	var category: String = String(item.get("category"))
 	var stats: Dictionary = item.get("stats", {})
-	var data: Dictionary = {"name": name, "category": category}
+	# The old fields first, turned into tags below (_item_tags()).
+	var data: Dictionary = {"category": category}
 	var keywords: Array = []
 	var model_keywords: Array = []
 	var negated: Array = []
 	var not_implemented: Array = []
 	var weapon: bool = category == "ranged" or category == "melee" or category == "grenade"
 	if category == "ranged" or category == "melee":
-		data["hands"] = int(overrides.get("hands", stats.get("hands_ranged" if category == "ranged" else "hands_melee", 1)))
+		data["hands"] = int(stats.get("hands_ranged" if category == "ranged" else "hands_melee", 1))
 		data["hands"] = clampi(int(data["hands"]), 1, 2)
 	if category == "ranged" or category == "grenade":
 		data["range"] = item.get("distance", 0)
@@ -286,17 +279,22 @@ func _import_item(item: Dictionary, out_dir: String) -> String:
 		keywords.append("held")
 	if not negated.is_empty():
 		model_keywords.append({"negate": negated})
-	data["keywords"] = _deduped(keywords)
-	if not model_keywords.is_empty():
-		data["model_keywords"] = _deduped(model_keywords)
 	var abilities: Array = []
 	for ab: Variant in item.get("abilities", []):
 		_add_ability(String(ab), name, abilities, not_implemented)
-	if not abilities.is_empty():
-		data["abilities"] = abilities
+	var tags: Array = _item_tags(data, _deduped(keywords) + _deduped(model_keywords), abilities)
+	var out: Dictionary = {"name": name, "tags": tags}
+	# Checked and written in the order of the model panel (Weapon.tag_texts()).
+	var errors: PackedStringArray = PackedStringArray()
+	var check: Weapon = Weapon.parse(StringName(our_id), out, name, errors)
+	if check != null:
+		out["tags"] = Array(check.tag_texts())
+	else:
+		_report.errors.append_array(errors)
 	if not not_implemented.is_empty():
-		data["not_implemented"] = not_implemented
-	data["cost"] = null
+		out["not_implemented"] = not_implemented
+	out["cost"] = null
+	data = out
 	_write(out_dir.path_join("items").path_join(our_id + ".json"), data)
 	_item_ids[eq_id] = our_id
 	_report.items.append(name)
@@ -382,14 +380,23 @@ func _import_unit(
 		_report.unknown_properties.append("%s: item keyword %s on a model" % [name, entry])
 	if not negated.is_empty():
 		model_keywords.append({"negate": negated})
-	data["faction"] = factions
-	if rank != "":
-		data["rank"] = rank
-	data["keywords"] = _deduped(model_keywords)
 	var abilities: Array = []
 	for ab: Variant in model.get("abilities", []):
 		_add_ability(String(ab), name, abilities, not_implemented)
-	data["abilities"] = abilities
+	var tags: Array = factions.duplicate()
+	if rank != "":
+		tags.append(rank)
+	for entry: Variant in _deduped(model_keywords):
+		tags.append(_keyword_tag(entry))
+	for id: Variant in abilities:
+		tags.append(AbilityRegistry.standard().get_ability(StringName(String(id))).label)
+	var check: Unit = Unit.new()
+	var errors: PackedStringArray = PackedStringArray()
+	if check.read_tags(tags, name, errors):
+		tags = Array(check.tag_texts())
+	else:
+		_report.errors.append_array(errors)
+	data["tags"] = tags
 
 	# Fixed kit (ruling 4): mandatory items it cannot lose. One that an
 	# upgrade of this model swaps for another becomes a kit choice.
@@ -538,6 +545,49 @@ static func _flatten(description: Variant) -> String:
 
 
 # --- Helpers ------------------------------------------------------------------
+
+
+## The tags of an item from its fields (`data`: category, hands, range,
+## armour, shoot_actions), its keywords and model keywords (our ids, with
+## values as {id: value}) and abilities (our ids).
+static func _item_tags(data: Dictionary, keywords: Array, abilities: Array) -> Array:
+	var tags: TagRegistry = TagRegistry.standard()
+	var result: Array = []
+	var category: String = String(data["category"])
+	match category:
+		"melee":
+			result.append(tags.property(&"melee").text())
+		"ranged", "grenade":
+			result.append(tags.property(&"ranged").text(data.get("range", 0)))
+			if category == "grenade" and not _has_keyword(keywords, "grenade"):
+				# A grenade is GRENADE with RANGED(X) (brief 013b).
+				result.append(KeywordRegistry.label_of(&"grenade").to_upper())
+		"shield":
+			result.append(tags.property(&"shield").text())
+		"equipment":
+			result.append(tags.property(&"equipment").text())
+	if (category == "armour" or category == "shield") and (category == "armour" or int(data.get("armour", 0)) > 0):
+		result.append(tags.property(&"armour").text(data.get("armour", 0)))
+	if data.has("hands"):
+		result.append(tags.property(&"one_handed" if int(data["hands"]) == 1 else &"two_handed").text())
+	if int(data.get("shoot_actions", 1)) > 1:
+		result.append(tags.property(&"shoot_actions").text(data["shoot_actions"]))
+	for entry: Variant in keywords:
+		result.append(_keyword_tag(entry))
+	for id: Variant in abilities:
+		result.append(AbilityRegistry.standard().get_ability(StringName(String(id))).label)
+	return result
+
+
+## A keyword entry of the import ("heavy", {"automatic": 2}, {"negate":
+## ["gas"]}) as its tag ("HEAVY", "AUTOMATIC(2)", "NEGATE(GAS)").
+static func _keyword_tag(entry: Variant) -> String:
+	var id: String = String(entry) if entry is String else String((entry as Dictionary).keys()[0])
+	var value: Variant = null if entry is String else (entry as Dictionary)[id]
+	var keyword: Keyword = KeywordRegistry.standard().get_keyword(StringName(id))
+	if keyword == null:
+		return id.to_upper()
+	return keyword.tag_text(value)
 
 
 static func _add_signed(keywords: Array, id: String, value: int) -> void:
