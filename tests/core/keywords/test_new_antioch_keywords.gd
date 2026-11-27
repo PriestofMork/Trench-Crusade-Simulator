@@ -12,18 +12,15 @@ var target: int
 func before_each() -> void:
 	state = GameState.new(1)
 	state.rules.items = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"t_gun", {"name": "T Gun", "category": "ranged", "hands": 1, "range": 24,
-			"keywords": [{"dice": -1}, {"injury_dice": 1}, {"injury_modifier": 1}]}),
-		AttackHelper.weapon(&"t_cover_gun", {"name": "T Cover Gun", "category": "ranged", "hands": 1, "range": 24, "keywords": ["ignore_cover"]}),
-		AttackHelper.weapon(&"t_combo_gun", {"name": "T Combo Gun", "category": "ranged", "hands": 2, "range": 12, "keywords": ["shield_combo", "bayonet_lug"]}),
-		AttackHelper.weapon(&"t_plain_gun", {"name": "T Plain Gun", "category": "ranged", "hands": 2, "range": 12}),
-		AttackHelper.weapon(&"t_polearm", {"name": "T Polearm", "category": "melee", "hands": 2, "keywords": ["cumbersome", "shield_combo"]}),
-		AttackHelper.weapon(&"t_shield", {"name": "T Shield", "category": "shield", "armour": 1, "keywords": ["held"]}),
-		AttackHelper.weapon(&"t_bayonet", {"name": "T Bayonet", "category": "melee", "hands": 2, "keywords": ["cumbersome", "shield_combo"],
-			"restrictions": [{"rule": "needs_item_keyword", "keyword": "bayonet_lug"}]}),
-		AttackHelper.weapon(&"t_mask", {"name": "T Mask", "category": "equipment", "model_keywords": [{"negate": ["gas"]}, "cover"]}),
-		AttackHelper.weapon(&"t_blast", {"name": "T Blast", "category": "grenade", "range": 6, "keywords": ["grenade"],
-			"not_implemented": [{"kind": "keyword", "id": "blast", "name": "BLAST (2\")"}]}),
+		AttackHelper.weapon(&"t_gun", {"name": "T Gun", "tags": ["RANGED(24)", "1-HANDED", "-1 DICE", "+1 INJURY DICE", "+1 INJURY MODIFIER"]}),
+		AttackHelper.weapon(&"t_cover_gun", {"name": "T Cover Gun", "tags": ["RANGED(24)", "1-HANDED", "IGNORE COVER"]}),
+		AttackHelper.weapon(&"t_combo_gun", {"name": "T Combo Gun", "tags": ["RANGED(12)", "2-HANDED", "SHIELD COMBO", "BAYONET LUG"]}),
+		AttackHelper.weapon(&"t_plain_gun", {"name": "T Plain Gun", "tags": ["RANGED(12)", "2-HANDED"]}),
+		AttackHelper.weapon(&"t_polearm", {"name": "T Polearm", "tags": ["MELEE", "2-HANDED", "CUMBERSOME", "SHIELD COMBO"]}),
+		AttackHelper.weapon(&"t_shield", {"name": "T Shield", "tags": ["SHIELD", "ARMOUR(1)", "HELD"]}),
+		AttackHelper.weapon(&"t_bayonet", {"name": "T Bayonet", "tags": ["MELEE", "2-HANDED", "CUMBERSOME", "SHIELD COMBO"], "restrictions": [{"rule": "needs_item_keyword", "keyword": "bayonet_lug"}]}),
+		AttackHelper.weapon(&"t_mask", {"name": "T Mask", "tags": ["EQUIPMENT", "NEGATE(GAS)", "COVER"]}),
+		AttackHelper.weapon(&"t_blast", {"name": "T Blast", "tags": ["GRENADE", "RANGED(6)"], "not_implemented": [{"kind": "keyword", "id": "blast", "name": "BLAST (2\")"}]}),
 	] as Array[Weapon])
 	shooter = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"t_gun", &"t_cover_gun"] as Array[StringName])
 	target = AttackHelper.place(state, 1, Vector3(16, 0, 10), [&"hook_blade"] as Array[StringName])
@@ -53,8 +50,8 @@ func test_dice_injury_dice_and_injury_modifier() -> void:
 
 func test_a_zero_or_missing_value_is_refused() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	assert_null(Weapon.parse(&"x", {"name": "X", "category": "melee", "hands": 1, "keywords": [{"dice": 0}]}, "test", errors))
-	assert_null(Weapon.parse(&"x", {"name": "X", "category": "melee", "hands": 1, "keywords": ["injury_dice"]}, "test", errors))
+	assert_null(Weapon.parse(&"x", {"name": "X", "tags": ["MELEE", "1-HANDED", "+0 DICE"]}, "test", errors))
+	assert_null(Weapon.parse(&"x", {"name": "X", "tags": ["MELEE", "1-HANDED", "INJURY DICE"]}, "test", errors))
 	assert_eq(errors.size(), 2)
 
 
@@ -65,10 +62,13 @@ func test_cover_always_in_cover_unless_ignore_cover() -> void:
 	assert_null(AttackHelper.modifier(_attack(1), &"cover"), "IGNORE COVER")
 
 
-func test_grenade_only_on_grenades() -> void:
+func test_grenade_is_a_type_with_a_range_and_no_hands() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	assert_null(Weapon.parse(&"x", {"name": "X", "category": "ranged", "hands": 1, "range": 6, "keywords": ["grenade"]}, "test", errors))
-	assert_not_null(Weapon.parse(&"x", {"name": "X", "category": "grenade", "range": 6, "keywords": ["grenade"]}, "test", errors))
+	assert_null(Weapon.parse(&"x", {"name": "X", "tags": ["GRENADE", "RANGED(6)", "1-HANDED"]}, "test", errors))
+	assert_null(Weapon.parse(&"x", {"name": "X", "tags": ["GRENADE"]}, "test", errors))
+	var grenade: Weapon = Weapon.parse(&"x", {"name": "X", "tags": ["GRENADE", "RANGED(6)"]}, "test", errors)
+	assert_eq(grenade.kind, Weapon.Kind.GRENADE)
+	assert_eq(grenade.hands, 0)
 
 
 func test_shield_combo_frees_the_shields_hand() -> void:

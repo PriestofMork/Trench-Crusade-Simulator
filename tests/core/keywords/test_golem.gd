@@ -9,7 +9,7 @@ extends GutTest
 const E = GameEvent.Kind
 ## A gun with no dice of its own, so a shot rolls exactly two attack dice.
 static var PLAIN_GUN: Callable = func() -> Weapon:
-	return AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "category": "ranged", "hands": 2, "range": 24})
+	return AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "tags": ["RANGED(24)", "2-HANDED"]})
 
 var state: GameState
 var a: int
@@ -119,7 +119,7 @@ func test_with_tough_golem_does_not_apply() -> void:
 
 func test_golem_and_tough_in_data_is_a_warning_not_a_refusal() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var profile: Unit = AttackHelper.unit({"keywords": ["golem", "tough"]}, errors)
+	var profile: Unit = AttackHelper.unit({"tags": ["GOLEM", "TOUGH"]}, errors)
 	assert_not_null(profile)
 	assert_eq(errors, PackedStringArray())
 

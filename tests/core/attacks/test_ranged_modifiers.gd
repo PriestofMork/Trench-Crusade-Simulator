@@ -57,10 +57,10 @@ func test_the_ranged_characteristic() -> void:
 	assert_eq(_dice(&"ranged_characteristic"), -1)
 
 
-func test_the_weapon_modifier() -> void:
+func test_the_weapons_dice_keyword() -> void:
 	_model(a).weapons = [&"bolt_carbine"] as Array[StringName]
-	assert_eq(_sources(), [&"weapon"] as Array[StringName])
-	assert_eq(_dice(&"weapon"), 1)
+	assert_eq(_sources(), [&"dice"] as Array[StringName])
+	assert_eq(_dice(&"dice"), 1)
 
 
 func test_long_range_is_more_than_half_the_range() -> void:
@@ -103,7 +103,7 @@ func test_all_together() -> void:
 	var target: int = AttackHelper.place(state, 1, Vector3(25 - 2 * R32 - 12.0, 0, 40))
 	AttackHelper.piece(state, Vector2(25 - 2 * R32 - 12.0 + R32 + 0.35, 40), Vector3(0.5, 1.0, 3))
 	var found: Array[StringName] = AttackHelper.sources(_modifiers(high, target))
-	for source: StringName in [&"ranged_characteristic", &"weapon", &"long_range", &"cover", &"elevated", &"down"]:
+	for source: StringName in [&"ranged_characteristic", &"dice", &"long_range", &"cover", &"elevated", &"down"]:
 		assert_true(found.has(source), "has %s" % source)
 	var net: int = 0
 	for modifier: RollModifier in _modifiers(high, target):

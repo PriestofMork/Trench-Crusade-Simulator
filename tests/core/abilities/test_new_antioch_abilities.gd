@@ -12,12 +12,12 @@ var b: int
 func before_each() -> void:
 	state = GameState.new(1)
 	state.rules.items = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"t_rifle", {"name": "T Rifle", "category": "ranged", "hands": 2, "range": 24, "abilities": ["bulls_eye", "alloy_shot"]}),
-		AttackHelper.weapon(&"t_auto", {"name": "T Auto", "category": "ranged", "hands": 2, "range": 24, "keywords": [{"automatic": 2}], "abilities": ["focused_fire"]}),
-		AttackHelper.weapon(&"t_hammer", {"name": "T Hammer", "category": "melee", "hands": 2, "keywords": ["heavy"]}),
-		AttackHelper.weapon(&"t_plate", {"name": "T Plate", "category": "armour", "armour": 2}),
-		AttackHelper.weapon(&"t_machine", {"name": "T Machine", "category": "armour", "armour": 3, "abilities": ["steadfast", "bulky"]}),
-		AttackHelper.weapon(&"trench_shield", {"name": "Trench Shield", "category": "shield", "armour": 1, "keywords": ["held"]}),
+		AttackHelper.weapon(&"t_rifle", {"name": "T Rifle", "tags": ["RANGED(24)", "2-HANDED", "Bull's Eye", "Tungsten-Orichalcum Alloy Shot"]}),
+		AttackHelper.weapon(&"t_auto", {"name": "T Auto", "tags": ["RANGED(24)", "2-HANDED", "AUTOMATIC(2)", "Focused Fire"]}),
+		AttackHelper.weapon(&"t_hammer", {"name": "T Hammer", "tags": ["MELEE", "2-HANDED", "HEAVY"]}),
+		AttackHelper.weapon(&"t_plate", {"name": "T Plate", "tags": ["ARMOUR(2)"]}),
+		AttackHelper.weapon(&"t_machine", {"name": "T Machine", "tags": ["ARMOUR(3)", "Steadfast", "Bulky"]}),
+		AttackHelper.weapon(&"trench_shield", {"name": "Trench Shield", "tags": ["SHIELD", "ARMOUR(1)", "HELD"]}),
 	] as Array[Weapon])
 	a = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"t_rifle", &"hook_blade"] as Array[StringName])
 	b = AttackHelper.place(state, 1, Vector3(16, 0, 10), [&"hook_blade"] as Array[StringName])
@@ -67,7 +67,7 @@ func test_onward_christian_soldiers_negates_fear_within_8() -> void:
 	var cleric: int = _friend(Vector3(10, 0, 16))
 	_give(cleric, [&"onward_christian_soldiers"])
 	var attacker: ModelState = state.get_model(a)
-	attacker.unit = AttackHelper.unit({"faction": ["NEW ANTIOCH"]})
+	attacker.unit = AttackHelper.unit({"tags": ["NEW ANTIOCH"]})
 	assert_true(Abilities.negates(state, attacker, &"fear"))
 	state.get_model(cleric).position = Vector3(10, 0, 30)
 	assert_false(Abilities.negates(state, attacker, &"fear"), "more than 8\" away")

@@ -1,1 +1,1 @@
-{"name": "Cinder Projector", "category": "ranged", "hands": 2, "range": 10, "keywords": {"flamethrower": true, "fire": true}}
+{"name": "Cinder Projector", "tags": ["RANGED(10)", "2-HANDED", "FLAMETHROWER", "FIRE"]}

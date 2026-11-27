@@ -97,8 +97,6 @@ static func attack_modifier(entry: Dictionary) -> RollModifierProvider:
 	match String(entry["rule"]):
 		"characteristic":
 			return CharacteristicModifier.new(id, kind, label, StringName(entry["characteristic"]))
-		"weapon_dice":
-			return WeaponDiceModifier.new(id)
 		"long_range":
 			return LongRangeModifier.new(id, kind, label, dice)
 		"cover":

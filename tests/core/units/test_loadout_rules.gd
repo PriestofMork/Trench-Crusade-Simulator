@@ -7,10 +7,8 @@ var items: ItemCatalog
 
 func before_each() -> void:
 	items = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"t_badge", {"name": "T Badge", "category": "equipment", "cost": 20,
-			"restrictions": [{"rule": "model_keyword", "keywords": ["ELITE"], "units": ["test_unit"]}]}),
-		AttackHelper.weapon(&"t_lens", {"name": "T Lens", "category": "equipment", "cost": 5,
-			"restrictions": [{"rule": "needs_item", "items": ["bolt_carbine"]}]}),
+		AttackHelper.weapon(&"t_badge", {"name": "T Badge", "tags": ["EQUIPMENT"], "cost": 20, "restrictions": [{"rule": "model_keyword", "keywords": ["ELITE"], "units": ["test_unit"]}]}),
+		AttackHelper.weapon(&"t_lens", {"name": "T Lens", "tags": ["EQUIPMENT"], "cost": 5, "restrictions": [{"rule": "needs_item", "items": ["bolt_carbine"]}]}),
 	] as Array[Weapon])
 
 

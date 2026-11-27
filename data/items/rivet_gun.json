@@ -1,1 +1,1 @@
-{"name": "Rivet Gun", "category": "ranged", "hands": 2, "range": 18, "keywords": {"automatic": 3, "armour_piercing": true}}
+{"name": "Rivet Gun", "tags": ["RANGED(18)", "2-HANDED", "AUTOMATIC(3)", "ARMOUR PIERCING"]}

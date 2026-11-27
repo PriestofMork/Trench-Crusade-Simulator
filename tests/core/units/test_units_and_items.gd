@@ -82,9 +82,9 @@ func test_a_private_folder_adds_units_and_items_and_ids_must_differ() -> void:
 	var private: String = TEMP.path_join("private")
 	_clear(public)
 	_clear(private)
-	_write(public, "rusty_knife.json", {"name": "Rusty Knife", "category": "melee", "hands": 1})
-	_write(private, "secret_blade.json", {"name": "Secret Blade", "category": "melee", "hands": 1})
-	_write(private, "rusty_knife.json", {"name": "Second Knife", "category": "melee", "hands": 1})
+	_write(public, "rusty_knife.json", {"name": "Rusty Knife", "tags": ["MELEE", "1-HANDED"]})
+	_write(private, "secret_blade.json", {"name": "Secret Blade", "tags": ["MELEE", "1-HANDED"]})
+	_write(private, "rusty_knife.json", {"name": "Second Knife", "tags": ["MELEE", "1-HANDED"]})
 	var items: ItemCatalog = ItemCatalog.from_folders(public, private)
 	assert_true(items.has(&"secret_blade"))
 	assert_true(items.is_private(&"secret_blade"))
@@ -95,14 +95,17 @@ func test_a_private_folder_adds_units_and_items_and_ids_must_differ() -> void:
 
 func test_unit_load_errors_are_clear() -> void:
 	var cases: Array = [
-		[{"abilities": ["levitate"]}, "unknown ability 'levitate'"],
-		[{"keywords": ["mighty"]}, "unknown keyword 'mighty'"],
+		[{"tags": ["levitate"]}, "unknown tag 'levitate'"],
+		[{"tags": ["HEAVY"]}, "a weapon keyword"],
+		[{"tags": ["MELEE"]}, "an item's tag"],
+		[{"tags": ["ELITE", "TROOPER"]}, "two ranks"],
+		[{"keywords": ["tough"]}, "are its \"tags\""],
 		[{"base": 33}, "unknown base size 33 mm"],
 		[{"equipment_rules": [{"categories": ["ranged"], "only": ["laser"]}]}, "unknown item 'laser'"],
 		[{"equipment_rules": [{"categories": ["lasers"], "only": []}]}, "unknown category \"lasers\""],
 		[{"equipment_rules": [{"categories": ["ranged"], "only": [], "refused": []}]}, "\"only\" or \"refused\""],
 		[{"pre_equipped": ["laser"]}, "pre-equipped item 'laser' is unknown"],
-		[{"abilities": ["aim", "aim"]}, "listed twice"],
+		[{"tags": ["Aim", "Aim"]}, "listed twice"],
 	]
 	for case: Array in cases:
 		var errors: PackedStringArray = PackedStringArray()
@@ -114,13 +117,14 @@ func test_unit_load_errors_are_clear() -> void:
 
 func test_item_load_errors_are_clear() -> void:
 	var cases: Array = [
-		[{"name": "Coat", "category": "armour"}, "needs \"armour\""],
-		[{"name": "Coat", "category": "armour", "armour": 0}, "needs \"armour\""],
-		[{"name": "Blade", "category": "melee", "hands": 1, "armour": 1}, "only armour and shields"],
-		[{"name": "Board", "category": "shield", "armour": 1}, "must have HELD"],
-		[{"name": "Coat", "category": "armour", "armour": 1, "hands": 1}, "has \"hands\""],
-		[{"name": "Coat", "category": "armour", "armour": 1, "restrictions": {"elite": true}}, "unknown restriction"],
-		[{"name": "Coat", "category": "armour", "armour": 1, "cost": "lots"}, "\"cost\""],
+		[{"name": "Coat", "tags": ["ARMOUR"]}, "needs a number: ARMOUR(X)"],
+		[{"name": "Coat", "tags": ["ARMOUR(0)"]}, "of at least 1"],
+		[{"name": "Blade", "tags": ["MELEE", "1-HANDED", "ARMOUR(1)"]}, "exactly one type"],
+		[{"name": "Board", "tags": ["SHIELD", "ARMOUR(1)"]}, "must be HELD"],
+		[{"name": "Coat", "tags": ["ARMOUR(1)", "1-HANDED"]}, "only MELEE and RANGED weapons take hands"],
+		[{"name": "Coat", "category": "armour", "tags": ["ARMOUR(1)"]}, "has \"category\""],
+		[{"name": "Coat", "tags": ["ARMOUR(1)"], "restrictions": {"elite": true}}, "unknown restriction"],
+		[{"name": "Coat", "tags": ["ARMOUR(1)"], "cost": "lots"}, "\"cost\""],
 	]
 	for case: Array in cases:
 		var errors: PackedStringArray = PackedStringArray()
@@ -213,7 +217,7 @@ func test_armour_from_unit_armour_item_and_shield() -> void:
 func test_total_armour_goes_through_keywords_and_the_cap() -> void:
 	var units: UnitCatalog = UnitCatalog.new()
 	var errors: PackedStringArray = PackedStringArray()
-	var tank: Unit = AttackHelper.unit({"armour": 2, "rank": "ELITE"}, errors)
+	var tank: Unit = AttackHelper.unit({"armour": 2, "tags": ["ELITE"]}, errors)
 	units.add(tank)
 	units.add(state.rules.units.get_unit(&"drill_trooper"))
 	state.rules.units = units

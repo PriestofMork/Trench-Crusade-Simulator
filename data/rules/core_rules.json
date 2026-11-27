@@ -24,7 +24,6 @@
 	"attack_modifiers": [
 		{"rule": "characteristic", "id": "ranged_characteristic", "attack_kind": "ranged", "characteristic": "ranged", "label": "Ranged"},
 		{"rule": "characteristic", "id": "melee_characteristic", "attack_kind": "melee", "characteristic": "melee", "label": "Melee"},
-		{"rule": "weapon_dice", "id": "weapon"},
 		{"rule": "long_range", "id": "long_range", "attack_kind": "ranged", "label": "Long range", "dice": -1},
 		{"rule": "cover", "id": "cover", "attack_kind": "ranged", "label": "Target in cover", "dice": -1},
 		{"rule": "elevated", "id": "elevated", "attack_kind": "ranged", "label": "Elevated position", "dice": 1, "height": 3.0},

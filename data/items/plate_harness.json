@@ -1,1 +1,1 @@
-{"name": "Plate Harness", "category": "armour", "armour": 2, "keywords": [], "restrictions": {"only_keywords": ["ELITE"]}}
+{"name": "Plate Harness", "tags": ["ARMOUR(2)"], "restrictions": {"only_keywords": ["ELITE"]}}

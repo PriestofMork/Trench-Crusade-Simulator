@@ -108,7 +108,12 @@ static func catalog_with(extra: Array[Weapon]) -> ItemCatalog:
 
 static func melee_weapon(id: StringName, hands: int = 1, attack_dice: int = 0, injury_dice: int = 0) -> Weapon:
 	var errors: PackedStringArray = PackedStringArray()
-	return Weapon.parse(id, {"name": String(id).capitalize(), "category": "melee", "hands": hands, "attack_dice": attack_dice, "injury_dice": injury_dice}, "test", errors)
+	var tags: Array = ["MELEE", "%d-HANDED" % hands]
+	if attack_dice != 0:
+		tags.append("%+d DICE" % attack_dice)
+	if injury_dice != 0:
+		tags.append("%+d INJURY DICE" % injury_dice)
+	return Weapon.parse(id, {"name": String(id).capitalize(), "tags": tags}, "test", errors)
 
 
 ## A unit from data (brief 011): `extra` over a plain 32 mm, Movement 6

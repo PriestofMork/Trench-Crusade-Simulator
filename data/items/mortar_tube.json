@@ -1,1 +1,1 @@
-{"name": "Mortar Tube", "category": "ranged", "hands": 2, "range": 30, "keywords": {"heavy": true, "reload": true, "deadly": true}}
+{"name": "Mortar Tube", "tags": ["RANGED(30)", "2-HANDED", "HEAVY", "RELOAD", "DEADLY"]}

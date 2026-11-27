@@ -454,23 +454,24 @@ func show_weapon_choice(slots: Array[int], names: PackedStringArray, picked: int
 		_weapon_box.add_child(button)
 
 
-## An item's line: its plain description, then its keywords, each with its
-## meaning on hover ("Rivet Gun: ranged, 2 hands, 18" — Automatic (3), ...").
+## An item's line (ruling 9 of brief 013b): its name, then its tags in order
+## (type, hands, range and numbers, then keywords), each keyword with its
+## meaning on hover ("Rivet Gun: RANGED(18), 2-HANDED, AUTOMATIC(3), ...").
 static func item_bb(item: Weapon) -> String:
-	var plain: Weapon = Weapon.new()
-	plain.name = item.name
-	plain.kind = item.kind
-	plain.hands = item.hands
-	plain.range_inches = item.range_inches
-	plain.attack_dice = item.attack_dice
-	plain.injury_dice = item.injury_dice
-	plain.shoot_actions = item.shoot_actions
-	plain.armour = item.armour
-	var text: String = plain.describe()
+	var parts: PackedStringArray = PackedStringArray()
+	for text: String in item.property_tag_texts():
+		var found: RefCounted = TagRegistry.standard().lookup(DataTag.parse(text, "", PackedStringArray()).key)
+		var meaning: String = ""
+		if found is PropertyTag:
+			meaning = (found as PropertyTag).meaning
+		elif found is Keyword:
+			meaning = (found as Keyword).meaning
+		parts.append(_hint_bb(text, meaning))
+	for entry: KeywordEntry in item.other_keywords():
+		parts.append(keyword_bb(entry))
+	var text: String = "%s: %s" % [item.name, ", ".join(parts)]
 	if not item.restrictions.is_empty():
 		text += " (%s)" % LoadoutRule.texts(item.restrictions, null)
-	if not item.keywords.is_empty():
-		text += " — " + ", ".join(item.keywords.map(func(entry: KeywordEntry) -> String: return keyword_bb(entry)))
 	# Brief 013: what it gives its model, and what is not implemented (greyed; a
 	# weapon with a keyword not implemented cannot be used).
 	if not item.model_keywords.is_empty():
@@ -513,10 +514,17 @@ static func ability_bb(ability: Ability) -> String:
 	return "[hint=\"%s\"][u]%s[/u][/hint]" % [meaning, ability.label]
 
 
-## A keyword, underlined, with its one-line meaning as the hover text.
+## A keyword, underlined, with its one-line meaning as the hover text,
+## spelled as its tag ("AUTOMATIC(3)").
 static func keyword_bb(entry: KeywordEntry) -> String:
-	var meaning: String = entry.keyword.meaning.replace("\"", "″").replace("]", ")").replace("[", "(")
-	return "[hint=\"%s\"][u]%s[/u][/hint]" % [meaning, entry.text()]
+	return _hint_bb("[u]%s[/u]" % entry.tag_text(), entry.keyword.meaning)
+
+
+## `text` with `meaning` as its hover text (none if empty).
+static func _hint_bb(text: String, meaning: String) -> String:
+	if meaning == "":
+		return text
+	return "[hint=\"%s\"]%s[/hint]" % [meaning.replace("\"", "″").replace("]", ")").replace("[", "("), text]
 
 
 static func _signed(value: int) -> String:

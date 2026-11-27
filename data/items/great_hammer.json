@@ -1,1 +1,1 @@
-{"name": "Great Hammer", "category": "melee", "hands": 2, "keywords": {"cumbersome": true, "critical": true}}
+{"name": "Great Hammer", "tags": ["MELEE", "2-HANDED", "CUMBERSOME", "CRITICAL"]}

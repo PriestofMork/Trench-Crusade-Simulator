@@ -31,11 +31,11 @@ func test_the_panel_of_a_unit_with_abilities_and_items() -> void:
 	var texts: Array[String] = _texts()
 	assert_string_contains(texts[0], "Lantern Runner")
 	assert_string_contains(texts[1], "Movement 7.0\" (infantry)   Ranged +1   Melee 0   Armour 2 (Padded Coat, Plank Shield)   25 mm base")
-	assert_string_contains(texts[1], "Keywords: TEST LEAGUE, TROOPER, Regenerate (2)")
+	assert_string_contains(texts[1], "Keywords: TEST LEAGUE, TROOPER, REGENERATE(2)")
 	assert_string_contains(texts[1], "Abilities: Agile, Blessed Stigmata")
 	assert_string_contains(texts[2], "[hint=\"+1 die on its climb rolls, jump rolls and Dash rolls.\"][u]Agile[/u][/hint]", "the rule text on hover")
-	assert_string_contains(texts[1], "Chatter Pistol: ranged, 1 hand, 10\"")
-	assert_string_contains(texts[1], "Plank Shield: shield, Armour +1 — Held")
+	assert_string_contains(texts[1], "Chatter Pistol: RANGED(10), 1-HANDED, PISTOL, ASSAULT, AUTOMATIC(3)", "brief 013b: the tags in order")
+	assert_string_contains(texts[1], "Plank Shield: SHIELD, ARMOUR(1), HELD")
 
 
 func test_own_armour_is_shown_with_the_items() -> void:
@@ -50,7 +50,7 @@ func test_own_armour_is_shown_with_the_items() -> void:
 func test_a_restricted_item_says_so() -> void:
 	var id: int = _put(0, &"drill_veteran", [&"plate_harness"] as Array[StringName], Vector3(10, 0, 10))
 	hud.refresh(state, id)
-	assert_string_contains(_texts()[1], "Plate Harness: armour, Armour +2 (ELITE only)")
+	assert_string_contains(_texts()[1], "Plate Harness: ARMOUR(2) (ELITE only)")
 	assert_string_contains(_texts()[1], "Keywords: TEST LEAGUE, ELITE")
 
 

@@ -7,7 +7,7 @@ extends GutTest
 const E = GameEvent.Kind
 ## A gun with no dice of its own, so a shot rolls exactly two attack dice.
 static var PLAIN_GUN: Callable = func() -> Weapon:
-	return AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "category": "ranged", "hands": 2, "range": 24})
+	return AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "tags": ["RANGED(24)", "2-HANDED"]})
 
 var state: GameState
 var a: int

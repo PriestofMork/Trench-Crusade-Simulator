@@ -1,9 +1,8 @@
 class_name GrenadeKeyword
 extends Keyword
 ## GRENADE (ruling 5 of brief 013): takes no hand, does not count as a weapon
-## carried, and may be used any number of times. A grenade item (category
-## "grenade") already does all three; the keyword is shown and checked to be
-## on grenades only.
+## carried, and may be used any number of times. It is also the item's type
+## tag (brief 013b: GRENADE with RANGED(X)); a grenade item does all three.
 
 
 func _init() -> void:

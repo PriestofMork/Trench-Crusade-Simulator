@@ -1,25 +1,35 @@
 class_name Weapon
 extends RefCounted
 ## One item a model carries, as data (data/items/<id>.json, and
-## data/private/items/ when present; ruling 2 of brief 009, brief 010,
-## ruling 3 of brief 011): a name, its category ("category" in data: ranged weapon,
-## melee weapon, grenade, armour, shield or other equipment), how many hands
-## it takes, its range in inches (ranged weapons and grenades), its Armour
-## (armour and shields), optional attack and injury dice modifiers, how many
-## Shoot actions it gives per activation, its keywords (KeywordRegistry;
-## unknown ones are refused), and for the warband builder later a cost and
-## restrictions (LoadoutRule list; the cost may be empty).
+## data/private/items/ when present): a name, one list of tags (brief 013b),
+## builder fields (cost, limit, restrictions: a LoadoutRule list), and
+## "not_implemented" for what the game cannot do yet (imported, shown greyed).
+##
+##   {"name": "Rivet Gun", "tags": ["RANGED(18)", "2-HANDED", "AUTOMATIC(3)",
+##    "ARMOUR PIERCING"], "cost": null}
+##
+## The tags (TagRegistry; unknown ones are refused) give its type (MELEE,
+## RANGED(X), GRENADE with RANGED(X), SHIELD, ARMOUR(X), EQUIPMENT), its
+## hands (1-HANDED, 2-HANDED; none: no hand), numbers (SHOOT ACTIONS(X),
+## USES PER GAME(X); +1 DICE and the like are keywords), its keywords, the
+## model keywords it gives its model (LEADER, NEGATE(GAS)) and the abilities
+## it gives (Bull's Eye). The fields below are read from them.
 ##
 ## The class keeps its old name (Weapon): every item, armour included, is one.
 
 enum Kind { RANGED, MELEE, GRENADE, EQUIPMENT, ARMOUR, SHIELD }
 
+## The kinds by name, as loadout rules name them ("categories").
 const KINDS: Dictionary[String, Kind] = {
 	"ranged": Kind.RANGED, "melee": Kind.MELEE, "grenade": Kind.GRENADE, "equipment": Kind.EQUIPMENT,
 	"armour": Kind.ARMOUR, "shield": Kind.SHIELD,
 }
 ## A shield must have this keyword (ruling 4 of brief 011).
 const SHIELD_KEYWORD: StringName = &"held"
+## The keyword that makes an item a grenade (with RANGED(X)).
+const GRENADE_KEYWORD: StringName = &"grenade"
+## The fields an item file may have besides its tags.
+const FIELDS: Array[String] = ["name", "tags", "cost", "limit", "restrictions", "not_implemented"]
 
 var id: StringName
 var name: String
@@ -32,17 +42,17 @@ var hands: int = 1
 var armour: int = 0
 ## For the warband builder later: ducats, or null when not given.
 var cost: Variant = null
+## For the warband builder later; null when not given.
+var limit: Variant = null
 ## Who may carry it (ELITE only), checked when a model is placed.
 var restrictions: Array[LoadoutRule] = []
 ## Inches; 0 for melee weapons and equipment.
 var range_inches: float = 0.0
-## Plus or minus dice on the attack's success roll.
-var attack_dice: int = 0
-## Plus or minus dice on the injury roll of a hit.
-var injury_dice: int = 0
 ## Shoot actions per activation with this weapon (ruling 22 of brief 010:
 ## 2 gives a second Shoot, with this weapon only).
 var shoot_actions: int = 1
+## USES PER GAME(X); 0: no limit. Stored and shown only (brief 014 enforces it).
+var uses_per_game: int = 0
 var keywords: Array[KeywordEntry] = []
 ## Brief 013: abilities the item gives its model (AbilityRegistry; Bull's Eye,
 ## Treat, Steadfast), model keywords it gives its model (the Troop Flag:
@@ -106,25 +116,68 @@ func unusable_reason() -> String:
 	return "%s cannot be used yet: %s not implemented." % [name, ", ".join(names)]
 
 
-## "Bolt Carbine: ranged, 2 hands, 22", +1 attack, Armour Piercing".
+## "Bolt Carbine: RANGED(22), 2-HANDED, +1 DICE".
 func describe() -> String:
-	var parts: PackedStringArray = PackedStringArray()
-	parts.append(kind_name(kind))
-	if kind == Kind.RANGED or kind == Kind.MELEE:
-		parts.append("%d hand%s" % [hands, "" if hands == 1 else "s"])
+	return "%s: %s" % [name, ", ".join(tag_texts())]
+
+
+## Its property tags in the order shown and written (ruling 9 of brief
+## 013b): type, hands, range and numbers. GRENADE and the signed keywords
+## (+1 DICE) are keywords, placed here too.
+func property_tag_texts() -> PackedStringArray:
+	var tags: TagRegistry = TagRegistry.standard()
+	var result: PackedStringArray = PackedStringArray()
+	if kind == Kind.GRENADE:
+		result.append(KeywordRegistry.label_of(GRENADE_KEYWORD).to_upper())
+	if kind == Kind.MELEE:
+		result.append(tags.property(&"melee").text())
 	if is_ranged():
-		parts.append(range_text())
-	if adds_armour():
-		parts.append("Armour %+d" % armour)
-	if attack_dice != 0:
-		parts.append("%+d attack" % attack_dice)
-	if injury_dice != 0:
-		parts.append("%+d injury" % injury_dice)
+		result.append(tags.property(&"ranged").text(range_inches))
+	if kind == Kind.SHIELD:
+		result.append(tags.property(&"shield").text())
+	if kind == Kind.ARMOUR or (kind == Kind.SHIELD and armour > 0):
+		result.append(tags.property(&"armour").text(armour))
+	if kind == Kind.EQUIPMENT:
+		result.append(tags.property(&"equipment").text())
+	if kind == Kind.RANGED or kind == Kind.MELEE:
+		result.append(tags.property(&"one_handed" if hands == 1 else &"two_handed").text())
 	if shoot_actions > 1:
-		parts.append("%d Shoot actions" % shoot_actions)
+		result.append(tags.property(&"shoot_actions").text(shoot_actions))
+	if uses_per_game > 0:
+		result.append(tags.property(&"uses_per_game").text(uses_per_game))
+	for entry: KeywordEntry in number_keywords():
+		result.append(entry.tag_text())
+	return result
+
+
+## Its signed keywords (+1 DICE, -1 INJURY DICE, +1 INJURY MODIFIER), shown
+## with the numbers.
+func number_keywords() -> Array[KeywordEntry]:
+	var result: Array[KeywordEntry] = []
 	for entry: KeywordEntry in keywords:
-		parts.append(entry.text())
-	return "%s: %s" % [name, ", ".join(parts)]
+		if entry.keyword.value_kind == Keyword.Value.SIGNED:
+			result.append(entry)
+	return result
+
+
+## Its keywords shown after the numbers: all but GRENADE and the signed ones.
+func other_keywords() -> Array[KeywordEntry]:
+	var result: Array[KeywordEntry] = []
+	for entry: KeywordEntry in keywords:
+		if entry.keyword.value_kind != Keyword.Value.SIGNED and entry.id() != GRENADE_KEYWORD:
+			result.append(entry)
+	return result
+
+
+## Every tag it has, in order: property_tag_texts(), its other keywords, the
+## model keywords it gives, the abilities it gives. What the importer writes.
+func tag_texts() -> PackedStringArray:
+	var result: PackedStringArray = property_tag_texts()
+	for entry: KeywordEntry in other_keywords() + model_keywords:
+		result.append(entry.tag_text())
+	for ability: Ability in abilities:
+		result.append(ability.label)
+	return result
 
 
 ## The range as shown: 10", 7.5".
@@ -138,91 +191,156 @@ func range_text() -> String:
 static func parse(p_id: StringName, data: Dictionary, source: String, errors: PackedStringArray) -> Weapon:
 	var weapon: Weapon = Weapon.new()
 	weapon.id = p_id
-	for key: String in ["name", "category"]:
-		if not data.has(key):
-			errors.append("%s: item '%s' has no \"%s\"." % [source, p_id, key])
+	var where: String = "%s: item '%s'" % [source, p_id]
+	for key: Variant in data:
+		if not FIELDS.has(String(key)):
+			errors.append("%s has \"%s\"; an item has only %s (type, hands, range and numbers are tags)." % [where, key, ", ".join(FIELDS)])
 			return null
+	if not data.has("name"):
+		errors.append("%s has no \"name\"." % where)
+		return null
 	weapon.name = String(data["name"])
-	var kind_text: String = String(data["category"])
-	if not KINDS.has(kind_text):
-		errors.append("%s: item '%s' has category \"%s\"; it must be one of %s." % [source, p_id, kind_text, ", ".join(KINDS.keys())])
+	if not data.get("tags") is Array:
+		errors.append("%s needs \"tags\", a list of tags." % where)
 		return null
-	weapon.kind = KINDS[kind_text]
-	var handed: bool = weapon.kind == Kind.RANGED or weapon.kind == Kind.MELEE
-	if handed:
-		if not data.has("hands"):
-			errors.append("%s: item '%s' has no \"hands\"." % [source, p_id])
-			return null
-		weapon.hands = int(data["hands"])
-		if weapon.hands != 1 and weapon.hands != 2:
-			errors.append("%s: weapon '%s' takes %d hands; it must be 1 or 2." % [source, p_id, weapon.hands])
-			return null
-	else:
-		if data.has("hands"):
-			errors.append("%s: %s '%s' has \"hands\"; grenades take none, and the keywords of other items say what they take (HELD)." % [source, kind_text, p_id])
-			return null
-		weapon.hands = 0
-	if weapon.adds_armour():
-		# A shield may add none (the Heavy Ballistic Shield gives COVER instead; brief 013).
-		var least: int = 0 if weapon.kind == Kind.SHIELD else 1
-		if not data.has("armour") or not (data["armour"] is int or data["armour"] is float) or int(data["armour"]) < least:
-			errors.append("%s: %s '%s' needs \"armour\", a whole number of at least %d." % [source, kind_text, p_id, least])
-			return null
-		weapon.armour = int(data["armour"])
-	elif data.has("armour"):
-		errors.append("%s: %s '%s' has \"armour\"; only armour and shields do." % [source, kind_text, p_id])
+	if not weapon._read_tags(data["tags"], where, errors):
 		return null
-	if weapon.is_ranged():
-		if not data.has("range"):
-			errors.append("%s: %s weapon '%s' has no \"range\"." % [source, kind_text, p_id])
-			return null
-		weapon.range_inches = float(data["range"])
-		if weapon.range_inches <= 0.0:
-			errors.append("%s: weapon '%s' has range %s; it must be more than 0." % [source, p_id, str(data["range"])])
-			return null
-	elif data.has("range"):
-		errors.append("%s: %s '%s' has a \"range\"." % [source, kind_text, p_id])
-		return null
-	weapon.attack_dice = int(data.get("attack_dice", 0))
-	weapon.injury_dice = int(data.get("injury_dice", 0))
-	weapon.shoot_actions = int(data.get("shoot_actions", 1))
-	if weapon.shoot_actions < 1 or (weapon.shoot_actions > 1 and not weapon.is_ranged()):
-		errors.append("%s: weapon '%s' has \"shoot_actions\" %s; it must be 1, or more for a ranged weapon." % [source, p_id, str(data.get("shoot_actions"))])
-		return null
-	var keyword_errors: PackedStringArray = PackedStringArray()
-	weapon.keywords = KeywordRegistry.standard().parse(
-		data.get("keywords", []), Keyword.Holder.ITEM, weapon.kind, "%s: weapon '%s'" % [source, p_id], keyword_errors
-	)
-	if not keyword_errors.is_empty():
-		errors.append_array(keyword_errors)
-		return null
-	var item_source: String = "%s: item '%s'" % [source, p_id]
-	weapon.model_keywords = KeywordRegistry.standard().parse(
-		data.get("model_keywords", []), Keyword.Holder.MODEL, -1, item_source, keyword_errors
-	)
-	if not keyword_errors.is_empty():
-		errors.append_array(keyword_errors)
-		return null
-	var ability_errors: PackedStringArray = PackedStringArray()
-	weapon.abilities = AbilityRegistry.standard().parse(data.get("abilities", []), item_source, ability_errors)
-	if not ability_errors.is_empty():
-		errors.append_array(ability_errors)
-		return null
-	weapon.not_implemented = NotImplemented.parse(data.get("not_implemented", []), item_source, errors)
+	weapon.not_implemented = NotImplemented.parse(data.get("not_implemented", []), where, errors)
 	if weapon.not_implemented.size() == 1 and weapon.not_implemented[0].has(NotImplemented.ERROR):
-		return null
-	if weapon.kind == Kind.SHIELD and not weapon.has_keyword(SHIELD_KEYWORD):
-		errors.append("%s: shield '%s' must have %s." % [source, p_id, KeywordRegistry.label_of(SHIELD_KEYWORD).to_upper()])
 		return null
 	var cost: Variant = data.get("cost", null)
 	if cost != null and not ((cost is int or cost is float) and float(cost) >= 0.0):
-		errors.append("%s: item '%s' has \"cost\" %s; it must be a number or null." % [source, p_id, str(cost)])
+		errors.append("%s has \"cost\" %s; it must be a number or null." % [where, str(cost)])
 		return null
 	weapon.cost = cost
+	weapon.limit = data.get("limit", null)
 	var rule_errors: PackedStringArray = PackedStringArray()
-	var restrictions: Array[LoadoutRule] = LoadoutRule.parse_list(data.get("restrictions", []), null, "%s: item '%s'" % [source, p_id], rule_errors)
+	var restrictions: Array[LoadoutRule] = LoadoutRule.parse_list(data.get("restrictions", []), null, where, rule_errors)
 	if not rule_errors.is_empty():
 		errors.append_array(rule_errors)
 		return null
 	weapon.restrictions = restrictions
 	return weapon
+
+
+## Reads `raw` (the tag texts) into the fields; false, with the reasons
+## added to `errors`, if any is refused.
+func _read_tags(raw: Array, where: String, errors: PackedStringArray) -> bool:
+	var registry: TagRegistry = TagRegistry.standard()
+	var seen: Array[String] = []
+	var types: Dictionary[StringName, Variant] = {}
+	var hand_counts: Array[int] = []
+	var keyword_tags: Array = []
+	for value: Variant in raw:
+		if not (value is String or value is StringName):
+			errors.append("%s: a tag must be text, got %s." % [where, str(value)])
+			return false
+		var tag: DataTag = DataTag.parse(String(value), where, errors)
+		if tag == null:
+			return false
+		if seen.has(tag.key):
+			errors.append("%s: tag '%s' is listed twice." % [where, tag.text])
+			return false
+		seen.append(tag.key)
+		var found: RefCounted = registry.lookup(tag.key)
+		if found == null:
+			errors.append("%s: unknown tag '%s'." % [where, tag.text])
+			return false
+		if found is Ability:
+			if tag.form != DataTag.Form.PLAIN:
+				errors.append("%s: ability '%s' takes no value." % [where, tag.text])
+				return false
+			abilities.append(found as Ability)
+		elif found is Keyword:
+			if (found as Keyword).id == GRENADE_KEYWORD:
+				types[GRENADE_KEYWORD] = null
+			keyword_tags.append([found, tag])
+		else:
+			var property_tag: PropertyTag = found
+			var count: int = errors.size()
+			var property_value: Variant = TagRegistry.property_value(property_tag, tag, where, errors)
+			if errors.size() > count:
+				return false
+			match property_tag.group:
+				PropertyTag.Group.TYPE:
+					types[property_tag.id] = property_value
+				PropertyTag.Group.HANDS:
+					hand_counts.append(1 if property_tag.id == &"one_handed" else 2)
+				PropertyTag.Group.NUMBER:
+					if property_tag.id == &"shoot_actions":
+						shoot_actions = int(property_value)
+					else:
+						uses_per_game = int(property_value)
+				_:
+					errors.append("%s: '%s' is a unit's tag, not an item's." % [where, tag.text])
+					return false
+	if not _read_type(types, where, errors):
+		return false
+	var handed: bool = kind == Kind.RANGED or kind == Kind.MELEE
+	if hand_counts.size() > 1:
+		errors.append("%s has both 1-HANDED and 2-HANDED." % where)
+		return false
+	if handed and hand_counts.is_empty():
+		errors.append("%s is a weapon: it needs 1-HANDED or 2-HANDED." % where)
+		return false
+	if not handed and not hand_counts.is_empty():
+		errors.append("%s: only MELEE and RANGED weapons take hands (a grenade takes none; HELD says what other items take)." % where)
+		return false
+	hands = hand_counts[0] if handed else 0
+	if shoot_actions > 1 and not is_ranged():
+		errors.append("%s: SHOOT ACTIONS(X) is for ranged weapons only." % where)
+		return false
+	for pair: Array in keyword_tags:
+		var keyword: Keyword = pair[0]
+		var entry: KeywordEntry = KeywordRegistry.standard().entry_from_tag(keyword, pair[1], keyword.holder, kind, where, errors)
+		if entry == null:
+			return false
+		if keyword.holder == Keyword.Holder.MODEL:
+			model_keywords.append(entry)
+		else:
+			keywords.append(entry)
+	KeywordRegistry.warn_yielding(model_keywords, where)
+	if kind == Kind.SHIELD and not has_keyword(SHIELD_KEYWORD):
+		errors.append("%s is a shield: it must be %s." % [where, KeywordRegistry.label_of(SHIELD_KEYWORD).to_upper()])
+		return false
+	return true
+
+
+## The kind, range and Armour from the type tags `types` (id -> value):
+## exactly one type, with RANGED(X) beside GRENADE and ARMOUR(X) beside
+## SHIELD. False, with the reason, if they do not make one.
+func _read_type(types: Dictionary[StringName, Variant], where: String, errors: PackedStringArray) -> bool:
+	var kinds: Array[Kind] = []
+	if types.has(GRENADE_KEYWORD):
+		kinds.append(Kind.GRENADE)
+	elif types.has(&"ranged"):
+		kinds.append(Kind.RANGED)
+	if types.has(&"melee"):
+		kinds.append(Kind.MELEE)
+	if types.has(&"shield"):
+		kinds.append(Kind.SHIELD)
+	elif types.has(&"armour"):
+		kinds.append(Kind.ARMOUR)
+	if types.has(&"equipment"):
+		kinds.append(Kind.EQUIPMENT)
+	if kinds.size() != 1:
+		var names: PackedStringArray = PackedStringArray()
+		for k: Kind in kinds:
+			names.append(kind_name(k).to_upper())
+		errors.append("%s needs exactly one type: MELEE, RANGED(X), GRENADE with RANGED(X), SHIELD, ARMOUR(X) or EQUIPMENT (it has %s)." % [
+			where, "none" if names.is_empty() else ", ".join(names)
+		])
+		return false
+	kind = kinds[0]
+	if is_ranged():
+		if not types.has(&"ranged") or float(types[&"ranged"]) <= 0.0:
+			errors.append("%s needs a range of more than 0: RANGED(X)." % where)
+			return false
+		range_inches = float(types[&"ranged"])
+	if types.has(&"armour"):
+		var value: float = float(types[&"armour"])
+		armour = int(value)
+		if value != float(armour) or (kind == Kind.ARMOUR and armour < 1):
+			errors.append("%s: ARMOUR(X) needs a whole number%s." % [where, " of at least 1" if kind == Kind.ARMOUR else ""])
+			return false
+	return true

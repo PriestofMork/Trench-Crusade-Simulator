@@ -21,40 +21,48 @@ func test_the_standard_weapons_include_the_four_plain_test_weapons() -> void:
 	assert_almost_eq(pistol.range_inches, 10.0, 0.0001)
 	var carbine: Weapon = catalog.get_item(&"bolt_carbine")
 	assert_eq(carbine.hands, 2)
-	assert_eq(carbine.attack_dice, 1)
+	assert_eq(carbine.tag_texts(), PackedStringArray(["RANGED(22)", "2-HANDED", "+1 DICE"]))
 	var blade: Weapon = catalog.get_item(&"hook_blade")
 	assert_true(blade.is_melee())
 	assert_eq(blade.hands, 1)
 	var maul: Weapon = catalog.get_item(&"trench_maul")
 	assert_eq(maul.hands, 2)
-	assert_eq(maul.injury_dice, 1)
-	for id: StringName in [&"bolt_carbine", &"hook_blade", &"snub_pistol", &"trench_maul"]:
+	assert_eq(maul.tag_texts(), PackedStringArray(["MELEE", "2-HANDED", "+1 INJURY DICE"]))
+	for id: StringName in [&"hook_blade", &"snub_pistol"]:
 		assert_eq(catalog.get_item(id).keyword_ids(), [] as Array[StringName], "the plain weapons have no keywords")
 
 
-func test_a_weapon_reads_every_field() -> void:
-	var parsed: Array = _parse({"name": "Gun", "category": "ranged", "hands": 2, "range": 18, "attack_dice": -1, "injury_dice": 2, "keywords": ["deadly", {"automatic": 2}]})
+func test_a_weapon_reads_every_tag() -> void:
+	var parsed: Array = _parse({"name": "Gun", "tags": ["ranged (18)", "2-handed", "-1 Dice", "+2 INJURY DICE", "DEADLY", "AUTOMATIC(2)", "SHOOT ACTIONS(2)"]})
 	var weapon: Weapon = parsed[0]
+	assert_eq(parsed[1], PackedStringArray())
 	assert_eq(weapon.name, "Gun")
-	assert_eq(weapon.attack_dice, -1)
-	assert_eq(weapon.injury_dice, 2)
-	assert_eq(weapon.keyword_ids(), [&"deadly", &"automatic"] as Array[StringName])
-	assert_eq(weapon.keywords[1].value, 2)
+	assert_eq(weapon.kind, Weapon.Kind.RANGED)
+	assert_almost_eq(weapon.range_inches, 18.0, 0.0001)
+	assert_eq(weapon.hands, 2)
+	assert_eq(weapon.shoot_actions, 2)
+	assert_eq(weapon.keyword_ids(), [&"dice", &"injury_dice", &"deadly", &"automatic"] as Array[StringName])
+	assert_eq(weapon.keywords[0].value, -1)
+	assert_eq(weapon.keywords[3].value, 2)
+	assert_eq(weapon.tag_texts(), PackedStringArray(["RANGED(18)", "2-HANDED", "SHOOT ACTIONS(2)", "-1 DICE", "+2 INJURY DICE", "DEADLY", "AUTOMATIC(2)"]))
 
 
-func test_missing_weapon_fields_are_refused_with_a_clear_error() -> void:
-	for missing: String in ["name", "category", "hands"]:
-		var data: Dictionary = {"name": "Gun", "category": "ranged", "hands": 1, "range": 10}
-		data.erase(missing)
-		var parsed: Array = _parse(data)
-		assert_null(parsed[0])
-		assert_string_contains((parsed[1] as PackedStringArray)[0], "has no \"%s\"" % missing)
-	var no_range: Array = _parse({"name": "Gun", "category": "ranged", "hands": 1})
-	assert_null(no_range[0])
-	assert_string_contains((no_range[1] as PackedStringArray)[0], "no \"range\"")
-	assert_null(_parse({"name": "Gun", "category": "thrown", "hands": 1})[0], "an unknown category")
-	assert_null(_parse({"name": "Gun", "category": "melee", "hands": 3})[0], "1 or 2 hands")
-	assert_null(_parse({"name": "Blade", "category": "melee", "hands": 1, "range": 2})[0], "a melee weapon has no range")
+func test_bad_items_are_refused_with_a_clear_error() -> void:
+	for case: Array in [
+		[{"tags": ["RANGED(10)", "1-HANDED"]}, "has no \"name\""],
+		[{"name": "Gun"}, "needs \"tags\""],
+		[{"name": "Gun", "tags": ["RANGED(10)"], "hands": 1}, "has \"hands\""],
+		[{"name": "Gun", "tags": ["RANGED(10)"]}, "needs 1-HANDED or 2-HANDED"],
+		[{"name": "Gun", "tags": ["1-HANDED"]}, "exactly one type"],
+		[{"name": "Gun", "tags": ["MELEE", "RANGED(10)", "1-HANDED"]}, "exactly one type"],
+		[{"name": "Gun", "tags": ["RANGED(0)", "1-HANDED"]}, "range of more than 0"],
+		[{"name": "Gun", "tags": ["MELEE", "3-HANDED"]}, "unknown tag '3-HANDED'"],
+		[{"name": "Gun", "tags": ["MELEE", "1-HANDED", "2-HANDED"]}, "both"],
+		[{"name": "Gun", "tags": ["MELEE", "1-HANDED", "TEST LEAGUE"]}, "a unit's tag"],
+	]:
+		var parsed: Array = _parse(case[0])
+		assert_null(parsed[0], str(case[0]))
+		assert_string_contains(", ".join(parsed[1] as PackedStringArray), case[1])
 
 
 func test_a_profile_comes_from_the_unit() -> void:

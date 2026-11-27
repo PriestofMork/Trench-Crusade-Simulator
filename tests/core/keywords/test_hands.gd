@@ -36,7 +36,7 @@ func test_other_hand_counts_from_the_profile() -> void:
 func test_the_unit_gives_hand_counts() -> void:
 	var errors: PackedStringArray = PackedStringArray()
 	var unit: Unit = AttackHelper.unit({
-		"melee_hands": 4, "ranged_hands": 1, "pre_equipped": ["plank_shield"], "keywords": ["strong"],
+		"melee_hands": 4, "ranged_hands": 1, "pre_equipped": ["plank_shield"], "tags": ["STRONG"],
 	}, errors)
 	assert_eq(errors, PackedStringArray())
 	var profile: Profile = unit.profile([], ItemCatalog.standard())

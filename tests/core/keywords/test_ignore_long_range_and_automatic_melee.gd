@@ -38,7 +38,7 @@ func test_ignore_long_range_drops_the_long_range_penalty() -> void:
 
 func test_ignore_long_range_is_for_ranged_weapons_only() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	assert_null(Weapon.parse(&"x", {"name": "X", "category": "melee", "hands": 1, "keywords": ["ignore_long_range"]}, "x.json", errors))
+	assert_null(Weapon.parse(&"x", {"name": "X", "tags": ["MELEE", "1-HANDED", "IGNORE LONG RANGE"]}, "x.json", errors))
 	assert_string_contains(errors[0], "cannot be on a melee")
 
 

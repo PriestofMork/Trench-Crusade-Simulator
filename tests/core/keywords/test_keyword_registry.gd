@@ -1,13 +1,18 @@
 extends GutTest
 ## The keyword registry (brief 010): every keyword registered by name,
-## keywords read from data in both forms with their values, and anything
+## keywords read from tags (brief 013b) with their values, and anything
 ## unknown or misplaced refused with a clear error.
 
 
-func _parse(data: Variant, holder: Keyword.Holder = Keyword.Holder.ITEM, kind: int = Weapon.Kind.RANGED) -> Array:
+## The keyword entries of tags `tags` on a ranged weapon (or, with
+## `on_model`, a unit), and the errors.
+func _parse(tags: Array, on_model: bool = false, type_tags: Array = ["RANGED(12)", "1-HANDED"]) -> Array:
 	var errors: PackedStringArray = PackedStringArray()
-	var entries: Array[KeywordEntry] = KeywordRegistry.standard().parse(data, holder, kind, "test", errors)
-	return [entries, errors]
+	if on_model:
+		var unit: Unit = AttackHelper.unit({"tags": tags}, errors)
+		return [unit.keywords if unit != null else [], errors]
+	var weapon: Weapon = Weapon.parse(&"test", {"name": "Test", "tags": type_tags + tags}, "test", errors)
+	return [weapon.keywords if weapon != null else [], errors]
 
 
 func test_every_keyword_of_the_brief_is_registered() -> void:
@@ -25,8 +30,8 @@ func test_every_keyword_of_the_brief_is_registered() -> void:
 		assert_ne(keyword.meaning, "", "%s has a meaning for the hover text" % keyword.id)
 
 
-func test_both_data_forms_and_values() -> void:
-	var listed: Array = _parse(["assault", {"automatic": 3}])
+func test_keywords_and_their_values_from_tags() -> void:
+	var listed: Array = _parse(["assault", "AUTOMATIC (3)"])
 	assert_eq(listed[1], PackedStringArray())
 	var entries: Array[KeywordEntry] = listed[0]
 	assert_eq(entries.size(), 2)
@@ -34,50 +39,49 @@ func test_both_data_forms_and_values() -> void:
 	assert_null(entries[0].value)
 	assert_eq(entries[1].value, 3)
 	assert_eq(entries[1].text(), "Automatic (3)")
-	var object: Array = _parse({"automatic": 2, "reload": true})
-	assert_eq(object[1], PackedStringArray())
-	assert_eq((object[0] as Array).size(), 2)
+	assert_eq(entries[1].tag_text(), "AUTOMATIC(3)")
 
 
-func test_unknown_keywords_are_refused() -> void:
-	var parsed: Array = _parse(["assault", "laser_sight"])
+func test_unknown_tags_are_refused() -> void:
+	var parsed: Array = _parse(["ASSAULT", "LASER SIGHT"])
 	assert_eq((parsed[0] as Array).size(), 0)
-	assert_eq(parsed[1], PackedStringArray(["test: unknown keyword 'laser_sight'."]))
-	assert_string_contains((_parse(["blast"])[1] as PackedStringArray)[0], "unknown keyword 'blast'")
+	assert_eq(parsed[1], PackedStringArray(["test: item 'test': unknown tag 'LASER SIGHT'."]))
+	assert_string_contains((_parse(["BLAST(2)"])[1] as PackedStringArray)[0], "unknown tag 'BLAST(2)'")
 
 
 func test_an_unknown_keyword_in_a_weapon_file_refuses_the_weapon() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var weapon: Weapon = Weapon.parse(&"odd", {"name": "Odd", "category": "melee", "hands": 1, "keywords": ["sharpish"]}, "odd.json", errors)
+	var weapon: Weapon = Weapon.parse(&"odd", {"name": "Odd", "tags": ["MELEE", "1-HANDED", "SHARPISH"]}, "odd.json", errors)
 	assert_null(weapon)
 	assert_eq(errors.size(), 1)
-	assert_string_contains(errors[0], "unknown keyword 'sharpish'")
+	assert_string_contains(errors[0], "unknown tag 'SHARPISH'")
 	assert_string_contains(errors[0], "odd.json")
 
 
 func test_an_unknown_model_keyword_refuses_the_model() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var profile: Unit = AttackHelper.unit({"keywords": ["mighty"]}, errors)
+	var profile: Unit = AttackHelper.unit({"tags": ["MIGHTY"]}, errors)
 	assert_null(profile)
-	assert_string_contains(errors[0], "unknown keyword 'mighty'")
+	assert_string_contains(errors[0], "unknown tag 'MIGHTY'")
 
 
 func test_bad_values_and_wrong_places_are_refused() -> void:
-	assert_string_contains((_parse({"automatic": 0})[1] as PackedStringArray)[0], "whole number of at least 1")
-	assert_string_contains((_parse({"automatic": true})[1] as PackedStringArray)[0], "whole number")
-	assert_string_contains((_parse({"assault": 2})[1] as PackedStringArray)[0], "takes no value")
-	assert_string_contains((_parse(["strong"])[1] as PackedStringArray)[0], "model keyword")
-	assert_string_contains((_parse(["assault"], Keyword.Holder.MODEL)[1] as PackedStringArray)[0], "weapon keyword")
-	assert_string_contains((_parse({"cleave": 2}, Keyword.Holder.ITEM, Weapon.Kind.RANGED)[1] as PackedStringArray)[0], "cannot be on a ranged")
-	assert_string_contains((_parse(["assault", "assault"])[1] as PackedStringArray)[0], "listed twice")
-	assert_string_contains((_parse({"negate": "laser"}, Keyword.Holder.MODEL)[1] as PackedStringArray)[0], "unknown keyword 'laser'")
+	assert_string_contains((_parse(["AUTOMATIC(0)"])[1] as PackedStringArray)[0], "whole number")
+	assert_string_contains((_parse(["AUTOMATIC"])[1] as PackedStringArray)[0], "whole number")
+	assert_string_contains((_parse(["+2 AUTOMATIC"])[1] as PackedStringArray)[0], "whole number")
+	assert_string_contains((_parse(["ASSAULT(2)"])[1] as PackedStringArray)[0], "takes no value")
+	assert_string_contains((_parse(["ASSAULT"], true)[1] as PackedStringArray)[0], "weapon keyword")
+	assert_string_contains((_parse(["CLEAVE(2)"])[1] as PackedStringArray)[0], "cannot be on a ranged")
+	assert_string_contains((_parse(["ASSAULT", "assault"])[1] as PackedStringArray)[0], "listed twice")
+	assert_string_contains((_parse(["NEGATE(LASER)"], true)[1] as PackedStringArray)[0], "unknown keyword 'LASER'")
 
 
 func test_negate_takes_one_name_or_several() -> void:
-	var one: Array = _parse({"negate": "fire"}, Keyword.Holder.MODEL)
+	var one: Array = _parse(["NEGATE(FIRE)"], true)
 	assert_eq(((one[0] as Array)[0] as KeywordEntry).value, [&"fire"] as Array[StringName])
-	var several: Array = _parse({"negate": ["fire", "gas"]}, Keyword.Holder.MODEL)
+	var several: Array = _parse(["Negate (Fire, gas)"], true)
 	assert_eq(((several[0] as Array)[0] as KeywordEntry).text(), "Negate (Fire, Gas)")
+	assert_eq(((several[0] as Array)[0] as KeywordEntry).tag_text(), "NEGATE(FIRE, GAS)")
 
 
 func test_the_test_weapons_and_the_shield_load() -> void:

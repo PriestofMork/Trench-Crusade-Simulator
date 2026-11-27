@@ -17,12 +17,12 @@ var b: int
 func before_each() -> void:
 	state = GameState.new(1)
 	state.rules.items = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"reload_gun", {"name": "Reload Gun", "category": "ranged", "hands": 2, "range": 24, "keywords": ["reload"]}),
-		AttackHelper.weapon(&"auto_reload", {"name": "Auto Reload", "category": "ranged", "hands": 2, "range": 24, "keywords": {"automatic": 2, "reload": true}}),
-		AttackHelper.weapon(&"risky_gun", {"name": "Risky Gun", "category": "ranged", "hands": 2, "range": 24, "keywords": ["risky"]}),
-		AttackHelper.weapon(&"risky_auto", {"name": "Risky Auto", "category": "ranged", "hands": 2, "range": 24, "keywords": {"automatic": 3, "risky": true}}),
-		AttackHelper.weapon(&"flamer", {"name": "Flamer", "category": "ranged", "hands": 2, "range": 8, "keywords": ["flamethrower"]}),
-		AttackHelper.weapon(&"crit_flamer", {"name": "Crit Flamer", "category": "ranged", "hands": 2, "range": 8, "keywords": ["flamethrower", "critical"]}),
+		AttackHelper.weapon(&"reload_gun", {"name": "Reload Gun", "tags": ["RANGED(24)", "2-HANDED", "RELOAD"]}),
+		AttackHelper.weapon(&"auto_reload", {"name": "Auto Reload", "tags": ["RANGED(24)", "2-HANDED", "AUTOMATIC(2)", "RELOAD"]}),
+		AttackHelper.weapon(&"risky_gun", {"name": "Risky Gun", "tags": ["RANGED(24)", "2-HANDED", "RISKY"]}),
+		AttackHelper.weapon(&"risky_auto", {"name": "Risky Auto", "tags": ["RANGED(24)", "2-HANDED", "AUTOMATIC(3)", "RISKY"]}),
+		AttackHelper.weapon(&"flamer", {"name": "Flamer", "tags": ["RANGED(8)", "2-HANDED", "FLAMETHROWER"]}),
+		AttackHelper.weapon(&"crit_flamer", {"name": "Crit Flamer", "tags": ["RANGED(8)", "2-HANDED", "FLAMETHROWER", "CRITICAL"]}),
 	] as Array[Weapon])
 	a = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"reload_gun"] as Array[StringName])
 	b = AttackHelper.place(state, 1, Vector3(16, 0, 10), [&"hook_blade"] as Array[StringName])
@@ -56,7 +56,7 @@ func test_reload_waits_for_every_automatic_attack() -> void:
 
 
 func test_without_reload_the_activation_goes_on() -> void:
-	state.rules.items.add(AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "category": "ranged", "hands": 2, "range": 24}))
+	state.rules.items.add(AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "tags": ["RANGED(24)", "2-HANDED"]}))
 	var result: CommandResult = _shoot(&"plain_gun", [1, 1])
 	assert_eq(_ended(result.events).size(), 0)
 	assert_eq(state.turn.active_model_id, a)
@@ -132,7 +132,7 @@ func test_shotgun_at_short_range_changes_nothing() -> void:
 
 
 func test_long_range_still_counts_for_other_weapons() -> void:
-	state.rules.items.add(AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "category": "ranged", "hands": 2, "range": 12}))
+	state.rules.items.add(AttackHelper.weapon(&"plain_gun", {"name": "Plain Gun", "tags": ["RANGED(12)", "2-HANDED"]}))
 	state.get_model(b).position = Vector3(10 + 2 * R32 + 8.0, 0, 10)
 	var result: CommandResult = _shoot(&"plain_gun", [6, 5, 3, 3])
 	assert_not_null(AttackHelper.modifier(AttackHelper.rolls_of(result.events, RollRequest.Kind.SUCCESS)[0].modifiers, &"long_range"))

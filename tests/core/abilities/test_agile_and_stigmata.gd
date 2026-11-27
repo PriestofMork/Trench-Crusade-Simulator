@@ -109,7 +109,7 @@ func test_nothing_without_regenerate() -> void:
 	var units: UnitCatalog = UnitCatalog.new()
 	for id: StringName in state.rules.units.ids():
 		units.add(state.rules.units.get_unit(id))
-	units.add(AttackHelper.unit({"abilities": ["blessed_stigmata"]}))
+	units.add(AttackHelper.unit({"tags": ["Blessed Stigmata"]}))
 	state.rules.units = units
 	var stigmata: int = _put(0, &"test_unit", [&"hook_blade"] as Array[StringName], Vector3(20, 0, 20))
 	state.get_model(stigmata).set_markers(Markers.BLOOD, 3)
@@ -137,6 +137,4 @@ func test_the_registry_knows_the_three_abilities() -> void:
 		assert_true(registry.has(id), "brief 013 added more")
 	for id: StringName in registry.ids():
 		assert_ne(registry.get_ability(id).meaning, "", "a rule text for the panel's hover")
-	var errors: PackedStringArray = PackedStringArray()
-	assert_eq(registry.parse(["levitate"], "unit", errors), [] as Array[Ability])
-	assert_eq(errors, PackedStringArray(["unit: unknown ability 'levitate'."]))
+	assert_null(registry.get_ability(&"levitate"))

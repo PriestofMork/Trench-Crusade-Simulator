@@ -20,3 +20,8 @@ func id() -> StringName:
 ## "Automatic (3)".
 func text() -> String:
 	return keyword.text(value)
+
+
+## As written in data: "AUTOMATIC(3)" (Keyword.tag_text()).
+func tag_text() -> String:
+	return keyword.tag_text(value)

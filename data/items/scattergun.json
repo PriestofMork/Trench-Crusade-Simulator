@@ -1,1 +1,1 @@
-{"name": "Scattergun", "category": "ranged", "hands": 2, "range": 12, "keywords": {"shotgun": true}}
+{"name": "Scattergun", "tags": ["RANGED(12)", "2-HANDED", "SHOTGUN"]}

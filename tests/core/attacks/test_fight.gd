@@ -62,7 +62,7 @@ func test_a_two_handed_weapon_makes_one_attack() -> void:
 	assert_eq(result.error, "")
 	assert_eq(AttackHelper.of_kind(result.events, E.ATTACK_STARTED).size(), 1)
 	var injury: RollResult = AttackHelper.results(result.events)[1]
-	assert_true(AttackHelper.sources(injury.modifiers).has(&"weapon"), "the maul's +1 injury die")
+	assert_true(AttackHelper.sources(injury.modifiers).has(&"injury_dice"), "the maul's +1 INJURY DICE")
 
 
 func test_the_player_chooses_targets_among_several_enemies() -> void:

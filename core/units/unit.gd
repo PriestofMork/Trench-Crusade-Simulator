@@ -3,10 +3,9 @@ extends RefCounted
 ## One unit, as data (data/units/<id>.json, and data/private/units/ when
 ## present; docs/rules/units.md, ruling 1 of brief 011): a name, its base
 ## size (mm), Movement and movement type, Ranged, Melee and its own Armour,
-## melee and ranged hands (2 each unless stated), its faction and rank
-## keywords (stored and shown; they only matter where an item restriction
-## names them), its model keywords (KeywordRegistry), its abilities
-## (AbilityRegistry), its equipment rules (LoadoutRule), the items it
+## melee and ranged hands (2 each unless stated), one list of tags (brief
+## 013b: its faction and rank, its model keywords and its abilities, told
+## apart by the TagRegistry), its equipment rules (LoadoutRule), the items it
 ## always comes with, and builder fields (cost, limit, restrictions) that
 ## may be empty. Never changed once read.
 ##
@@ -16,8 +15,8 @@ extends RefCounted
 ## Data:
 ##   {"name": "Drill Trooper", "base": 32, "movement": 6,
 ##    "movement_type": "infantry", "ranged": 0, "melee": 0, "armour": 0,
-##    "melee_hands": 2, "ranged_hands": 2, "faction": ["TEST LEAGUE"],
-##    "rank": "TROOPER", "keywords": [{"regenerate": 1}], "abilities": ["agile"],
+##    "melee_hands": 2, "ranged_hands": 2,
+##    "tags": ["TEST LEAGUE", "TROOPER", "REGENERATE(1)", "Agile"],
 ##    "equipment_rules": [{"categories": ["ranged", "grenade"], "only": [...]}],
 ##    "pre_equipped": [], "cost": null, "limit": null, "restrictions": []}
 
@@ -197,6 +196,10 @@ static func parse(p_id: StringName, data: Dictionary, catalog: ItemCatalog, sour
 		if data.has(key):
 			errors.append("%s has \"%s\"; a unit gives its characteristics as fields of its own, and models list their items." % [where, key])
 			return null
+	for key: String in ["faction", "rank", "keywords", "abilities"]:
+		if data.has(key):
+			errors.append("%s has \"%s\"; faction, rank, keywords and abilities are its \"tags\"." % [where, key])
+			return null
 	for key: String in ["name", "base", "movement", "ranged", "melee", "armour"]:
 		if not data.has(key):
 			errors.append("%s has no \"%s\"." % [where, key])
@@ -216,28 +219,10 @@ static func parse(p_id: StringName, data: Dictionary, catalog: ItemCatalog, sour
 	if unit.movement < 0.0 or unit.armour < 0 or unit.melee_hands < 0 or unit.ranged_hands < 0:
 		errors.append("%s: Movement, Armour and hands must not be negative." % where)
 		return null
-	var raw_factions: Variant = data.get("faction", [])
-	if raw_factions is String:
-		raw_factions = [raw_factions]
-	if not raw_factions is Array:
-		errors.append("%s: \"faction\" must be a keyword or a list of them." % where)
+	if not data.get("tags", []) is Array:
+		errors.append("%s: \"tags\" must be a list of tags." % where)
 		return null
-	for faction: Variant in raw_factions:
-		unit.factions.append(LoadoutRule.normalised(String(faction)))
-	if data.has("rank"):
-		if not data["rank"] is String:
-			errors.append("%s: \"rank\" must be one keyword (ELITE, TROOPER)." % where)
-			return null
-		unit.rank = LoadoutRule.normalised(String(data["rank"]))
-	var keyword_errors: PackedStringArray = PackedStringArray()
-	unit.keywords = KeywordRegistry.standard().parse(data.get("keywords", []), Keyword.Holder.MODEL, -1, where, keyword_errors)
-	if not keyword_errors.is_empty():
-		errors.append_array(keyword_errors)
-		return null
-	var ability_errors: PackedStringArray = PackedStringArray()
-	unit.abilities = AbilityRegistry.standard().parse(data.get("abilities", []), where, ability_errors)
-	if not ability_errors.is_empty():
-		errors.append_array(ability_errors)
+	if not unit.read_tags(data.get("tags", []), where, errors):
 		return null
 	var rule_errors: PackedStringArray = PackedStringArray()
 	unit.equipment_rules = LoadoutRule.parse_list(data.get("equipment_rules", []), catalog, where, rule_errors)
@@ -274,3 +259,70 @@ static func parse(p_id: StringName, data: Dictionary, catalog: ItemCatalog, sour
 	unit.limit = data.get("limit", null)
 	unit.restrictions = data.get("restrictions", null)
 	return unit
+
+
+## Reads `raw` (the tag texts) into factions, rank, keywords and abilities;
+## false, with the reasons added to `errors`, if any is refused.
+func read_tags(raw: Array, where: String, errors: PackedStringArray) -> bool:
+	var registry: TagRegistry = TagRegistry.standard()
+	var seen: Array[String] = []
+	for value: Variant in raw:
+		if not (value is String or value is StringName):
+			errors.append("%s: a tag must be text, got %s." % [where, str(value)])
+			return false
+		var tag: DataTag = DataTag.parse(String(value), where, errors)
+		if tag == null:
+			return false
+		if seen.has(tag.key):
+			errors.append("%s: tag '%s' is listed twice." % [where, tag.text])
+			return false
+		seen.append(tag.key)
+		var found: RefCounted = registry.lookup(tag.key)
+		if found == null:
+			errors.append("%s: unknown tag '%s'." % [where, tag.text])
+			return false
+		if found is Ability:
+			if tag.form != DataTag.Form.PLAIN:
+				errors.append("%s: ability '%s' takes no value." % [where, tag.text])
+				return false
+			abilities.append(found as Ability)
+		elif found is Keyword:
+			var keyword: Keyword = found
+			if keyword.holder != Keyword.Holder.MODEL:
+				errors.append("%s: '%s' is a weapon keyword, not one for a model." % [where, tag.text])
+				return false
+			var entry: KeywordEntry = KeywordRegistry.standard().entry_from_tag(keyword, tag, Keyword.Holder.MODEL, -1, where, errors)
+			if entry == null:
+				return false
+			keywords.append(entry)
+		else:
+			var property_tag: PropertyTag = found
+			if tag.form != DataTag.Form.PLAIN:
+				errors.append("%s: tag '%s' takes no value." % [where, tag.text])
+				return false
+			match property_tag.group:
+				PropertyTag.Group.FACTION:
+					factions.append(LoadoutRule.normalised(property_tag.label))
+				PropertyTag.Group.RANK:
+					if rank != "":
+						errors.append("%s has two ranks (%s, %s)." % [where, rank, property_tag.label])
+						return false
+					rank = LoadoutRule.normalised(property_tag.label)
+				_:
+					errors.append("%s: '%s' is an item's tag, not a unit's." % [where, tag.text])
+					return false
+	KeywordRegistry.warn_yielding(keywords, where)
+	return true
+
+
+## Its tags as written in data and shown: factions, rank, model keywords,
+## abilities ("TEST LEAGUE", "ELITE", "REGENERATE(1)", "Aim").
+func tag_texts() -> PackedStringArray:
+	var result: PackedStringArray = factions.duplicate()
+	if rank != "":
+		result.append(rank)
+	for entry: KeywordEntry in keywords:
+		result.append(entry.tag_text())
+	for ability: Ability in abilities:
+		result.append(ability.label)
+	return result

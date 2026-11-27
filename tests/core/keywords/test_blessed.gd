@@ -49,7 +49,7 @@ func test_capped_at_six() -> void:
 func test_model_keywords_read_from_unit_data_with_values() -> void:
 	var errors: PackedStringArray = PackedStringArray()
 	var profile: Unit = AttackHelper.unit({
-		"keywords": [{"blessed": 2}, {"regenerate": 1}, "fear", "tough", "skirmisher", "demonic", {"negate": "fear"}],
+		"tags": ["BLESSED(2)", "REGENERATE(1)", "FEAR", "TOUGH", "SKIRMISHER", "DEMONIC", "NEGATE(FEAR)"],
 	}, errors)
 	assert_eq(errors, PackedStringArray())
 	var ids: Array = profile.keywords.map(func(entry: KeywordEntry) -> StringName: return entry.id())
@@ -59,18 +59,18 @@ func test_model_keywords_read_from_unit_data_with_values() -> void:
 
 
 func test_unknown_or_bad_model_keywords_are_refused() -> void:
-	for keywords: Variant in [["flying"], [{"blessed": 0}], ["blessed"], [{"fear": 2}], [{"negate": "nonsense"}]]:
+	for keywords: Variant in [["FLYING"], ["BLESSED(0)"], ["BLESSED"], ["FEAR(2)"], ["NEGATE(NONSENSE)"]]:
 		var errors: PackedStringArray = PackedStringArray()
-		var profile: Unit = AttackHelper.unit({"keywords": keywords}, errors)
+		var profile: Unit = AttackHelper.unit({"tags": keywords}, errors)
 		assert_null(profile, str(keywords))
 		assert_eq(errors.size(), 1, str(keywords))
 
 
-func test_model_keywords_are_not_for_weapons() -> void:
+func test_a_model_keyword_on_an_item_goes_to_its_model() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var weapon: Weapon = Weapon.parse(&"bad", {"name": "Bad", "category": "melee", "hands": 1, "keywords": ["fear"]}, "test", errors)
-	assert_null(weapon)
-	assert_string_contains(errors[0], "model keyword")
+	var weapon: Weapon = Weapon.parse(&"odd", {"name": "Odd", "tags": ["MELEE", "1-HANDED", "FEAR"]}, "test", errors)
+	assert_eq(weapon.keyword_ids(), [] as Array[StringName], "not a weapon keyword")
+	assert_eq(weapon.model_keywords[0].id(), &"fear")
 
 
 func test_blessing_markers_are_restored_by_undo_like_any_marker() -> void:

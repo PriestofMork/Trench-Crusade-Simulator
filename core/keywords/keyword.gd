@@ -26,13 +26,13 @@ extends RefCounted
 
 ## What a keyword's data value is.
 enum Value {
-	## No value: `"assault": true`, or just the name in a list.
+	## No value: the tag "ASSAULT".
 	NONE,
-	## A whole number of at least 1: `"automatic": 3`.
+	## A whole number of at least 1: "AUTOMATIC(3)".
 	NUMBER,
-	## One or more keyword names: `"negate": "fire"` or `["fire", "gas"]`.
+	## One or more keyword names: "NEGATE(FIRE)", "NEGATE(FIRE, GAS)".
 	KEYWORDS,
-	## A whole number other than 0, plus or minus (brief 013): `"dice": -1`.
+	## A whole number other than 0, plus or minus (brief 013): "-1 DICE".
 	SIGNED,
 }
 
@@ -279,6 +279,23 @@ func late_placement_error(_state: GameState, _player: int, _position: Vector3, _
 
 
 ## "Automatic (3)", "Negate (Fire, Gas)", "Deadly".
+## As a tag is written in data and shown in the model panel (brief 013b):
+## "HEAVY", "AUTOMATIC(3)", "+1 DICE", "NEGATE(GAS, FEAR)".
+func tag_text(value: Variant) -> String:
+	var name: String = label.to_upper()
+	match value_kind:
+		Value.NUMBER:
+			return "%s(%d)" % [name, int(value)]
+		Value.SIGNED:
+			return "%+d %s" % [int(value), name]
+		Value.KEYWORDS:
+			var names: PackedStringArray = PackedStringArray()
+			for id: Variant in value:
+				names.append(KeywordRegistry.label_of(StringName(String(id))).to_upper())
+			return "%s(%s)" % [name, ", ".join(names)]
+	return name
+
+
 func text(value: Variant) -> String:
 	match value_kind:
 		Value.NUMBER:

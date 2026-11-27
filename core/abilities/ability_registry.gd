@@ -2,8 +2,8 @@ class_name AbilityRegistry
 extends RefCounted
 ## Every ability the game knows, by id (ruling 6 of brief 011). Each ability
 ## is its own file under core/abilities/; adding one is a new file plus a
-## line in _build(). Units list abilities by id; an unknown id is refused
-## with a clear error.
+## line in _build(). Units and items list abilities as tags (brief 013b;
+## TagRegistry finds them by label or id); an unknown one is refused.
 
 static var _standard: AbilityRegistry = null
 
@@ -54,27 +54,3 @@ func ids() -> Array[StringName]:
 func install(rules: Ruleset) -> void:
 	for id: StringName in ids():
 		_abilities[id].install(rules)
-
-
-## The abilities of a unit's data: a list of ids. Empty, with the reasons
-## naming `source` added to `errors`, if anything is refused.
-func parse(data: Variant, source: String, errors: PackedStringArray) -> Array[Ability]:
-	var result: Array[Ability] = []
-	if data == null:
-		return result
-	if not data is Array:
-		errors.append("%s: \"abilities\" must be a list of ability ids." % source)
-		return []
-	for item: Variant in data:
-		if not (item is String or item is StringName):
-			errors.append("%s: an ability must be named by its id, got %s." % [source, str(item)])
-			return []
-		var ability: Ability = get_ability(StringName(item))
-		if ability == null:
-			errors.append("%s: unknown ability '%s'." % [source, item])
-			return []
-		if result.has(ability):
-			errors.append("%s: ability '%s' is listed twice." % [source, item])
-			return []
-		result.append(ability)
-	return result

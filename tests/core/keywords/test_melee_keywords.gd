@@ -14,7 +14,7 @@ var state: GameState
 func before_each() -> void:
 	state = GameState.new(1)
 	state.rules.items = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"cleave_blade", {"name": "Cleave Blade", "category": "melee", "hands": 1, "keywords": {"cleave": 2}}),
+		AttackHelper.weapon(&"cleave_blade", {"name": "Cleave Blade", "tags": ["MELEE", "1-HANDED", "CLEAVE(2)"]}),
 	] as Array[Weapon])
 
 

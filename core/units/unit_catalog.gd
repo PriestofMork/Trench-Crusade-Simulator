@@ -3,7 +3,8 @@ extends RefCounted
 ## Every unit the game knows, by id: one JSON file per unit in data/units/
 ## (invented examples, public) and, when that folder exists, in
 ## data/private/units/ (the real units; gitignored). The file name is the id;
-## the same id in both folders is refused. standard() reads the folders once.
+## the same id in both folders is refused. standard() reads the folders once,
+## with the tag overrides (TagOverrides, brief 013b) applied to each file.
 
 const FOLDER: String = "res://data/units"
 const PRIVATE_FOLDER: String = "res://data/private/units"
@@ -15,6 +16,8 @@ var _units: Dictionary[StringName, Unit] = {}
 var _private: Dictionary[StringName, bool] = {}
 ## Why files were refused when the catalog was read (empty if all were fine).
 var errors: PackedStringArray = PackedStringArray()
+## Applied to each file's tags before it is read (null: none).
+var overrides: TagOverrides = null
 
 
 func get_unit(id: StringName) -> Unit:
@@ -47,7 +50,7 @@ func ids() -> Array[StringName]:
 ## changed by callers), checked against the standard items.
 static func standard() -> UnitCatalog:
 	if _standard == null:
-		_standard = from_folders(FOLDER, PRIVATE_FOLDER, ItemCatalog.standard())
+		_standard = from_folders(FOLDER, PRIVATE_FOLDER, ItemCatalog.standard(), TagOverrides.standard())
 		for error: String in _standard.errors:
 			push_error("UnitCatalog: %s" % error)
 	return _standard
@@ -55,13 +58,15 @@ static func standard() -> UnitCatalog:
 
 ## The units in `folder` (which must hold some) and in `private_folder` if
 ## it exists (missing is fine: a fresh clone has none).
-static func from_folders(folder: String, private_folder: String, items: ItemCatalog) -> UnitCatalog:
+static func from_folders(folder: String, private_folder: String, items: ItemCatalog, p_overrides: TagOverrides = null) -> UnitCatalog:
 	var catalog: UnitCatalog = UnitCatalog.new()
+	catalog.overrides = p_overrides
 	if DirAccess.get_files_at(folder).is_empty():
 		catalog.errors.append("no unit files in %s" % folder)
 	catalog._read(folder, items, false)
 	if private_folder != "" and DirAccess.dir_exists_absolute(private_folder):
 		catalog._read(private_folder, items, true)
+	catalog._check_overrides()
 	return catalog
 
 
@@ -78,6 +83,17 @@ func _read(folder: String, items: ItemCatalog, private: bool) -> void:
 		if not parsed is Dictionary:
 			errors.append("%s is not a JSON object" % path)
 			continue
+		if overrides != null and overrides.ids(TagOverrides.UNITS).has(String(id)):
+			parsed["tags"] = overrides.apply(TagOverrides.UNITS, id, parsed.get("tags", []), errors)
 		var unit: Unit = Unit.parse(id, parsed, items, path, errors)
 		if unit != null:
 			add(unit, private)
+
+
+## An override naming an id that no file has is reported.
+func _check_overrides() -> void:
+	if overrides == null:
+		return
+	for id: String in overrides.ids(TagOverrides.UNITS):
+		if not has(StringName(id)):
+			errors.append("overrides: no %s '%s' to change." % [TagOverrides.UNITS, id])

@@ -10,7 +10,7 @@ var b: int
 func before_each() -> void:
 	state = GameState.new(1)
 	state.rules.items = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"fire_gas_gun", {"name": "Fire Gas Gun", "category": "ranged", "hands": 2, "range": 24, "keywords": ["fire", "gas"]}),
+		AttackHelper.weapon(&"fire_gas_gun", {"name": "Fire Gas Gun", "tags": ["RANGED(24)", "2-HANDED", "FIRE", "GAS"]}),
 	] as Array[Weapon])
 	a = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"fire_gas_gun"] as Array[StringName])
 	b = AttackHelper.place_full(state, 1, Vector3(16, 0, 7), [&"hook_blade"] as Array[StringName], [], [AttackHelper.keyword(&"demonic")] as Array[KeywordEntry])

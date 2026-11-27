@@ -1,1 +1,1 @@
-{"name": "Choke Grenade", "category": "grenade", "range": 8, "keywords": {"gas": true}}
+{"name": "Choke Grenade", "tags": ["GRENADE", "RANGED(8)", "GAS"]}

@@ -18,8 +18,8 @@ var c: int
 func before_each() -> void:
 	state = GameState.new(1)
 	state.rules.items = AttackHelper.catalog_with([
-		AttackHelper.weapon(&"plain_pistol", {"name": "Plain Pistol", "category": "ranged", "hands": 1, "range": 8, "keywords": ["pistol"]}),
-		AttackHelper.weapon(&"assault_rifle", {"name": "Assault Rifle", "category": "ranged", "hands": 2, "range": 18, "keywords": ["assault"]}),
+		AttackHelper.weapon(&"plain_pistol", {"name": "Plain Pistol", "tags": ["RANGED(8)", "1-HANDED", "PISTOL"]}),
+		AttackHelper.weapon(&"assault_rifle", {"name": "Assault Rifle", "tags": ["RANGED(18)", "2-HANDED", "ASSAULT"]}),
 	] as Array[Weapon])
 	# a and b in melee; c an enemy 4" away.
 	a = AttackHelper.place(state, 0, Vector3(10, 0, 10), [&"spur_pistol", &"hook_blade"] as Array[StringName], 32, 2, 0)

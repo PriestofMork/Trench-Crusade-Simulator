@@ -1,1 +1,1 @@
-{"name": "Arc Caster", "category": "ranged", "hands": 1, "range": 16, "keywords": {"risky": true, "ignore_armour": true}}
+{"name": "Arc Caster", "tags": ["RANGED(16)", "1-HANDED", "RISKY", "IGNORE ARMOUR"]}

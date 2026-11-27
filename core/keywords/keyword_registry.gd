@@ -2,9 +2,9 @@ class_name KeywordRegistry
 extends RefCounted
 ## Every keyword the game knows, by id (brief 010). Each keyword is its own
 ## file under core/keywords/; adding one is a new file plus a line in
-## _build(). Data lists keywords by id (weapons and equipment in their files,
-## models in table data); an unknown id, a keyword on the wrong kind of
-## holder, or a bad value is refused with a clear error.
+## _build(). Data lists keywords as tags of items and units (brief 013b;
+## TagRegistry finds them by name); a keyword on the wrong kind of holder,
+## or a bad value, is refused with a clear error.
 ##
 ## Model keywords (core/keywords/model/) share the registry: STRONG and
 ## NEGATE (brief 010), BLESSED, DEMONIC, FEAR, GOLEM, REGENERATE, TOUGH and
@@ -82,49 +82,54 @@ func install(rules: Ruleset) -> void:
 		keyword.install(rules)
 
 
-## The keyword list of data: a list whose entries are names ("assault") or
-## one-key objects ({"automatic": 3}), or one object ({"assault": true,
-## "automatic": 3}). `holder` is where it is listed, `kind` the item's kind
-## (ignored for a model). Null, with the reasons naming `source` added to
-## `errors`, if anything is refused.
-func parse(data: Variant, holder: Keyword.Holder, kind: int, source: String, errors: PackedStringArray) -> Array[KeywordEntry]:
-	var result: Array[KeywordEntry] = []
-	var pairs: Array = []
-	if data == null:
-		return result
-	if data is Dictionary:
-		for key: Variant in data:
-			pairs.append([String(key), data[key]])
-	elif data is Array:
-		for item: Variant in data:
-			if item is String or item is StringName:
-				pairs.append([String(item), true])
-			elif item is Dictionary and (item as Dictionary).size() == 1:
-				var key: Variant = (item as Dictionary).keys()[0]
-				pairs.append([String(key), item[key]])
-			else:
-				errors.append("%s: a keyword entry must be a name or {\"name\": value}, got %s." % [source, str(item)])
-				return []
-	else:
-		errors.append("%s: \"keywords\" must be a list or an object." % source)
-		return []
-	var seen: Array[StringName] = []
-	for pair: Array in pairs:
-		var entry: KeywordEntry = _entry(StringName(pair[0]), pair[1], holder, kind, source, errors)
-		if entry == null:
-			return []
-		if seen.has(entry.id()):
-			errors.append("%s: keyword '%s' is listed twice." % [source, entry.id()])
-			return []
-		seen.append(entry.id())
-		result.append(entry)
-	# A keyword that yields to another listed with it does not apply (GOLEM
-	# with TOUGH, ruling 5 of brief 010b): warned about, not refused.
-	for entry: KeywordEntry in result:
+## The keyword entry of `tag` (brief 013b), a tag naming `keyword` listed
+## on a `holder`; `kind` is the item's kind (ignored for a model). Null, with
+## the reason naming `source` added to `errors`, if it is refused: on the
+## wrong holder or kind of item, or with a value of the wrong form (HEAVY,
+## AUTOMATIC(3), +1 DICE, NEGATE(GAS)).
+func entry_from_tag(keyword: Keyword, tag: DataTag, holder: Keyword.Holder, kind: int, source: String, errors: PackedStringArray) -> KeywordEntry:
+	var value: Variant = null
+	match keyword.value_kind:
+		Keyword.Value.NONE:
+			if tag.form != DataTag.Form.PLAIN:
+				errors.append("%s: keyword '%s' takes no value; write %s." % [source, tag.text, keyword.tag_text(null)])
+				return null
+			value = true
+		Keyword.Value.NUMBER:
+			value = tag.whole_number() if tag.form == DataTag.Form.VALUED else null
+			if value == null:
+				errors.append("%s: keyword '%s' needs a whole number: %s(X)." % [source, tag.text, keyword.label.to_upper()])
+				return null
+		Keyword.Value.SIGNED:
+			if tag.form != DataTag.Form.SIGNED:
+				errors.append("%s: keyword '%s' needs a signed number in front: +X %s or -X %s." % [source, tag.text, keyword.label.to_upper(), keyword.label.to_upper()])
+				return null
+			value = tag.value
+		Keyword.Value.KEYWORDS:
+			if tag.form != DataTag.Form.VALUED or not tag.value is Array:
+				errors.append("%s: keyword '%s' needs keyword names: %s(X) or %s(X, Y)." % [source, tag.text, keyword.label.to_upper(), keyword.label.to_upper()])
+				return null
+			var ids: Array = []
+			for name: String in tag.value:
+				var id: StringName = TagRegistry.standard().keyword_id(name)
+				if id == &"":
+					errors.append("%s: keyword '%s' names an unknown keyword '%s'." % [source, tag.text, name])
+					return null
+				ids.append(String(id))
+			value = ids
+	return _entry(keyword.id, value, holder, kind, source, errors)
+
+
+## Warns about keywords in `entries` that yield to another listed with them
+## (GOLEM with TOUGH, ruling 5 of brief 010b): they do not apply.
+static func warn_yielding(entries: Array[KeywordEntry], source: String) -> void:
+	var ids: Array[StringName] = []
+	for entry: KeywordEntry in entries:
+		ids.append(entry.id())
+	for entry: KeywordEntry in entries:
 		for other: StringName in entry.keyword.yields_to():
-			if seen.has(other):
+			if ids.has(other):
 				push_warning("%s: '%s' and '%s' together; '%s' does not apply." % [source, entry.id(), other, entry.id()])
-	return result
 
 
 func _entry(id: StringName, value: Variant, holder: Keyword.Holder, kind: int, source: String, errors: PackedStringArray) -> KeywordEntry:
@@ -143,7 +148,7 @@ func _entry(id: StringName, value: Variant, holder: Keyword.Holder, kind: int, s
 	match keyword.value_kind:
 		Keyword.Value.NONE:
 			if not (value is bool and value):
-				errors.append("%s: keyword '%s' takes no value; write true or just its name." % [source, id])
+				errors.append("%s: keyword '%s' takes no value." % [source, id])
 				return null
 			return KeywordEntry.new(keyword, null)
 		Keyword.Value.NUMBER:
