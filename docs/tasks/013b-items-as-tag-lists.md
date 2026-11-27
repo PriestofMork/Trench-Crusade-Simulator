@@ -46,9 +46,9 @@ Follow them, and restate them in your report.
 6. **Overrides file:** `data/private/overrides.json` (and a public
    `data/overrides.json` for invented test data): per item or unit id, tags to add
    and tags to remove. The loader applies it after loading. The importer never
-   writes it. First entries (private): FUMBLE on the grenades that have it (the
-   project owner will list them; leave a commented example) and the Shovel as
-   `MELEE`, `2-HANDED` (house rule from brief 013).
+   writes it. First entry (private): the Shovel as `MELEE`, `2-HANDED` (house
+   rule from brief 013). FUMBLE is an ordinary keyword the project owner adds to
+   items through this file when needed; add no FUMBLE entries now.
 7. **Importer:** writes the new format. Re-run it for New Antioch.
 8. **Convert** all public data (items, units, warbands unaffected, test table) to the
    new format; remove the old fields and their parsing. No support for the old
