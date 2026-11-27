@@ -21,8 +21,9 @@ extends RefCounted
 ## shooting-into-melee d6; on a hit every model Blast.hits() names gets an
 ## injury roll, the chosen target first, then nearest first, only the chosen
 ## target with the critical die. A miss with SCATTER (total below 7) asks
-## the opponent where the point goes (SCATTER decision), and the blast hits
-## there with no roll. FUMBLE: an attack roll of 2 hits the attacker itself.
+## the opponent where the point goes, exactly 7 - total inches away and in
+## sight of it (SCATTER decision; a miss if no such spot exists), and the
+## blast hits there with no roll. FUMBLE: an attack roll of 2 hits the attacker itself.
 ## 5. the next attack: of a Fight (each melee weapon, as many times as its
 ##    keywords say: CLEAVE), of a Shoot (AUTOMATIC: the weapon's further
 ##    attacks, each against a target the player picks among the legal ones
@@ -515,7 +516,12 @@ static func _on_attack_roll(state: GameState, result: RollResult, events: Array[
 		return
 	if not result.is_success() or (target != null and not target.on_table()):
 		if attack.has_point and result.total < SCATTER_FROM and Keywords.scatters(weapon, attacker):
-			_ask_scatter(state, SCATTER_FROM - result.total, events)
+			var distance: int = SCATTER_FROM - result.total
+			if Blast.any_scatter_spot(state, attack.point, float(distance)):
+				_ask_scatter(state, distance, events)
+				return
+			_miss(state, attack, "it cannot scatter: no spot %d\" away has sight to the target point" % distance, events)
+			_attack_over(state, events)
 			return
 		_miss(state, attack, "the attack roll failed", events)
 		_attack_over(state, events)
@@ -541,12 +547,12 @@ static func _fumble(state: GameState, events: Array[GameEvent]) -> void:
 	_injury_roll(state, false, events)
 
 
-## SCATTER: the opponent moves the point up to `distance` inches.
+## SCATTER: the opponent moves the point exactly `distance` inches.
 static func _ask_scatter(state: GameState, distance: int, events: Array[GameEvent]) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
 	var decision: PendingDecision = PendingDecision.new(
 		PendingDecision.Kind.SCATTER, 1 - attack.player,
-		"The blast missed and scatters: move its point up to %d\"." % distance
+		"The blast missed and scatters: move its point exactly %d\", to a spot in sight of it." % distance
 	)
 	decision.model_id = attack.attacker_id
 	decision.scatter_from = attack.point
@@ -559,15 +565,11 @@ static func scatter_error(state: GameState, player: int, point: Vector3) -> Stri
 	var error: String = PendingDecision.check(state, PendingDecision.Kind.SCATTER, player)
 	if error != "":
 		return error
-	var from: Vector3 = state.pending.scatter_from
-	var moved: float = Vector2(point.x, point.z).distance_to(Vector2(from.x, from.z))
-	if moved > state.pending.budget + Blast.FLOOR_TOLERANCE:
-		return "The point may move at most %d\" (this is %.1f\")." % [int(state.pending.budget), moved]
-	return ""
+	return Blast.scatter_error(state, state.pending.scatter_from, state.pending.budget, point)
 
 
-## Answers SCATTER: the point lands (on the table, on the highest floor
-## there) and the blast hits around it, with no roll and no critical die.
+## Answers SCATTER: the point lands (on the highest floor there) and the
+## blast hits around it, with no roll and no critical die.
 static func scatter(state: GameState, point: Vector3, events: Array[GameEvent]) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
 	var allowed: float = state.pending.budget

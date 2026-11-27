@@ -21,7 +21,7 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | PISTOL | Works as a melee and a ranged weapon. It counts as an equipped melee weapon and takes a hand. A model in melee may shoot it at an enemy it is in melee with. In melee, the attack may use the Melee or the Ranged characteristic. |
 | RELOAD | The activation ends after the attack. |
 | RISKY | A failed attack roll ends the activation. |
-| SCATTER | On a missed attack, the enemy may move the target point by as many inches as the roll fell short of 7 (a 4 moves it 3"). The blast then hits around the new point. |
+| SCATTER | On a failed attack roll, the opponent moves the target point exactly as many inches as the roll fell short of 7 (a 4 moves it 3"), in a direction of their choice, to a point on the battlefield, on a terrain piece or on a model's base. The new point must have line of sight to the original target point; if no such point exists, the attack misses. The blast then hits around the new point, with no new roll and no critical die. |
 | HELD | The item always takes one melee hand and one ranged hand (shields). With two hands of each, the model can then only also use a one-handed weapon of each kind. |
 | IGNORE LONG RANGE | The long range penalty does not apply to this weapon. |
 | FUMBLE | If the attack roll totals 2 (two 1s; success rolls have no flat modifiers, so nothing else gives 2), the attack lands at the attacker's feet: it is resolved as a hit against the attacker itself (for a BLAST weapon, the point is the centre of the attacker's base). No critical die. |

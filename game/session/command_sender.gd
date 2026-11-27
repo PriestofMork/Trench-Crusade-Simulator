@@ -290,7 +290,7 @@ func _play(event: GameEvent) -> void:
 		GameEvent.Kind.SCATTERED:
 			var moved: String = "Scattered %.1f\"" % float(event.data["distance"])
 			tray.add_effect(moved)
-			hud.show_message("%s (up to %d\" allowed)." % [moved, int(event.data["max"])])
+			hud.show_message("%s." % moved)
 		GameEvent.Kind.FUMBLED:
 			tray.add_effect("Fumble: it lands at the attacker's feet")
 			hud.show_message("Model %d fumbles the %s: it hits itself." % [event.model_id, String(event.data.get("weapon", ""))])
@@ -409,7 +409,7 @@ func _on_decision(decision: PendingDecision) -> void:
 			# Brief 014: the opponent places the missed blast (ScatterMode).
 			if _session.selection.id != decision.model_id:
 				_session.select_model(decision.model_id)
-			_session.tray.add_effect("scatters up to %d\"" % int(decision.budget))
+			_session.tray.add_effect("scatters exactly %d\"" % int(decision.budget))
 	decision_needed.emit(decision)
 
 

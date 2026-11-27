@@ -42,12 +42,15 @@ Follow them, and restate them in your report.
    who is hit; it resolves normally (everyone in the melee is within the blast
    anyway or not, by ruling 4).
 7. **On a miss** without SCATTER, nothing happens.
-8. **SCATTER:** on a missed attack roll with a total below 7, the opponent moves
-   the point up to (7 - total)" in any direction across the table, as a pending
-   decision for the opponent. The point lands on the highest floor beneath its new
-   position. Then ruling 4 applies at the new point, with no further attack roll
-   (the models there are hit), and no one gets the critical die. If the point would
-   leave the table, it stops at the edge.
+8. **SCATTER** (the published rule, decided by the owner after the first
+   implementation): on a missed attack roll with a total below 7, the opponent moves
+   the point exactly (7 - total)" in a direction of their choice, as a pending
+   decision for the opponent, to a point on the battlefield, on a terrain piece or
+   on a model's base. The point lands on the highest floor beneath its new position,
+   and that point must have line of sight to the original target point (both 0.1"
+   above their floors). If no such point exists (or every one is off the table),
+   the attack misses. Then ruling 4 applies at the new point, with no further
+   attack roll (the models there are hit), and no one gets the critical die.
 8a. **FUMBLE** (new keyword, see `keywords.md`; only on items that list it): if the
    attack roll totals 2, the attack lands at the attacker's feet. It
    is resolved as a hit against the attacker itself: for a BLAST grenade, ruling 4
@@ -77,9 +80,9 @@ Follow them, and restate them in your report.
   and ground point. Hovering shows the blast circle on the table and highlights the
   models it would hit (friendly ones in a warning colour). For a ground point, an
   invalid spot (not visible, out of range) shows why.
-- Scatter: the opponent sees a circle of the allowed distance around the missed
-  point and clicks the new point; the blast circle follows the mouse with the
-  highlighted models.
+- Scatter: the opponent sees the ring at exactly the scatter distance around the
+  missed point, spots without sight to it shown as invalid, and clicks a spot on
+  it; the blast circle follows the mouse along the ring with the highlighted models.
 - Tray: the attack roll against the point, "Blast hits: …", then the injury rolls in
   order; for a scatter, "Scattered 3"".
 
@@ -91,8 +94,9 @@ Follow them, and restate them in your report.
 - Ground point: refused out of sight or range; no cover; long range by distance.
 - Only the chosen target gets the critical die.
 - No into-melee d6 for a BLAST attack.
-- SCATTER: distance 7 - total, opponent chooses, hits at the new point without a
-  roll, stops at the table edge; no scatter on a hit.
+- SCATTER: exactly 7 - total, opponent chooses, the new point needs sight to the
+  original one, hits there without a roll; no possible spot is a miss; no scatter
+  on a hit.
 - `uses_per_game` 1: a second use is refused.
 - Grenade with BLAST cannot target the ground.
 - FUMBLE: a total of 2 hits the attacker (blast at its feet); an item without

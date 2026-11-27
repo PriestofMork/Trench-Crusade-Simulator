@@ -1,9 +1,10 @@
 class_name ScatterCommand
 extends Command
 ## Answers SCATTER (ruling 8 of brief 014): `player`, the attacker's
-## opponent, moves the missed blast's point to `point` (at most the allowed
-## distance across the table; it stops at the table edge and lands on the
-## highest floor there). The blast then hits around it.
+## opponent, moves the missed blast's point to `point`: exactly the scatter
+## distance across the table, on the table, landing on the highest floor
+## there, with line of sight to the original point (Blast.scatter_error()).
+## The blast then hits around it.
 
 var player: int
 var point: Vector3

@@ -44,8 +44,8 @@ enum Kind {
 	## For an ability's effect after its roll (Treat, God is With Us!).
 	OPTION_CHOICE,
 	## Brief 014: a SCATTER blast missed; `player` (the attacker's opponent)
-	## moves its point from `scatter_from` up to `budget` inches across the
-	## table (ScatterCommand). `model_id` is the attacker.
+	## moves its point from `scatter_from` exactly `budget` inches across the
+	## table, to a spot in sight of it (ScatterCommand). `model_id` is the attacker.
 	SCATTER,
 }
 
@@ -59,7 +59,7 @@ var model_id: int = -1
 var prompt: String = ""
 ## ROLL_CHOICE: what is offered.
 var choice: RollChoice = null
-## MOVE: how far the model may move, inches. SCATTER: how far the point may move.
+## MOVE: how far the model may move, inches. SCATTER: how far the point moves.
 var budget: float = 0.0
 ## SCATTER: where the point is before it moves.
 var scatter_from: Vector3 = Vector3.ZERO

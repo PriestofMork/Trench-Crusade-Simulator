@@ -102,7 +102,7 @@ func test_a_grenade_cannot_target_the_ground() -> void:
 	assert_string_contains(ShootPointCommand.new(0, a, Vector3(14, 0, 10)).validate(state), "grenade")
 
 
-func test_scatter_moves_a_missed_point_by_the_opponents_choice() -> void:
+func test_scatter_moves_a_missed_point_exactly_7_minus_the_total() -> void:
 	var other: int = AttackHelper.place(state, 1, Vector3(20, 0, 14.5))
 	_arm(&"test_mortar")
 	var result: CommandResult = _shoot([1, 3])
@@ -110,7 +110,7 @@ func test_scatter_moves_a_missed_point_by_the_opponents_choice() -> void:
 	assert_eq(state.pending.player, 1, "the opponent decides")
 	assert_eq(state.pending.budget, 3.0, "7 - 4")
 	assert_ne(ScatterCommand.new(0, Vector3(20, 0, 13)).validate(state), "", "not the attacker's decision")
-	assert_ne(ScatterCommand.new(1, Vector3(20, 0, 13.5)).validate(state), "", "more than 3\"")
+	assert_string_contains(ScatterCommand.new(1, Vector3(20, 0, 12)).validate(state), "exactly", "2\" is not 3\"")
 	var scattered: CommandResult = state.submit(ScatterCommand.new(1, Vector3(20, 0, 13)))
 	assert_eq(scattered.error, "")
 	scattered.events.append_array(AttackHelper.spend_nothing(state))
@@ -121,18 +121,37 @@ func test_scatter_moves_a_missed_point_by_the_opponents_choice() -> void:
 	assert_eq(AttackHelper.of_kind(result.events, E.ATTACK_MISSED).size(), 0)
 
 
-func test_scatter_stops_at_the_table_edge_and_not_on_a_hit() -> void:
+func test_the_new_point_needs_sight_to_the_old_one_and_the_table() -> void:
+	AttackHelper.piece(state, Vector2(20, 12), Vector3(4, 3, 0.3))
+	_arm(&"test_mortar")
+	_shoot([1, 3])
+	assert_string_contains(ScatterCommand.new(1, Vector3(20, 0, 13)).validate(state), "line of sight", "behind the wall")
+	before_each()
 	_arm(&"test_mortar")
 	state.dice = AttackHelper.LoadedDice.new([1, 1])
 	assert_eq(state.execute(ShootPointCommand.new(0, a, Vector3(10, 0, 4))), "")
 	assert_eq(state.pending.budget, 5.0)
-	var scattered: CommandResult = state.submit(ScatterCommand.new(1, Vector3(10, 0, -1)))
-	assert_eq(scattered.error, "")
-	assert_eq(AttackHelper.of_kind(scattered.events, E.SCATTERED)[0].data["to"], Vector3(10, 0, 0))
+	assert_string_contains(ScatterCommand.new(1, Vector3(10, 0, -1)).validate(state), "off the table")
+	assert_eq(state.execute(ScatterCommand.new(1, Vector3(15, 0, 4))), "")
 	before_each()
 	_arm(&"test_mortar")
 	_shoot([4, 4, 1, 1])
 	assert_null(state.pending, "a hit does not scatter")
+
+
+func test_a_scatter_with_no_possible_spot_misses() -> void:
+	state.get_model(a).position = Vector3(26, 0, 16)
+	for wall: Array in [[Vector2(26, 14.5), Vector3(3.3, 3, 0.3)], [Vector2(26, 17.5), Vector3(3.3, 3, 0.3)],
+			[Vector2(24.5, 16), Vector3(0.3, 3, 3.3)], [Vector2(27.5, 16), Vector3(0.3, 3, 3.3)]]:
+		AttackHelper.piece(state, wall[0], wall[1])
+	_arm(&"test_mortar")
+	state.dice = AttackHelper.LoadedDice.new([1, 1])
+	var result: CommandResult = state.submit(ShootPointCommand.new(0, a, Vector3(26.8, 0, 16)))
+	assert_eq(result.error, "")
+	assert_null(state.pending, "walled in: no spot 5\" away sees the point")
+	var missed: Array[GameEvent] = AttackHelper.of_kind(result.events, E.ATTACK_MISSED)
+	assert_eq(missed.size(), 1)
+	assert_string_contains(String(missed[0].data["reason"]), "cannot scatter")
 
 
 func test_uses_per_game_refuses_a_second_use() -> void:

@@ -22,6 +22,10 @@ const POINT_SIZE: float = 0.01
 const FLOOR_TOLERANCE: float = 0.05
 ## Distance slack: a model exactly at the radius is within it.
 const SLACK: float = 0.0001
+## SCATTER: how far a chosen spot may be off the exact distance, inches, and
+## how many directions are tried to find out whether any spot is possible.
+const SCATTER_TOLERANCE: float = 0.05
+const SCATTER_DIRECTIONS: int = 72
 
 
 ## From the point to the nearest part of `model`'s cylinder, inches (0 inside it).
@@ -95,8 +99,56 @@ static func floor_error(state: GameState, point: Vector3) -> String:
 	return ""
 
 
-## Where a point moved to (x, z) lands (ruling 8): kept on the table (it
-## stops at the edge), on the highest floor there.
+## Whether a point at `a` and one at `b` see each other (each from
+## EYE_HEIGHT above it; models holding either point do not block).
+static func points_see(state: GameState, a: Vector3, b: Vector3) -> bool:
+	var ignored: PackedInt32Array = holding(state, a)
+	for id: int in holding(state, b):
+		if not ignored.has(id):
+			ignored.append(id)
+	var from: SightCylinder = SightCylinder.new(eye(a), Vector3.UP, POINT_SIZE, POINT_SIZE)
+	var to: SightCylinder = SightCylinder.new(eye(b), Vector3.UP, POINT_SIZE, POINT_SIZE)
+	return state.rules.sight.check_between(state, from, to, ignored).visible
+
+
+## Why a scatter of exactly `distance` inches from `from` may not end at
+## `point` (ruling 8, the published rule): it must be that far across the
+## table (within SCATTER_TOLERANCE), on the table, and the spot it lands on
+## (landing()) must have line of sight to `from`. "" if it may.
+static func scatter_error(state: GameState, from: Vector3, distance: float, point: Vector3) -> String:
+	var moved: float = Vector2(point.x, point.z).distance_to(Vector2(from.x, from.z))
+	if absf(moved - distance) > SCATTER_TOLERANCE:
+		return "The point must move exactly %s\" (this is %.1f\")." % [str(distance), moved]
+	if point.x < 0.0 or point.z < 0.0 or point.x > state.table_width or point.z > state.table_depth:
+		return "That spot is off the table."
+	if not points_see(state, landing(state, point), from):
+		return "That spot has no line of sight to the original target point."
+	return ""
+
+
+## The spots exactly `distance` from `from` in SCATTER_DIRECTIONS directions
+## (landed on their floors; off-table ones kept as they are, for drawing).
+static func scatter_ring(state: GameState, from: Vector3, distance: float) -> Array[Vector3]:
+	var result: Array[Vector3] = []
+	for k: int in SCATTER_DIRECTIONS:
+		var angle: float = TAU * k / SCATTER_DIRECTIONS
+		var p: Vector3 = from + Vector3(cos(angle), 0.0, sin(angle)) * distance
+		var on_table: bool = p.x >= 0.0 and p.z >= 0.0 and p.x <= state.table_width and p.z <= state.table_depth
+		result.append(landing(state, p) if on_table else p)
+	return result
+
+
+## Whether some spot exactly `distance` from `from` is a legal scatter
+## (tried in SCATTER_DIRECTIONS directions; stops at the first one found).
+static func any_scatter_spot(state: GameState, from: Vector3, distance: float) -> bool:
+	for spot: Vector3 in scatter_ring(state, from, distance):
+		if scatter_error(state, from, distance, spot) == "":
+			return true
+	return false
+
+
+## Where a point moved to (x, z) lands (ruling 8): on the highest floor
+## there (kept on the table).
 static func landing(state: GameState, to: Vector3) -> Vector3:
 	var p: Vector2 = Vector2(clampf(to.x, 0.0, state.table_width), clampf(to.z, 0.0, state.table_depth))
 	var field: HeightField = state.height_field()
