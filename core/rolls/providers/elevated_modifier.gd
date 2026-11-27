@@ -15,3 +15,7 @@ func _init(p_id: StringName, p_attack_kind: StringName, p_label: String, p_dice:
 
 func applies_to(_state: GameState, _request: RollRequest, attacker: ModelState, target: ModelState) -> bool:
 	return attacker.position.y - target.position.y >= height - SLACK
+
+
+func applies_to_point(_state: GameState, _request: RollRequest, attacker: ModelState, point: Vector3) -> bool:
+	return attacker.position.y - point.y >= height - SLACK

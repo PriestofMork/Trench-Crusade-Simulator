@@ -32,6 +32,9 @@ var keywords: Array[KeywordEntry] = []
 ## Model keywords whose once-a-game effect it has used (TOUGH; ruling 7 of
 ## brief 010b), by id. Undo snapshots copy it.
 var spent_keywords: Array[StringName] = []
+## Uses so far of its weapons with USES PER GAME (brief 014), by weapon
+## slot. Undo snapshots copy it.
+var item_uses: Dictionary[int, int] = {}
 ## The unit it is (brief 011), or null for a model given a profile directly.
 var unit: Unit = null
 ## Its abilities (AbilityRegistry), from its unit.
@@ -172,7 +175,7 @@ func weapon_slots(catalog: ItemCatalog, kind: Weapon.Kind) -> Array[int]:
 	var slots: Array[int] = []
 	for slot: int in weapons.size():
 		var weapon: Weapon = catalog.get_item(weapons[slot])
-		# A weapon the game cannot use yet (BLAST; brief 013) is carried, not used.
+		# A weapon the game cannot use yet (a keyword not implemented) is carried, not used.
 		if weapon == null or weapon.unusable_reason() != "":
 			continue
 		var counts: bool = weapon.kind == kind
@@ -183,6 +186,17 @@ func weapon_slots(catalog: ItemCatalog, kind: Weapon.Kind) -> Array[int]:
 		if counts:
 			slots.append(slot)
 	return slots
+
+
+## How many times the weapon in `slot` has been used (USES PER GAME).
+func uses_of(slot: int) -> int:
+	return item_uses.get(slot, 0)
+
+
+## Whether the weapon in `slot` has no uses left this game.
+func spent(catalog: ItemCatalog, slot: int) -> bool:
+	var weapon: Weapon = weapon_in(catalog, slot)
+	return weapon != null and weapon.uses_per_game > 0 and uses_of(slot) >= weapon.uses_per_game
 
 
 func base_diameter_inches() -> float:

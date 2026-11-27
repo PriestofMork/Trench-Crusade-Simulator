@@ -20,11 +20,9 @@ func test_every_keyword_of_the_brief_is_registered() -> void:
 	for id: StringName in [
 		&"armour_piercing", &"ignore_armour", &"assault", &"automatic", &"block", &"cleave", &"critical", &"cumbersome",
 		&"deadly", &"fire", &"gas", &"shrapnel", &"flamethrower", &"heavy", &"pistol", &"reload", &"risky", &"shotgun",
-		&"held", &"strong", &"negate",
+		&"held", &"strong", &"negate", &"blast", &"scatter", &"fumble",
 	]:
 		assert_true(ids.has(id), String(id))
-	assert_false(ids.has(&"blast"), "BLAST waits for brief 011")
-	assert_false(ids.has(&"scatter"), "SCATTER waits for brief 011")
 	for keyword: Keyword in KeywordRegistry.standard().all():
 		assert_ne(keyword.label, "")
 		assert_ne(keyword.meaning, "", "%s has a meaning for the hover text" % keyword.id)
@@ -46,7 +44,6 @@ func test_unknown_tags_are_refused() -> void:
 	var parsed: Array = _parse(["ASSAULT", "LASER SIGHT"])
 	assert_eq((parsed[0] as Array).size(), 0)
 	assert_eq(parsed[1], PackedStringArray(["test: item 'test': unknown tag 'LASER SIGHT'."]))
-	assert_string_contains((_parse(["BLAST(2)"])[1] as PackedStringArray)[0], "unknown tag 'BLAST(2)'")
 
 
 func test_an_unknown_keyword_in_a_weapon_file_refuses_the_weapon() -> void:

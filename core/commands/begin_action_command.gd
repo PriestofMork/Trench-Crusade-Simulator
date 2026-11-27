@@ -58,8 +58,14 @@ func validate(state: GameState) -> String:
 	var action: ActionDef = state.rules.action(action_id)
 	if not action.behaviour.needs_target():
 		return "" if target_id == -1 else "%s takes no target." % action.label
-	_plan = action.behaviour.plan_for(state, model, action, target_id, allow_rolls, descent_mode, weapon_slot)
+	_plan = _make_plan(state, model, action)
 	return _plan.error
+
+
+## What the behaviour works out for the target (a subclass may aim elsewhere:
+## ShootPointCommand).
+func _make_plan(state: GameState, model: ModelState, action: ActionDef) -> ActionPlan:
+	return action.behaviour.plan_for(state, model, action, target_id, allow_rolls, descent_mode, weapon_slot)
 
 
 func apply(state: GameState) -> Array[GameEvent]:
@@ -96,6 +102,8 @@ static func carry_out(
 	if p_target_id != -1:
 		data["target_id"] = p_target_id
 		data["allow_rolls"] = p_allow_rolls
+	if plan != null and plan.has_point:
+		data["point"] = plan.point
 	events.append(GameEvent.new(GameEvent.Kind.ACTION_STARTED, p_player, model.id, data))
 	action.behaviour.begin(state, model, action, events, plan)
 

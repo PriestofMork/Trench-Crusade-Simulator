@@ -30,6 +30,7 @@ static func take(state: GameState) -> GameSnapshot:
 			"movement": model.movement,
 			"profile": model.to_profile(), "down": model.down, "out_of_action": model.out_of_action, "markers": model.markers.duplicate(),
 			"spent_keywords": model.spent_keywords.duplicate(),
+			"item_uses": model.item_uses.duplicate(),
 		})
 	snapshot._next_model_id = state._next_model_id
 	snapshot._turn = _copy_turn(state.turn)
@@ -59,6 +60,7 @@ func restore(state: GameState) -> void:
 		model.out_of_action = data["out_of_action"]
 		var markers: Dictionary = data["markers"]
 		model.spent_keywords.assign(data["spent_keywords"])
+		model.item_uses.assign(data["item_uses"])
 		model.markers.clear()
 		for kind: StringName in markers:
 			model.markers[kind] = markers[kind]

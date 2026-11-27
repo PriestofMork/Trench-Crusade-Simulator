@@ -103,6 +103,38 @@ static func no_roll_entry(item: Weapon, attacker: ModelState, target: ModelState
 	return null
 
 
+## The blast radius of `item` used by `wielder`, inches, or 0 for no BLAST.
+static func blast_radius(item: Weapon, wielder: ModelState) -> float:
+	var radius: float = 0.0
+	for entry: KeywordEntry in active(item, [wielder]):
+		radius = maxf(radius, entry.keyword.blast_radius(entry.value))
+	return radius
+
+
+## Whether a BLAST attack with `item` must target a model (a grenade).
+static func blast_needs_model(item: Weapon, wielder: ModelState) -> bool:
+	for entry: KeywordEntry in active(item, [wielder]):
+		if entry.keyword.blast_needs_model():
+			return true
+	return false
+
+
+## Whether a missed attack with `item` by `wielder` scatters.
+static func scatters(item: Weapon, wielder: ModelState) -> bool:
+	for entry: KeywordEntry in active(item, [wielder]):
+		if entry.keyword.scatters():
+			return true
+	return false
+
+
+## Whether an attack roll of 2 with `item` by `wielder` hits the wielder.
+static func fumbles(item: Weapon, wielder: ModelState) -> bool:
+	for entry: KeywordEntry in active(item, [wielder]):
+		if entry.keyword.fumbles():
+			return true
+	return false
+
+
 ## Whether `item` counts as a melee weapon for `wielder`.
 static func counts_as_melee(item: Weapon, wielder: ModelState) -> bool:
 	if item == null:

@@ -133,6 +133,27 @@ func follow_up_targets(_state: GameState, _attacker: ModelState, _earlier: Array
 	return []
 
 
+## The blast radius of the item, inches (BLAST (X); brief 014), or 0.
+func blast_radius(_value: Variant) -> float:
+	return 0.0
+
+
+## Whether a BLAST item with this keyword must target a model, never the
+## ground (GRENADE; ruling 1 of brief 014).
+func blast_needs_model() -> bool:
+	return false
+
+
+## Whether a missed attack with the item scatters (SCATTER).
+func scatters() -> bool:
+	return false
+
+
+## Whether an attack roll of 2 with the item hits its own attacker (FUMBLE).
+func fumbles() -> bool:
+	return false
+
+
 ## Whether the activation ends once the Shoot action with the item is over.
 func ends_activation_after_shoot() -> bool:
 	return false

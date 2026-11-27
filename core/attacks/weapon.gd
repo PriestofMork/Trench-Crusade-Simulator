@@ -51,7 +51,7 @@ var range_inches: float = 0.0
 ## Shoot actions per activation with this weapon (ruling 22 of brief 010:
 ## 2 gives a second Shoot, with this weapon only).
 var shoot_actions: int = 1
-## USES PER GAME(X); 0: no limit. Stored and shown only (brief 014 enforces it).
+## USES PER GAME(X); 0: no limit. Each Shoot with it is a use (ModelState.item_uses; brief 014).
 var uses_per_game: int = 0
 var keywords: Array[KeywordEntry] = []
 ## Brief 013: abilities the item gives its model (AbilityRegistry; Bull's Eye,
@@ -102,7 +102,7 @@ func has_keyword(keyword_id: StringName) -> bool:
 
 
 ## Why the item cannot be used for attacks yet, or "": a weapon with a
-## keyword the game does not implement (BLAST, SCATTER: brief 014). It is
+## keyword the game does not implement (imported, NotImplemented). It is
 ## still carried (hands, HEAVY), just not offered for Shoot or Fight.
 func unusable_reason() -> String:
 	if is_equipment():

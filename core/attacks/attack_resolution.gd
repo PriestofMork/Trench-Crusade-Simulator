@@ -39,6 +39,15 @@ var targets: Array[int] = []
 ## The sources of the modifiers of the attack roll being made (brief 012),
 ## empty for a hit with no roll.
 var attack_modifiers: Array[StringName] = []
+## BLAST (brief 014): whether the attack being made is at a point, and the
+## point (the target's base centre, a point on the ground, where it
+## scattered to, or the attacker's own base after a FUMBLE).
+var has_point: bool = false
+var point: Vector3 = Vector3.ZERO
+## The models of the blast still to roll injury for, in order.
+var blast_hits: Array[int] = []
+## The model whose injury roll gets the critical die, or -1.
+var critical_id: int = -1
 ## The resolution this one sits inside (a Retreat), or null.
 var parent: Resolution = null
 ## A free attack: called as done(state, events) once it is over
@@ -63,6 +72,10 @@ func copy() -> Resolution:
 	result.target_id = target_id
 	result.targets = targets.duplicate()
 	result.attack_modifiers = attack_modifiers.duplicate()
+	result.has_point = has_point
+	result.point = point
+	result.blast_hits = blast_hits.duplicate()
+	result.critical_id = critical_id
 	result.parent = parent.copy() if parent != null else null
 	result.done = done
 	return result

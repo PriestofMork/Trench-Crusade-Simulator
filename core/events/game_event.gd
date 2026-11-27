@@ -108,6 +108,13 @@ enum Kind {
 	DEED_COMPLETED,
 	## The game is over (`player`: the winner, -1 for a draw; "reason", "vp").
 	GAME_ENDED,
+	## Brief 014. A blast hit around a point ("point", "radius", "weapon",
+	## "hit_ids": the models hit, in the order of their injury rolls).
+	BLAST_HITS,
+	## A missed SCATTER blast moved ("from", "to", "distance", "max").
+	SCATTERED,
+	## An attack roll of 2 with a FUMBLE item: it hits the attacker ("weapon").
+	FUMBLED,
 }
 
 var kind: Kind

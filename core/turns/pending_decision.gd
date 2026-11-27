@@ -43,6 +43,10 @@ enum Kind {
 	## as `option_labels`; `on_choice(state, option, events)` (static) carries on.
 	## For an ability's effect after its roll (Treat, God is With Us!).
 	OPTION_CHOICE,
+	## Brief 014: a SCATTER blast missed; `player` (the attacker's opponent)
+	## moves its point from `scatter_from` up to `budget` inches across the
+	## table (ScatterCommand). `model_id` is the attacker.
+	SCATTER,
 }
 
 ## Means either player may answer.
@@ -55,8 +59,10 @@ var model_id: int = -1
 var prompt: String = ""
 ## ROLL_CHOICE: what is offered.
 var choice: RollChoice = null
-## MOVE: how far the model may move, inches.
+## MOVE: how far the model may move, inches. SCATTER: how far the point may move.
 var budget: float = 0.0
+## SCATTER: where the point is before it moves.
+var scatter_from: Vector3 = Vector3.ZERO
 ## MOVE: the action granting the move.
 var action_id: StringName = &""
 ## MOVE: how the move treats enemy 1" zones (a retreat), or null for the normal rule.

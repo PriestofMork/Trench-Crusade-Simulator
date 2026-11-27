@@ -67,6 +67,8 @@ static func slot_error(state: GameState, model: ModelState, action: ActionDef, s
 				continue
 			if not Keywords.lifts_shoot_exclusion(weapon, model):
 				return "%s cannot be shot after %s in the same activation." % [weapon.name, other.label]
+	if model.spent(state.rules.items, slot):
+		return "%s has been used up (USES PER GAME(%d))." % [weapon.name, weapon.uses_per_game]
 	if MeleeZone.in_melee(state, model) and not Keywords.shoots_in_melee(weapon, model):
 		return "In melee: %s cannot be shot here (the model can only leave by Retreating)." % weapon.name
 	return Keywords.shot_error(state, model, weapon)
@@ -89,4 +91,14 @@ func plan_for(
 
 
 func begin(state: GameState, model: ModelState, action: ActionDef, events: Array[GameEvent], plan: ActionPlan = null) -> void:
-	Attacks.start_shoot(state, model, action, plan.weapon_slot, plan.target_id, events)
+	Attacks.start_shoot(state, model, action, plan.weapon_slot, plan.target_id, events, plan.has_point, plan.point)
+
+
+## The plan of a shot at `point` on the ground (ShootPointCommand; brief 014).
+static func point_plan(state: GameState, model: ModelState, weapon_slot: int, point: Vector3) -> ActionPlan:
+	var plan: ActionPlan = ActionPlan.new()
+	plan.has_point = true
+	plan.point = point
+	plan.weapon_slot = Attacks.shot_slot(state, model, weapon_slot)
+	plan.error = Attacks.point_shot_error(state, model, weapon_slot, point)
+	return plan

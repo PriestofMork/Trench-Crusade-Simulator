@@ -16,6 +16,13 @@ extends RefCounted
 ##    if a keyword of the weapon says it hits automatically (FLAMETHROWER);
 ## 4. on a hit, the injury roll against the target (a critical noted in its
 ##    context); InjuryResultReaction applies the result;
+## BLAST (brief 014): the attack is made against a point (the target's base
+## centre, or a point on a floor: start_shoot() with `has_point`), with no
+## shooting-into-melee d6; on a hit every model Blast.hits() names gets an
+## injury roll, the chosen target first, then nearest first, only the chosen
+## target with the critical die. A miss with SCATTER (total below 7) asks
+## the opponent where the point goes (SCATTER decision), and the blast hits
+## there with no roll. FUMBLE: an attack roll of 2 hits the attacker itself.
 ## 5. the next attack: of a Fight (each melee weapon, as many times as its
 ##    keywords say: CLEAVE), of a Shoot (AUTOMATIC: the weapon's further
 ##    attacks, each against a target the player picks among the legal ones
@@ -38,6 +45,13 @@ const FREE_ATTACK: StringName = &"free_attack"
 const SLOT: StringName = &"weapon_slot"
 ## Shooting into melee: a d6 of this or less hits one of the attacker's own models.
 const INTO_MELEE_OWN_MAX: int = 3
+## Context id on the attack roll at a point on the ground (BLAST): the
+## point (Vector3); the request then has no target model.
+const TARGET_POINT: StringName = &"target_point"
+## SCATTER: a missed roll scatters by this minus its total, inches.
+const SCATTER_FROM: int = 7
+## FUMBLE: an attack roll of this total hits the attacker.
+const FUMBLE_TOTAL: int = 2
 ## Range is measured with this much slack (a model placed exactly at range is in it).
 const RANGE_SLACK: float = 0.0001
 
@@ -54,6 +68,15 @@ static func in_range(weapon: Weapon, a: ModelState, b: ModelState) -> bool:
 ## More than half the weapon's range away (exactly half is not long range).
 static func is_long_range(weapon: Weapon, a: ModelState, b: ModelState) -> bool:
 	return distance(a, b) > weapon.range_inches / 2.0 + RANGE_SLACK
+
+
+## From `attacker`'s base edge to `point`, in 3D (ruling 2 of brief 014).
+static func point_distance(attacker: ModelState, point: Vector3) -> float:
+	return Blast.distance_to(attacker, point)
+
+
+static func point_is_long_range(weapon: Weapon, attacker: ModelState, point: Vector3) -> bool:
+	return point_distance(attacker, point) > weapon.range_inches / 2.0 + RANGE_SLACK
 
 
 ## The slot a shot uses: `slot`, or for -1 the weapon of the model's first
@@ -73,6 +96,49 @@ static func shot_slot(state: GameState, model: ModelState, slot: int) -> int:
 ## (ShootBehaviour.slot_error()), then the target.
 static func shot_error(state: GameState, attacker: ModelState, slot: int, target_id: int) -> String:
 	var used: int = shot_slot(state, attacker, slot)
+	var error: String = shot_weapon_error(state, attacker, used)
+	if error != "":
+		return error
+	var weapon: Weapon = attacker.weapon_in(state.rules.items, used)
+	return shot_target_error(state, attacker, weapon, state.get_model(target_id), target_id)
+
+
+## Why `attacker` may not shoot at `point` on a floor with the weapon in
+## `slot`, or "" (rulings 1 and 2 of brief 014).
+static func point_shot_error(state: GameState, attacker: ModelState, slot: int, point: Vector3) -> String:
+	var used: int = shot_slot(state, attacker, slot)
+	var error: String = shot_weapon_error(state, attacker, used)
+	if error != "":
+		return error
+	return point_target_error(state, attacker, attacker.weapon_in(state.rules.items, used), point)
+
+
+## Why `point` is not a legal target for `weapon` shot by `attacker`, or "":
+## only a BLAST weapon that is not a grenade may target the ground; the
+## point is on a floor, within range of the attacker's base edge, and the
+## attacker sees it; a shooter in melee may only shoot an enemy it is in
+## melee with.
+static func point_target_error(state: GameState, attacker: ModelState, weapon: Weapon, point: Vector3) -> String:
+	if Keywords.blast_radius(weapon, attacker) <= 0.0:
+		return "%s can only target a model (it has no BLAST)." % weapon.name
+	if Keywords.blast_needs_model(weapon, attacker):
+		return "%s is a grenade: it must target a model, not the ground." % weapon.name
+	var error: String = Blast.floor_error(state, point)
+	if error != "":
+		return error
+	if MeleeZone.in_melee(state, attacker):
+		return "In melee: model %d can only shoot an enemy it is in melee with." % attacker.id
+	var distance: float = point_distance(attacker, point)
+	if distance > weapon.range_inches + RANGE_SLACK:
+		return "That point is out of range: %.1f\" away, %s reaches %s." % [distance, weapon.name, weapon.range_text()]
+	if not Blast.sees(state, point, attacker):
+		return "Model %d cannot see that point." % attacker.id
+	return ""
+
+
+## Why `attacker` may not shoot the weapon in `used` now (its own conditions,
+## not the target), or "".
+static func shot_weapon_error(state: GameState, attacker: ModelState, used: int) -> String:
 	if used == -1:
 		return "Choose which ranged weapon to shoot with."
 	var action: ActionDef = null
@@ -88,7 +154,7 @@ static func shot_error(state: GameState, attacker: ModelState, slot: int, target
 		return "Model %d has no weapon %d." % [attacker.id, used]
 	if not weapon.is_ranged():
 		return "%s is not a ranged weapon." % weapon.name
-	return shot_target_error(state, attacker, weapon, state.get_model(target_id), target_id)
+	return ""
 
 
 ## target_error() for a shot, and a shooter in melee (with a weapon that may
@@ -138,34 +204,43 @@ static func shoots_into_melee(state: GameState, attacker: ModelState, weapon: We
 ## The attack roll for `attacker` against `target` with the weapon in
 ## `slot`, as data: what the pipeline rolls, and what the Shoot mode shows
 ## before the shot (RollPipeline.modifiers_for()).
+## `target` null: an attack at `point` on the ground (BLAST; brief 014).
 static func attack_request(
 	state: GameState, attacker: ModelState, target: ModelState, slot: int, attack_kind: StringName,
-	off_hand: bool = false, action_id: StringName = &"", free: bool = false
+	off_hand: bool = false, action_id: StringName = &"", free: bool = false, point: Vector3 = Vector3.ZERO
 ) -> RollRequest:
 	var weapon: Weapon = attacker.weapon_in(state.rules.items, slot)
 	var what: String = "Free attack" if free else ("Shoot" if attack_kind == RANGED else "Melee attack")
+	var against: String = ("model %d" % target.id) if target != null else "a point on the ground"
 	var request: RollRequest = RollRequest.success(
 		attacker.player, attacker.id, action_id, false,
-		"%s: %s%s against model %d" % [what, weapon.name if weapon != null else "?", " (off-hand)" if off_hand else "", target.id]
+		"%s: %s%s against %s" % [what, weapon.name if weapon != null else "?", " (off-hand)" if off_hand else "", against]
 	)
 	request.allows_critical = true
-	request.target_id = target.id
+	request.target_id = target.id if target != null else -1
 	request.weapon_id = weapon.id if weapon != null else &""
 	request.context = {ATTACK_KIND: attack_kind, OFF_HAND: off_hand, SLOT: slot, FREE_ATTACK: free}
+	if target == null:
+		request.context[TARGET_POINT] = point
 	return request
 
 
-## Shoot: the attacks of the weapon in `slot`, the first against `target_id`
-## (already checked: ShootBehaviour.plan_for()).
+## Shoot: the attacks of the weapon in `slot`, the first against `target_id`,
+## or with `has_point` against `point` on the ground (already checked:
+## ShootBehaviour.plan_for()). A weapon with USES PER GAME counts a use.
 static func start_shoot(
-	state: GameState, model: ModelState, action: ActionDef, slot: int, target_id: int, events: Array[GameEvent]
+	state: GameState, model: ModelState, action: ActionDef, slot: int, target_id: int, events: Array[GameEvent],
+	has_point: bool = false, point: Vector3 = Vector3.ZERO
 ) -> void:
 	var attack: AttackResolution = _new_resolution(state, model, action.id, RANGED)
 	state.resolution = attack
 	var used: int = shot_slot(state, model, slot)
 	if state.turn.active_model_id == model.id:
 		state.turn.shots.append(used)
-	_begin_attack(state, used, target_id, events)
+	var weapon: Weapon = model.weapon_in(state.rules.items, used)
+	if weapon != null and weapon.uses_per_game > 0:
+		model.item_uses[used] = model.uses_of(used) + 1
+	_begin_attack(state, used, -1 if has_point else target_id, events, point)
 
 
 ## Fight: the attacks of each melee weapon (one each, more with CLEAVE), the
@@ -332,15 +407,22 @@ static func _choose_or_begin(
 	TurnFlow.ask(state, decision, events)
 
 
-static func _begin_attack(state: GameState, slot: int, target_id: int, events: Array[GameEvent]) -> void:
+## `target_id` -1: a BLAST attack at `point` on the ground.
+static func _begin_attack(state: GameState, slot: int, target_id: int, events: Array[GameEvent], point: Vector3 = Vector3.ZERO) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
 	var attacker: ModelState = state.get_model(attack.attacker_id)
 	var weapon: Weapon = attacker.weapon_in(state.rules.items, slot)
+	var target: ModelState = state.get_model(target_id)
 	attack.slot = slot
 	attack.attack_modifiers.clear()
 	attack.declared_target_id = target_id
 	attack.target_id = target_id
-	if attack.attack_kind == RANGED:
+	attack.blast_hits.clear()
+	attack.critical_id = -1
+	# BLAST (brief 014): the point is the target's base centre, or the one chosen.
+	attack.has_point = attack.attack_kind == RANGED and Keywords.blast_radius(weapon, attacker) > 0.0
+	attack.point = target.position if target != null else point
+	if attack.attack_kind == RANGED and target != null:
 		attack.targets.append(target_id)
 	attack.slots_left.erase(slot)
 	if attack.main_slot == -1:
@@ -351,13 +433,17 @@ static func _begin_attack(state: GameState, slot: int, target_id: int, events: A
 				attack.slots_left.append(slot)
 	attack.off_hand = attack.attack_kind == MELEE and slot != attack.main_slot
 	attack.attacks_made += 1
-	events.append(GameEvent.new(GameEvent.Kind.ATTACK_STARTED, attacker.player, attacker.id, {
+	var started: Dictionary = {
 		"target_id": target_id, "weapon_id": weapon.id, "weapon": weapon.name, "slot": slot,
 		"attack_kind": attack.attack_kind, "off_hand": attack.off_hand, "free": attack.free,
 		"number": attack.attacks_made, "left": attack.slots_left.size(),
-	}))
-	var target: ModelState = state.get_model(target_id)
-	if attack.attack_kind == RANGED and shoots_into_melee(state, attacker, weapon, target):
+	}
+	if attack.has_point:
+		started["point"] = attack.point
+		started["blast"] = Keywords.blast_radius(weapon, attacker)
+	events.append(GameEvent.new(GameEvent.Kind.ATTACK_STARTED, attacker.player, attacker.id, started))
+	# A BLAST attack makes no shooting-into-melee d6 (ruling 6 of brief 014).
+	if attack.attack_kind == RANGED and not attack.has_point and shoots_into_melee(state, attacker, weapon, target):
 		var request: RollRequest = RollRequest.d6(attacker.player, attacker.id, target_id, attack.action_id, "Shooting into melee")
 		request.weapon_id = weapon.id
 		request.on_resolved = _on_into_melee
@@ -400,12 +486,15 @@ static func _attack_roll(state: GameState, events: Array[GameEvent]) -> void:
 	var no_roll: KeywordEntry = Keywords.no_roll_entry(weapon, attacker, target)
 	if no_roll != null:
 		events.append(GameEvent.new(GameEvent.Kind.ATTACK_AUTO_HIT, attack.player, attacker.id, {
-			"target_id": target.id, "keyword": no_roll.keyword.label, "weapon": weapon.name,
+			"target_id": attack.target_id, "keyword": no_roll.keyword.label, "weapon": weapon.name,
 		}))
-		_injury_roll(state, false, events)
+		if attack.has_point:
+			_blast(state, attack.target_id, false, events)
+		else:
+			_injury_roll(state, false, events)
 		return
 	var request: RollRequest = attack_request(
-		state, attacker, target, attack.slot, attack.attack_kind, attack.off_hand, attack.action_id, attack.free
+		state, attacker, target, attack.slot, attack.attack_kind, attack.off_hand, attack.action_id, attack.free, attack.point
 	)
 	request.on_resolved = _on_attack_roll
 	RollPipeline.start(state, request, events)
@@ -413,19 +502,125 @@ static func _attack_roll(state: GameState, events: Array[GameEvent]) -> void:
 
 static func _on_attack_roll(state: GameState, result: RollResult, events: Array[GameEvent]) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
+	var attacker: ModelState = state.get_model(attack.attacker_id)
+	var weapon: Weapon = attacker.weapon_in(state.rules.items, attack.slot)
 	var target: ModelState = state.get_model(attack.target_id)
-	if not result.is_success() or not target.on_table():
-		_miss(state, attack, "the attack roll failed", events)
-		_attack_over(state, events)
-		return
 	attack.attack_modifiers.clear()
 	for modifier: RollModifier in result.modifiers:
 		if modifier.source != &"" and not attack.attack_modifiers.has(modifier.source):
 			attack.attack_modifiers.append(modifier.source)
+	# FUMBLE (ruling 8a of brief 014): a 2 lands at the attacker's feet.
+	if result.total == FUMBLE_TOTAL and Keywords.fumbles(weapon, attacker):
+		_fumble(state, events)
+		return
+	if not result.is_success() or (target != null and not target.on_table()):
+		if attack.has_point and result.total < SCATTER_FROM and Keywords.scatters(weapon, attacker):
+			_ask_scatter(state, SCATTER_FROM - result.total, events)
+			return
+		_miss(state, attack, "the attack roll failed", events)
+		_attack_over(state, events)
+		return
+	if attack.has_point:
+		_blast(state, attack.target_id, result.is_critical(), events)
+		return
 	_injury_roll(state, result.is_critical(), events)
 
 
-static func _injury_roll(state: GameState, critical: bool, events: Array[GameEvent]) -> void:
+## FUMBLE: a hit against the attacker itself, no critical die: a blast at
+## the centre of its base, or one injury roll against it.
+static func _fumble(state: GameState, events: Array[GameEvent]) -> void:
+	var attack: AttackResolution = state.resolution as AttackResolution
+	var attacker: ModelState = state.get_model(attack.attacker_id)
+	var weapon: Weapon = attacker.weapon_in(state.rules.items, attack.slot)
+	events.append(GameEvent.new(GameEvent.Kind.FUMBLED, attack.player, attacker.id, {"weapon": weapon.name}))
+	if attack.has_point:
+		attack.point = attacker.position
+		_blast(state, -1, false, events)
+		return
+	attack.target_id = attacker.id
+	_injury_roll(state, false, events)
+
+
+## SCATTER: the opponent moves the point up to `distance` inches.
+static func _ask_scatter(state: GameState, distance: int, events: Array[GameEvent]) -> void:
+	var attack: AttackResolution = state.resolution as AttackResolution
+	var decision: PendingDecision = PendingDecision.new(
+		PendingDecision.Kind.SCATTER, 1 - attack.player,
+		"The blast missed and scatters: move its point up to %d\"." % distance
+	)
+	decision.model_id = attack.attacker_id
+	decision.scatter_from = attack.point
+	decision.budget = float(distance)
+	TurnFlow.ask(state, decision, events)
+
+
+## Why `player` may not answer SCATTER with `point`, or "".
+static func scatter_error(state: GameState, player: int, point: Vector3) -> String:
+	var error: String = PendingDecision.check(state, PendingDecision.Kind.SCATTER, player)
+	if error != "":
+		return error
+	var from: Vector3 = state.pending.scatter_from
+	var moved: float = Vector2(point.x, point.z).distance_to(Vector2(from.x, from.z))
+	if moved > state.pending.budget + Blast.FLOOR_TOLERANCE:
+		return "The point may move at most %d\" (this is %.1f\")." % [int(state.pending.budget), moved]
+	return ""
+
+
+## Answers SCATTER: the point lands (on the table, on the highest floor
+## there) and the blast hits around it, with no roll and no critical die.
+static func scatter(state: GameState, point: Vector3, events: Array[GameEvent]) -> void:
+	var attack: AttackResolution = state.resolution as AttackResolution
+	var allowed: float = state.pending.budget
+	state.pending = null
+	var from: Vector3 = attack.point
+	attack.point = Blast.landing(state, point)
+	events.append(GameEvent.new(GameEvent.Kind.SCATTERED, attack.player, attack.attacker_id, {
+		"from": from, "to": attack.point, "max": allowed,
+		"distance": Vector2(from.x, from.z).distance_to(Vector2(attack.point.x, attack.point.z)),
+	}))
+	_blast(state, -1, false, events)
+
+
+## A blast at attack.point hits (ruling 4): the models Blast.hits() names
+## each get an injury roll, `critical_id` (the chosen model target, or -1)
+## first, and the only one with the critical die if `critical`.
+static func _blast(state: GameState, critical_id: int, critical: bool, events: Array[GameEvent]) -> void:
+	var attack: AttackResolution = state.resolution as AttackResolution
+	var attacker: ModelState = state.get_model(attack.attacker_id)
+	var weapon: Weapon = attacker.weapon_in(state.rules.items, attack.slot)
+	var radius: float = Keywords.blast_radius(weapon, attacker)
+	var hit: Array[int] = Blast.hits(state, attack.point, radius, attack.player)
+	if critical_id != -1 and hit.has(critical_id):
+		hit.erase(critical_id)
+		hit.push_front(critical_id)
+	attack.blast_hits = hit.duplicate()
+	attack.critical_id = critical_id if critical else -1
+	events.append(GameEvent.new(GameEvent.Kind.BLAST_HITS, attack.player, attacker.id, {
+		"point": attack.point, "radius": radius, "hit_ids": hit, "weapon": weapon.name,
+	}))
+	_next_blast_injury(state, events)
+
+
+## The next injury roll of a blast, or the attack is over.
+static func _next_blast_injury(state: GameState, events: Array[GameEvent]) -> void:
+	var attack: AttackResolution = state.resolution as AttackResolution
+	while not attack.blast_hits.is_empty():
+		var id: int = attack.blast_hits.pop_front()
+		var model: ModelState = state.get_model(id)
+		if model == null or not model.on_table():
+			continue
+		attack.target_id = id
+		_injury_roll(state, id == attack.critical_id, events, _on_blast_injury)
+		return
+	_attack_over(state, events)
+
+
+static func _on_blast_injury(state: GameState, _result: RollResult, events: Array[GameEvent]) -> void:
+	_next_blast_injury(state, events)
+
+
+## `done` (default _on_injury) carries on once it is resolved.
+static func _injury_roll(state: GameState, critical: bool, events: Array[GameEvent], done: Callable = Callable()) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
 	var target: ModelState = state.get_model(attack.target_id)
 	var weapon: Weapon = state.get_model(attack.attacker_id).weapon_in(state.rules.items, attack.slot)
@@ -437,7 +632,7 @@ static func _injury_roll(state: GameState, critical: bool, events: Array[GameEve
 		ATTACK_KIND: attack.attack_kind, CRITICAL: critical, SLOT: attack.slot, FREE_ATTACK: attack.free,
 		ATTACK_MODIFIERS: attack.attack_modifiers.duplicate(),
 	}
-	request.on_resolved = _on_injury
+	request.on_resolved = done if done.is_valid() else _on_injury
 	RollPipeline.start(state, request, events)
 
 
