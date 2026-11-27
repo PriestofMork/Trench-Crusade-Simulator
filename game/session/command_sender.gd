@@ -273,9 +273,27 @@ func _play(event: GameEvent) -> void:
 			var hand: String = " (off-hand)" if event.data.get("off_hand", false) else ""
 			if int(event.data.get("number", 1)) > 1 or int(event.data.get("left", 0)) > 0:
 				hand += " (attack %d, %d more to come)" % [int(event.data.get("number", 1)), int(event.data.get("left", 0))]
-			hud.show_message("Model %d attacks model %d with the %s%s." % [
-				event.model_id, int(event.data["target_id"]), String(event.data.get("weapon", "")), hand
+			var against: String = "model %d" % int(event.data["target_id"]) if int(event.data["target_id"]) != -1 else "a point on the ground"
+			if event.data.has("blast"):
+				hand += " (blast %s\")" % str(event.data["blast"])
+			hud.show_message("Model %d attacks %s with the %s%s." % [
+				event.model_id, against, String(event.data.get("weapon", "")), hand
 			])
+		GameEvent.Kind.BLAST_HITS:
+			var hit: Array = event.data["hit_ids"]
+			var names: String = ", ".join(hit.map(func(id: int) -> String:
+				var model: ModelState = _session.state.get_model(id)
+				return "model %d%s" % [id, " (own)" if model != null and model.player == event.player else ""]
+			)) if not hit.is_empty() else "nobody"
+			tray.add_effect("Blast hits: %s" % names)
+			hud.show_message("The %s's blast hits %s." % [String(event.data.get("weapon", "")), names])
+		GameEvent.Kind.SCATTERED:
+			var moved: String = "Scattered %.1f\"" % float(event.data["distance"])
+			tray.add_effect(moved)
+			hud.show_message("%s (up to %d\" allowed)." % [moved, int(event.data["max"])])
+		GameEvent.Kind.FUMBLED:
+			tray.add_effect("Fumble: it lands at the attacker's feet")
+			hud.show_message("Model %d fumbles the %s: it hits itself." % [event.model_id, String(event.data.get("weapon", ""))])
 		GameEvent.Kind.SHOT_INTO_MELEE:
 			var into: String
 			if event.data.get("own", false):
@@ -387,6 +405,11 @@ func _on_decision(decision: PendingDecision) -> void:
 			if _session.selection.id != decision.model_id:
 				_session.select_model(decision.model_id)
 			_session.message("Click a spot on the arc to end the charge there (Enter keeps first contact).")
+		PendingDecision.Kind.SCATTER:
+			# Brief 014: the opponent places the missed blast (ScatterMode).
+			if _session.selection.id != decision.model_id:
+				_session.select_model(decision.model_id)
+			_session.tray.add_effect("scatters up to %d\"" % int(decision.budget))
 	decision_needed.emit(decision)
 
 

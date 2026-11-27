@@ -20,6 +20,8 @@ var views: Dictionary[int, ModelView] = {}
 var indicator: MovementIndicator
 var preview: PathPreview
 var melee_view: MeleeView
+## BLAST circles, the models a blast would hit, the scatter circle (brief 014).
+var blast_view: BlastView
 var sight_view: SightView
 ## The label by the cursor (distance, what a charge needs, sight).
 var distance_label: Label

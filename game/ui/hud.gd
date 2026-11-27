@@ -22,6 +22,8 @@ signal attack_chosen(slot: int, target_id: int)
 signal option_chosen(index: int)
 ## Shoot mode: a ranged weapon was picked.
 signal weapon_picked(slot: int)
+## Shoot mode with a BLAST weapon: switch between a model and the ground (brief 014).
+signal ground_toggled
 signal sight_overview_pressed
 signal sight_debug_pressed
 
@@ -363,7 +365,14 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 		lines.append("[color=#%s]In effect this activation:[/color] %s" % [UiStyle.GOLD_COLOUR.to_html(false), ", ".join(effects)])
 	for slot: int in model.weapons.size():
 		var weapon: Weapon = model.weapon_in(state.rules.items, slot)
-		lines.append("  • %s" % (item_bb(weapon) if weapon != null else "unknown weapon '%s'" % model.weapons[slot]))
+		var spent: String = ""
+		if weapon != null and weapon.uses_per_game > 0:
+			# Brief 014: USES PER GAME, and spent once used up.
+			spent = " [color=#%s](spent)[/color]" % UiStyle.DIM_COLOUR.to_html(false) if model.spent(state.rules.items, slot) else " (%d of %d uses left)" % [
+				weapon.uses_per_game - model.uses_of(slot), weapon.uses_per_game
+			]
+		var line: String = item_bb(weapon) if weapon != null else "unknown weapon '%s'" % model.weapons[slot]
+		lines.append("  • %s%s" % [line, spent])
 	for id: StringName in model.equipment:
 		var item: Weapon = state.rules.items.get_item(id)
 		lines.append("  • %s" % (item_bb(item) if item != null else "unknown item '%s'" % id))
@@ -440,11 +449,18 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 
 ## Shoot mode with several ranged weapons: a button per weapon (`slots`,
 ## `names`), the picked one pressed. Empty `slots` hides the row.
-func show_weapon_choice(slots: Array[int], names: PackedStringArray, picked: int) -> void:
+## `ground`: -1 for no model / ground toggle, else whether the ground is targeted (1).
+func show_weapon_choice(slots: Array[int], names: PackedStringArray, picked: int, ground: int = -1) -> void:
 	for child: Node in _weapon_box.get_children():
 		_weapon_box.remove_child(child)
 		child.queue_free()
-	_weapon_box.visible = not slots.is_empty()
+	_weapon_box.visible = not slots.is_empty() or ground != -1
+	if ground != -1:
+		var toggle: Button = UiStyle.button("B: target %s" % ("the ground" if ground == 1 else "a model"), "BlastGround")
+		toggle.toggle_mode = true
+		toggle.set_pressed_no_signal(ground == 1)
+		toggle.pressed.connect(func() -> void: ground_toggled.emit())
+		_weapon_box.add_child(toggle)
 	for i: int in slots.size():
 		var slot: int = slots[i]
 		var button: Button = UiStyle.button("%d: %s" % [i + 1, names[i]], "ShootWeapon%d" % slot)

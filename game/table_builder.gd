@@ -47,6 +47,8 @@ static func build_overlays(parent: Node3D, session: Session) -> CanvasLayer:
 	parent.add_child(session.melee_view)
 	session.sight_view = SightView.new()
 	parent.add_child(session.sight_view)
+	session.blast_view = BlastView.new()
+	parent.add_child(session.blast_view)
 
 	var layer: CanvasLayer = CanvasLayer.new()
 	layer.name = "Ui"

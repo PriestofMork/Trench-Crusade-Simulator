@@ -45,6 +45,7 @@ var event_log: Array[GameEvent]:
 var move: MoveMode
 var charge: ChargeMode
 var contact: ContactMode
+var scatter: ScatterMode
 var next_target: NextTargetMode
 var retreat: RetreatMode
 var shoot: ShootMode
@@ -164,6 +165,8 @@ func _process(_delta: float) -> void:
 	_session.jobs.poll()
 	if _mode == deploy and not is_busy():
 		deploy.hover()
+	elif _mode == scatter and not is_busy():
+		scatter.hover()
 	elif _session.selection.id != -1 and not is_busy():
 		if not _mode.hover():
 			move.hover()
@@ -313,6 +316,10 @@ func _refresh_all() -> void:
 		_switch_to(contact)
 	elif not ContactMode.is_pending(state) and _mode == contact:
 		_leave_mode()
+	if ScatterMode.is_pending(state) and _mode != scatter:
+		_switch_to(scatter)
+	elif not ScatterMode.is_pending(state) and _mode == scatter:
+		_leave_mode()
 	if NextTargetMode.is_pending(state) and _mode != next_target:
 		_switch_to(next_target)
 	elif not NextTargetMode.is_pending(state) and _mode == next_target:
@@ -395,7 +402,8 @@ func end_screen() -> EndScreen:
 	return _session.end_screen
 
 
-## Shoot mode with several ranged weapons: the HUD's weapon buttons.
+## Shoot mode with several ranged weapons: the HUD's weapon buttons; with a
+## BLAST weapon that may target the ground, the model / ground toggle.
 func _show_weapon_choice() -> void:
 	var slots: Array[int] = shoot.ranged_slots() if _mode == shoot else ([] as Array[int])
 	if slots.size() < 2:
@@ -404,7 +412,7 @@ func _show_weapon_choice() -> void:
 	var model: ModelState = _session.selection.model()
 	for slot: int in slots:
 		names.append(model.weapon_in(state.rules.items, slot).name)
-	_session.hud.show_weapon_choice(slots, names, shoot.slot())
+	_session.hud.show_weapon_choice(slots, names, shoot.slot(), shoot.ground_toggle() if _mode == shoot else -1)
 
 
 ## The shared parts, the modes, and the HUD's and tray's buttons wired to them.
@@ -421,6 +429,7 @@ func _build_session() -> void:
 	move = MoveMode.new(session)
 	charge = ChargeMode.new(session)
 	contact = ContactMode.new(session)
+	scatter = ScatterMode.new(session)
 	next_target = NextTargetMode.new(session)
 	retreat = RetreatMode.new(session)
 	shoot = ShootMode.new(session)
@@ -464,6 +473,7 @@ func _build_session() -> void:
 			session.send(ChooseOptionCommand.new(pending.player, index))
 	)
 	hud_view.weapon_picked.connect(func(slot: int) -> void: shoot.pick_weapon(slot))
+	hud_view.ground_toggled.connect(func() -> void: shoot.toggle_ground())
 	hud_view.sight_overview_pressed.connect(sight.toggle_overview)
 	hud_view.sight_debug_pressed.connect(sight.toggle_debug)
 	session.tray.choice_answered.connect(func(amounts: Array[int]) -> void:
