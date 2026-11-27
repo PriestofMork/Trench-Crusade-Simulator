@@ -54,12 +54,15 @@ catch rule mistakes cheaply, not to prove every case.
 | `013-new-antioch-core.md` | Done |
 | `013b-items-as-tag-lists.md` | Done |
 | `014-blast-and-scatter.md` | Done |
+| `015-online-multiplayer.md` | Ready |
 
 ## Planned next (not yet written)
 
-- 015: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
+- 016: map building in the Godot editor (kit pieces with collision, blockout,
+  hex trench tiles, export to JSON) and the TTS map importer
+- 017: import the miniature models and show them on their bases
+- 018: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
   Fire, mines (Combat Engineer), Fortify, Dug In, Field Shrine, Heavy Ballistic
   Shield, Binoculars
-- 016: online multiplayer (host and join, command sync)
-- 017: Heretic Legion through the importer
-- later: import the TTS models, warband builder, map import
+- 019: Heretic Legion through the importer
+- later: height-map ground (mounds), warband builder
