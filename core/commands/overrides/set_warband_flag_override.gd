@@ -23,3 +23,11 @@ func validate(state: GameState) -> String:
 func apply(state: GameState) -> Array[GameEvent]:
 	state.warbands[player].flags[flag] = value
 	return _override_event(-1, "Player %d: %s %s" % [player + 1, flag, "on" if value else "off"])
+
+
+func to_data() -> Dictionary:
+	return {"type": "set_warband_flag_override", "player": player, "flag": String(flag), "value": value}
+
+
+static func from_data(r: DataReader) -> Command:
+	return SetWarbandFlagOverride.new(r.int_of("player", 0, 1), StringName(r.string_of("flag")), r.bool_of("value"))

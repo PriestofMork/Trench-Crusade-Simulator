@@ -126,3 +126,28 @@ static func _cylinders_overlap(
 		or other.position.y + other.height_inches() <= pos.y + EPSILON
 	)
 	return not vertical_apart
+
+
+## A model given a profile directly (tests only) is sent as its base and
+## Movement: the profile itself is not plain data.
+func to_data() -> Dictionary:
+	var marker_data: Dictionary = {}
+	for kind: Variant in markers:
+		marker_data[String(kind)] = int(markers[kind])
+	return {
+		"type": "place_model", "player": player, "position": DataReader.vec3(position), "base_mm": base_mm,
+		"movement": movement, "markers": marker_data, "unit_id": String(unit_id), "item_ids": DataReader.names(item_ids),
+	}
+
+
+static func from_data(r: DataReader) -> Command:
+	var command: PlaceModelCommand = PlaceModelCommand.new(r.int_of("player", 0, 1), r.vector3_of("position"), r.int_of("base_mm", 0, 1000), r.float_of("movement"))
+	command.unit_id = StringName(r.string_of("unit_id"))
+	command.item_ids = r.strings_of("item_ids")
+	var raw: Dictionary = r.dict_of("markers")
+	for kind: Variant in raw:
+		if not kind is String or not Markers.KINDS.has(StringName(kind as String)) or not DataReader._is_whole(raw[kind]):
+			r.error = "Field \"markers\": bad marker entry."
+			return null
+		command.markers[StringName(kind as String)] = int(raw[kind])
+	return command

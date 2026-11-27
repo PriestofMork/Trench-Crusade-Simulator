@@ -28,3 +28,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
 	placed_model_id = Deployment.deploy(state, player, entry, position, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "deploy_model", "player": player, "entry": entry, "position": DataReader.vec3(position)}
+
+
+static func from_data(r: DataReader) -> Command:
+	return DeployModelCommand.new(r.int_of("player", 0, 1), r.int_of("entry"), r.vector3_of("position"))

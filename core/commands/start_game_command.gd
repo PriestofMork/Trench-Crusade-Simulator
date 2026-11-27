@@ -19,3 +19,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	Keywords.on_game_start(state, events)
 	TurnFlow.start_turn(state, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "start_game"}
+
+
+static func from_data(_r: DataReader) -> Command:
+	return StartGameCommand.new()

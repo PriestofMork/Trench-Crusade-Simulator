@@ -20,3 +20,11 @@ func validate(state: GameState) -> String:
 func apply(state: GameState) -> Array[GameEvent]:
 	state.get_model(model_id).down = down
 	return _override_event(model_id, "Model %d %s" % [model_id, "is Down" if down else "is standing"])
+
+
+func to_data() -> Dictionary:
+	return {"type": "set_down_override", "model_id": model_id, "down": down}
+
+
+static func from_data(r: DataReader) -> Command:
+	return SetDownOverride.new(r.int_of("model_id"), r.bool_of("down"))

@@ -12,6 +12,8 @@ var table_depth: float
 var models: Array[ModelState] = []
 var terrain: Array[TerrainPiece] = []
 var dice: Dice
+## The seed the dice service started from (with the command log, the whole game).
+var seed_value: int = 0
 ## The rules in play: actions, roll modifiers, choices and reactions.
 var rules: Ruleset
 var turn: TurnState = TurnState.new()
@@ -58,11 +60,12 @@ var _charge_routes: ChargeRouteCache = ChargeRouteCache.new()
 
 
 func _init(
-	seed_value: int = 0,
+	p_seed: int = 0,
 	p_table_width: float = DEFAULT_TABLE_SIZE_INCHES,
 	p_table_depth: float = DEFAULT_TABLE_SIZE_INCHES
 ) -> void:
-	dice = Dice.new(seed_value)
+	dice = Dice.new(p_seed)
+	seed_value = p_seed
 	rules = Ruleset.standard()
 	table_width = p_table_width
 	table_depth = p_table_depth

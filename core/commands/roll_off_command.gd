@@ -17,3 +17,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
 	TurnFlow.roll_off(state, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "roll_off", "player": player}
+
+
+static func from_data(r: DataReader) -> Command:
+	return RollOffCommand.new(r.int_of("player", 0, 1))

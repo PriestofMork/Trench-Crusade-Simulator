@@ -23,3 +23,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
 	Attacks.scatter(state, point, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "scatter", "player": player, "point": DataReader.vec3(point)}
+
+
+static func from_data(r: DataReader) -> Command:
+	return ScatterCommand.new(r.int_of("player", 0, 1), r.vector3_of("point"))

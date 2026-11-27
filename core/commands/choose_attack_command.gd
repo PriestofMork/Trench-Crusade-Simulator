@@ -23,3 +23,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
 	Attacks.choose(state, slot, target_id, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "choose_attack", "player": player, "slot": slot, "target_id": target_id}
+
+
+static func from_data(r: DataReader) -> Command:
+	return ChooseAttackCommand.new(r.int_of("player", 0, 1), r.int_of("slot"), r.int_of("target_id"))

@@ -23,3 +23,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
 	RetreatBehaviour.set_order(state, order, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "choose_attack_order", "player": player, "order": order.duplicate()}
+
+
+static func from_data(r: DataReader) -> Command:
+	return ChooseAttackOrderCommand.new(r.int_of("player", 0, 1), r.ints_of("order"))

@@ -20,3 +20,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
 	Deployment.choose_zone(state, player, zone, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "choose_zone", "player": player, "zone": zone}
+
+
+static func from_data(r: DataReader) -> Command:
+	return ChooseZoneCommand.new(r.int_of("player", 0, 1), r.int_of("zone"))

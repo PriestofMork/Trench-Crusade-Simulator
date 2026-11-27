@@ -26,3 +26,11 @@ func validate(state: GameState) -> String:
 func apply(state: GameState) -> Array[GameEvent]:
 	state.get_model(model_id).set_markers(marker, count)
 	return _override_event(model_id, "Model %d: %s markers set to %d" % [model_id, marker, count])
+
+
+func to_data() -> Dictionary:
+	return {"type": "set_markers_override", "model_id": model_id, "marker": String(marker), "count": count}
+
+
+static func from_data(r: DataReader) -> Command:
+	return SetMarkersOverride.new(r.int_of("model_id"), StringName(r.string_of("marker")), r.int_of("count"))

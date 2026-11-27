@@ -32,3 +32,14 @@ func _amounts_for(state: GameState) -> Array[int]:
 	var result: Array[int] = amounts.duplicate()
 	result.resize(roll.current_choice.options.size())
 	return result
+
+
+func to_data() -> Dictionary:
+	return {"type": "roll_choice", "player": player, "amounts": amounts.duplicate()}
+
+
+static func from_data(r: DataReader) -> Command:
+	var amounts_read: Array[int] = r.ints_of("amounts")
+	var command: RollChoiceCommand = RollChoiceCommand.new(r.int_of("player", 0, 1))
+	command.amounts = amounts_read
+	return command

@@ -35,3 +35,11 @@ func get_state() -> int:
 
 func set_state(value: int) -> void:
 	_rng.state = value
+
+
+## A new seed for a match (brief 015: the host makes it and sends it with the
+## set-up). The only randomness drawn outside a game's own sequence.
+static func fresh_seed() -> int:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.randomize()
+	return rng.randi()

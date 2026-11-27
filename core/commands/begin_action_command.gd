@@ -144,3 +144,18 @@ static func unavailable_reason(state: GameState, model: ModelState, p_action_id:
 			if not MeleeZone.in_melee(state, model):
 				return "%s is only for a model in melee." % action.label
 	return action.behaviour.unavailable_reason(state, model, action)
+
+
+func to_data() -> Dictionary:
+	return {
+		"type": "begin_action", "player": player, "model_id": model_id, "action_id": String(action_id),
+		"target_id": target_id, "allow_rolls": allow_rolls, "descent_mode": int(descent_mode), "weapon_slot": weapon_slot,
+	}
+
+
+static func from_data(r: DataReader) -> Command:
+	return BeginActionCommand.new(
+		r.int_of("player", 0, 1), r.int_of("model_id"), StringName(r.string_of("action_id")), r.int_of("target_id"),
+		r.bool_of("allow_rolls"), r.int_of("descent_mode", 0, Transitions.DescentMode.size() - 1) as Transitions.DescentMode,
+		r.int_of("weapon_slot")
+	)

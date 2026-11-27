@@ -16,3 +16,9 @@ func validate(_state: GameState) -> String:
 ## called after validate() returned "".
 func apply(_state: GameState) -> Array[GameEvent]:
 	return []
+
+
+## The command as plain data (brief 015: CommandData): its "type" and its
+## fields as numbers, strings, bools, lists and dictionaries only.
+func to_data() -> Dictionary:
+	return {}

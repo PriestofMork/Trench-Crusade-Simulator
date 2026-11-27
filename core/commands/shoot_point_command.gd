@@ -17,3 +17,11 @@ func _init(p_player: int, p_model_id: int, p_point: Vector3, p_weapon_slot: int 
 
 func _make_plan(state: GameState, model: ModelState, _action: ActionDef) -> ActionPlan:
 	return ShootBehaviour.point_plan(state, model, weapon_slot, point)
+
+
+func to_data() -> Dictionary:
+	return {"type": "shoot_point", "player": player, "model_id": model_id, "point": DataReader.vec3(point), "weapon_slot": weapon_slot}
+
+
+static func from_data(r: DataReader) -> Command:
+	return ShootPointCommand.new(r.int_of("player", 0, 1), r.int_of("model_id"), r.vector3_of("point"), r.int_of("weapon_slot"))

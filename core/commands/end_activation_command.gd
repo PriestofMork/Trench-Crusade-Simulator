@@ -32,3 +32,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 		TurnFlow.begin_activation(state, state.get_model(model_id), events)
 	TurnFlow.end_activation(state, events, "ended by the player")
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "end_activation", "player": player, "model_id": model_id}
+
+
+static func from_data(r: DataReader) -> Command:
+	return EndActivationCommand.new(r.int_of("player", 0, 1), r.int_of("model_id"))

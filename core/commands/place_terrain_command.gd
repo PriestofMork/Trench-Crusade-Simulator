@@ -51,3 +51,21 @@ func apply(state: GameState) -> Array[GameEvent]:
 	piece.cover_max_base_mm = cover_max_base_mm
 	placed_terrain_id = piece.id
 	return []
+
+
+func to_data() -> Dictionary:
+	return {
+		"type": "place_terrain", "footprint_center": [footprint_center.x, footprint_center.y], "size": DataReader.vec3(size),
+		"rotation": rotation, "base_height": base_height, "tag": int(tag), "shape": int(shape), "blocks_sight": blocks_sight,
+		"cover_max_base_mm": cover_max_base_mm,
+	}
+
+
+static func from_data(r: DataReader) -> Command:
+	var command: PlaceTerrainCommand = PlaceTerrainCommand.new(
+		r.vector2_of("footprint_center"), r.vector3_of("size"), r.float_of("rotation"), r.float_of("base_height"),
+		r.int_of("tag", 0, TerrainPiece.Tag.size() - 1) as TerrainPiece.Tag,
+		r.int_of("shape", 0, TerrainPiece.Shape.size() - 1) as TerrainPiece.Shape, r.bool_of("blocks_sight")
+	)
+	command.cover_max_base_mm = r.int_of("cover_max_base_mm")
+	return command

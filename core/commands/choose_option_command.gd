@@ -27,3 +27,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	state.pending = null
 	decision.on_choice.call(state, decision.options[index], events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "choose_option", "player": player, "index": index}
+
+
+static func from_data(r: DataReader) -> Command:
+	return ChooseOptionCommand.new(r.int_of("player", 0, 1), r.int_of("index"))

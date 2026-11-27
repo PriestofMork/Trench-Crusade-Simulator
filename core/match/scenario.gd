@@ -58,6 +58,17 @@ static func files(folder: String = FOLDER) -> PackedStringArray:
 	return result
 
 
+## The scenario with id `p_id` (its file name in data/scenarios/; brief 015:
+## a match set-up names its scenario by id), or null with the reason. Only
+## a plain id of one of those files is accepted, never a path.
+static func by_id(p_id: String, errors: PackedStringArray) -> Scenario:
+	var path: String = FOLDER.path_join("%s.json" % p_id)
+	if not p_id.is_valid_ascii_identifier() or not files().has(path):
+		errors.append("No scenario '%s'." % p_id.left(40))
+		return null
+	return load_file(path, errors)
+
+
 ## The scenario in `path`, or null with the reasons in `errors`.
 static func load_file(path: String, errors: PackedStringArray, registry: VpRegistry = null) -> Scenario:
 	if not FileAccess.file_exists(path):

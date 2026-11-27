@@ -51,3 +51,31 @@ func apply(state: GameState) -> Array[GameEvent]:
 	events.append(GameEvent.new(GameEvent.Kind.MATCH_SET_UP, -1, -1, {"scenario": scenario.name}))
 	Deployment.begin(state, events)
 	return events
+
+
+## The scenario by its id (a file in data/scenarios/, which both computers
+## have: the rules data check) and the warbands as their data.
+func to_data() -> Dictionary:
+	var warband_data: Array = []
+	for warband: Warband in warbands:
+		warband_data.append(warband.to_data())
+	return {"type": "setup_match", "scenario": String(scenario.id) if scenario != null else "", "warbands": warband_data}
+
+
+static func from_data(r: DataReader) -> Command:
+	var id: String = r.string_of("scenario")
+	var raw: Array[Dictionary] = r.dicts_of("warbands")
+	if not r.ok():
+		return null
+	var errors: PackedStringArray = PackedStringArray()
+	var scenario: Scenario = Scenario.by_id(id, errors)
+	var rules: Ruleset = r.rules if r.rules != null else Ruleset.standard()
+	var list: Array[Warband] = []
+	for i: int in raw.size():
+		var warband: Warband = Warband.parse(StringName("player_%d" % (i + 1)), raw[i], rules.units, rules.items, "Player %d's warband" % (i + 1), errors)
+		if warband != null:
+			list.append(warband)
+	if scenario == null or list.size() != 2 or raw.size() != 2:
+		r.error = "; ".join(errors) if not errors.is_empty() else "A match needs a scenario and two warbands."
+		return null
+	return SetupMatchCommand.new(scenario, list)

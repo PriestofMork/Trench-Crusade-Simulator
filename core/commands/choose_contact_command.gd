@@ -25,3 +25,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
 	ChargeExecution.choose_contact(state, index, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "choose_contact", "player": player, "index": index}
+
+
+static func from_data(r: DataReader) -> Command:
+	return ChooseContactCommand.new(r.int_of("player", 0, 1), r.int_of("index"))

@@ -68,3 +68,17 @@ func apply(state: GameState) -> Array[GameEvent]:
 	# process (brief 008b).
 	MoveExecution.start(state, path, state.pending, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {
+		"type": "move", "player": player, "model_id": model_id, "waypoints": DataReader.vec3s(waypoints),
+		"descent_mode": int(descent_mode),
+	}
+
+
+static func from_data(r: DataReader) -> Command:
+	return MoveCommand.new(
+		r.int_of("player", 0, 1), r.int_of("model_id"), r.vector3s_of("waypoints"),
+		r.int_of("descent_mode", 0, Transitions.DescentMode.size() - 1) as Transitions.DescentMode
+	)

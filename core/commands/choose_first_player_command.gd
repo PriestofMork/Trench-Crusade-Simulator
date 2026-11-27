@@ -21,3 +21,11 @@ func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
 	TurnFlow.choose_first(state, first, events)
 	return events
+
+
+func to_data() -> Dictionary:
+	return {"type": "choose_first_player", "player": player, "first": first}
+
+
+static func from_data(r: DataReader) -> Command:
+	return ChooseFirstPlayerCommand.new(r.int_of("player", 0, 1), r.int_of("first", 0, 1))

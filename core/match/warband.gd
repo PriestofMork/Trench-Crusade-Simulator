@@ -156,3 +156,18 @@ func entry_text(index: int, units: UnitCatalog, items: ItemCatalog) -> String:
 		names.append(item.name if item != null else String(item_id))
 	var title: String = entry.name if entry.name != "" else (unit.name if unit != null else String(entry.unit_id))
 	return "%s (%s)" % [title, ", ".join(names)] if not names.is_empty() else title
+
+
+## The warband as the plain data of its file (brief 015: sent to the host in
+## the lobby, kept in saves): parse() reads it back.
+func to_data() -> Dictionary:
+	var models: Array = []
+	for entry: Entry in entries:
+		var model: Dictionary = {"unit": String(entry.unit_id), "items": DataReader.names(entry.items)}
+		if entry.name != "":
+			model["name"] = entry.name
+		models.append(model)
+	var data: Dictionary = {"name": name, "models": models}
+	if faction != null:
+		data["faction"] = String(faction.id)
+	return data
