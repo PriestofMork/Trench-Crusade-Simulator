@@ -8,7 +8,7 @@ const TRAY_WIDTH: float = 420.0
 ## A kit piece with a mesh heavier than this (triangles) is drawn piece by
 ## piece instead, so each copy gets its own level of detail (a MultiMesh
 ## spread over the table is always "near").
-const SHARED_MAX_TRIANGLES: int = 10000
+const SHARED_MAX_TRIANGLES: int = 2000
 
 
 ## The ground and, for a map (brief 016), each placed kit piece's visual
