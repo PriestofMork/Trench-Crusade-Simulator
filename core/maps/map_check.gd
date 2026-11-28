@@ -11,8 +11,16 @@ extends RefCounted
 ##   other block reaches up to it under or beside its footprint.
 ## - An objective point of a scenario has no terrain on it.
 ## - A block reaches outside the table.
+## - A kit piece still has a starting box from the TTS importer ("auto",
+##   brief 017): one line per kit piece. Overlaps, floating and reaching
+##   outside the table are not listed for an auto box: those boxes are rough
+##   until refined. Nor are
+##   overlaps with a flat block (under FLAT high: a floor tile or mat), which
+##   are harmless for the rules.
 
 const TOLERANCE: float = 0.02
+## Blocks lower than this (inches) are flat: overlapping them is not listed.
+const FLAT: float = 0.25
 ## How far beside a block another may stand and still hold it up.
 const SUPPORT_REACH: float = 0.05
 
@@ -26,24 +34,58 @@ static func problems(map: GameMap, scenarios: Array[Scenario] = []) -> PackedStr
 	for i: int in entries.size():
 		pieces.append(MapBlock.piece_of(entries[i], i))
 
+	var auto_uses: Dictionary[StringName, int] = {}
 	for i: int in map.pieces.size():
 		var kit: KitPiece = map.kits[map.pieces[i].kit]
 		if kit.blocks.is_empty():
 			result.append("%s has no collision blocks." % _piece_label(map, i))
+		if kit.has_auto_blocks():
+			auto_uses[kit.id] = auto_uses.get(kit.id, 0) + 1
+	var auto_ids: Array = auto_uses.keys()
+	auto_ids.sort()
+	for kit_id: StringName in auto_ids:
+		result.append("Auto collision: kit piece '%s' (%s, placed %d times) still has its starting box; refine it in its kit scene." % [kit_id, map.kits[kit_id].name, auto_uses[kit_id]])
 
-	for i: int in pieces.size():
-		for j: int in range(i + 1, pieces.size()):
+	var auto: PackedByteArray = PackedByteArray()
+	auto.resize(entries.size())
+	for i: int in entries.size():
+		auto[i] = 1 if bool(entries[i].get("auto", false)) else 0
+	var flat: PackedByteArray = PackedByteArray()
+	flat.resize(entries.size())
+	for i: int in entries.size():
+		flat[i] = 1 if pieces[i].height < FLAT else 0
+
+	# Sweep along x over each footprint's bounding rectangle: only blocks whose
+	# rectangles meet are compared.
+	var bounds: Array[Rect2] = []
+	var order: Array[int] = []
+	for i: int in entries.size():
+		bounds.append(GameMap.footprint_bounds(entries[i]))
+		order.append(i)
+	order.sort_custom(func(a: int, b: int) -> bool: return bounds[a].position.x < bounds[b].position.x)
+	var found: Array[Vector2i] = []
+	for k: int in order.size():
+		var i: int = order[k]
+		for m: int in range(k + 1, order.size()):
+			var j: int = order[m]
+			if bounds[j].position.x > bounds[i].end.x:
+				break
+			if auto[i] == 1 or auto[j] == 1 or flat[i] == 1 or flat[j] == 1 or not bounds[i].intersects(bounds[j]):
+				continue
 			if overlap(pieces[i], pieces[j]):
-				result.append("%s and %s overlap." % [entries[i]["label"], entries[j]["label"]])
+				found.append(Vector2i(mini(i, j), maxi(i, j)))
+	found.sort()
+	for pair: Vector2i in found:
+		result.append("%s and %s overlap." % [entries[pair.x]["label"], entries[pair.y]["label"]])
 
 	for i: int in pieces.size():
-		if pieces[i].base_height > TOLERANCE and not _supported(pieces, i):
+		if auto[i] == 0 and pieces[i].base_height > TOLERANCE and not _supported(pieces, i):
 			result.append("%s floats %s\" above nothing." % [entries[i]["label"], num(pieces[i].base_height)])
 
 	var table: Rect2 = Rect2(0, 0, map.table_width, map.table_depth).grow(TOLERANCE)
 	for i: int in pieces.size():
-		var box: Rect2 = GameMap.footprint_bounds(entries[i])
-		if not table.encloses(box):
+		var box: Rect2 = bounds[i]
+		if auto[i] == 0 and not table.encloses(box):
 			result.append("%s reaches outside the %s\" × %s\" table." % [entries[i]["label"], num(map.table_width), num(map.table_depth)])
 
 	for scenario: Scenario in scenarios:

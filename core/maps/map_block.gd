@@ -12,12 +12,16 @@ extends RefCounted
 ## its own +x), "tag" ("none", "sheer", "ladder", "impassable"),
 ## "blocks_sight" (false: see-through), "cover_max_base_mm" (40, 50 or 60, or
 ## missing: covers every base), and the labels "name" and "group" (blocks of
-## one group count as one terrain piece for objectives; see GameMap).
+## one group count as one terrain piece for objectives; see GameMap), and
+## "auto" (true: a starting box the TTS importer made, brief 017, to be
+## refined; the rules treat it like any block, Check lists it).
 
 ## Coordinates and sizes must lie within this many inches (any table fits).
 const MAX_COORD: float = 1000.0
 const MAX_TEXT: int = 128
-const KEYS: Array[String] = ["center", "size", "base", "turn", "shape", "tag", "blocks_sight", "cover_max_base_mm", "name", "group"]
+const KEYS: Array[String] = ["center", "size", "base", "turn", "shape", "tag", "blocks_sight", "cover_max_base_mm", "name", "group", "auto"]
+## A block cut at the tabletop keeps at least this height (inches).
+const MIN_HEIGHT: float = 0.05
 
 
 ## The checked, complete entry of `raw`, or an empty dictionary with the
@@ -63,6 +67,9 @@ static func parse(raw: Variant, where: String, errors: PackedStringArray) -> Dic
 	if not _is_number(cover) or (int(cover) != TerrainPiece.COVERS_EVERY_BASE and not TerrainPiece.COVER_WIDTHS.has(int(cover))):
 		errors.append("%s: \"cover_max_base_mm\" must be one of %s." % [where, str(TerrainPiece.COVER_WIDTHS)])
 		return {}
+	if data.has("auto") and not data["auto"] is bool:
+		errors.append("%s: \"auto\" must be true or false." % where)
+		return {}
 	for key: String in ["name", "group"]:
 		if data.has(key) and (not data[key] is String or String(data[key]).length() > MAX_TEXT):
 			errors.append("%s: \"%s\" must be text of at most %d letters." % [where, key, MAX_TEXT])
@@ -80,6 +87,8 @@ static func parse(raw: Variant, where: String, errors: PackedStringArray) -> Dic
 	for key: String in ["name", "group"]:
 		if data.has(key) and String(data[key]) != "":
 			entry[key] = data[key]
+	if bool(data.get("auto", false)):
+		entry["auto"] = true
 	return entry
 
 
@@ -103,25 +112,50 @@ static func to_data(entry: Dictionary) -> Dictionary:
 		out["blocks_sight"] = false
 	if int(entry.get("cover_max_base_mm", 0)) != TerrainPiece.COVERS_EVERY_BASE:
 		out["cover_max_base_mm"] = int(entry["cover_max_base_mm"])
+	if bool(entry.get("auto", false)):
+		out["auto"] = true
 	return out
 
 
-## The entry moved into the world by a placement: turned by `turn_degrees`
-## about the vertical axis (the sign of Node3D.rotation.y), scaled by
-## `scale` (uniform, about the placement's origin), then moved to `at`
-## (x, floor y, z). Labels are kept.
-static func placed(entry: Dictionary, at: Vector3, turn_degrees: float, scale: float) -> Dictionary:
-	var theta: float = deg_to_rad(turn_degrees)
-	var lx: float = float(entry["center"][0]) * scale
-	var lz: float = float(entry["center"][1]) * scale
-	var x: float = at.x + lx * cos(theta) + lz * sin(theta)
-	var z: float = at.z - lx * sin(theta) + lz * cos(theta)
+## The entry moved into the world by a placement: scaled along the piece's
+## own axes by `scale`, tilted by `tilt` (degrees about x, then z: brief 017,
+## a tilted TTS piece), turned by `turn_degrees` about the vertical axis (the
+## sign of Node3D.rotation.y), then moved to `at` (x, floor y, z). The block
+## stays upright: with a tilt or an uneven scale it becomes the box around
+## the transformed block, measured along the block's own turned axes (exact
+## for an even scale, and for an uneven one when the block is turned by a
+## multiple of 90°). A part below the tabletop (y < 0) is cut off; a block
+## wholly below keeps MIN_HEIGHT at the tabletop. Labels are kept.
+static func placed(entry: Dictionary, at: Vector3, turn_degrees: float, scale: Vector3, tilt: Vector2 = Vector2.ZERO) -> Dictionary:
 	var size: Array = entry["size"]
+	var own_turn: float = float(entry.get("turn", 0.0))
+	var own: Basis = Basis(Vector3.UP, deg_to_rad(own_turn))
+	var piece: Basis = Basis.from_euler(Vector3(deg_to_rad(tilt.x), 0.0, deg_to_rad(tilt.y))) * Basis.from_scale(scale)
+	var origin: Vector3 = Vector3(float(entry["center"][0]), float(entry.get("base", 0.0)), float(entry["center"][1]))
+	var half: Vector2 = Vector2(float(size[0]), float(size[2])) / 2.0
+	var lo: Vector3 = Vector3.INF
+	var hi: Vector3 = -Vector3.INF
+	for corner: Vector3 in [Vector3(-1, 0, -1), Vector3(1, 0, -1), Vector3(-1, 0, 1), Vector3(1, 0, 1)]:
+		for y: float in [0.0, float(size[1])]:
+			var local: Vector3 = origin + own * Vector3(corner.x * half.x, y, corner.z * half.y)
+			# Into the block's own turned frame, after the piece's scale and tilt.
+			var p: Vector3 = own.inverse() * (piece * local)
+			lo = lo.min(p)
+			hi = hi.max(p)
+	var middle: Vector3 = own * Vector3((lo.x + hi.x) / 2.0, 0.0, (lo.z + hi.z) / 2.0)
+	var theta: float = deg_to_rad(turn_degrees)
+	var x: float = at.x + middle.x * cos(theta) + middle.z * sin(theta)
+	var z: float = at.z - middle.x * sin(theta) + middle.z * cos(theta)
+	var base: float = at.y + lo.y
+	var height: float = hi.y - lo.y
+	if base < 0.0:
+		height = maxf(height + base, MIN_HEIGHT)
+		base = 0.0
 	var out: Dictionary = entry.duplicate()
 	out["center"] = [_round(x), _round(z)]
-	out["size"] = [_round(float(size[0]) * scale), _round(float(size[1]) * scale), _round(float(size[2]) * scale)]
-	out["base"] = _round(at.y + float(entry.get("base", 0.0)) * scale)
-	out["turn"] = _round(wrapf(float(entry.get("turn", 0.0)) + turn_degrees, -180.0, 180.0))
+	out["size"] = [_round(hi.x - lo.x), _round(height), _round(hi.z - lo.z)]
+	out["base"] = _round(base)
+	out["turn"] = _round(wrapf(own_turn + turn_degrees, -180.0, 180.0))
 	return out
 
 

@@ -11,8 +11,11 @@ extends RefCounted
 ## {"format": 1, "name", "table": {"width", "depth"}, "ground": texture name
 ##  (a folder of assets/textures/ground/, or "plain"),
 ##  "pieces": [{"kit": kit piece id, "at": [x, y, z] (y: the floor it stands
-##   on, default 0), "turn": degrees about the vertical axis, "scale": uniform
-##   (default 1), "name": optional label}],
+##   on, default 0; below 0 the piece's blocks are cut at the tabletop),
+##   "turn": degrees about the vertical axis, "scale": uniform (default 1)
+##   or [x, y, z] along the piece's own axes (brief 017), "tilt": optional
+##   [x, z] degrees, drawn by the visual only (brief 017: the collision stays
+##   upright, the box around the tilted blocks), "name": optional label}],
 ##  "blocks": [MapBlock entries in table coordinates],
 ##  "notes": optional text}
 ##
@@ -29,10 +32,10 @@ const PLAIN_GROUND: String = "plain"
 const MAX_PIECES: int = 4096
 const MAX_BLOCKS: int = 4096
 const MAX_NOTES: int = 4000
-const MIN_SCALE: float = 0.1
-const MAX_SCALE: float = 10.0
+const MIN_SCALE: float = 0.01
+const MAX_SCALE: float = 100.0
 const KEYS: Array[String] = ["format", "name", "table", "ground", "pieces", "blocks", "notes", "description"]
-const PIECE_KEYS: Array[String] = ["kit", "at", "turn", "scale", "name"]
+const PIECE_KEYS: Array[String] = ["kit", "at", "turn", "scale", "tilt", "name"]
 
 
 ## One placed kit piece.
@@ -41,8 +44,16 @@ class Placement:
 	var kit: StringName = &""
 	var at: Vector3 = Vector3.ZERO
 	var turn: float = 0.0
-	var scale: float = 1.0
+	## Along the piece's own axes.
+	var scale: Vector3 = Vector3.ONE
+	## Degrees about x and z (Node3D rotation order YXZ); visual only.
+	var tilt: Vector2 = Vector2.ZERO
 	var name: String = ""
+
+	## The visual's basis: rotation (tilt and turn) and scale, as a Node3D's.
+	func basis() -> Basis:
+		var euler: Vector3 = Vector3(deg_to_rad(tilt.x), deg_to_rad(turn), deg_to_rad(tilt.y))
+		return Basis.from_euler(euler) * Basis.from_scale(scale)
 
 
 var id: StringName = &""
@@ -187,21 +198,30 @@ static func _parse_piece(raw: Variant, where: String, errors: PackedStringArray)
 	if not MapBlock._is_number(turn):
 		errors.append("%s: \"turn\" must be a number of degrees." % where)
 		return null
-	if not MapBlock._is_number(scale) or float(scale) < MIN_SCALE or float(scale) > MAX_SCALE:
-		errors.append("%s: \"scale\" must be a number from %s to %s." % [where, MIN_SCALE, MAX_SCALE])
+	if MapBlock._is_number(scale):
+		scale = [scale, scale, scale]
+	scale = MapBlock._numbers(scale, 3)
+	var scale_ok: bool = scale != null
+	if scale_ok:
+		for each: Variant in scale:
+			scale_ok = scale_ok and absf(float(each)) >= MIN_SCALE and absf(float(each)) <= MAX_SCALE
+	if not scale_ok:
+		errors.append("%s: \"scale\" must be a number from %s to %s, or three of them [x, y, z]." % [where, MIN_SCALE, MAX_SCALE])
+		return null
+	var tilt: Variant = MapBlock._numbers(data.get("tilt", [0.0, 0.0]), 2)
+	if tilt == null:
+		errors.append("%s: \"tilt\" must be [x, z] in degrees." % where)
 		return null
 	var name: Variant = data.get("name", "")
 	if not name is String or String(name).length() > MapBlock.MAX_TEXT:
 		errors.append("%s: \"name\" must be short text." % where)
 		return null
-	if float(at[1]) < -0.0001:
-		errors.append("%s: a piece may not stand below the table." % where)
-		return null
 	var placement: Placement = Placement.new()
 	placement.kit = StringName(kit)
-	placement.at = Vector3(at[0], maxf(float(at[1]), 0.0), at[2])
+	placement.at = Vector3(at[0], at[1], at[2])
 	placement.turn = float(turn)
-	placement.scale = float(scale)
+	placement.scale = Vector3(scale[0], scale[1], scale[2])
+	placement.tilt = Vector2(tilt[0], tilt[1])
 	placement.name = name
 	return placement
 
@@ -217,8 +237,14 @@ func to_data() -> Dictionary:
 		entry["at"] = [MapBlock._round(placement.at.x), MapBlock._round(placement.at.y), MapBlock._round(placement.at.z)]
 		if placement.turn != 0.0:
 			entry["turn"] = MapBlock._round(placement.turn)
-		if placement.scale != 1.0:
-			entry["scale"] = MapBlock._round(placement.scale)
+		var s: Vector3 = placement.scale
+		if s.x == s.y and s.x == s.z:
+			if s.x != 1.0:
+				entry["scale"] = MapBlock._round(s.x)
+		else:
+			entry["scale"] = [MapBlock._round(s.x), MapBlock._round(s.y), MapBlock._round(s.z)]
+		if placement.tilt != Vector2.ZERO:
+			entry["tilt"] = [MapBlock._round(placement.tilt.x), MapBlock._round(placement.tilt.y)]
 		piece_list.append(entry)
 	var block_list: Array = []
 	for entry: Dictionary in blocks:
@@ -243,7 +269,7 @@ func terrain_entries() -> Array[Dictionary]:
 		var kit: KitPiece = kits[placement.kit]
 		var label: String = placement.name if placement.name != "" else "%s (piece %d)" % [kit.name, i + 1]
 		var k: int = 0
-		for entry: Dictionary in kit.placed_blocks(placement.at, placement.turn, placement.scale):
+		for entry: Dictionary in kit.placed_blocks(placement.at, placement.turn, placement.scale, placement.tilt):
 			k += 1
 			entry["source"] = "piece"
 			entry["index"] = i

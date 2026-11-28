@@ -13,7 +13,7 @@ func _kit(blocks: Array) -> KitPiece:
 
 func test_a_placed_pieces_blocks_move_turn_and_scale_with_it() -> void:
 	var kit: KitPiece = _kit([{"center": [2, 0], "size": [1, 3, 0.5], "base": 1, "turn": 15, "shape": "ramp", "tag": "ladder"}])
-	var placed: Dictionary = kit.placed_blocks(Vector3(10, 0.5, 20), 90.0, 2.0)[0]
+	var placed: Dictionary = kit.placed_blocks(Vector3(10, 0.5, 20), 90.0, Vector3.ONE * 2.0)[0]
 	# Turned 90°, the piece's own +x points to world -z (Node3D.rotation.y).
 	assert_almost_eq(float(placed["center"][0]), 10.0, 0.0001)
 	assert_almost_eq(float(placed["center"][1]), 16.0, 0.0001, "2\" along own x, doubled, turned to -z")
@@ -81,3 +81,37 @@ func test_check_finds_an_overlap_and_an_uncovered_objective() -> void:
 	assert_false(text.contains("Touching overlap") or text.contains("and Touching overlap"), "touching is not overlapping")
 	assert_false(text.contains("\"Ruined chapel\""), "the wall covers the centre objective")
 	assert_true(text.contains("objective \"Graveyard\" at (18, 6) has no terrain on it"), text)
+
+
+# Brief 017: per-axis scale, a visual tilt, sunk pieces and auto collision.
+
+func test_a_tilted_unevenly_scaled_piece_gets_the_upright_box_around_its_block() -> void:
+	var kit: KitPiece = _kit([{"center": [0, 0], "size": [2, 1, 1]}])
+	# Scaled (1, 3, 2), then tipped 90° about x: own y becomes world +z, own z world -y.
+	var placed: Dictionary = kit.placed_blocks(Vector3(10, 2, 20), 0.0, Vector3(1, 3, 2), Vector2(90, 0))[0]
+	assert_eq(placed["size"], [2.0, 2.0, 3.0])
+	assert_almost_eq(float(placed["base"]), 1.0, 0.0001)
+	assert_almost_eq(float(placed["center"][1]), 21.5, 0.0001, "3\" deep, reaching from the origin towards +z")
+	# Sunk 0.5" into the table: cut at the tabletop.
+	var sunk: Dictionary = kit.placed_blocks(Vector3(10, -0.5, 20), 0.0)[0]
+	assert_eq([sunk["base"], sunk["size"][1]], [0.0, 0.5])
+
+
+func test_a_map_keeps_per_axis_scale_and_tilt_and_check_lists_auto_collision_once() -> void:
+	var errors: PackedStringArray = PackedStringArray()
+	var map: GameMap = GameMap.parse(&"tts", {"table": {"width": 48, "depth": 48}, "pieces": [
+		{"kit": "sandbag_wall", "at": [10, 0, 10], "scale": [1, 2, 0.5], "tilt": [10, 0]},
+	]}, "test", errors)
+	assert_eq(errors, PackedStringArray())
+	assert_eq(map.to_data()["pieces"][0]["scale"], [1.0, 2.0, 0.5])
+	assert_eq(map.to_data()["pieces"][0]["tilt"], [10.0, 0.0])
+	var rough: KitPiece = _kit([{"center": [0, 0], "size": [4, 2, 4], "auto": true}])
+	map.kits[rough.id] = rough
+	for x: float in [20.0, 22.0]:
+		var placement: GameMap.Placement = GameMap.Placement.new()
+		placement.kit = rough.id
+		placement.at = Vector3(x, 0, 30)
+		map.pieces.append(placement)
+	var text: String = "\n".join(MapCheck.problems(map))
+	assert_eq(text.count("Auto collision: kit piece 'test_kit'"), 1, text)
+	assert_false(text.contains("overlap"), "auto boxes overlapping each other are not listed")
