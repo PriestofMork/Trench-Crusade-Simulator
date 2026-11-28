@@ -1,14 +1,15 @@
 class_name RulesHash
 extends RefCounted
 ## A hash of every rules data file (ruling 5 of brief 015): core rules,
-## items, units, factions, tag overrides, scenarios and the tables, public
-## and private. Both games send theirs in the lobby; the host refuses the
+## items, units, factions, tag overrides, scenarios, the tables, and (brief
+## 016, ruling 7) the maps and every kit piece's kit.json, public and
+## private. Both games send theirs in the lobby; the host refuses the
 ## game on a mismatch and both see which files differ. Warbands are not in
 ## it: each side sends its own.
 
 const FOLDERS: Array[String] = [
 	"res://data/rules", "res://data/items", "res://data/units", "res://data/factions", "res://data/scenarios",
-	"res://data/tables", "res://data/private/items", "res://data/private/units", "res://data/private/factions",
+	"res://data/tables", "res://data/maps", "res://data/private/maps", "res://data/private/items", "res://data/private/units", "res://data/private/factions",
 ]
 const FILES: Array[String] = ["res://data/overrides.json", "res://data/private/overrides.json"]
 
@@ -25,11 +26,15 @@ static func files() -> Dictionary:
 	for path: String in FILES:
 		if FileAccess.file_exists(path):
 			_add(result, path)
+	for path: String in KitPiece.files():
+		_add(result, path)
 	return result
 
 
+## Data files by their path under data/; kit files by theirs under the project.
 static func _add(result: Dictionary, path: String) -> void:
-	result[path.trim_prefix("res://data/")] = FileAccess.get_sha256(path)
+	var key: String = path.trim_prefix("res://data/") if path.begins_with("res://data/") else path.trim_prefix("res://")
+	result[key] = FileAccess.get_sha256(path)
 
 
 ## The files that differ between two such lists (missing on one side, or

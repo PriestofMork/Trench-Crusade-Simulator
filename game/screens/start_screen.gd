@@ -1,7 +1,8 @@
 class_name StartScreen
 extends Control
 ## The start screen (brief 012; a plain placeholder menu, the designer will
-## redo it): Local game (hot seat) → pick a scenario and a warband for each player →
+## redo it): Local game (hot seat) → pick a scenario, a map (brief 016: the
+## files of data/maps/ and data/private/maps/) and a warband for each player →
 ## Start; Test table opens the development sandbox (data/tables/
 ## height_test_table.json); Quit. Warbands are the files in data/warbands/
 ## and, when present, data/private/warbands/. Starting swaps this screen
@@ -11,14 +12,21 @@ const MAIN_SCENE: String = "res://game/main.tscn"
 const START_SCENE: String = "res://game/screens/start_screen.tscn"
 
 var scenario_paths: PackedStringArray = PackedStringArray()
+var map_paths: PackedStringArray = PackedStringArray()
 var warband_paths: PackedStringArray = PackedStringArray()
-## The picks: an index into scenario_paths, and into warband_paths per player.
+## The picks: an index into scenario_paths and map_paths, and into warband_paths per player.
 var scenario_pick: int = 0
+var map_pick: int = 0
 var warband_picks: Array[int] = [0, 1]
 
 var _menu: VBoxContainer
 var _setup: PanelContainer
 var _scenario_box: VBoxContainer
+var _map_box: VBoxContainer
+var _host_map_box: VBoxContainer
+var _map_names: PackedStringArray = PackedStringArray()
+var _map_sizes: Array[Vector2] = []
+var _scenario_sizes: Array[Vector2] = []
 var _warband_boxes: Array[VBoxContainer] = []
 var _seed: LineEdit
 var _error: RichTextLabel
@@ -65,6 +73,13 @@ func _load_choices() -> void:
 		if scenario != null:
 			scenario_paths.append(path)
 			_scenario_names.append(scenario.name)
+			_scenario_sizes.append(Vector2(scenario.table_width, scenario.table_depth))
+	for path: String in GameMap.files():
+		var map: GameMap = GameMap.load_file(path, errors)
+		if map != null:
+			map_paths.append(path)
+			_map_names.append("%s (%s\" × %s\")%s" % [map.name, map.table_width, map.table_depth, " — private" if map.private else ""])
+			_map_sizes.append(Vector2(map.table_width, map.table_depth))
 	var rules: Ruleset = Ruleset.standard()
 	for path: String in Warband.files():
 		var warband: Warband = Warband.load_file(path, rules.units, rules.items, errors)
@@ -76,6 +91,7 @@ func _load_choices() -> void:
 	# Claim No Man's Land first: it is the one players use.
 	var claim: int = scenario_paths.find("res://data/scenarios/claim_no_mans_land.json")
 	scenario_pick = maxi(claim, 0)
+	map_pick = maxi(map_paths.find("res://data/maps/no_mans_land.json"), 0)
 	warband_picks = [0, mini(1, warband_paths.size() - 1)]
 
 
@@ -110,6 +126,7 @@ func _build_setup() -> void:
 	columns.add_theme_constant_override("separation", 24)
 	box.add_child(columns)
 	_scenario_box = _column(columns, "Scenario")
+	_map_box = _column(columns, "Map")
 	for player: int in 2:
 		_warband_boxes.append(_column(columns, "%s warband" % UiStyle.player_name(player)))
 	var seed_row: HBoxContainer = HBoxContainer.new()
@@ -167,6 +184,10 @@ func _refresh_picks() -> void:
 		scenario_pick = i
 		_refresh_picks()
 	)
+	_fill(_map_box, _map_names, "Map", map_pick, func(i: int) -> void:
+		map_pick = i
+		_refresh_picks()
+	)
 	for player: int in 2:
 		var owner: int = player
 		_fill(_warband_boxes[player], _warband_names, "Warband%d_" % player, warband_picks[player], func(i: int) -> void:
@@ -196,22 +217,36 @@ func show_setup() -> void:
 	_setup.visible = true
 
 
-## The match the picks make: {"scenario", "warbands", "seed"}.
+## The match the picks make: {"scenario", "map", "warbands", "seed"}.
 func config() -> Dictionary:
 	return {
 		"scenario": scenario_paths[scenario_pick],
+		"map": map_paths[map_pick],
 		"warbands": PackedStringArray([warband_paths[warband_picks[0]], warband_paths[warband_picks[1]]]),
 		"seed": int(_seed.text) if _seed.text.is_valid_int() else 1,
 	}
 
 
 func start_game() -> void:
-	if scenario_paths.is_empty() or warband_paths.is_empty():
-		_error.text = Session.bad("No scenario or warband files were found.")
+	if scenario_paths.is_empty() or map_paths.is_empty() or warband_paths.is_empty():
+		_error.text = Session.bad("No scenario, map or warband files were found.")
+		return
+	var mismatch: String = _size_mismatch()
+	if mismatch != "":
+		_error.text = Session.bad(mismatch)
 		return
 	var main: Node = load(MAIN_SCENE).instantiate()
 	main.set("match_config", config())
 	_swap_to(main)
+
+
+## Why the picked map does not suit the picked scenario ("" if it does).
+func _size_mismatch() -> String:
+	var need: Vector2 = _scenario_sizes[scenario_pick]
+	var has: Vector2 = _map_sizes[map_pick]
+	if need.is_equal_approx(has):
+		return ""
+	return "%s is played on a %s\" × %s\" table; the map is %s\" × %s\"." % [_scenario_names[scenario_pick], need.x, need.y, has.x, has.y]
 
 
 func open_test_table() -> void:
@@ -240,6 +275,7 @@ func _build_online() -> void:
 	columns.add_theme_constant_override("separation", 24)
 	host_box.add_child(columns)
 	_host_scenario_box = _column(columns, "Scenario")
+	_host_map_box = _column(columns, "Map")
 	_host_warband_box = _column(columns, "Your warband (you are %s)" % UiStyle.player_name(NetMatch.HOST_PLAYER))
 	_host_port = _field(host_box, "Port:", str(NetTransport.DEFAULT_PORT), "HostPortEdit")
 	_host_status = _status_line(host_box)
@@ -323,6 +359,10 @@ func _refresh_online() -> void:
 		scenario_pick = i
 		_refresh_online()
 	)
+	_fill(_host_map_box, _map_names, "HostMap", map_pick, func(i: int) -> void:
+		map_pick = i
+		_refresh_online()
+	)
 	_fill(_host_warband_box, _warband_names, "HostWarband", host_warband, func(i: int) -> void:
 		host_warband = i
 		_refresh_online()
@@ -390,15 +430,18 @@ func _warband_data(index: int, errors: PackedStringArray) -> Dictionary:
 func host_game() -> void:
 	var port: int = _port_of(_host_port)
 	var errors: PackedStringArray = PackedStringArray()
-	if port < 0 or scenario_paths.is_empty() or warband_paths.is_empty():
-		_host_status.text = Session.bad("Pick a scenario and a warband, and a port from 1 to 65535.")
+	if port < 0 or scenario_paths.is_empty() or map_paths.is_empty() or warband_paths.is_empty():
+		_host_status.text = Session.bad("Pick a scenario, a map and a warband, and a port from 1 to 65535.")
+		return
+	if _size_mismatch() != "":
+		_host_status.text = Session.bad(_size_mismatch())
 		return
 	var warband: Dictionary = _warband_data(host_warband, errors)
 	if warband.is_empty():
 		_host_status.text = Session.bad("; ".join(errors))
 		return
 	_start_net(NetMatch.Role.HOST, _host_status)
-	var error: String = net.host_new(port, scenario_paths[scenario_pick].get_file().get_basename(), warband)
+	var error: String = net.host_new(port, scenario_paths[scenario_pick].get_file().get_basename(), map_paths[map_pick].get_file().get_basename(), warband)
 	if error != "":
 		_host_status.text = Session.bad(error)
 		_close_net()

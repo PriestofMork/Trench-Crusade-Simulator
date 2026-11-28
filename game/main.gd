@@ -27,7 +27,7 @@ extends Node3D
 const TABLE_FILE: String = "res://data/tables/height_test_table.json"
 
 var state: GameState
-## {"scenario": path, "warbands": [two paths], "seed": int} for a match, or
+## {"scenario": path, "map": path, "warbands": [two paths], "seed": int} for a match, or
 ## empty for the test table. Set before the scene enters the tree.
 var match_config: Dictionary = {}
 ## Why the match could not be set up (empty if it was).
@@ -80,7 +80,8 @@ func _ready() -> void:
 			push_error("Saved game: %s" % error)
 	elif not match_config.is_empty():
 		state = MatchSetup.from_files(
-			int(match_config.get("seed", 1)), String(match_config["scenario"]), match_config["warbands"], setup_errors
+			int(match_config.get("seed", 1)), String(match_config["scenario"]), String(match_config["map"]),
+			match_config["warbands"], setup_errors
 		)
 		for error: String in setup_errors:
 			push_error("Match set-up: %s" % error)
@@ -88,13 +89,20 @@ func _ready() -> void:
 		state = GameState.new(1)
 	_session.state = state
 	_session.camera = _camera
+	# The map drawn under the rules terrain (brief 016): the match's, or the test table's.
+	var map: GameMap = state.match_state.map if state.match_state != null else null
 	if match_config.is_empty() and net == null:
-		for command: Command in TableSetup.commands(TableSetup.load_file(TABLE_FILE), true, PackedStringArray(), include_private):
+		var table: Dictionary = TableSetup.load_file(TABLE_FILE)
+		var errors: PackedStringArray = PackedStringArray()
+		map = GameMap.by_id(String(table.get("map", "")), errors)
+		for command: Command in TableSetup.commands(table, true, errors, include_private):
 			var error: String = state.execute(command)
 			if error != "":
 				push_error("Table set-up rejected: %s" % error)
-	TableBuilder.build_table(_table_root, state)
-	TableBuilder.build_views(_table_root, _models_root, state, _session.views)
+		for error: String in errors:
+			push_error("Test table: %s" % error)
+	TableBuilder.build_table(_table_root, state, map)
+	TableBuilder.build_views(_table_root, _models_root, state, _session.views, map)
 	var layer: CanvasLayer = TableBuilder.build_overlays(self, _session)
 	_overrides = OverridePanel.new()
 	_overrides.send = func(command: Command) -> void: _session.send(command)

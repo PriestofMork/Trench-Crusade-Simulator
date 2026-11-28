@@ -60,6 +60,7 @@ var last_refusal: String = ""
 ## Host: what it offers (the scenario id and its warband data, or a saved
 ## match to play on). Client: its warband data, and where it joined.
 var _scenario_id: String = ""
+var _map_id: String = ""
 var _warband: Dictionary = {}
 var _address: String = ""
 var _port: int = NetTransport.DEFAULT_PORT
@@ -99,9 +100,10 @@ func connected() -> bool:
 # --- Lobby -----------------------------------------------------------------
 
 
-## Host: opens a new match of `scenario_id` with this warband (file data).
-func host_new(port: int, scenario_id: String, warband: Dictionary) -> String:
+## Host: opens a new match of `scenario_id` on map `map_id` with this warband (file data).
+func host_new(port: int, scenario_id: String, map_id: String, warband: Dictionary) -> String:
 	_scenario_id = scenario_id
+	_map_id = map_id
 	_warband = warband
 	return _open(port)
 
@@ -254,7 +256,7 @@ func _on_hello(peer: int, message: Dictionary) -> void:
 			_send(peer, "refused", {"reason": "; ".join(errors), "files": []})
 			status.emit("Refused a player: %s" % "; ".join(errors))
 			return
-		var setup: Dictionary = MatchRecord.setup_data(Dice.fresh_seed(), StringName(_scenario_id), [ours, theirs] as Array[Warband])
+		var setup: Dictionary = MatchRecord.setup_data(Dice.fresh_seed(), StringName(_scenario_id), StringName(_map_id), [ours, theirs] as Array[Warband])
 		state = MatchRecord.start(setup, errors, rules)
 		if state == null:
 			_send(peer, "refused", {"reason": "; ".join(errors), "files": []})

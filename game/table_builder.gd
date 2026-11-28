@@ -1,30 +1,52 @@
 class_name TableBuilder
 extends RefCounted
-## Builds the scene's nodes for main.gd: the table top, terrain and model
-## views from the state, and the overlays and UI the session draws on.
+## Builds the scene's nodes for main.gd: the table top (the map's ground),
+## the kit pieces' visual scenes, terrain and model views from the state, and
+## the overlays and UI the session draws on.
 
-const TABLE_THICKNESS: float = 1.0
 const TRAY_WIDTH: float = 420.0
 
 
-static func build_table(root: Node3D, state: GameState) -> void:
-	var box: BoxMesh = BoxMesh.new()
-	box.size = Vector3(state.table_width, TABLE_THICKNESS, state.table_depth)
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = Color(0.36, 0.31, 0.24)
-	var table: MeshInstance3D = MeshInstance3D.new()
-	table.name = "TableTop"
-	table.mesh = box
-	table.material_override = material
-	# Top face at y = 0; the table spans x in [0, width] and z in [0, depth].
-	table.position = Vector3(state.table_width / 2.0, -TABLE_THICKNESS / 2.0, state.table_depth / 2.0)
-	root.add_child(table)
+## The ground and, for a map (brief 016), each placed kit piece's visual
+## scene, loaded from its local folder by id (ruling 7).
+static func build_table(root: Node3D, state: GameState, map: GameMap = null) -> void:
+	root.add_child(GroundView.build(state.table_width, state.table_depth, map.ground if map != null else GameMap.PLAIN_GROUND))
+	if map == null:
+		return
+	for i: int in map.pieces.size():
+		var visual: Node3D = kit_visual(map.pieces[i])
+		if visual != null:
+			visual.name = "Kit%d" % i
+			root.add_child(visual)
+
+
+## The visual scene of a placed kit piece, placed; null if it has none here.
+static func kit_visual(placement: GameMap.Placement) -> Node3D:
+	var path: String = KitPiece.scene_path(String(placement.kit))
+	if path == "" or not ResourceLoader.exists(path):
+		push_warning("TableBuilder: kit piece '%s' has no scene here; only its rules blocks are drawn." % placement.kit)
+		return null
+	var scene: PackedScene = load(path) as PackedScene
+	var visual: Node3D = scene.instantiate() as Node3D if scene != null else null
+	if visual == null:
+		return null
+	visual.position = placement.at
+	visual.rotation = Vector3(0.0, deg_to_rad(placement.turn), 0.0)
+	visual.scale = Vector3.ONE * placement.scale
+	return visual
 
 
 ## The terrain views under `table_root`, and one view per model under
-## `models_root`, into `views` by id.
-static func build_views(table_root: Node3D, models_root: Node3D, state: GameState, views: Dictionary[int, ModelView]) -> void:
-	for piece: TerrainPiece in state.terrain:
+## `models_root`, into `views` by id. Terrain from a map's kit pieces has no
+## view: their visual scenes show them (build_table()); blockout blocks do.
+static func build_views(
+	table_root: Node3D, models_root: Node3D, state: GameState, views: Dictionary[int, ModelView], map: GameMap = null
+) -> void:
+	var entries: Array[Dictionary] = map.terrain_entries() if map != null else [] as Array[Dictionary]
+	for i: int in state.terrain.size():
+		var piece: TerrainPiece = state.terrain[i]
+		if i < entries.size() and String(entries[i]["source"]) == "piece":
+			continue
 		var terrain: TerrainView = TerrainView.new()
 		terrain.setup(piece)
 		table_root.add_child(terrain)
