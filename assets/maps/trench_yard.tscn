@@ -8,6 +8,7 @@
 script = ExtResource("1_q8ehg")
 map_id = "trench_yard"
 map_name = "Trench Yard"
+ground = "brown_mud_02"
 notes = "Brief 016: a small sample map built from the five placeholder kit pieces, laid out for Claim No Man's Land (a piece on each objective point)."
 
 [node name="Ruin" type="Node3D" parent="." unique_id=329738434]

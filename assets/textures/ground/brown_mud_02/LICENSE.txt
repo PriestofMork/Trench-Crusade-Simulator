@@ -1,0 +1,6 @@
+Brown Mud 02 (albedo.jpg = brown_mud_02_diff_1k.jpg, 1k diffuse map)
+Author: Rob Tuytel
+Source: Poly Haven, https://polyhaven.com/a/brown_mud_02
+Licence: CC0 1.0 (public domain), https://polyhaven.com/license
+Attribution is not required; credited here anyway.
+Downloaded 2026-11-28 for brief 016.

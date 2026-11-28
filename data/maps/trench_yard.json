@@ -2,7 +2,7 @@
 	"format": 1,
 	"name": "Trench Yard",
 	"table": {"depth":48.0,"width":48.0},
-	"ground": "plain",
+	"ground": "brown_mud_02",
 	"pieces": [
 		{"at":[24.0,0.0,24.0],"kit":"ruin_two_storey","name":"Ruin"},
 		{"at":[30.0,0.0,6.0],"kit":"crater_rim","name":"Crater"},
