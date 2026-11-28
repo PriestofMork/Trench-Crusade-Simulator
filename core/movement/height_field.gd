@@ -847,13 +847,20 @@ func _build_support(surface: int) -> Array:
 
 
 ## Adds the part of `polygon` not already in `pieces`, as convex pieces.
+## Slivers too small to keep are dropped as soon as they appear (brief 016:
+## a ring of turned ramps made them multiply against every later piece; they
+## and everything cut from them were left out at the end anyway).
 static func _add_disjoint(pieces: Array[PackedVector2Array], polygon: PackedVector2Array) -> void:
 	var rest: Array[PackedVector2Array] = [polygon]
 	for existing: PackedVector2Array in pieces:
 		var next: Array[PackedVector2Array] = []
 		for piece: PackedVector2Array in rest:
-			next.append_array(_subtract(piece, existing))
+			for part: PackedVector2Array in _subtract(piece, existing):
+				if absf(PlanarGeometry.polygon_double_area(part)) > 1e-9:
+					next.append(part)
 		rest = next
+		if rest.is_empty():
+			return
 	for piece: PackedVector2Array in rest:
 		if absf(PlanarGeometry.polygon_double_area(piece)) > 1e-9:
 			pieces.append(piece)
@@ -866,8 +873,20 @@ static func _subtract(p: PackedVector2Array, q: PackedVector2Array) -> Array[Pac
 		result.append(p)
 		return result
 	var orientation: float = signf(PlanarGeometry.polygon_double_area(q))
-	var rest: PackedVector2Array = p
 	var count: int = q.size()
+	# Brief 016: when they barely overlap, p stays whole (cutting it along q's
+	# edge lines anyway made the pieces double with every later subtraction).
+	var common: PackedVector2Array = p
+	for i: int in count:
+		var edge: Vector2 = q[(i + 1) % count] - q[i]
+		var inward: Vector2 = Vector2(-edge.y, edge.x).normalized() * orientation
+		common = PlanarGeometry.clip_polygon(common, inward, -inward.dot(q[i]))
+		if common.size() < 3:
+			break
+	if common.size() < 3 or absf(PlanarGeometry.polygon_double_area(common)) <= 1e-9:
+		result.append(p)
+		return result
+	var rest: PackedVector2Array = p
 	for i: int in count:
 		var p0: Vector2 = q[i]
 		var edge: Vector2 = q[(i + 1) % count] - p0
