@@ -55,8 +55,8 @@ catch rule mistakes cheaply, not to prove every case.
 | `013b-items-as-tag-lists.md` | Done |
 | `014-blast-and-scatter.md` | Done |
 | `015-online-multiplayer.md` | Done |
-| `016-map-editor.md` | Ready |
-| `017-tts-map-import.md` | Ready (after 016) |
+| `016-map-editor.md` | Done |
+| `017-tts-map-import.md` | Ready |
 
 ## Planned next (not yet written)
 
