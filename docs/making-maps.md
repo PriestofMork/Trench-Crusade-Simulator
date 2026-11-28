@@ -56,7 +56,7 @@ to orbit, mouse wheel to zoom. Select a node and press **F** to frame it.
    kit has `sandbag_wall`, `ruined_wall_3in`, `ruin_two_storey`, `crater_rim` and
    `platform_ramp`.
 3. Move it with the gizmo (press **W**), turn it with **E** (only the green ring, the
-   vertical axis). Scale (**R**) only if you want it bigger, and then evenly. You can
+   vertical axis). Scale (**R**) if you want it bigger (evenly, or along one axis). You can
    also type values in the Inspector under **Transform**.
 4. **Ctrl+D** duplicates the selected piece. Rename nodes (double-click in the Scene
    dock) to something meaningful; the name shows in Check messages.
@@ -101,7 +101,7 @@ and Rotate Snap to 15. Since 1 unit is 1 inch, those are inches.
   piece standing on its point, so put a piece there.
 - **Check** lists problems: blocks that overlap, a kit piece with no collision, a block
   floating above nothing, an objective point with no terrain on it, anything outside
-  the table, tilted or unevenly scaled nodes, a KitInstance with no kit picked. With an
+  the table, tilted blocks or kit pieces (unless Keep Tilt is ticked), a KitInstance with no kit picked. With an
   overlay picked it checks that scenario's objectives, otherwise every scenario's.
 
 ## 7. Export and play
@@ -136,11 +136,64 @@ To give it a display name, select the root, Inspector → **Add Metadata**, name
 The game reads only `kit.json` for the rules and loads the visual scene from your own
 `assets/` folder by id; a map file never carries a path.
 
+## Importing a Tabletop Simulator map (brief 017)
+
+`tools/tts_import.py` turns a TTS save into a map. Everything it writes is private
+(the TTS models belong to their makers): kit pieces in `assets/private/kit/tts_*/`,
+the map scene, JSON and import report in `data/private/maps/`.
+
+One-time set-up (UnityPy has no wheels for Python 3.14+ yet, so use 3.13):
+
+```
+py install 3.13
+py -V:3.13 -m pip install --user UnityPy
+```
+
+Import (from the repository folder; the second argument is TTS's `Mods` folder,
+usually `Documents\My Games\Tabletop Simulator\Mods`):
+
+```
+py -V:3.13 tools/tts_import.py assets/private/tts_maps/relic_hunt/TS_Save_678.json "<...>\Tabletop Simulator\Mods" relic_hunt --name "Relic Hunt"
+```
+
+Then open the editor once (or run Godot with `--headless --import`) so the new
+models are imported. Options: `--table 48x48` (centred on TTS's origin),
+`--ground-y` (the TTS height of the tabletop; found by itself otherwise),
+`--ground` (ground texture). The report lists what became which kit piece, what was
+skipped (hand zones, bags, tokens, marker spheres, the slab of tiles the TTS table is
+built on), tilted pieces and anything to check.
+
+What you get:
+
+- **One kit piece per TTS model**, used by every map that has it. Re-running the tool
+  (or importing another map with the same models) reuses it and never touches its
+  scene or `kit.json`, so collision you set stays.
+- **Starting collision**: one box around the model, marked **Auto**. It shows orange
+  in the rules view, and Check lists each kit piece that still has one (overlaps
+  between auto boxes are not listed). Flat pieces (floor tiles) get a plain box.
+- **TTS blocks** (BlockSquare, BlockRectangle) become BlockBox blocks in their TTS
+  colour; ones that were invisible in TTS are named `..._invisible`.
+- **Tilted pieces** (planks lying down, a leaning ladder) have **Keep Tilt** ticked:
+  the model is drawn tilted, the rules see the upright box around it.
+- Pieces keep TTS's uneven scales (a plank stretched along one axis).
+
+### Refining one piece's collision
+
+1. In the FileSystem dock open `assets/private/kit/tts_<id>/tts_<id>.tscn`
+   (the report and Check name the id; the Scene dock's root shows the TTS name).
+2. Select the **AutoBox** node. Either reshape it (Inspector: **Size**, move it), set
+   its **Tag**, and untick **Auto**; or delete it and add your own **BlockBox** /
+   **BlockRamp** children as in "Making a kit piece" above.
+3. Save (**Ctrl+S**) and press **Export kit piece** in the TC Map panel.
+4. Open the map scene (`data/private/maps/relic_hunt.tscn`), press **Check**: that kit
+   piece is no longer listed. Every placed copy uses the new collision; the map JSON
+   does not need exporting again, since it names only the kit piece.
+
 ## Files
 
 | What | Where |
 |---|---|
-| Map scenes (editor only) | `assets/maps/`, `assets/private/maps/` |
+| Map scenes (editor only) | `assets/maps/`, `assets/private/maps/`; imported TTS maps in `data/private/maps/` |
 | Map JSON (what the game loads) | `data/maps/`, `data/private/maps/` |
 | Kit pieces | `assets/kit/<id>/`, `assets/private/kit/<id>/` |
 | Ground textures | `assets/textures/ground/<name>/albedo.jpg` (+ licence note) |
