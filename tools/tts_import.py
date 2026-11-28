@@ -272,6 +272,7 @@ class Asset:
     failed: str = ""
     new: bool = False
     tallest: float = 0.0  # the highest any placement of it stands (inches)
+    secondary: Counter = field(default_factory=Counter)  # TTS "AssetbundleSecondaryURL": a bundle holding its materials
     notes: list = field(default_factory=list)
 
     def key(self) -> str:
@@ -339,6 +340,15 @@ class Material:
     image: Any = None  # a PIL image, or None
     alpha_mask: bool = False
     blend: bool = False  # see-through (water)
+    cutoff: float = 0.5
+    roughness: float = 1.0
+    normal_image: Any = None  # tangent-space normal map (OpenGL / glTF convention)
+    normal_scale: float = 1.0
+    emission: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    emission_image: Any = None
+    uv_scale: tuple[float, float] = (1.0, 1.0)
+    uv_offset: tuple[float, float] = (0.0, 0.0)
+    water: Optional[dict[str, Any]] = None  # a water shader's textures and colours (drawn by tts_water.gdshader)
 
 
 @dataclass
@@ -405,7 +415,15 @@ class CacheExtractor:
             raise ExtractError("UnityPy is not installed (see the header of tools/tts_import.py)") from error
         import UnityPy
         path = self._find(["Assetbundles"], asset.url, [".unity3d"])
-        env = UnityPy.load(path)
+        paths = [path]
+        # TTS's secondary bundle holds materials the main one points to (a
+        # floor tile whose material lives in a shared "prefabhab_mat" bundle).
+        for url in asset.secondary:
+            try:
+                paths.append(self._find(["Assetbundles"], url, [".unity3d"]))
+            except ExtractError:
+                pass
+        env = UnityPy.load(*paths)
         objects = {obj.path_id: obj for obj in env.objects}
         by_type: dict[str, list[Any]] = defaultdict(list)
         for obj in env.objects:
@@ -462,27 +480,58 @@ class CacheExtractor:
                         shader = m.m_Shader.read().m_ParsedForm.m_Name
                     except Exception:
                         pass
+                    floats = {k: float(v) for k, v in props.m_Floats}
+                    colours = {k: v for k, v in props.m_Colors}
+                    textures = {k: v for k, v in props.m_TexEnvs if v.m_Texture.path_id in objects}
+
+                    def image(key: str) -> Any:
+                        tid = textures[key].m_Texture.path_id
+                        if tid not in texture_cache:
+                            texture_cache[tid] = objects[tid].read().image
+                        return texture_cache[tid]
+
                     if "water" in (shader + mat.name).lower():
-                        mat.colour = (0.23, 0.27, 0.2, 0.55)
+                        mat.colour = (0.15, 0.25, 0.17, 0.6)
                         mat.blend = True
-                        notes.append("water shader (%s): drawn as see-through murky water" % (shader or mat.name))
+                        mat.water = _water_settings(colours, floats, textures, image)
+                        notes.append("water shader (%s): drawn by game/shaders/tts_water.gdshader with its own textures" % (shader or mat.name))
                         material_index[pid] = len(material_list)
                         material_list.append(mat)
                         return material_index[pid]
-                    for key, env_tex in props.m_TexEnvs:
-                        if key in ("_MainTex", "_BaseMap", "_BaseColorMap", "_Albedo") and env_tex.m_Texture.path_id in objects:
-                            tid = env_tex.m_Texture.path_id
-                            if tid not in texture_cache:
-                                texture_cache[tid] = objects[tid].read().image
-                            mat.image = texture_cache[tid]
+                    for key in ("_MainTex", "_BaseMap", "_BaseColorMap", "_Albedo"):
+                        if key in textures:
+                            mat.image = image(key)
+                            scale, offset = textures[key].m_Scale, textures[key].m_Offset
+                            mat.uv_scale, mat.uv_offset = (scale.x, scale.y), (offset.x, offset.y)
                             break
+                    for key in ("_BumpMap", "_NormalMap", "_Normal"):
+                        if key in textures:
+                            mat.normal_image = _unpack_normal(image(key))
+                            mat.normal_scale = floats.get("_BumpScale", 1.0)
+                            break
+                    raw_keywords = getattr(m, "m_ShaderKeywords", None) or getattr(m, "m_ValidKeywords", None) or ""
+                    keywords = raw_keywords if isinstance(raw_keywords, str) else " ".join(str(k) for k in raw_keywords)
+                    emission = colours.get("_EmissionColor")
+                    if emission is not None and "_EMISSION" in keywords and max(emission.r, emission.g, emission.b) > 0.0:
+                        mat.emission = (emission.r, emission.g, emission.b)
+                        if "_EmissionMap" in textures:
+                            mat.emission_image = image("_EmissionMap")
+                    mode = floats.get("_Mode", 0.0)
+                    if "_ALPHATEST_ON" in keywords or mode == 1.0:
+                        mat.alpha_mask = True
+                        mat.cutoff = floats.get("_Cutoff", 0.5)
+                    elif "_ALPHABLEND_ON" in keywords or "_ALPHAPREMULTIPLY_ON" in keywords or mode >= 2.0:
+                        mat.blend = True
+                    if "_Glossiness" in floats:
+                        mat.roughness = 1.0 - floats["_Glossiness"]
                 except Exception:
                     pass
             else:
                 colour = asset.colours.most_common(1)[0][0] if asset.colours else (1.0, 1.0, 1.0)
                 mat.colour = (colour[0], colour[1], colour[2], 1.0)
-                notes.append("its material is in another bundle: drawn plain in the TTS tint")
-            _mark_alpha(mat)
+                notes.append("its material is in a bundle not in the cache: drawn plain in the TTS tint")
+            if not mat.alpha_mask and not mat.blend:
+                _mark_alpha(mat)
             material_index[pid] = len(material_list)
             material_list.append(mat)
             return material_index[pid]
@@ -609,6 +658,101 @@ def _inverse_transpose(m: Mat) -> Mat:
     return tuple(tuple(v / det for v in row) for row in (c0, c1, c2))  # type: ignore[return-value]
 
 
+def _unpack_normal(img: Any) -> Any:
+    """A Unity normal map as a glTF one. Unity stores compressed normal maps
+    as "DXT5nm" (x in alpha, y in green, red all white); unpack those."""
+    from PIL import Image
+    rgba = img.convert("RGBA")
+    r, g, b, a = rgba.split()
+    if r.getextrema()[0] > 230 and a.getextrema()[0] < 250:
+        from PIL import ImageChops
+        def square(v: int) -> int:
+            return int(round(((v / 127.5 - 1.0) ** 2) * 127.0))
+        length = ImageChops.add(a.point(square), g.point(square))  # (x² + y²) * 127
+        nz = length.point(lambda v: int(round((math.sqrt(max(0.0, 1.0 - v / 127.0)) * 0.5 + 0.5) * 255.0)))
+        return Image.merge("RGB", (a, g, nz))
+    return rgba.convert("RGB")
+
+
+def _water_settings(colours: dict[str, Any], floats: dict[str, float], textures: dict[str, Any], image: Callable[[str], Any]) -> dict[str, Any]:
+    """What tts_water.gdshader needs from a NatureManufacture-style water material."""
+    def rgb(key: str, default: tuple[float, float, float]) -> list[float]:
+        c = colours.get(key)
+        return [c.r, c.g, c.b] if c is not None else list(default)
+
+    def first(key: str, default: float) -> float:
+        c = colours.get(key)
+        return float(c.r) if c is not None else default
+
+    out: dict[str, Any] = {
+        "deep": rgb("_DeepColor", (0.05, 0.13, 0.03)), "shallow": rgb("_ShalowColor", (0.24, 0.41, 0.28)),
+        "normal_tiling": first("_SlowWaterTiling", 2.0), "foam_tiling": first("_FoamTiling", 3.0),
+        "noise_tiling": first("_NoiseTiling", 2.0), "speed": first("_SlowWaterSpeed", 0.2),
+        "normal_scale": floats.get("_BigCascadeWaterNormalScale", 0.9),
+        "images": {},
+    }
+    for slot, keys in (("normal", ("_SlowWaterNormal", "_MicroWaveNormal", "_BigCascadeNormal")), ("foam", ("_Foam",)), ("noise", ("_Noise",))):
+        for key in keys:
+            if key in textures:
+                img = image(key)
+                out["images"][slot] = _unpack_normal(img) if slot == "normal" else img
+                break
+    return out
+
+
+def write_water(folder: str, kit_id: str, material_name: str, water: dict[str, Any]) -> list[str]:
+    """The water's ShaderMaterial (<kit>_water.tres, using the public
+    game/shaders/tts_water.gdshader and the water's own textures, saved as
+    PNG), and the .glb's import settings pointing its material at it."""
+    written = []
+    res = "res://%s/%s" % (KIT_ROOT, kit_id)
+    ext = ['[ext_resource type="Shader" path="res://game/shaders/tts_water.gdshader" id="1_shader"]']
+    params = []
+    for n, (slot, img) in enumerate(sorted(water["images"].items())):
+        file = "%s_water_%s.png" % (kit_id, slot)
+        small = img.convert("RGB")
+        if small.size[0] > 1024:
+            small = small.resize((1024, 1024))
+        small.save(os.path.join(folder, file))
+        written.append(os.path.join(folder, file))
+        ext.append('[ext_resource type="Texture2D" path="%s/%s" id="%d_%s"]' % (res, file, n + 2, slot))
+        params.append('shader_parameter/%s_texture = ExtResource("%d_%s")' % (slot, n + 2, slot))
+    for key in ("deep", "shallow"):
+        params.append("shader_parameter/%s = Color(%s, 1)" % (key, ", ".join(num(v) for v in water[key])))
+    for key in ("normal_tiling", "foam_tiling", "noise_tiling", "speed", "normal_scale"):
+        params.append("shader_parameter/%s = %s" % (key, num(water[key])))
+    tres = os.path.join(folder, "%s_water.tres" % kit_id)
+    with open(tres, "w", encoding="utf-8") as f:
+        f.write('[gd_resource type="ShaderMaterial" format=3]\n\n%s\n\n[resource]\nshader = ExtResource("1_shader")\n%s\n'
+                % ("\n".join(ext), "\n".join(params)))
+    written.append(tres)
+    # Point the imported glb's material at it (Godot keeps the rest of the file).
+    remap = '_subresources={\n"materials": {\n%s: {\n"use_external/enabled": true,\n"use_external/path": "%s/%s_water.tres"\n}\n}\n}' % (
+        json.dumps(material_name), res, kit_id)
+    path = os.path.join(folder, "%s.glb.import" % kit_id)
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            lines = f.read().split("\n")
+        out, skipping = [], False
+        for line in lines:
+            if line.startswith("_subresources="):
+                out.append(remap)
+                skipping = not line.rstrip().endswith("{}")
+                continue
+            if skipping:
+                skipping = not (line.startswith("gltf/") or line.startswith("[") or "=" in line and not line.startswith('"'))
+                if skipping:
+                    continue
+            out.append(line)
+        text = "\n".join(out)
+    else:
+        text = '[remap]\n\nimporter="scene"\nimporter_version=1\ntype="PackedScene"\n\n[deps]\n\nsource_file="%s/%s.glb"\n\n[params]\n\n%s\n' % (res, kit_id, remap)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    written.append(path)
+    return written
+
+
 def _mark_alpha(mat: Material) -> None:
     if mat.image is None:
         return
@@ -672,6 +816,7 @@ def write_glb(path: str, extracted: Extracted, anchor: Vec) -> list[str]:
 
     images: list[dict[str, Any]] = []
     textures: list[dict[str, Any]] = []
+    extensions: set[str] = set()
     materials: list[dict[str, Any]] = []
     for i, mat in enumerate(extracted.materials):
         entry: dict[str, Any] = {"name": mat.name, "doubleSided": True,
@@ -688,7 +833,27 @@ def write_glb(path: str, extracted: Extracted, anchor: Vec) -> list[str]:
             entry["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(textures) - 1}
             if mat.alpha_mask:
                 entry["alphaMode"] = "MASK"
-                entry["alphaCutoff"] = 0.5
+                entry["alphaCutoff"] = mat.cutoff
+            if mat.uv_scale != (1.0, 1.0) or mat.uv_offset != (0.0, 0.0):
+                # Unity's tiling and offset; v runs the other way in glTF.
+                entry["pbrMetallicRoughness"]["baseColorTexture"]["extensions"] = {"KHR_texture_transform": {
+                    "scale": list(mat.uv_scale), "offset": [mat.uv_offset[0], 1.0 - mat.uv_scale[1] - mat.uv_offset[1]]}}
+                extensions.add("KHR_texture_transform")
+        entry["pbrMetallicRoughness"]["roughnessFactor"] = max(0.0, min(1.0, mat.roughness))
+        for slot, img in (("normal", mat.normal_image), ("emissive", mat.emission_image)):
+            if img is None:
+                continue
+            file = "%s_%d.png" % (base, len(images))
+            img.convert("RGB").save(os.path.join(folder, file))
+            written.append(os.path.join(folder, file))
+            images.append({"uri": file})
+            textures.append({"source": len(images) - 1})
+            if slot == "normal":
+                entry["normalTexture"] = {"index": len(textures) - 1, "scale": mat.normal_scale}
+            else:
+                entry["emissiveTexture"] = {"index": len(textures) - 1}
+        if max(mat.emission) > 0.0:
+            entry["emissiveFactor"] = [min(c, 1.0) for c in mat.emission]
         if mat.blend:
             entry["alphaMode"] = "BLEND"
         materials.append(entry)
@@ -725,6 +890,8 @@ def write_glb(path: str, extracted: Extracted, anchor: Vec) -> list[str]:
         "meshes": [{"name": base, "primitives": primitives}], "materials": materials,
         "buffers": [{"byteLength": len(blob)}], "bufferViews": buffer_views, "accessors": accessors,
     }
+    if extensions:
+        gltf["extensionsUsed"] = sorted(extensions)
     if images:
         gltf["images"] = images
         gltf["textures"] = textures
@@ -862,7 +1029,8 @@ class Importer:
     def __init__(self, save_path: str, project: str, map_id: str, map_name: str = "",
                  table: tuple[float, float] = (48.0, 48.0), ground_y: Optional[float] = None,
                  ground: str = "brown_mud_02", extractor: Any = None,
-                 glb_writer: Callable[[str, Extracted, Vec], list[str]] = write_glb) -> None:
+                 glb_writer: Callable[[str, Extracted, Vec], list[str]] = write_glb, refresh_visuals: bool = False) -> None:
+        self.refresh_visuals = refresh_visuals
         self.save_path = save_path
         self.project = project
         self.map_id = map_id
@@ -893,6 +1061,8 @@ class Importer:
                 bundle = item.data.get("CustomAssetbundle", {})
                 url = str(bundle.get("AssetbundleURL", ""))
                 asset = assets.setdefault("bundle " + url, Asset("bundle", url))
+                if bundle.get("AssetbundleSecondaryURL"):
+                    asset.secondary[str(bundle["AssetbundleSecondaryURL"])] += 1
                 figurine = int(bundle.get("TypeIndex", 0)) == FIGURINE_TYPE
             elif item.name.startswith("Custom_Model"):
                 mesh = item.data.get("CustomMesh", {})
@@ -1040,6 +1210,8 @@ class Importer:
                 asset.size = tuple(source.get("size", (0, 0, 0)))  # type: ignore[assignment]
                 asset.has_light = bool(source.get("has_light", False))
                 asset.notes = list(source.get("notes", []))
+                if self.refresh_visuals and not asset.has_light:
+                    self.make_kit(asset, refresh=True)
                 continue
             asset.kit_id = self.new_id(asset, taken)
             taken.add(asset.kit_id)
@@ -1057,7 +1229,10 @@ class Importer:
             n += 1
         return kit_id
 
-    def make_kit(self, asset: Asset) -> None:
+    def make_kit(self, asset: Asset, refresh: bool = False) -> None:
+        """Extracts the asset and writes its .glb, textures and tts_source.json.
+        `refresh`: an existing kit piece; only its visual files are rewritten
+        (its origin and size stay, its scene and kit.json are never touched)."""
         if self.extractor is None:
             asset.failed = "no TTS cache given"
             return
@@ -1069,14 +1244,15 @@ class Importer:
         except Exception as error:  # a bundle UnityPy cannot read
             asset.failed = "%s: %s" % (type(error).__name__, error)
             return
-        lo, hi = extracted.bounds()
-        asset.anchor = (_r((lo[0] + hi[0]) / 2.0), _r(lo[1]), _r((lo[2] + hi[2]) / 2.0))
-        asset.size = (_r(hi[0] - lo[0]), _r(hi[1] - lo[1]), _r(hi[2] - lo[2]))
+        if not refresh:
+            lo, hi = extracted.bounds()
+            asset.anchor = (_r((lo[0] + hi[0]) / 2.0), _r(lo[1]), _r((lo[2] + hi[2]) / 2.0))
+            asset.size = (_r(hi[0] - lo[0]), _r(hi[1] - lo[1]), _r(hi[2] - lo[2]))
+            nick = asset.nicknames.most_common(1)[0][0] if asset.nicknames else ""
+            asset.name = nick or extracted.name or asset.kit_id
+            asset.new = True
         asset.has_light = extracted.has_light
         asset.notes = list(extracted.notes)
-        nick = asset.nicknames.most_common(1)[0][0] if asset.nicknames else ""
-        asset.name = nick or extracted.name or asset.kit_id
-        asset.new = True
         folder = self.kit_folder(asset.kit_id)
         os.makedirs(folder, exist_ok=True)
         source = {"kind": asset.kind, "url": asset.url, "diffuse": asset.diffuse, "name": asset.name,
@@ -1087,6 +1263,9 @@ class Importer:
         if asset.has_light:
             return  # a light or marker sphere: never placed, no kit scene
         self.glb_writer(os.path.join(folder, asset.kit_id + ".glb"), extracted, asset.anchor)
+        for mat in extracted.materials:
+            if mat.water is not None:
+                write_water(folder, asset.kit_id, mat.name, mat.water)
 
     def write_kit_files(self, asset: Asset) -> None:
         """The kit scene and kit.json of a kit piece that has none yet. Its box
@@ -1252,13 +1431,15 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--table", default="48x48", help="table size in inches, WIDTHxDEPTH (centred on the TTS origin)")
     parser.add_argument("--ground-y", type=float, default=None, help="TTS height of the tabletop (default: found from the pieces)")
     parser.add_argument("--ground", default="brown_mud_02", help="ground texture (a folder of assets/textures/ground/, or plain)")
+    parser.add_argument("--refresh-visuals", action="store_true",
+                        help="re-extract the models and textures of kit pieces made before (their scene and kit.json stay)")
     parser.add_argument("--project", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))), help="the repository root")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", args.map_id):
         parser.error("map_id must be letters, digits and underscores")
     width, depth = (float(v) for v in args.table.lower().split("x"))
     importer = Importer(args.save, args.project, args.map_id, args.name, (width, depth), args.ground_y, args.ground,
-                        CacheExtractor(args.mods))
+                        CacheExtractor(args.mods), refresh_visuals=args.refresh_visuals)
     importer.run()
     print(importer.write_report())
     print("Wrote %s/%s.json and .tscn" % (MAP_FOLDER, args.map_id))
