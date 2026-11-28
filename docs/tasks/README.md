@@ -56,7 +56,8 @@ catch rule mistakes cheaply, not to prove every case.
 | `014-blast-and-scatter.md` | Done |
 | `015-online-multiplayer.md` | Done |
 | `016-map-editor.md` | Done |
-| `017-tts-map-import.md` | Ready |
+| `017-tts-map-import.md` | Done |
+| `018-codebase-review.md` | Ready |
 
 ## Planned next (not yet written)
 
