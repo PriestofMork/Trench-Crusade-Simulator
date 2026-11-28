@@ -1,0 +1,111 @@
+class_name MapCheck
+extends RefCounted
+## The map editor's Check (brief 016, ruling 4): the problems of a map, as
+## lines a map maker can act on. Works on the map's rules terrain
+## (GameMap.terrain_entries()), so it sees exactly what the game will.
+## - Two blocks overlap: their volumes share more than TOLERANCE in every
+##   direction (ramps are measured as their bounding box, so a ramp leaning
+##   on a block it touches is fine, one dug into it is not).
+## - A placed kit piece has no collision blocks.
+## - A block floats above nothing: its underside is above the table and no
+##   other block reaches up to it under or beside its footprint.
+## - An objective point of a scenario has no terrain on it.
+## - A block reaches outside the table.
+
+const TOLERANCE: float = 0.02
+## How far beside a block another may stand and still hold it up.
+const SUPPORT_REACH: float = 0.05
+
+
+## The problems of `map`, checked against the objective points of
+## `scenarios` (those of its table size). Empty: nothing found.
+static func problems(map: GameMap, scenarios: Array[Scenario] = []) -> PackedStringArray:
+	var result: PackedStringArray = PackedStringArray()
+	var entries: Array[Dictionary] = map.terrain_entries()
+	var pieces: Array[TerrainPiece] = []
+	for i: int in entries.size():
+		pieces.append(MapBlock.piece_of(entries[i], i))
+
+	for i: int in map.pieces.size():
+		var kit: KitPiece = map.kits[map.pieces[i].kit]
+		if kit.blocks.is_empty():
+			result.append("%s has no collision blocks." % _piece_label(map, i))
+
+	for i: int in pieces.size():
+		for j: int in range(i + 1, pieces.size()):
+			if overlap(pieces[i], pieces[j]):
+				result.append("%s and %s overlap." % [entries[i]["label"], entries[j]["label"]])
+
+	for i: int in pieces.size():
+		if pieces[i].base_height > TOLERANCE and not _supported(pieces, i):
+			result.append("%s floats %s\" above nothing." % [entries[i]["label"], num(pieces[i].base_height)])
+
+	var table: Rect2 = Rect2(0, 0, map.table_width, map.table_depth).grow(TOLERANCE)
+	for i: int in pieces.size():
+		var box: Rect2 = GameMap.footprint_bounds(entries[i])
+		if not table.encloses(box):
+			result.append("%s reaches outside the %s\" × %s\" table." % [entries[i]["label"], num(map.table_width), num(map.table_depth)])
+
+	for scenario: Scenario in scenarios:
+		if not is_equal_approx(scenario.table_width, map.table_width) or not is_equal_approx(scenario.table_depth, map.table_depth):
+			continue
+		for objective: Scenario.Objective in scenario.objectives:
+			if GameMap.objective_indices(entries, objective.at).is_empty():
+				result.append("%s: objective \"%s\" at (%s, %s) has no terrain on it." % [scenario.name, objective.name, num(objective.at.x), num(objective.at.y)])
+	return result
+
+
+## A number for messages: 18 rather than 18.0, at most two decimals.
+static func num(value: float) -> String:
+	var rounded: float = snappedf(value, 0.01)
+	return str(int(rounded)) if rounded == floorf(rounded) else str(rounded)
+
+
+static func _piece_label(map: GameMap, i: int) -> String:
+	var placement: GameMap.Placement = map.pieces[i]
+	return placement.name if placement.name != "" else "%s (piece %d)" % [map.kits[placement.kit].name, i + 1]
+
+
+## Whether two blocks' volumes overlap by more than TOLERANCE (footprints by
+## separating axes, heights as intervals).
+static func overlap(a: TerrainPiece, b: TerrainPiece, margin: float = -TOLERANCE) -> bool:
+	if a.base_height >= b.top_max() + margin or b.base_height >= a.top_max() + margin:
+		return false
+	return footprints_overlap(a, b, margin)
+
+
+## Whether two footprints overlap, each grown by `margin` (negative: shrunk).
+static func footprints_overlap(a: TerrainPiece, b: TerrainPiece, margin: float) -> bool:
+	var axes: Array[Vector2] = []
+	for piece: TerrainPiece in [a, b]:
+		var x_axis: Vector2 = piece.local_x_axis()
+		axes.append(x_axis)
+		axes.append(Vector2(-x_axis.y, x_axis.x))
+	var d: Vector2 = b.footprint_center - a.footprint_center
+	for axis: Vector2 in axes:
+		if absf(d.dot(axis)) >= _reach(a, axis) + _reach(b, axis) + 2.0 * margin:
+			return false
+	return true
+
+
+## Half the width of a footprint along `axis`.
+static func _reach(piece: TerrainPiece, axis: Vector2) -> float:
+	var x_axis: Vector2 = piece.local_x_axis()
+	var z_axis: Vector2 = Vector2(-x_axis.y, x_axis.x)
+	var half: Vector2 = piece.footprint_half_extents()
+	return absf(axis.dot(x_axis)) * half.x + absf(axis.dot(z_axis)) * half.y
+
+
+## Whether some other block reaches up to block i's underside, under or just
+## beside its footprint.
+static func _supported(pieces: Array[TerrainPiece], i: int) -> bool:
+	var block: TerrainPiece = pieces[i]
+	for j: int in pieces.size():
+		var other: TerrainPiece = pieces[j]
+		if j == i or other.base_height >= block.base_height:
+			continue
+		if other.top_max() < block.base_height - SUPPORT_REACH:
+			continue
+		if footprints_overlap(block, other, SUPPORT_REACH):
+			return true
+	return false

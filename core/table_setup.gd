@@ -4,7 +4,10 @@ extends RefCounted
 ## into the commands that build it. Used by the game and by tests, so both see
 ## the same table.
 ##
-## Format: {"terrain": [...], "models": [...]}.
+## Format: {"map": map id (optional; brief 016), "terrain": [...], "models": [...]}.
+## "map" names a GameMap (data/maps/): its terrain is placed first. Tables
+## for play are maps now; a table file is a set-up for tests and the test
+## table (a map plus models).
 ## Terrain: "center" [x, z], "size" [own x, height, own z], optional "base"
 ## (underside height), "turn" (degrees), "tag" (none, sheer, ladder,
 ## impassable), "shape" (box, ramp), "blocks_sight" (default true).
@@ -56,6 +59,10 @@ static func commands(
 	if units == null:
 		units = UnitCatalog.standard()
 	var result: Array[Command] = []
+	if data.has("map"):
+		var map: GameMap = GameMap.by_id(String(data["map"]), errors)
+		if map != null:
+			result.append_array(map.commands())
 	for entry: Dictionary in data.get("terrain", []):
 		var center: Array = entry["center"]
 		var size: Array = entry["size"]

@@ -10,7 +10,7 @@ func _warband(data: Dictionary) -> Array:
 
 func _scenario(extra: Dictionary) -> Array:
 	var data: Dictionary = {
-		"name": "Test", "table": {"width": 48, "depth": 48, "file": "res://data/tables/no_mans_land.json"},
+		"name": "Test", "table": {"width": 48, "depth": 48},
 		"zones": [{"name": "West", "rect": [0, 0, 12, 48]}, {"name": "East", "rect": [36, 0, 48, 48]}],
 		"turns": 4,
 	}
@@ -89,26 +89,20 @@ func test_both_scenarios_load() -> void:
 	assert_true(dummy.infiltrators_last, "the default deployment")
 	assert_eq(dummy.vp_sources.size(), 0, "no VP")
 	assert_eq(dummy.objectives.size(), 0)
-	assert_eq(claim.table_file, dummy.table_file, "the same table")
 
 
 func test_the_objectives_stand_at_the_five_locations() -> void:
 	var claim: Scenario = MatchHelper.scenario(MatchHelper.CLAIM)
 	var locations: Array[Vector2] = [Vector2(24, 24), Vector2(18, 6), Vector2(30, 6), Vector2(18, 42), Vector2(30, 42)]
-	var terrain: Array = claim.table["terrain"]
-	for location: Vector2 in locations:
-		var covered: bool = false
-		for objective: Scenario.Objective in claim.objectives:
-			for index: int in objective.piece_indices:
-				var centre: Array = terrain[index]["center"]
-				if Vector2(centre[0], centre[1]).distance_to(location) <= 3.5:
-					covered = true
-		assert_true(covered, "an objective piece at %s" % location)
+	var entries: Array[Dictionary] = MatchHelper.map().terrain_entries()
+	for i: int in locations.size():
+		assert_eq(claim.objectives[i].at, locations[i])
+		assert_false(GameMap.objective_indices(entries, locations[i]).is_empty(), "terrain at %s" % locations[i])
 
 
 func test_only_low_cover_inside_the_zones() -> void:
 	var claim: Scenario = MatchHelper.scenario(MatchHelper.CLAIM)
-	for entry: Dictionary in claim.table["terrain"]:
+	for entry: Dictionary in MatchHelper.map().terrain_entries():
 		var centre: Array = entry["center"]
 		var size: Array = entry["size"]
 		for zone: DeploymentZone in claim.zones:
@@ -119,13 +113,12 @@ func test_only_low_cover_inside_the_zones() -> void:
 func test_scenario_errors() -> void:
 	var cases: Array = [
 		[{"name": ""}, "needs a \"name\""],
-		[{"table": {"width": 48}}, "\"table\" must be"],
-		[{"table": {"file": "res://data/tables/none.json"}}, "does not exist"],
+		[{"table": 48}, "\"table\" must be"],
 		[{"zones": [{"name": "West", "rect": [0, 0, 12, 48]}]}, "two deployment zones"],
 		[{"zones": [{"name": "West", "rect": [0, 0, 12]}, {"name": "East", "rect": [36, 0, 48, 48]}]}, "\"rect\" must be"],
 		[{"zones": [{"rect": [0, 0, 12, 48]}, {"name": "East", "rect": [36, 0, 48, 48]}]}, "needs a \"name\""],
 		[{"turns": 0}, "\"turns\" must be"],
-		[{"objectives": [{"name": "X", "pieces": ["no such piece"]}]}, "no terrain piece named 'no such piece'"],
+		[{"objectives": [{"name": "X", "pieces": ["no such piece"]}]}, "must be {\"name\", \"at\""],
 		[{"vp": [{"source": "no_such_source"}]}, "unknown VP source 'no_such_source'"],
 		[{"vp": [{"source": "objective_control", "vp": -1}]}, "\"vp\" must be"],
 		[{"vp": ["sniper"]}, "must be {\"source\""],

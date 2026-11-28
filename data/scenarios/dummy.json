@@ -1,7 +1,7 @@
 {
 	"name": "Dummy scenario",
 	"description": "docs/rules/scenarios.md: for tests and quick games. Zones 12in deep along each player's own edge (player 1 west, player 2 east), default deployment (INFILTRATOR models last), 4 turns, no VP: unless a warband flees or is wiped out, a draw.",
-	"table": {"width": 48, "depth": 48, "file": "res://data/tables/no_mans_land.json"},
+	"table": {"width": 48, "depth": 48},
 	"zones": [
 		{"name": "West", "rect": [0, 0, 12, 48]},
 		{"name": "East", "rect": [36, 0, 48, 48]}

@@ -167,7 +167,7 @@ func test_undo_during_deployment() -> void:
 func test_deployment_is_its_own_phase() -> void:
 	var state: GameState = MatchHelper.start(MatchHelper.DUMMY, MatchHelper.warband(["drill_trooper"]), MatchHelper.warband(["drill_trooper"]))
 	assert_ne(state.execute(StartGameCommand.new()), "", "a match starts when deployment is over")
-	assert_ne(state.execute(SetupMatchCommand.new(state.match_state.scenario, state.match_state.warbands)), "", "only once")
+	assert_ne(state.execute(SetupMatchCommand.new(state.match_state.scenario, state.match_state.map, state.match_state.warbands)), "", "only once")
 	MatchHelper.deploy(state)
 	assert_ne(state.execute(DeployModelCommand.new(0, 0, MatchHelper.WEST[3])), "", "deployment is over")
 	var models: Array[ModelState] = state.models

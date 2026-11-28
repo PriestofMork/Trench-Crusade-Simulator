@@ -1,6 +1,7 @@
 class_name MatchRecord
 extends RefCounted
-## A match as plain data (brief 015): its set-up (seed, scenario id, the two
+## A match as plain data (brief 015): its set-up (seed, scenario id, map id
+## (brief 016; a save from before names none: it was on OLD_MAP), the two
 ## warbands as their file data) and the commands applied after the set-up,
 ## each as CommandData. Saves are this as JSON (ruling 10); online, the host
 ## sends it to a client that has to rebuild its state (rulings 8 and 9).
@@ -12,18 +13,22 @@ const VERSION: int = 1
 const SET_UP_TYPES: Array[String] = ["setup_match", "place_terrain", "place_model", "start_game"]
 
 
-## The set-up of a match: {"seed", "scenario" (its id), "warbands" (two dictionaries)}.
-static func setup_data(seed_value: int, scenario_id: StringName, warbands: Array[Warband]) -> Dictionary:
+## Saves from before brief 016 name no map: they were played on this one.
+const OLD_MAP: String = "no_mans_land"
+
+
+## The set-up of a match: {"seed", "scenario" (its id), "map" (its id), "warbands" (two dictionaries)}.
+static func setup_data(seed_value: int, scenario_id: StringName, map_id: StringName, warbands: Array[Warband]) -> Dictionary:
 	var list: Array = []
 	for warband: Warband in warbands:
 		list.append(warband.to_data())
-	return {"seed": seed_value, "scenario": String(scenario_id), "warbands": list}
+	return {"seed": seed_value, "scenario": String(scenario_id), "map": String(map_id), "warbands": list}
 
 
 ## The set-up of the match in `state`.
 static func setup_of(state: GameState) -> Dictionary:
 	var m: MatchState = state.match_state
-	return setup_data(state.seed_value, m.scenario.id, m.warbands)
+	return setup_data(state.seed_value, m.scenario.id, m.map.id, m.warbands)
 
 
 ## The commands applied after the set-up, as data.
@@ -37,7 +42,7 @@ static func commands_of(state: GameState) -> Array:
 
 ## How many commands of the log are the set-up (terrain, then the match).
 static func set_up_size(state: GameState) -> int:
-	return state.match_state.scenario.terrain_count() + 1
+	return state.match_state.map.terrain_count() + 1
 
 
 ## The whole record of the match in `state`: {"version", "setup", "commands"}.
@@ -53,6 +58,7 @@ static func start(setup: Variant, errors: PackedStringArray, rules: Ruleset = nu
 	var reader: DataReader = DataReader.new(setup)
 	var seed_value: int = reader.int_of("seed", 0, 0xFFFFFFFF)
 	var id: String = reader.string_of("scenario")
+	var map_id: String = reader.string_of("map") if (setup as Dictionary).has("map") else OLD_MAP
 	var raw: Array[Dictionary] = reader.dicts_of("warbands")
 	if not reader.ok():
 		errors.append("Set-up: %s" % reader.error)
@@ -63,15 +69,16 @@ static func start(setup: Variant, errors: PackedStringArray, rules: Ruleset = nu
 	if rules == null:
 		rules = Ruleset.standard()
 	var scenario: Scenario = Scenario.by_id(id, errors)
+	var map: GameMap = GameMap.by_id(map_id, errors)
 	var warbands: Array[Warband] = []
 	for i: int in 2:
 		var warband: Warband = Warband.parse(StringName("player_%d" % (i + 1)), raw[i], rules.units, rules.items, "Player %d's warband" % (i + 1), errors)
 		if warband != null:
 			warbands.append(warband)
-	if scenario == null or warbands.size() != 2:
+	if scenario == null or map == null or warbands.size() != 2:
 		return null
 	var before: int = errors.size()
-	var state: GameState = MatchSetup.start(seed_value, scenario, warbands, errors)
+	var state: GameState = MatchSetup.start(seed_value, scenario, map, warbands, errors)
 	return state if errors.size() == before else null
 
 

@@ -1,17 +1,19 @@
 class_name Scenario
 extends RefCounted
 ## A scenario (ruling 2 of brief 012; docs/rules/scenarios.md): a data file
-## in data/scenarios/ with the table size, the terrain table file it is
-## played on, two deployment zones, its deployment rules, the number of
-## turns, the terrain pieces that are objectives and the VP sources it
-## scores, by name (VpRegistry) with their settings.
+## in data/scenarios/ with the table size, two deployment zones, its
+## deployment rules, the number of turns, the objective points and the VP
+## sources it scores, by name (VpRegistry) with their settings. Since brief
+## 016 it names no table: it is played on any map (GameMap) of its table
+## size, and each objective is the terrain piece of that map under the
+## objective's point (GameMap.objective_indices()).
 ##
 ## Format:
-## {"name", "table": {"width", "depth", "file"}, "zones": [two zones, see
+## {"name", "table": {"width", "depth"}, "zones": [two zones, see
 ##  DeploymentZone], "deployment": {"zone_roll_off": bool (default false: the
 ##  first player takes the first zone), "infiltrators_last": bool (default
 ##  true: the default deployment of scenarios.md)}, "turns",
-##  "objectives": [{"name", "pieces": [terrain piece names of the table file]}],
+##  "objectives": [{"name", "at": [x, z]}],
 ##  "vp": [{"source": registry id, ...its settings}]}
 ## Everything about it is fixed once loaded; the state of a game is in
 ## MatchState.
@@ -19,12 +21,12 @@ extends RefCounted
 const FOLDER: String = "res://data/scenarios"
 
 
-## One objective: a name and the terrain pieces it is made of, as indices
-## into the table file's "terrain" list (the order they are placed in).
+## One objective: a name and the point on the table (x, z) whose terrain
+## piece it is.
 class Objective:
 	extends RefCounted
 	var name: String = ""
-	var piece_indices: PackedInt32Array = PackedInt32Array()
+	var at: Vector2 = Vector2.ZERO
 
 
 var id: StringName = &""
@@ -32,9 +34,6 @@ var name: String = ""
 var path: String = ""
 var table_width: float = 48.0
 var table_depth: float = 48.0
-var table_file: String = ""
-## The table file, parsed (TableSetup format; its models are not used).
-var table: Dictionary = {}
 var zones: Array[DeploymentZone] = []
 ## Claim No Man's Land: a roll-off decides who picks a zone.
 var zone_roll_off: bool = false
@@ -84,7 +83,7 @@ static func load_file(path: String, errors: PackedStringArray, registry: VpRegis
 	return scenario
 
 
-## A scenario from parsed data (its table file read too), or null with the
+## A scenario from parsed data, or null with the
 ## reasons (naming `source`) in `errors`.
 static func parse(
 	p_id: StringName, data: Dictionary, source: String, errors: PackedStringArray, registry: VpRegistry = null
@@ -98,21 +97,13 @@ static func parse(
 	if scenario.name == "":
 		errors.append("%s: a scenario needs a \"name\"." % source)
 	var table: Variant = data.get("table")
-	if not table is Dictionary or not (table as Dictionary).has("file"):
-		errors.append("%s: \"table\" must be {\"width\", \"depth\", \"file\"}." % source)
+	if not table is Dictionary:
+		errors.append("%s: \"table\" must be {\"width\", \"depth\"}." % source)
 		return null
 	scenario.table_width = float(table.get("width", 48.0))
 	scenario.table_depth = float(table.get("depth", 48.0))
 	if scenario.table_width <= 0.0 or scenario.table_depth <= 0.0:
 		errors.append("%s: the table must have a positive width and depth." % source)
-	scenario.table_file = String(table["file"])
-	if not FileAccess.file_exists(scenario.table_file):
-		errors.append("%s: the table file %s does not exist." % [source, scenario.table_file])
-		return null
-	scenario.table = TableSetup.load_file(scenario.table_file)
-	if scenario.table.is_empty():
-		errors.append("%s: the table file %s cannot be read." % [source, scenario.table_file])
-		return null
 
 	var zones: Variant = data.get("zones")
 	if not zones is Array or (zones as Array).size() != 2:
@@ -136,12 +127,6 @@ static func parse(
 	else:
 		scenario.turns = int(turns)
 
-	var names: Dictionary[String, int] = {}
-	var terrain: Array = scenario.table.get("terrain", [])
-	for i: int in terrain.size():
-		var piece_name: String = String((terrain[i] as Dictionary).get("name", ""))
-		if piece_name != "" and not names.has(piece_name):
-			names[piece_name] = i
 	var objectives: Variant = data.get("objectives", [])
 	if not objectives is Array:
 		errors.append("%s: \"objectives\" must be a list." % source)
@@ -149,19 +134,13 @@ static func parse(
 		for i: int in (objectives as Array).size():
 			var raw: Variant = objectives[i]
 			var where: String = "%s, objective %d" % [source, i + 1]
-			if not raw is Dictionary or not (raw as Dictionary).has("pieces"):
-				errors.append("%s: an objective must be {\"name\", \"pieces\": [terrain piece names]}." % where)
+			var at: Variant = raw.get("at") if raw is Dictionary else null
+			if not at is Array or (at as Array).size() != 2 or not MapBlock._is_number(at[0]) or not MapBlock._is_number(at[1]):
+				errors.append("%s: an objective must be {\"name\", \"at\": [x, z]}." % where)
 				continue
 			var objective: Objective = Objective.new()
 			objective.name = String(raw.get("name", "Objective %d" % (i + 1)))
-			for piece: Variant in raw["pieces"]:
-				if not names.has(String(piece)):
-					errors.append("%s: the table has no terrain piece named '%s'." % [where, piece])
-					continue
-				objective.piece_indices.append(names[String(piece)])
-			if objective.piece_indices.is_empty():
-				errors.append("%s: an objective needs at least one terrain piece." % where)
-				continue
+			objective.at = Vector2(float(at[0]), float(at[1]))
 			scenario.objectives.append(objective)
 
 	var sources: Variant = data.get("vp", [])
@@ -183,11 +162,6 @@ static func parse(
 	if errors.size() > before:
 		return null
 	return scenario
-
-
-## The number of terrain pieces its table places.
-func terrain_count() -> int:
-	return (table.get("terrain", []) as Array).size()
 
 
 ## The glorious deeds among its VP sources, in order.

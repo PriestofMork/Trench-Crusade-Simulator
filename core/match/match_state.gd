@@ -27,6 +27,8 @@ const DRAW: int = -1
 
 ## Fixed for the match (shared by copies).
 var scenario: Scenario
+## The map it is played on (brief 016).
+var map: GameMap
 var warbands: Array[Warband] = []
 ## Per objective of the scenario: the ids of its terrain pieces.
 var objective_pieces: Array[PackedInt32Array] = []
@@ -98,6 +100,7 @@ func stage_entries(player: int) -> Array:
 
 func copy() -> MatchState:
 	var result: MatchState = MatchState.new(scenario, warbands)
+	result.map = map
 	result.objective_pieces = objective_pieces
 	result.phase = phase
 	result.zones = zones.duplicate()

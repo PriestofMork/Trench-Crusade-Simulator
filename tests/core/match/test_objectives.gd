@@ -12,10 +12,11 @@ var chapel: PackedInt32Array
 func before_each() -> void:
 	state = GameState.new(1)
 	var scenario: Scenario = MatchHelper.scenario(MatchHelper.CLAIM)
-	for command: Command in TableSetup.commands(scenario.table, false):
+	var map: GameMap = MatchHelper.map()
+	for command: Command in map.commands():
 		assert_eq(state.execute(command), "")
 	chapel = PackedInt32Array()
-	for index: int in scenario.objectives[0].piece_indices:
+	for index: int in GameMap.objective_indices(map.terrain_entries(), scenario.objectives[0].at):
 		chapel.append(state.terrain[index].id)
 
 

@@ -1,0 +1,21 @@
+{
+	"format": 1,
+	"name": "Trench Yard",
+	"table": {"depth":48.0,"width":48.0},
+	"ground": "plain",
+	"pieces": [
+		{"at":[24.0,0.0,24.0],"kit":"ruin_two_storey","name":"Ruin"},
+		{"at":[30.0,0.0,6.0],"kit":"crater_rim","name":"Crater"},
+		{"at":[18.0,0.0,6.0],"kit":"sandbag_wall","name":"SandbagsGraveyard","turn":90.0},
+		{"at":[18.0,0.0,42.0],"kit":"sandbag_wall","name":"SandbagsSouth"},
+		{"at":[31.0,0.0,42.0],"kit":"platform_ramp","name":"Platform","turn":-180.0},
+		{"at":[22.0,0.0,14.0],"kit":"ruined_wall_3in","name":"WallNorth","turn":90.0},
+		{"at":[26.0,0.0,34.0],"kit":"ruined_wall_3in","name":"WallSouth","turn":-90.0},
+		{"at":[7.0,0.0,24.0],"kit":"sandbag_wall","name":"SandbagsWest","turn":90.0},
+		{"at":[41.0,0.0,24.0],"kit":"sandbag_wall","name":"SandbagsEast","turn":90.0}
+	],
+	"blocks": [
+		{"center":[14.0,30.0],"group":"crates","name":"CrateStack","size":[2.0,1.5,2.0],"turn":15.0}
+	],
+	"notes": "Brief 016: a small sample map built from the five placeholder kit pieces, laid out for Claim No Man's Land (a piece on each objective point)."
+}

@@ -16,7 +16,7 @@ func before_each() -> void:
 	client.refused.connect(func(reason: String) -> void: _client_refusals.append(reason))
 	var ours: Warband = MatchHelper.warband(["field_captain", "drill_trooper"])
 	var theirs: Warband = MatchHelper.warband(["drill_trooper", "drill_trooper"], "Joiner")
-	assert_eq(host.host_new(24565, "dummy", ours.to_data()), "")
+	assert_eq(host.host_new(24565, "dummy", "no_mans_land", ours.to_data()), "")
 	assert_eq(client.join("127.0.0.1", 24565, theirs.to_data()), "")
 	_pump()
 

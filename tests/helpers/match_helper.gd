@@ -5,6 +5,8 @@ extends RefCounted
 
 const CLAIM: String = "res://data/scenarios/claim_no_mans_land.json"
 const DUMMY: String = "res://data/scenarios/dummy.json"
+## The table both scenarios are played on in tests (brief 016: a map).
+const MAP: String = "no_mans_land"
 
 ## Spots in the west and east zones of the 48" table that are clear of its
 ## low cover: the n-th model of a side goes to the n-th spot.
@@ -32,6 +34,14 @@ static func warband(units: Array, name: String = "Test warband") -> Warband:
 	return made
 
 
+static func map(id: String = MAP) -> GameMap:
+	var errors: PackedStringArray = PackedStringArray()
+	var made: GameMap = GameMap.by_id(id, errors)
+	if made == null:
+		push_error("MatchHelper: %s" % ", ".join(errors))
+	return made
+
+
 static func scenario(path: String) -> Scenario:
 	var errors: PackedStringArray = PackedStringArray()
 	var made: Scenario = Scenario.load_file(path, errors)
@@ -43,7 +53,7 @@ static func scenario(path: String) -> Scenario:
 ## A match of `path` between the two warbands, set up (deployment waits).
 static func start(path: String, first: Warband, second: Warband, seed_value: int = 1) -> GameState:
 	var errors: PackedStringArray = PackedStringArray()
-	var state: GameState = MatchSetup.start(seed_value, scenario(path), [first, second] as Array[Warband], errors)
+	var state: GameState = MatchSetup.start(seed_value, scenario(path), map(), [first, second] as Array[Warband], errors)
 	if not errors.is_empty():
 		push_error("MatchHelper: %s" % ", ".join(errors))
 	return state

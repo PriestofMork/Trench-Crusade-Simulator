@@ -39,7 +39,7 @@ func _match(first: Array = ["drill_trooper", "drill_trooper"], second: Array = [
 func _with_sources(sources: Array[VpSource]) -> GameState:
 	var scenario: Scenario = MatchHelper.scenario(MatchHelper.DUMMY)
 	scenario.vp_sources = sources
-	var state: GameState = MatchSetup.start(1, scenario, [
+	var state: GameState = MatchSetup.start(1, scenario, MatchHelper.map(), [
 		MatchHelper.warband(["drill_trooper", "drill_trooper"]), MatchHelper.warband(["drill_trooper", "drill_trooper"])
 	] as Array[Warband])
 	MatchHelper.deploy(state)
