@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tc_map_editor/map_root.gd" id="1_q8ehg"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/kit_instance.gd" id="2_t17y7"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_box.gd" id="3_t7bwn"]
+
+[node name="TrenchYard" type="Node3D" unique_id=305265302]
+script = ExtResource("1_q8ehg")
+map_id = "trench_yard"
+map_name = "Trench Yard"
+notes = "Brief 016: a small sample map built from the five placeholder kit pieces, laid out for Claim No Man's Land (a piece on each objective point)."
+
+[node name="Ruin" type="Node3D" parent="." unique_id=329738434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 24)
+script = ExtResource("2_t17y7")
+kit_id = "ruin_two_storey"
+
+[node name="Crater" type="Node3D" parent="." unique_id=1750910104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 6)
+script = ExtResource("2_t17y7")
+kit_id = "crater_rim"
+
+[node name="SandbagsGraveyard" type="Node3D" parent="." unique_id=786400068]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, 0, 6)
+script = ExtResource("2_t17y7")
+kit_id = "sandbag_wall"
+
+[node name="SandbagsSouth" type="Node3D" parent="." unique_id=1884279995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 42)
+script = ExtResource("2_t17y7")
+kit_id = "sandbag_wall"
+
+[node name="Platform" type="Node3D" parent="." unique_id=906487952]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31, 0, 42)
+script = ExtResource("2_t17y7")
+kit_id = "platform_ramp"
+
+[node name="WallNorth" type="Node3D" parent="." unique_id=1788687063]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22, 0, 14)
+script = ExtResource("2_t17y7")
+kit_id = "ruined_wall_3in"
+
+[node name="WallSouth" type="Node3D" parent="." unique_id=154014541]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 26, 0, 34)
+script = ExtResource("2_t17y7")
+kit_id = "ruined_wall_3in"
+
+[node name="SandbagsWest" type="Node3D" parent="." unique_id=110501394]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7, 0, 24)
+script = ExtResource("2_t17y7")
+kit_id = "sandbag_wall"
+
+[node name="SandbagsEast" type="Node3D" parent="." unique_id=269155246]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 41, 0, 24)
+script = ExtResource("2_t17y7")
+kit_id = "sandbag_wall"
+
+[node name="CrateStack" type="Node3D" parent="." unique_id=905735400]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 14, 0, 30)
+script = ExtResource("3_t7bwn")
+size = Vector3(2, 1.5, 2)
+group = "crates"

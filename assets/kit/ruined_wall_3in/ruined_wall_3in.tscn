@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_box.gd" id="1_y33k6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ot3wf"]
+albedo_color = Color(0.55, 0.53, 0.5, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_tqy0s"]
+size = Vector3(2, 3, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_papik"]
+albedo_color = Color(0.5225, 0.5035, 0.475, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_orucp"]
+size = Vector3(2, 2.25, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nxyms"]
+albedo_color = Color(0.495, 0.47699997, 0.45, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_jeq1y"]
+size = Vector3(2, 1.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qoxdp"]
+albedo_color = Color(0.42, 0.4, 0.38, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_7eu7d"]
+size = Vector3(0.6, 0.3, 0.6)
+
+[node name="RuinedWall3In" type="Node3D" unique_id=546508840]
+metadata/kit_name = "Ruined wall (3\")"
+
+[node name="Visual" type="Node3D" parent="." unique_id=1814451850]
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="Visual" unique_id=485559292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 0)
+material_override = SubResource("StandardMaterial3D_ot3wf")
+mesh = SubResource("BoxMesh_tqy0s")
+
+[node name="@MeshInstance3D@12" type="MeshInstance3D" parent="Visual" unique_id=191396650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0)
+material_override = SubResource("StandardMaterial3D_papik")
+mesh = SubResource("BoxMesh_orucp")
+
+[node name="@MeshInstance3D@13" type="MeshInstance3D" parent="Visual" unique_id=1409097249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.75, 0)
+material_override = SubResource("StandardMaterial3D_nxyms")
+mesh = SubResource("BoxMesh_jeq1y")
+
+[node name="@MeshInstance3D@14" type="MeshInstance3D" parent="Visual" unique_id=384790677]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 2.7, 0.15, 0.6)
+material_override = SubResource("StandardMaterial3D_qoxdp")
+mesh = SubResource("BoxMesh_7eu7d")
+
+[node name="Segment1" type="Node3D" parent="." unique_id=30582876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+script = ExtResource("1_y33k6")
+size = Vector3(2, 3, 0.5)
+
+[node name="Segment2" type="Node3D" parent="." unique_id=631708883]
+script = ExtResource("1_y33k6")
+size = Vector3(2, 2.25, 0.5)
+
+[node name="Segment3" type="Node3D" parent="." unique_id=709238055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+script = ExtResource("1_y33k6")
+size = Vector3(2, 1.5, 0.5)

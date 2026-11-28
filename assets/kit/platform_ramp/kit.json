@@ -1,0 +1,9 @@
+{
+	"format": 1,
+	"id": "platform_ramp",
+	"name": "Platform with ramp (6\" × 6\")",
+	"blocks": [
+		{"center":[0.0,0.0],"name":"Platform","size":[6.0,2.0,6.0]},
+		{"center":[-5.0,0.0],"name":"Ramp","shape":"ramp","size":[4.0,2.0,2.0]}
+	]
+}

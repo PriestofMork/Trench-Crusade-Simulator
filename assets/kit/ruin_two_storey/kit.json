@@ -1,0 +1,12 @@
+{
+	"format": 1,
+	"id": "ruin_two_storey",
+	"name": "Two-storey ruin",
+	"blocks": [
+		{"center":[0.0,0.0],"name":"Floor","size":[6.0,0.25,6.0]},
+		{"base":0.25,"center":[0.0,-2.75],"name":"WallNorth","size":[6.0,5.75,0.5]},
+		{"base":0.25,"center":[-2.75,0.25],"name":"WallWest","size":[0.5,5.75,5.5]},
+		{"base":3.0,"center":[0.25,-0.75],"name":"UpperFloor","size":[5.5,0.25,3.5]},
+		{"center":[3.2,-0.75],"name":"Ladder","size":[0.4,3.25,1.5],"tag":"ladder"}
+	]
+}

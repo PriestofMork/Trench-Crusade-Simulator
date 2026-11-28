@@ -1,0 +1,15 @@
+{
+	"format": 1,
+	"id": "crater_rim",
+	"name": "Crater rim",
+	"blocks": [
+		{"center":[3.5,0.0],"name":"Rim1","shape":"ramp","size":[2.0,1.0,1.8],"turn":-180.0},
+		{"center":[2.4749,2.4749],"name":"Rim2","shape":"ramp","size":[2.0,1.0,1.8],"turn":135.0},
+		{"center":[0.0,3.5],"name":"Rim3","shape":"ramp","size":[2.0,1.0,1.8],"turn":90.0},
+		{"center":[-2.4749,2.4749],"name":"Rim4","shape":"ramp","size":[2.0,1.0,1.8],"turn":45.0},
+		{"center":[-3.5,0.0],"name":"Rim5","shape":"ramp","size":[2.0,1.0,1.8]},
+		{"center":[-2.4749,-2.4749],"name":"Rim6","shape":"ramp","size":[2.0,1.0,1.8],"turn":-45.0},
+		{"center":[0.0,-3.5],"name":"Rim7","shape":"ramp","size":[2.0,1.0,1.8],"turn":-90.0},
+		{"center":[2.4749,-2.4749],"name":"Rim8","shape":"ramp","size":[2.0,1.0,1.8],"turn":-135.0}
+	]
+}

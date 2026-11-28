@@ -10,7 +10,7 @@ var main: Node3D
 func _start(scenario: String = MatchHelper.DUMMY, seed_value: int = 5) -> void:
 	main = load("res://game/main.tscn").instantiate()
 	main.include_private = false
-	main.match_config = {"scenario": scenario, "warbands": PackedStringArray([PAIR, PAIR]), "seed": seed_value}
+	main.match_config = {"scenario": scenario, "map": "res://data/maps/no_mans_land.json", "warbands": PackedStringArray([PAIR, PAIR]), "seed": seed_value}
 	add_child_autoqfree(main)
 
 
@@ -37,6 +37,8 @@ func test_the_start_screen_lists_scenarios_and_warbands() -> void:
 	(screen.find_child("Warband1_0", true, false) as Button).pressed.emit()
 	var config: Dictionary = screen.config()
 	assert_eq(config["scenario"], MatchHelper.DUMMY)
+	assert_eq(config["map"], "res://data/maps/no_mans_land.json", "the map made for Claim No Man's Land picked first")
+	assert_true(screen.map_paths.has("res://data/maps/trench_yard.json"), "maps are listed")
 	assert_eq((config["warbands"] as PackedStringArray)[1], screen.warband_paths[0])
 	assert_typeof(config["seed"], TYPE_INT)
 

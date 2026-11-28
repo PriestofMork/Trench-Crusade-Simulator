@@ -1,0 +1,10 @@
+{
+	"format": 1,
+	"id": "ruined_wall_3in",
+	"name": "Ruined wall (3\")",
+	"blocks": [
+		{"center":[-2.0,0.0],"name":"Segment1","size":[2.0,3.0,0.5]},
+		{"center":[0.0,0.0],"name":"Segment2","size":[2.0,2.25,0.5]},
+		{"center":[2.0,0.0],"name":"Segment3","size":[2.0,1.5,0.5]}
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "sandbag_wall",
+	"name": "Sandbag wall",
+	"blocks": [
+		{"center":[0.0,0.0],"name":"Bags","size":[4.0,0.75,0.8]}
+	]
+}

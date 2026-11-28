@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_ramp.gd" id="1_fxttd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5r8s3"]
+albedo_color = Color(0.4, 0.31, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_3he85"]
+left_to_right = 1.0
+size = Vector3(2, 1, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u0yq1"]
+albedo_color = Color(0.424, 0.3376, 0.2512, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_pyfds"]
+left_to_right = 1.0
+size = Vector3(2, 1, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tty5"]
+albedo_color = Color(0.4, 0.31, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_b7v7c"]
+left_to_right = 1.0
+size = Vector3(2, 1, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vb5qn"]
+albedo_color = Color(0.424, 0.3376, 0.2512, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_5dp1u"]
+left_to_right = 1.0
+size = Vector3(2, 1, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_njjp0"]
+albedo_color = Color(0.4, 0.31, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_51546"]
+left_to_right = 1.0
+size = Vector3(2, 1, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gy7bx"]
+albedo_color = Color(0.424, 0.3376, 0.2512, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_wpd53"]
+left_to_right = 1.0
+size = Vector3(2, 1, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sln5f"]
+albedo_color = Color(0.4, 0.31, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_yqokx"]
+left_to_right = 1.0
+size = Vector3(2, 1, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p137s"]
+albedo_color = Color(0.424, 0.3376, 0.2512, 1)
+roughness = 0.9
+
+[sub_resource type="PrismMesh" id="PrismMesh_e5n7j"]
+left_to_right = 1.0
+size = Vector3(2, 1, 1.8)
+
+[node name="CraterRim" type="Node3D" unique_id=2106280691]
+metadata/kit_name = "Crater rim"
+
+[node name="Visual" type="Node3D" parent="." unique_id=1260162039]
+
+[node name="@MeshInstance3D@27" type="MeshInstance3D" parent="Visual" unique_id=1586401164]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_5r8s3")
+mesh = SubResource("PrismMesh_3he85")
+
+[node name="@MeshInstance3D@28" type="MeshInstance3D" parent="Visual" unique_id=1166837386]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 2.4748738, 0.5, 2.4748738)
+material_override = SubResource("StandardMaterial3D_u0yq1")
+mesh = SubResource("PrismMesh_pyfds")
+
+[node name="@MeshInstance3D@29" type="MeshInstance3D" parent="Visual" unique_id=1948722422]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.1430611e-16, 0.5, 3.5)
+material_override = SubResource("StandardMaterial3D_4tty5")
+mesh = SubResource("PrismMesh_b7v7c")
+
+[node name="@MeshInstance3D@30" type="MeshInstance3D" parent="Visual" unique_id=2083803069]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -2.4748738, 0.5, 2.4748738)
+material_override = SubResource("StandardMaterial3D_vb5qn")
+mesh = SubResource("PrismMesh_5dp1u")
+
+[node name="@MeshInstance3D@31" type="MeshInstance3D" parent="Visual" unique_id=1511860662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 4.2861222e-16)
+material_override = SubResource("StandardMaterial3D_njjp0")
+mesh = SubResource("PrismMesh_51546")
+
+[node name="@MeshInstance3D@32" type="MeshInstance3D" parent="Visual" unique_id=609890391]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -2.4748738, 0.5, -2.4748738)
+material_override = SubResource("StandardMaterial3D_gy7bx")
+mesh = SubResource("PrismMesh_wpd53")
+
+[node name="@MeshInstance3D@33" type="MeshInstance3D" parent="Visual" unique_id=132239990]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.4291834e-16, 0.5, -3.5)
+material_override = SubResource("StandardMaterial3D_sln5f")
+mesh = SubResource("PrismMesh_yqokx")
+
+[node name="@MeshInstance3D@34" type="MeshInstance3D" parent="Visual" unique_id=1643726698]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 2.4748738, 0.5, -2.4748738)
+material_override = SubResource("StandardMaterial3D_p137s")
+mesh = SubResource("PrismMesh_e5n7j")
+
+[node name="Rim1" type="Node3D" parent="." unique_id=1510884945]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5, 0, 0)
+script = ExtResource("1_fxttd")
+size = Vector3(2, 1, 1.8)
+
+[node name="Rim2" type="Node3D" parent="." unique_id=474662676]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 2.4748738, 0, 2.4748738)
+script = ExtResource("1_fxttd")
+size = Vector3(2, 1, 1.8)
+
+[node name="Rim3" type="Node3D" parent="." unique_id=188558524]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.1430611e-16, 0, 3.5)
+script = ExtResource("1_fxttd")
+size = Vector3(2, 1, 1.8)
+
+[node name="Rim4" type="Node3D" parent="." unique_id=1826873833]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -2.4748738, 0, 2.4748738)
+script = ExtResource("1_fxttd")
+size = Vector3(2, 1, 1.8)
+
+[node name="Rim5" type="Node3D" parent="." unique_id=1567568928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 4.2861222e-16)
+script = ExtResource("1_fxttd")
+size = Vector3(2, 1, 1.8)
+
+[node name="Rim6" type="Node3D" parent="." unique_id=983121253]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -2.4748738, 0, -2.4748738)
+script = ExtResource("1_fxttd")
+size = Vector3(2, 1, 1.8)
+
+[node name="Rim7" type="Node3D" parent="." unique_id=2101967052]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.4291834e-16, 0, -3.5)
+script = ExtResource("1_fxttd")
+size = Vector3(2, 1, 1.8)
+
+[node name="Rim8" type="Node3D" parent="." unique_id=390197495]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 2.4748738, 0, -2.4748738)
+script = ExtResource("1_fxttd")
+size = Vector3(2, 1, 1.8)
