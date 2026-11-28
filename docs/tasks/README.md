@@ -56,12 +56,10 @@ catch rule mistakes cheaply, not to prove every case.
 | `014-blast-and-scatter.md` | Done |
 | `015-online-multiplayer.md` | Done |
 | `016-map-editor.md` | Ready |
+| `017-tts-map-import.md` | Ready (after 016) |
 
 ## Planned next (not yet written)
 
-- 017: TTS map importer: meshes extracted from the cached TTS asset bundles into
-  private kit pieces, placed from the save (1 TTS unit = 1 inch); collision set once
-  per kit piece. Saves in `assets/private/tts_maps/` (Relic Hunt, trench tiles WIP).
 - 017b: the owner's hex trench tiles as kit pieces (from Blender as .glb)
 - 017: import the miniature models and show them on their bases
 - 018: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
