@@ -1,7 +1,7 @@
 class_name StartScreen
 extends Control
 ## The start screen (brief 012; a plain placeholder menu, the designer will
-## redo it): New game → pick a scenario and a warband for each player →
+## redo it): Local game (hot seat) → pick a scenario and a warband for each player →
 ## Start; Test table opens the development sandbox (data/tables/
 ## height_test_table.json); Quit. Warbands are the files in data/warbands/
 ## and, when present, data/private/warbands/. Starting swaps this screen
@@ -24,6 +24,26 @@ var _seed: LineEdit
 var _error: RichTextLabel
 var _scenario_names: PackedStringArray = PackedStringArray()
 var _warband_names: PackedStringArray = PackedStringArray()
+## Online lobby (brief 015).
+var net: NetMatch = null
+var _host_panel: PanelContainer
+var _join_panel: PanelContainer
+var _load_panel: PanelContainer
+var _host_scenario_box: VBoxContainer
+var _host_warband_box: VBoxContainer
+var _join_warband_box: VBoxContainer
+var _saves_box: VBoxContainer
+var _host_port: LineEdit
+var _join_address: LineEdit
+var _join_port: LineEdit
+var _load_port: LineEdit
+var _host_status: RichTextLabel
+var _join_status: RichTextLabel
+var _load_status: RichTextLabel
+var host_warband: int = 0
+var join_warband: int = 0
+var save_paths: PackedStringArray = PackedStringArray()
+var save_pick: int = 0
 
 
 func _ready() -> void:
@@ -35,6 +55,7 @@ func _ready() -> void:
 	_load_choices()
 	_build_menu()
 	_build_setup()
+	_build_online()
 
 
 func _load_choices() -> void:
@@ -67,7 +88,7 @@ func _build_menu() -> void:
 	var title: Label = UiStyle.label("Trench Crusade Simulator", 40, UiStyle.GOLD_COLOUR)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_menu.add_child(title)
-	for entry: Array in [["New game", "NewGameButton", show_setup], ["Test table", "TestTableButton", open_test_table], ["Quit", "QuitButton", quit]]:
+	for entry: Array in [["Local game", "NewGameButton", show_setup], ["Host online game", "HostButton", show_host], ["Join online game", "JoinButton", show_join], ["Load saved game", "LoadButton", show_load], ["Test table", "TestTableButton", open_test_table], ["Quit", "QuitButton", quit]]:
 		var button: Button = UiStyle.button(entry[0], entry[1])
 		button.custom_minimum_size = Vector2(360, 48)
 		button.add_theme_font_size_override("font_size", 22)
@@ -84,7 +105,7 @@ func _build_setup() -> void:
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	_setup.add_child(box)
-	box.add_child(UiStyle.label("New game", 28, UiStyle.GOLD_COLOUR))
+	box.add_child(UiStyle.label("Local game (hot seat)", 28, UiStyle.GOLD_COLOUR))
 	var columns: HBoxContainer = HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 24)
 	box.add_child(columns)
@@ -132,10 +153,13 @@ func _column(parent: Container, heading: String) -> VBoxContainer:
 	return column
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_menu.position = (size - _menu.get_combined_minimum_size()) / 2.0
-	_setup.size = Vector2.ZERO
-	_setup.position = (size - _setup.get_combined_minimum_size()) / 2.0
+	for panel: PanelContainer in [_setup, _host_panel, _join_panel, _load_panel]:
+		panel.size = Vector2.ZERO
+		panel.position = (size - panel.get_combined_minimum_size()) / 2.0
+	if net != null:
+		net.poll(delta)
 
 
 func _refresh_picks() -> void:
@@ -204,3 +228,255 @@ func _swap_to(scene: Node) -> void:
 	tree.root.add_child(scene)
 	tree.current_scene = scene
 	queue_free()
+
+
+# --- Online and saved games (brief 015) -------------------------------------
+
+
+func _build_online() -> void:
+	_host_panel = _panel("HostPanel", "Host online game")
+	var host_box: VBoxContainer = _host_panel.get_child(0)
+	var columns: HBoxContainer = HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 24)
+	host_box.add_child(columns)
+	_host_scenario_box = _column(columns, "Scenario")
+	_host_warband_box = _column(columns, "Your warband (you are %s)" % UiStyle.player_name(NetMatch.HOST_PLAYER))
+	_host_port = _field(host_box, "Port:", str(NetTransport.DEFAULT_PORT), "HostPortEdit")
+	_host_status = _status_line(host_box)
+	_buttons(host_box, [["Open game", "OpenGameButton", host_game]])
+
+	_join_panel = _panel("JoinPanel", "Join online game")
+	var join_box: VBoxContainer = _join_panel.get_child(0)
+	_join_address = _field(join_box, "Host address:", "127.0.0.1", "JoinAddressEdit")
+	_join_port = _field(join_box, "Port:", str(NetTransport.DEFAULT_PORT), "JoinPortEdit")
+	var join_columns: HBoxContainer = HBoxContainer.new()
+	join_box.add_child(join_columns)
+	_join_warband_box = _column(join_columns, "Your warband (you are %s)" % UiStyle.player_name(NetMatch.CLIENT_PLAYER))
+	_join_status = _status_line(join_box)
+	_buttons(join_box, [["Join", "JoinGameButton", join_game]])
+
+	_load_panel = _panel("LoadPanel", "Load saved game")
+	var load_box: VBoxContainer = _load_panel.get_child(0)
+	var load_columns: HBoxContainer = HBoxContainer.new()
+	load_box.add_child(load_columns)
+	_saves_box = _column(load_columns, "Saved games (newest first)")
+	_load_port = _field(load_box, "Port (to host it online):", str(NetTransport.DEFAULT_PORT), "LoadPortEdit")
+	_load_status = _status_line(load_box)
+	_buttons(load_box, [["Play here (hot seat)", "PlaySaveButton", play_save], ["Host it online", "HostSaveButton", host_save]])
+	_refresh_online()
+
+
+## A hidden panel with a title; its first child is the box to fill.
+func _panel(node_name: String, title: String) -> PanelContainer:
+	var panel: PanelContainer = PanelContainer.new()
+	panel.name = node_name
+	panel.add_theme_stylebox_override("panel", UiStyle.panel(UiStyle.GOLD_COLOUR.darkened(0.4)))
+	panel.visible = false
+	add_child(panel)
+	var box: VBoxContainer = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	panel.add_child(box)
+	box.add_child(UiStyle.label(title, 28, UiStyle.GOLD_COLOUR))
+	return panel
+
+
+func _field(box: VBoxContainer, text: String, value: String, node_name: String) -> LineEdit:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	box.add_child(row)
+	var label: Label = UiStyle.label(text, 16)
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	row.add_child(label)
+	var edit: LineEdit = LineEdit.new()
+	edit.name = node_name
+	edit.custom_minimum_size = Vector2(220, 34)
+	edit.text = value
+	row.add_child(edit)
+	return edit
+
+
+func _status_line(box: VBoxContainer) -> RichTextLabel:
+	var status: RichTextLabel = UiStyle.rich(16)
+	status.custom_minimum_size = Vector2(620, 0)
+	box.add_child(status)
+	return status
+
+
+## Back, then the given [text, node name, callable] buttons.
+func _buttons(box: VBoxContainer, entries: Array) -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	box.add_child(row)
+	var back: Button = UiStyle.button("Back", "BackButton")
+	back.custom_minimum_size = Vector2(140, 42)
+	back.pressed.connect(back_to_menu)
+	row.add_child(back)
+	for entry: Array in entries:
+		var button: Button = UiStyle.button(entry[0], entry[1])
+		button.custom_minimum_size = Vector2(200, 42)
+		button.pressed.connect(entry[2])
+		row.add_child(button)
+
+
+func _refresh_online() -> void:
+	_fill(_host_scenario_box, _scenario_names, "HostScenario", scenario_pick, func(i: int) -> void:
+		scenario_pick = i
+		_refresh_online()
+	)
+	_fill(_host_warband_box, _warband_names, "HostWarband", host_warband, func(i: int) -> void:
+		host_warband = i
+		_refresh_online()
+	)
+	_fill(_join_warband_box, _warband_names, "JoinWarband", join_warband, func(i: int) -> void:
+		join_warband = i
+		_refresh_online()
+	)
+	var names: PackedStringArray = PackedStringArray()
+	for path: String in save_paths:
+		names.append(path.get_file().get_basename())
+	_fill(_saves_box, names, "Save", save_pick, func(i: int) -> void:
+		save_pick = i
+		_refresh_online()
+	)
+
+
+func _show_only(panel: PanelContainer) -> void:
+	_menu.visible = false
+	for each: PanelContainer in [_setup, _host_panel, _join_panel, _load_panel]:
+		each.visible = each == panel
+
+
+func show_host() -> void:
+	_show_only(_host_panel)
+
+
+func show_join() -> void:
+	_show_only(_join_panel)
+
+
+func show_load() -> void:
+	save_paths = SaveGames.files()
+	save_pick = 0
+	_load_status.text = "" if not save_paths.is_empty() else "No saved games yet (Save game in a match puts one in %s)." % ProjectSettings.globalize_path(SaveGames.FOLDER)
+	_refresh_online()
+	_show_only(_load_panel)
+
+
+func back_to_menu() -> void:
+	_close_net()
+	for each: PanelContainer in [_setup, _host_panel, _join_panel, _load_panel]:
+		each.visible = false
+	_menu.visible = true
+
+
+func _close_net() -> void:
+	if net != null:
+		net.close()
+		net = null
+
+
+static func _port_of(edit: LineEdit) -> int:
+	return int(edit.text) if edit.text.is_valid_int() and int(edit.text) > 0 and int(edit.text) < 65536 else -1
+
+
+## The warband file as data (it is sent to the host as it is).
+func _warband_data(index: int, errors: PackedStringArray) -> Dictionary:
+	var rules: Ruleset = Ruleset.standard()
+	var warband: Warband = Warband.load_file(warband_paths[index], rules.units, rules.items, errors)
+	return warband.to_data() if warband != null else {}
+
+
+## Host online game: opens the port and waits for the joiner.
+func host_game() -> void:
+	var port: int = _port_of(_host_port)
+	var errors: PackedStringArray = PackedStringArray()
+	if port < 0 or scenario_paths.is_empty() or warband_paths.is_empty():
+		_host_status.text = Session.bad("Pick a scenario and a warband, and a port from 1 to 65535.")
+		return
+	var warband: Dictionary = _warband_data(host_warband, errors)
+	if warband.is_empty():
+		_host_status.text = Session.bad("; ".join(errors))
+		return
+	_start_net(NetMatch.Role.HOST, _host_status)
+	var error: String = net.host_new(port, scenario_paths[scenario_pick].get_file().get_basename(), warband)
+	if error != "":
+		_host_status.text = Session.bad(error)
+		_close_net()
+
+
+## Join online game: connects and sends this warband.
+func join_game() -> void:
+	var port: int = _port_of(_join_port)
+	var errors: PackedStringArray = PackedStringArray()
+	if port < 0 or _join_address.text.strip_edges() == "" or warband_paths.is_empty():
+		_join_status.text = Session.bad("Enter the host address and a port from 1 to 65535, and pick a warband.")
+		return
+	var warband: Dictionary = _warband_data(join_warband, errors)
+	if warband.is_empty():
+		_join_status.text = Session.bad("; ".join(errors))
+		return
+	_start_net(NetMatch.Role.CLIENT, _join_status)
+	var error: String = net.join(_join_address.text.strip_edges(), port, warband)
+	if error != "":
+		_join_status.text = Session.bad(error)
+		_close_net()
+
+
+func _picked_save(errors: PackedStringArray) -> Dictionary:
+	if save_paths.is_empty():
+		errors.append("No saved game picked.")
+		return {}
+	return SaveGames.read(save_paths[save_pick], errors)
+
+
+## Load saved game, Play here: the match goes on in hot seat.
+func play_save() -> void:
+	var errors: PackedStringArray = PackedStringArray()
+	var record: Dictionary = _picked_save(errors)
+	if record.is_empty() or MatchRecord.build(record, errors) == null:
+		_load_status.text = Session.bad("; ".join(errors))
+		return
+	var main: Node = load(MAIN_SCENE).instantiate()
+	main.set("match_config", {"record": record})
+	_swap_to(main)
+
+
+## Load saved game, Host it online: the joiner joins as usual.
+func host_save() -> void:
+	var errors: PackedStringArray = PackedStringArray()
+	var record: Dictionary = _picked_save(errors)
+	var port: int = _port_of(_load_port)
+	if record.is_empty() or port < 0:
+		_load_status.text = Session.bad("; ".join(errors) if not errors.is_empty() else "Pick a port from 1 to 65535.")
+		return
+	_start_net(NetMatch.Role.HOST, _load_status)
+	var error: String = net.host_saved(port, record)
+	if error != "":
+		_load_status.text = Session.bad(error)
+		_close_net()
+
+
+var _status_target: RichTextLabel = null
+
+
+func _on_status(text: String) -> void:
+	_status_target.text = text
+
+
+func _start_net(role: NetMatch.Role, status: RichTextLabel) -> void:
+	_close_net()
+	net = NetMatch.new(role, ENetTransport.new())
+	_status_target = status
+	net.status.connect(_on_status)
+	net.started.connect(_on_started)
+
+
+## The set-up is there (the joiner got it, or the host made it): to the table.
+func _on_started(_notice: String) -> void:
+	var main: Node = load(MAIN_SCENE).instantiate()
+	main.set("net", net)
+	main.set("match_config", {"online": true})
+	net.started.disconnect(_on_started)
+	net.status.disconnect(_on_status)
+	net = null
+	_swap_to(main)

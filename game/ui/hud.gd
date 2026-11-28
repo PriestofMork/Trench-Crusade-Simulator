@@ -48,6 +48,9 @@ var _charge_rolls_button: Button
 var _redo_button: Button
 var _sight_overview_button: Button
 var _sight_debug_button: Button
+## Online (brief 015): the player this screen belongs to; prompts that are
+## the other player's are not shown, a waiting line is. -1: hot seat.
+var local_player: int = -1
 
 
 func _init() -> void:
@@ -221,12 +224,18 @@ func refresh_status(state: GameState) -> void:
 		if m.is_finished():
 			_turn_label.text = "[b]Game over[/b] after turn %d" % t.turn
 	var pending: PendingDecision = state.pending
-	if pending != null:
+	if pending != null and not mine(pending):
+		_decision_label.text = "Waiting for %s:\n%s" % [UiStyle.player_bb(pending.player), pending.prompt]
+	elif pending != null and local_player >= 0:
+		_decision_label.text = "[b]Your decision:[/b]\n%s" % pending.prompt
+	elif pending != null:
 		_decision_label.text = "Decision: %s\n%s" % [UiStyle.player_bb(pending.player), pending.prompt]
 	elif state.active_roll != null:
 		_decision_label.text = "Rolling…"
 	elif t.player_to_act >= 0:
 		var text: String = "To act: %s" % UiStyle.player_bb(t.player_to_act)
+		if local_player >= 0:
+			text = "[b]Your activation[/b]" if t.player_to_act == local_player else "Opponent's activation (%s)" % UiStyle.player_bb(t.player_to_act)
 		if t.active_model_id != -1:
 			text += "\nModel %d is activating." % t.active_model_id
 		else:
@@ -244,6 +253,12 @@ func _refresh_prompt(state: GameState, attack_order: Array[int] = []) -> void:
 	var turn_prompt: bool = pending != null and (
 		pending.kind == PendingDecision.Kind.CHOOSE_FIRST_PLAYER or pending.kind == PendingDecision.Kind.ROLL_OFF
 	)
+	if pending != null and not mine(pending):
+		# Online: only the deciding player's screen shows the prompt (ruling 6).
+		order_prompt = false
+		attack_prompt = false
+		option_prompt = false
+		turn_prompt = false
 	_prompt_panel.visible = turn_prompt or order_prompt or attack_prompt or option_prompt
 	if not _prompt_panel.visible:
 		return
@@ -436,7 +451,7 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 
 	var pending: PendingDecision = state.pending
 	var moving: bool = pending != null and pending.kind == PendingDecision.Kind.MOVE and pending.model_id == model.id
-	_stay_button.visible = moving
+	_stay_button.visible = moving and mine(pending)
 	_stay_button.text = pending.finish_label if moving and pending.finish_label != "" else "Finish move"
 	_stay_button.tooltip_text = (
 		"Do not move: the charge goes on" if moving and pending.finish_label == "Don't move"
@@ -549,3 +564,8 @@ static func _signed(value: int) -> String:
 
 static func _inches(value: float) -> String:
 	return str(snappedf(value, 0.1))
+
+
+## Whether `pending` is this screen's to answer (always, in hot seat).
+func mine(pending: PendingDecision) -> bool:
+	return local_player < 0 or pending == null or pending.is_for(local_player)

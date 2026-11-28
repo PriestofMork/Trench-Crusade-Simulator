@@ -32,6 +32,11 @@ var objective_view: ObjectiveView
 var match_hud: MatchHud
 var end_screen: EndScreen
 
+## Online (brief 015): the player this screen belongs to, or -1 for hot
+## seat (both players share the screen). Prompts are shown only to the
+## player who decides; the other sees a waiting line.
+var local_player: int = -1
+
 var _sync_views: Callable = Callable()
 
 var _refresh: Callable
@@ -72,6 +77,16 @@ func select_model(id: int) -> void:
 
 func deselect() -> void:
 	_deselect.call()
+
+
+## Whether `pending` is this screen's to answer (always in hot seat).
+func decides(pending: PendingDecision) -> bool:
+	return local_player < 0 or pending == null or pending.is_for(local_player)
+
+
+## "Waiting for Player 2: <what>" for a decision that is the opponent's.
+static func waiting_text(pending: PendingDecision) -> String:
+	return "Waiting for %s: %s" % [UiStyle.player_bb(pending.player), pending.prompt]
 
 
 ## Leaves the active mode for the default one, and refreshes.

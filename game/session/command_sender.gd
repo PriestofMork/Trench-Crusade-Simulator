@@ -29,12 +29,47 @@ var _morale_shown: bool = false
 const MORALE_PAUSE_SECONDS: float = 1.2
 
 
+## Online (brief 015): the match commands go through, or null in hot seat.
+var net: NetMatch = null
+
+
 func _init(session: Session) -> void:
 	_session = session
 
 
+## Online: commands, undo and redo go through `p_net` (host-authoritative);
+## what it applies is played back here like a local command.
+func attach(p_net: NetMatch) -> void:
+	net = p_net
+	net.before_change = func() -> void: _session.jobs.wait_all()
+	net.applied.connect(_on_net_applied)
+	net.undone.connect(_on_net_undone)
+	net.redone.connect(_on_net_redone)
+	net.refused.connect(_on_net_refused)
+
+
+func detach() -> void:
+	if net == null:
+		return
+	net.before_change = Callable()
+	net.applied.disconnect(_on_net_applied)
+	net.undone.disconnect(_on_net_undone)
+	net.redone.disconnect(_on_net_redone)
+	net.refused.disconnect(_on_net_refused)
+	net = null
+
+
 ## Runs a command and plays back its events. Returns "" or why it was rejected.
+## Online it is sent to the host; "" then means sent (an override: asked).
 func send(command: Command) -> String:
+	if net != null:
+		var error: String = net.submit(command)
+		if error != "":
+			_session.message(Session.bad(error))
+			_session.refresh_all()
+		elif command is OverrideCommand:
+			_session.message("Asked your opponent to accept the override…")
+		return error
 	# Work on a worker reads the state: let it finish first.
 	_session.jobs.wait_all()
 	var result: CommandResult = _session.state.submit(command)
@@ -42,11 +77,41 @@ func send(command: Command) -> String:
 		_session.message(Session.bad(result.error))
 		_session.refresh_all()
 		return result.error
+	_play_result(result)
+	return ""
+
+
+func _play_result(result: CommandResult, message: String = "") -> void:
 	_state_changed()
-	_session.message("")
+	_session.message(message)
 	_queue.append_array(result.events)
 	_pump()
-	return ""
+
+
+func _on_net_applied(result: CommandResult) -> void:
+	if result.ok():
+		_play_result(result)
+	else:
+		_state_changed()
+		_session.refresh_all()
+
+
+func _on_net_undone() -> void:
+	var tray: DiceTray = _session.tray
+	if tray.is_animating():
+		tray.skip()
+	_queue.clear()
+	_state_changed()
+	_after_restore("Undone (accepted).")
+
+
+func _on_net_redone(result: CommandResult) -> void:
+	_play_result(result, "Redone (accepted).")
+
+
+func _on_net_refused(reason: String) -> void:
+	_session.message(Session.bad(reason))
+	_session.refresh_all()
 
 
 ## Whether events are still being played back (input to the table waits).
@@ -62,6 +127,8 @@ func undo() -> String:
 		tray.skip()
 	if is_busy():
 		return "Wait for the move to finish."
+	if net != null:
+		return _ask("undo", "Asked your opponent to undo: %s…" % net.last_step_text())
 	_session.jobs.wait_all()
 	if not _session.state.undo():
 		_session.message("Nothing to undo.")
@@ -78,6 +145,8 @@ func redo() -> String:
 		tray.skip()
 	if is_busy():
 		return "Wait for the move to finish."
+	if net != null:
+		return _ask("redo", "Asked your opponent to redo the undone step…")
 	_session.jobs.wait_all()
 	if not _session.state.can_redo():
 		_session.message("Nothing to redo.")
@@ -93,6 +162,19 @@ func redo() -> String:
 	return ""
 
 
+## Shows a state that was not reached by playing events here (a loaded,
+## rejoined or rebuilt game): the roll under way and its prompt, if any.
+func show_restored(message: String) -> void:
+	_after_restore(message)
+
+
+## Online undo and redo are asks the opponent accepts (ruling 7 of brief 015).
+func _ask(kind: String, sent: String) -> String:
+	var error: String = net.ask(kind)
+	_session.message(Session.bad(error) if error != "" else sent)
+	return error
+
+
 func _after_restore(message: String) -> void:
 	_session.prompt.close()
 	restored.emit()
@@ -103,8 +185,10 @@ func _after_restore(message: String) -> void:
 	var pending: PendingDecision = state.pending
 	if state.active_roll != null:
 		tray.begin(state.active_roll)
-		if pending != null and pending.kind == PendingDecision.Kind.ROLL_CHOICE:
+		if pending != null and pending.kind == PendingDecision.Kind.ROLL_CHOICE and _session.decides(pending):
 			tray.ask_choice(pending)
+		elif pending != null and pending.kind == PendingDecision.Kind.ROLL_CHOICE:
+			tray.show_waiting(Session.waiting_text(pending))
 	_session.message(message)
 	_session.refresh_all()
 
@@ -389,6 +473,13 @@ func _show_vp_lines(title: String) -> void:
 
 
 func _on_decision(decision: PendingDecision) -> void:
+	if not _session.decides(decision):
+		# Online: the prompt is on the deciding player's screen only (ruling 6 of brief 015).
+		if decision.kind == PendingDecision.Kind.ROLL_CHOICE:
+			_session.tray.show_waiting(Session.waiting_text(decision))
+		_session.message(Session.waiting_text(decision))
+		decision_needed.emit(decision)
+		return
 	match decision.kind:
 		PendingDecision.Kind.ROLL_CHOICE:
 			_session.tray.ask_choice(decision)

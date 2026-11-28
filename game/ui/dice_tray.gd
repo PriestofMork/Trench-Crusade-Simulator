@@ -493,3 +493,11 @@ func _clear_dice() -> void:
 		_dice_row.remove_child(child)
 		child.queue_free()
 	_faces.clear()
+
+
+## Online (brief 015): the opponent decides on this roll; a waiting line
+## where their prompt would be.
+func show_waiting(text: String) -> void:
+	_clear_prompt()
+	_prompt_label.text = text
+	_prompt_box.visible = true

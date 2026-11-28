@@ -28,6 +28,8 @@ var _prompt_key: String = ""
 ## The dice tray: the panel sits under it, in the right-hand column (set by main.gd).
 var tray: Control = null
 var _deploy_key: String = ""
+## Online (brief 015): the player this screen belongs to (-1: hot seat).
+var local_player: int = -1
 
 
 func _init() -> void:
@@ -141,7 +143,13 @@ func _objectives_text(state: GameState) -> String:
 func _refresh_deployment(state: GameState, picked: int) -> void:
 	var m: MatchState = state.match_state
 	var pending: PendingDecision = state.pending
-	var placing: bool = DeployMode.is_pending(state)
+	var placing: bool = DeployMode.is_pending(state) and (local_player < 0 or pending.is_for(local_player))
+	if DeployMode.is_pending(state) and not placing:
+		_deploy_label.visible = true
+		_deploy_box.visible = false
+		_deploy_key = ""
+		_deploy_label.text = "[b]Deployment[/b]: waiting for %s to place a model." % UiStyle.player_bb(pending.player)
+		return
 	_deploy_label.visible = placing
 	_deploy_box.visible = placing
 	if not placing:
@@ -175,6 +183,9 @@ func _refresh_prompt(state: GameState) -> void:
 	var pending: PendingDecision = state.pending
 	var zone: bool = pending != null and pending.kind == PendingDecision.Kind.CHOOSE_ZONE
 	var morale: bool = pending != null and pending.kind == PendingDecision.Kind.MORALE_CHOICE
+	if pending != null and local_player >= 0 and not pending.is_for(local_player):
+		zone = false
+		morale = false
 	_prompt_panel.visible = zone or morale
 	if not _prompt_panel.visible:
 		_prompt_key = ""

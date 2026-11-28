@@ -36,6 +36,11 @@ var setup_errors: PackedStringArray = PackedStringArray()
 ## 011) are placed. Set before the scene enters the tree; tests set it false
 ## so they see the invented public data only.
 var include_private: bool = true
+## Online (brief 015): the match this screen plays, set before the scene
+## enters the tree; its state is the one shown. Null for hot seat.
+var net: NetMatch = null
+## A notice to show once the table is up (a rejoin, a resync).
+var start_notice: String = ""
 ## Every event played, for logs and scripted checks.
 var event_log: Array[GameEvent]:
 	get:
@@ -56,6 +61,9 @@ var sight: SightOverlay
 var _session: Session = Session.new()
 var _mode: InteractionMode
 var _overrides: OverridePanel
+var _net_panel: NetPanel = null
+## Whether this screen listens to `net` (undone before the scene goes).
+var _net_attached: bool = false
 
 @onready var _camera: TableCamera = $TableCamera
 @onready var _table_root: Node3D = $Table
@@ -63,7 +71,14 @@ var _overrides: OverridePanel
 
 
 func _ready() -> void:
-	if not match_config.is_empty():
+	if net != null:
+		state = net.state
+	elif match_config.has("record"):
+		# A saved game (ruling 10 of brief 015), played here (hot seat).
+		state = MatchRecord.build(match_config["record"], setup_errors)
+		for error: String in setup_errors:
+			push_error("Saved game: %s" % error)
+	elif not match_config.is_empty():
 		state = MatchSetup.from_files(
 			int(match_config.get("seed", 1)), String(match_config["scenario"]), match_config["warbands"], setup_errors
 		)
@@ -73,7 +88,7 @@ func _ready() -> void:
 		state = GameState.new(1)
 	_session.state = state
 	_session.camera = _camera
-	if match_config.is_empty():
+	if match_config.is_empty() and net == null:
 		for command: Command in TableSetup.commands(TableSetup.load_file(TABLE_FILE), true, PackedStringArray(), include_private):
 			var error: String = state.execute(command)
 			if error != "":
@@ -86,16 +101,21 @@ func _ready() -> void:
 	layer.add_child(_overrides)
 	_build_match_views(layer)
 	_build_session()
+	_build_net_panel(layer)
 	_camera.set_table_bounds(state.table_width, state.table_depth)
 	if state.match_state == null:
 		_session.send(StartGameCommand.new())
 	else:
 		_session.hud.refresh_status(state)
-		_session.message("%s. %s" % [state.match_state.scenario.name, state.pending.prompt if state.pending != null else ""])
-		_refresh_all()
+		var what: String = state.pending.prompt if state.pending != null else ""
+		if state.pending != null and not _session.decides(state.pending):
+			what = Session.waiting_text(state.pending)
+		# A saved or rejoined game may stop in the middle of a roll: the tray shows it.
+		_session.sender.show_restored("%s. %s" % [state.match_state.scenario.name, what])
 
 
 func _exit_tree() -> void:
+	_detach_net()
 	_session.dispose()
 
 
@@ -161,7 +181,9 @@ func _on_key(key: InputEventKey) -> void:
 		sight.toggle_debug()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if net != null:
+		net.poll(delta)
 	_session.jobs.poll()
 	if _mode == deploy and not is_busy():
 		deploy.hover()
@@ -175,6 +197,10 @@ func _process(_delta: float) -> void:
 	_session.tray.position = Vector2(view.x - TableBuilder.TRAY_WIDTH - 16.0, 16.0)
 	_overrides.size.y = 0.0
 	_overrides.position = Vector2(16.0, 150.0)
+	if _net_panel != null:
+		_net_panel.size = Vector2.ZERO
+		var panel_size: Vector2 = _net_panel.get_combined_minimum_size()
+		_net_panel.position = Vector2((view.x - panel_size.x) / 2.0, view.y - 72.0 - panel_size.y)
 
 
 ## Opens `mode`, leaving the active one. Returns "" or why it cannot open.
@@ -307,22 +333,23 @@ func _refresh_all() -> void:
 		return
 	_sync_views()
 	# Deployment (brief 012): the deploy mode while a model is to be placed.
-	if DeployMode.is_pending(state) and _mode != deploy:
+	var mine: bool = _session.decides(state.pending)
+	if DeployMode.is_pending(state) and mine and _mode != deploy:
 		_session.selection.set_id(-1)
 		_switch_to(deploy)
-	elif not DeployMode.is_pending(state) and _mode == deploy:
+	elif not (DeployMode.is_pending(state) and mine) and _mode == deploy:
 		_leave_mode()
-	if ContactMode.is_pending(state) and _mode != contact:
+	if ContactMode.is_pending(state) and mine and _mode != contact:
 		_switch_to(contact)
-	elif not ContactMode.is_pending(state) and _mode == contact:
+	elif not (ContactMode.is_pending(state) and mine) and _mode == contact:
 		_leave_mode()
-	if ScatterMode.is_pending(state) and _mode != scatter:
+	if ScatterMode.is_pending(state) and mine and _mode != scatter:
 		_switch_to(scatter)
-	elif not ScatterMode.is_pending(state) and _mode == scatter:
+	elif not (ScatterMode.is_pending(state) and mine) and _mode == scatter:
 		_leave_mode()
-	if NextTargetMode.is_pending(state) and _mode != next_target:
+	if NextTargetMode.is_pending(state) and mine and _mode != next_target:
 		_switch_to(next_target)
-	elif not NextTargetMode.is_pending(state) and _mode == next_target:
+	elif not (NextTargetMode.is_pending(state) and mine) and _mode == next_target:
 		_leave_mode()
 	var selection: Selection = _session.selection
 	for model: ModelState in state.models:
@@ -346,7 +373,7 @@ func _refresh_all() -> void:
 func _refresh_match() -> void:
 	if state.match_state == null:
 		return
-	var placing: int = state.pending.player if DeployMode.is_pending(state) else -1
+	var placing: int = state.pending.player if DeployMode.is_pending(state) and _session.decides(state.pending) else -1
 	_session.deployment_view.show_zones(state, placing)
 	_session.objective_view.refresh(state)
 	_session.match_hud.refresh(state, deploy.entry)
@@ -456,7 +483,7 @@ func _build_session() -> void:
 		if state.pending != null:
 			session.send(ChooseFirstPlayerCommand.new(state.pending.player, first))
 	)
-	hud_view.roll_off_pressed.connect(func() -> void: session.send(RollOffCommand.new(0)))
+	hud_view.roll_off_pressed.connect(func() -> void: session.send(RollOffCommand.new(maxi(session.local_player, 0))))
 	hud_view.undo_pressed.connect(func() -> void: sender.undo())
 	hud_view.redo_pressed.connect(func() -> void: sender.redo())
 	hud_view.descent_pressed.connect(toggle_descent_mode)
@@ -500,4 +527,99 @@ func _build_session() -> void:
 
 ## Back to the start screen for another game.
 func new_game() -> void:
+	if net != null:
+		_detach_net()
+		net.close()
+		net = null
 	get_tree().change_scene_to_file(StartScreen.START_SCENE)
+
+
+## A match's panel (brief 015): Save game in hot seat; online also who this
+## screen is, notices, the opponent's asks, and the link to the net.
+func _build_net_panel(layer: CanvasLayer) -> void:
+	if state.match_state == null:
+		return
+	_net_panel = NetPanel.new()
+	layer.add_child(_net_panel)
+	_net_panel.save_pressed.connect(save_game)
+	_net_panel.leave_pressed.connect(new_game)
+	if net == null:
+		_net_panel.setup("Hot seat: both players share this screen.", true)
+		return
+	var me: int = net.local_player
+	_session.local_player = me
+	_session.hud.local_player = me
+	_session.match_hud.local_player = me
+	_session.sender.attach(net)
+	_net_panel.setup("Online: you are %s (%s)." % [UiStyle.player_bb(me), "host" if net.is_host() else "joined"], net.is_host())
+	_net_panel.answered.connect(_on_answer_pressed)
+	net.asked.connect(_on_asked)
+	net.answered.connect(_on_answered)
+	net.started.connect(_on_net_started)
+	net.paused_changed.connect(_on_paused)
+	net.status.connect(_on_net_status)
+	_net_attached = true
+	if start_notice != "":
+		_net_panel.show_notice(start_notice)
+
+
+func _detach_net() -> void:
+	if not _net_attached:
+		return
+	_net_attached = false
+	_session.sender.detach()
+	net.asked.disconnect(_on_asked)
+	net.answered.disconnect(_on_answered)
+	net.started.disconnect(_on_net_started)
+	net.paused_changed.disconnect(_on_paused)
+	net.status.disconnect(_on_net_status)
+
+
+func _on_answer_pressed(accept: bool) -> void:
+	net.answer(accept)
+
+
+func _on_asked(_kind: String, text: String) -> void:
+	_net_panel.show_ask(text)
+
+
+func _on_answered(accepted: bool) -> void:
+	_session.message("Your opponent %s." % ("accepted" if accepted else "declined"))
+
+
+## The match was set up again: on the host a rejoin (its state is the same);
+## on a client a rejoin or a resync, so the table is built anew from it.
+func _on_net_started(notice: String) -> void:
+	if net.is_host():
+		_net_panel.show_notice(notice)
+		_refresh_all()
+		return
+	_detach_net()
+	var next: Node = load(StartScreen.MAIN_SCENE).instantiate()
+	next.set("net", net)
+	next.set("start_notice", notice if notice != "" else "Reconnected: the game goes on.")
+	var tree: SceneTree = get_tree()
+	tree.root.add_child(next)
+	tree.current_scene = next
+	queue_free()
+
+
+func _on_paused(paused: bool, text: String) -> void:
+	_net_panel.show_notice(Session.bad(text) if paused else "Connection back: play on.")
+	_session.message(Session.bad(text) if paused else "")
+
+
+func _on_net_status(text: String) -> void:
+	_net_panel.show_notice(text)
+
+
+## Saves the match to user://saves/ (ruling 10 of brief 015).
+func save_game() -> String:
+	var path: String = SaveGames.save(state)
+	_session.message("Saved as %s." % path.get_file() if path != "" else Session.bad("The game could not be saved."))
+	return path
+
+
+## The online panel (for scripted checks).
+func net_panel() -> NetPanel:
+	return _net_panel

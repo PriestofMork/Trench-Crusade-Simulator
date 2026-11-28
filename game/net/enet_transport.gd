@@ -54,12 +54,14 @@ func send(peer: int, bytes: PackedByteArray) -> void:
 func poll() -> void:
 	if _peer == null:
 		return
+	if _peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
+		# A failed join or a lost host: nothing to poll until the next join().
+		if _joining:
+			_joining = false
+			connect_failed.emit()
+		return
 	_peer.poll()
 	if _peer == null:
-		return
-	if _joining and _peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
-		_joining = false
-		connect_failed.emit()
 		return
 	while _peer != null and _peer.get_available_packet_count() > 0:
 		var from: int = _peer.get_packet_peer()
