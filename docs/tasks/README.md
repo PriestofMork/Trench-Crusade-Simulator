@@ -54,7 +54,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `013-new-antioch-core.md` | Done |
 | `013b-items-as-tag-lists.md` | Done |
 | `014-blast-and-scatter.md` | Done |
-| `015-online-multiplayer.md` | Ready |
+| `015-online-multiplayer.md` | Done |
 
 ## Planned next (not yet written)
 
