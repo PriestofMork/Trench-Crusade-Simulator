@@ -40,6 +40,18 @@ const TAG_NAMES: Array[String] = ["none", "sheer", "ladder", "impassable"]
 @export var cover: CoverWidth = CoverWidth.EVERY_BASE
 ## Blockout only: blocks of one group are one terrain piece for objectives.
 @export var group: String = ""
+## A starting box made by the TTS importer (brief 017): drawn in the warning
+## colour and listed by Check until you refine it and untick this.
+@export var auto: bool = false:
+	set(value):
+		auto = value
+		redraw()
+## Blockout only, editor only: the colour to draw it in (from TTS); none
+## (all zero) draws it by its tags.
+@export var colour: Color = Color(0, 0, 0, 0):
+	set(value):
+		colour = value
+		redraw()
 
 var _mesh: MeshInstance3D = null
 
@@ -103,6 +115,8 @@ func entry_in(ancestor: Node, problems: PackedStringArray) -> Dictionary:
 	}
 	if group.strip_edges() != "":
 		entry["group"] = group.strip_edges()
+	if auto:
+		entry["auto"] = true
 	if t.origin.y < -0.001:
 		problems.append("%s reaches below the table (its underside is at %s\")." % [name, snappedf(t.origin.y, 0.01)])
 	var checked: Dictionary = MapBlock.parse(entry, String(name), problems)
@@ -133,11 +147,15 @@ func redraw() -> void:
 	var blockout: bool = _in_map() and not in_piece and not TcMapSettings.rules_view
 	if blockout:
 		material.albedo_color = TerrainView.colour_for(piece)
-		if see_through:
+		if colour != Color(0, 0, 0, 0):
+			material.albedo_color = Color(colour, maxf(colour.a, 0.3))
+		if see_through or material.albedo_color.a < 1.0:
 			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-			material.albedo_color.a = 0.35
+			material.albedo_color.a = minf(material.albedo_color.a, 0.35) if see_through else material.albedo_color.a
 	else:
 		material.albedo_color = TcMapSettings.SEE_THROUGH_COLOUR if see_through else TcMapSettings.RULES_COLOURS[tag as TerrainPiece.Tag]
+		if auto:
+			material.albedo_color = TcMapSettings.AUTO_COLOUR
 		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		material.cull_mode = BaseMaterial3D.CULL_DISABLED

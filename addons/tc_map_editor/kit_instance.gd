@@ -5,13 +5,19 @@ extends Node3D
 ## A placed kit piece in a map scene (brief 016): pick its kit piece from the
 ## list (the folders of assets/kit/ and assets/private/kit/), and it shows
 ## that piece's scene. Move it, turn it about the vertical axis and scale it
-## uniformly; Export map writes its kit id, position, turn and scale. Its
-## collision is the kit piece's (shown in the rules view), never edited here.
+## (evenly, or per axis: brief 017); Export map writes its kit id, position,
+## turn and scale. Its collision is the kit piece's (shown in the rules
+## view), never edited here. With Keep Tilt on (TTS pieces lying at an angle)
+## it may also be tilted: the tilt shows in the visual only, the collision
+## stays upright (the box around the tilted blocks).
 
 @export var kit_id: String = "":
 	set(value):
 		kit_id = value
 		_rebuild()
+
+## Allow a tilt about x or z: drawn, not used by the rules (brief 017).
+@export var keep_tilt: bool = false
 
 var _visual: Node3D = null
 
@@ -63,15 +69,21 @@ func entry_in(ancestor: Node, problems: PackedStringArray) -> Dictionary:
 		problems.append("%s: pick a kit piece (kit_id '%s' is not one)." % [name, kit_id])
 		return {}
 	var t: Transform3D = TcMapSettings.relative_transform(self, ancestor)
-	if TcMapSettings.is_tilted(t.basis):
-		problems.append("%s is tilted: kit pieces may only turn about the vertical axis." % name)
+	var tilted: bool = TcMapSettings.is_tilted(t.basis)
+	if tilted and not keep_tilt:
+		problems.append("%s is tilted: kit pieces may only turn about the vertical axis (or tick Keep Tilt: drawn tilted, collision upright)." % name)
 	var scale_xyz: Vector3 = t.basis.get_scale()
-	if not (is_equal_approx(scale_xyz.x, scale_xyz.y) and is_equal_approx(scale_xyz.x, scale_xyz.z)):
-		problems.append("%s is scaled unevenly %s: kit pieces scale the same in every direction." % [name, scale_xyz])
 	var entry: Dictionary = {"name": String(name), "kit": kit_id, "at": [t.origin.x, t.origin.y, t.origin.z]}
-	var turn: float = MapBlock._round(TcMapSettings.yaw_degrees(t.basis))
+	var euler: Vector3 = t.basis.orthonormalized().get_euler()
+	var turn: float = MapBlock._round(rad_to_deg(euler.y) if tilted and keep_tilt else TcMapSettings.yaw_degrees(t.basis))
 	if turn != 0.0:
 		entry["turn"] = turn
-	if not is_equal_approx(scale_xyz.x, 1.0):
-		entry["scale"] = MapBlock._round(scale_xyz.x)
+	var s: Vector3 = Vector3(MapBlock._round(scale_xyz.x), MapBlock._round(scale_xyz.y), MapBlock._round(scale_xyz.z))
+	if s.x == s.y and s.x == s.z:
+		if s.x != 1.0:
+			entry["scale"] = s.x
+	else:
+		entry["scale"] = [s.x, s.y, s.z]
+	if tilted and keep_tilt:
+		entry["tilt"] = [MapBlock._round(rad_to_deg(euler.x)), MapBlock._round(rad_to_deg(euler.z))]
 	return entry

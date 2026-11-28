@@ -17,6 +17,8 @@ const RULES_COLOURS: Dictionary[TerrainPiece.Tag, Color] = {
 	TerrainPiece.Tag.IMPASSABLE: Color(0.55, 0.2, 0.85, 0.55),
 }
 const SEE_THROUGH_COLOUR: Color = Color(0.3, 0.75, 1.0, 0.3)
+## A starting box from the TTS importer, not refined yet (brief 017).
+const AUTO_COLOUR: Color = Color(1.0, 0.45, 0.0, 0.5)
 const GROUP: StringName = &"tc_map_nodes"
 
 static var snap: bool = true

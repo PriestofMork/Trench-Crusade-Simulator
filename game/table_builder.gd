@@ -5,35 +5,147 @@ extends RefCounted
 ## the overlays and UI the session draws on.
 
 const TRAY_WIDTH: float = 420.0
+## A kit piece with a mesh heavier than this (triangles) is drawn piece by
+## piece instead, so each copy gets its own level of detail (a MultiMesh
+## spread over the table is always "near").
+const SHARED_MAX_TRIANGLES: int = 10000
 
 
 ## The ground and, for a map (brief 016), each placed kit piece's visual
-## scene, loaded from its local folder by id (ruling 7).
+## scene, loaded from its local folder by id (ruling 7). A kit piece placed
+## more than once is drawn as one MultiMesh per mesh of its scene (brief 017,
+## ruling 10: Relic Hunt places about 1,100 pieces from 58 kit pieces),
+## unless its meshes are heavy (SHARED_MAX_TRIANGLES).
 static func build_table(root: Node3D, state: GameState, map: GameMap = null) -> void:
 	root.add_child(GroundView.build(state.table_width, state.table_depth, map.ground if map != null else GameMap.PLAIN_GROUND))
 	if map == null:
 		return
+	var by_kit: Dictionary[StringName, Array] = {}
 	for i: int in map.pieces.size():
-		var visual: Node3D = kit_visual(map.pieces[i])
-		if visual != null:
-			visual.name = "Kit%d" % i
-			root.add_child(visual)
+		var kit: StringName = map.pieces[i].kit
+		if not by_kit.has(kit):
+			by_kit[kit] = []
+		by_kit[kit].append(i)
+	for kit: StringName in by_kit:
+		var indices: Array = by_kit[kit]
+		if indices.size() > 1 and _add_shared(root, kit, map, indices):
+			continue
+		for i: int in indices:
+			var visual: Node3D = kit_visual(map.pieces[i])
+			if visual != null:
+				visual.name = "Kit%d" % i
+				root.add_child(visual)
+
+
+## The transform a placed kit piece's visual stands at.
+static func placement_transform(placement: GameMap.Placement) -> Transform3D:
+	return Transform3D(placement.basis(), placement.at)
 
 
 ## The visual scene of a placed kit piece, placed; null if it has none here.
 static func kit_visual(placement: GameMap.Placement) -> Node3D:
-	var path: String = KitPiece.scene_path(String(placement.kit))
-	if path == "" or not ResourceLoader.exists(path):
-		push_warning("TableBuilder: kit piece '%s' has no scene here; only its rules blocks are drawn." % placement.kit)
-		return null
-	var scene: PackedScene = load(path) as PackedScene
+	var scene: PackedScene = _kit_scene(placement.kit)
 	var visual: Node3D = scene.instantiate() as Node3D if scene != null else null
 	if visual == null:
 		return null
-	visual.position = placement.at
-	visual.rotation = Vector3(0.0, deg_to_rad(placement.turn), 0.0)
-	visual.scale = Vector3.ONE * placement.scale
+	visual.transform = placement_transform(placement)
 	return visual
+
+
+static func _kit_scene(kit: StringName) -> PackedScene:
+	var path: String = KitPiece.scene_path(String(kit))
+	if path == "" or not ResourceLoader.exists(path):
+		push_warning("TableBuilder: kit piece '%s' has no scene here; only its rules blocks are drawn." % kit)
+		return null
+	return load(path) as PackedScene
+
+
+## Draws every placement of `kit` (indices into map.pieces) as MultiMeshes,
+## one per mesh in its scene. False (nothing added) if the scene has
+## anything but meshes to draw, or a heavy mesh.
+static func _add_shared(root: Node3D, kit: StringName, map: GameMap, indices: Array) -> bool:
+	var scene: PackedScene = _kit_scene(kit)
+	if scene == null:
+		return true
+	var sample: Node3D = scene.instantiate() as Node3D
+	if sample == null:
+		return true
+	var meshes: Array[MeshInstance3D] = []
+	var plain: bool = _collect_meshes(sample, meshes)
+	for mesh_instance: MeshInstance3D in meshes:
+		plain = plain and _triangles(mesh_instance.mesh) <= SHARED_MAX_TRIANGLES
+	var shared: Array[MultiMeshInstance3D] = []
+	if plain:
+		for mesh_instance: MeshInstance3D in meshes:
+			var local: Transform3D = _relative_to(mesh_instance, sample)
+			var multi: MultiMesh = MultiMesh.new()
+			multi.transform_format = MultiMesh.TRANSFORM_3D
+			multi.mesh = _with_surface_materials(mesh_instance)
+			multi.instance_count = indices.size()
+			for k: int in indices.size():
+				multi.set_instance_transform(k, placement_transform(map.pieces[indices[k]]) * local)
+			var node: MultiMeshInstance3D = MultiMeshInstance3D.new()
+			node.name = "Kit_%s_%d" % [kit, shared.size()]
+			node.multimesh = multi
+			node.material_override = mesh_instance.material_override
+			node.cast_shadow = mesh_instance.cast_shadow
+			shared.append(node)
+	sample.free()
+	if not plain:
+		return false
+	for node: MultiMeshInstance3D in shared:
+		root.add_child(node)
+	return true
+
+
+## The visible meshes under `node` into `meshes`; false if something else
+## visible is there (a light, a label), which a MultiMesh cannot draw.
+static func _collect_meshes(node: Node, meshes: Array[MeshInstance3D]) -> bool:
+	for child: Node in node.get_children():
+		if child is MeshInstance3D:
+			if (child as MeshInstance3D).mesh != null and (child as MeshInstance3D).visible:
+				meshes.append(child)
+		elif child is VisualInstance3D:
+			return false
+		if not _collect_meshes(child, meshes):
+			return false
+	return true
+
+
+static func _triangles(mesh: Mesh) -> int:
+	var count: int = 0
+	if mesh is ArrayMesh:
+		for k: int in mesh.get_surface_count():
+			var indices: int = (mesh as ArrayMesh).surface_get_array_index_len(k)
+			count += (indices if indices > 0 else (mesh as ArrayMesh).surface_get_array_len(k)) / 3
+	return count
+
+
+static func _relative_to(node: Node3D, ancestor: Node3D) -> Transform3D:
+	var result: Transform3D = node.transform
+	var parent: Node = node.get_parent()
+	while parent != null and parent != ancestor:
+		if parent is Node3D:
+			result = (parent as Node3D).transform * result
+		parent = parent.get_parent()
+	return result
+
+
+## The mesh with the instance's per-surface materials put into it (a
+## MultiMesh draws only the mesh's own materials and one override).
+static func _with_surface_materials(mesh_instance: MeshInstance3D) -> Mesh:
+	var mesh: Mesh = mesh_instance.mesh
+	var overrides: bool = false
+	for k: int in mesh.get_surface_count():
+		overrides = overrides or mesh_instance.get_surface_override_material(k) != null
+	if not overrides:
+		return mesh
+	var copy: Mesh = mesh.duplicate()
+	for k: int in copy.get_surface_count():
+		var material: Material = mesh_instance.get_surface_override_material(k)
+		if material != null:
+			copy.surface_set_material(k, material)
+	return copy
 
 
 ## The terrain views under `table_root`, and one view per model under
