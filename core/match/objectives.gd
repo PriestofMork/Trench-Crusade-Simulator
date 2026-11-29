@@ -12,7 +12,6 @@ extends RefCounted
 ##   play: its top is at most its height above the box's lower edge).
 
 const DISTANCE: float = 1.0
-const EPSILON: float = 0.0001
 
 
 ## The player who controls the objective made of `piece_ids`, or -1.
@@ -46,7 +45,7 @@ static func count(state: GameState, piece_ids: PackedInt32Array) -> Dictionary:
 			near[model.player] += 1
 			continue
 		for piece: TerrainPiece in pieces:
-			if gap(model, piece) <= DISTANCE + EPSILON:
+			if Within.inches(gap(model, piece), DISTANCE):
 				near[model.player] += 1
 				break
 	return {"on": on, "near": near}
@@ -64,13 +63,4 @@ static func is_on(state: GameState, model: ModelState, piece_ids: PackedInt32Arr
 ## The shortest distance from `model`'s cylinder to the piece's shape, in 3D;
 ## 0 when they touch or overlap.
 static func gap(model: ModelState, piece: TerrainPiece) -> float:
-	var d: Vector2 = Vector2(model.position.x, model.position.z) - piece.footprint_center
-	var x_axis: Vector2 = piece.local_x_axis()
-	var z_axis: Vector2 = Vector2(-x_axis.y, x_axis.x)
-	var local: Vector2 = Vector2(absf(d.dot(x_axis)), absf(d.dot(z_axis)))
-	var outside: Vector2 = (local - piece.footprint_half_extents()).max(Vector2.ZERO)
-	var horizontal: float = maxf(outside.length() - model.base_radius_inches(), 0.0)
-	var bottom: float = model.position.y
-	var top: float = bottom + model.height_inches()
-	var vertical: float = maxf(maxf(piece.base_height - top, bottom - piece.top_max()), 0.0)
-	return sqrt(horizontal * horizontal + vertical * vertical)
+	return Cover.piece_gap(piece, model)

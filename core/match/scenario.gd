@@ -73,9 +73,8 @@ static func load_file(path: String, errors: PackedStringArray, registry: VpRegis
 	if not FileAccess.file_exists(path):
 		errors.append("%s: no such scenario file." % path)
 		return null
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not parsed is Dictionary:
-		errors.append("%s is not a JSON object." % path)
+	var parsed: Variant = DataFile.read_object(path, errors)
+	if parsed == null:
 		return null
 	var scenario: Scenario = parse(StringName(path.get_file().get_basename()), parsed, path, errors, registry)
 	if scenario != null:

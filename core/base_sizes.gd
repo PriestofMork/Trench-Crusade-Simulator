@@ -22,6 +22,11 @@ static func mm_to_inches(mm: float) -> float:
 	return mm / MM_PER_INCH
 
 
+## The radius in inches of a base `base_mm` across.
+static func radius_inches(base_mm: float) -> float:
+	return mm_to_inches(base_mm) / 2.0
+
+
 static func is_known(base_mm: int) -> bool:
 	return HEIGHT_INCHES_BY_BASE_MM.has(base_mm)
 

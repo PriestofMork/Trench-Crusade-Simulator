@@ -31,7 +31,7 @@ func follow_up_targets(state: GameState, attacker: ModelState, earlier: Array[in
 		var near_all: bool = true
 		for earlier_id: int in earlier:
 			var target: ModelState = state.get_model(earlier_id)
-			if target != null and other.id != earlier_id and MeleeZone.gap(target, other) > SWITCH_DISTANCE + MeleeZone.EPSILON:
+			if target != null and other.id != earlier_id and not Within.inches(MeleeZone.gap(target, other), SWITCH_DISTANCE):
 				near_all = false
 				break
 		if near_all:

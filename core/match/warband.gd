@@ -54,9 +54,8 @@ static func load_file(path: String, units: UnitCatalog, items: ItemCatalog, erro
 	if not FileAccess.file_exists(path):
 		errors.append("%s: no such warband file." % path)
 		return null
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not parsed is Dictionary:
-		errors.append("%s is not a JSON object." % path)
+	var parsed: Variant = DataFile.read_object(path, errors)
+	if parsed == null:
 		return null
 	var warband: Warband = parse(StringName(path.get_file().get_basename()), parsed, units, items, path, errors)
 	if warband != null:

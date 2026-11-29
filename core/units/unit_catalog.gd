@@ -79,9 +79,8 @@ func _read(folder: String, items: ItemCatalog, private: bool) -> void:
 		if has(id):
 			errors.append("%s: unit id '%s' is already taken." % [path, id])
 			continue
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-		if not parsed is Dictionary:
-			errors.append("%s is not a JSON object" % path)
+		var parsed: Variant = DataFile.read_object(path, errors)
+		if parsed == null:
 			continue
 		if overrides != null and overrides.ids(TagOverrides.UNITS).has(String(id)):
 			parsed["tags"] = overrides.apply(TagOverrides.UNITS, id, parsed.get("tags", []), errors)

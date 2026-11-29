@@ -20,8 +20,6 @@ const EYE_HEIGHT: float = 0.1
 const POINT_SIZE: float = 0.01
 ## How far the point may be from a floor's height and still be on it.
 const FLOOR_TOLERANCE: float = 0.05
-## Distance slack: a model exactly at the radius is within it.
-const SLACK: float = 0.0001
 ## SCATTER: how far a chosen spot may be off the exact distance, inches, and
 ## how many directions are tried to find out whether any spot is possible.
 const SCATTER_TOLERANCE: float = 0.05
@@ -70,7 +68,7 @@ static func hits(state: GameState, point: Vector3, radius: float, attacker_playe
 	var hit: Array[ModelState] = []
 	for model: ModelState in state.models:
 		# Cheap first: the distance; the sight search only for those within it.
-		if model.on_table() and distance_to(model, point) <= radius + SLACK and _sees(state, point, model, held):
+		if model.on_table() and Within.inches(distance_to(model, point), radius) and _sees(state, point, model, held):
 			hit.append(model)
 	var friends: Array[ModelState] = []
 	for model: ModelState in state.models:

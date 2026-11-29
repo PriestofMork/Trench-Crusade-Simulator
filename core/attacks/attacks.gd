@@ -53,8 +53,6 @@ const TARGET_POINT: StringName = &"target_point"
 const SCATTER_FROM: int = 7
 ## FUMBLE: an attack roll of this total hits the attacker.
 const FUMBLE_TOTAL: int = 2
-## Range is measured with this much slack (a model placed exactly at range is in it).
-const RANGE_SLACK: float = 0.0001
 
 
 ## Edge to edge between the two models' cylinders, in 3D, ignoring terrain.
@@ -63,12 +61,12 @@ static func distance(a: ModelState, b: ModelState) -> float:
 
 
 static func in_range(weapon: Weapon, a: ModelState, b: ModelState) -> bool:
-	return distance(a, b) <= weapon.range_inches + RANGE_SLACK
+	return Within.inches(distance(a, b), weapon.range_inches)
 
 
 ## More than half the weapon's range away (exactly half is not long range).
 static func is_long_range(weapon: Weapon, a: ModelState, b: ModelState) -> bool:
-	return distance(a, b) > weapon.range_inches / 2.0 + RANGE_SLACK
+	return not Within.inches(distance(a, b), weapon.range_inches / 2.0)
 
 
 ## From `attacker`'s base edge to `point`, in 3D (ruling 2 of brief 014).
@@ -77,7 +75,7 @@ static func point_distance(attacker: ModelState, point: Vector3) -> float:
 
 
 static func point_is_long_range(weapon: Weapon, attacker: ModelState, point: Vector3) -> bool:
-	return point_distance(attacker, point) > weapon.range_inches / 2.0 + RANGE_SLACK
+	return not Within.inches(point_distance(attacker, point), weapon.range_inches / 2.0)
 
 
 ## The slot a shot uses: `slot`, or for -1 the weapon of the model's first
@@ -130,7 +128,7 @@ static func point_target_error(state: GameState, attacker: ModelState, weapon: W
 	if MeleeZone.in_melee(state, attacker):
 		return "In melee: model %d can only shoot an enemy it is in melee with." % attacker.id
 	var distance: float = point_distance(attacker, point)
-	if distance > weapon.range_inches + RANGE_SLACK:
+	if not Within.inches(distance, weapon.range_inches):
 		return "That point is out of range: %.1f\" away, %s reaches %s." % [distance, weapon.name, weapon.range_text()]
 	if not Blast.sees(state, point, attacker):
 		return "Model %d cannot see that point." % attacker.id

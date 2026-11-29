@@ -146,7 +146,7 @@ static func deploy_error(state: GameState, player: int, entry: int, position: Ve
 	if unit != null and not m.late_stage:
 		var zone: DeploymentZone = m.scenario.zones[m.zones[player]]
 		var base: int = unit.base_for(m.warbands[player].entries[entry].items, state.rules.items)
-		if not zone.contains_base(Vector2(position.x, position.z), BaseSizes.mm_to_inches(base) / 2.0):
+		if not zone.contains_base(Vector2(position.x, position.z), BaseSizes.radius_inches(base)):
 			return "The model must be placed wholly within your deployment zone (%s)." % zone.name
 	error = place.validate(state)
 	if error != "":

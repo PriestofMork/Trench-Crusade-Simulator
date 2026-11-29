@@ -80,7 +80,7 @@ func validate(state: GameState) -> String:
 			return "Unknown marker kind '%s'." % kind
 		if int(markers[kind]) < 0 or int(markers[kind]) > Markers.CAP:
 			return "Markers must be between 0 and %d." % Markers.CAP
-	var radius: float = BaseSizes.mm_to_inches(base_mm) / 2.0
+	var radius: float = BaseSizes.radius_inches(base_mm)
 	if (
 		position.x - radius < -EPSILON
 		or position.z - radius < -EPSILON

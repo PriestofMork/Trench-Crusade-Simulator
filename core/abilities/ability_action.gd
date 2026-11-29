@@ -119,6 +119,6 @@ static func friends_within(state: GameState, model: ModelState, inches: float, i
 	for other: ModelState in state.models:
 		if other.id == model.id or other.player != model.player or not other.on_table():
 			continue
-		if MeleeZone.gap(model, other) <= inches + MeleeZone.EPSILON:
+		if Within.inches(MeleeZone.gap(model, other), inches):
 			result.append(other)
 	return result

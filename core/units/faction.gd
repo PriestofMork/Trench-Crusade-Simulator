@@ -53,9 +53,8 @@ static func find(p_id: StringName, errors: PackedStringArray) -> Faction:
 	for folder: String in [FOLDER, PRIVATE_FOLDER]:
 		var path: String = folder.path_join(String(p_id) + ".json")
 		if FileAccess.file_exists(path):
-			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-			if not parsed is Dictionary:
-				errors.append("%s is not a JSON object." % path)
+			var parsed: Variant = DataFile.read_object(path, errors)
+			if parsed == null:
 				return null
 			return parse(p_id, parsed, path, errors)
 	errors.append("No faction file '%s' (in %s or %s)." % [p_id, FOLDER, PRIVATE_FOLDER])

@@ -9,7 +9,7 @@ extends RefCounted
 
 ## A model may only come within this distance of an enemy by charging.
 const DISTANCE: float = MoveLegality.ENEMY_DISTANCE_INCHES
-const EPSILON: float = 0.0001
+const EPSILON: float = Within.SLACK
 ## How closely two bases must touch, seen from above, to be in contact.
 const CONTACT_SLACK: float = 0.01
 
@@ -55,7 +55,7 @@ static func gap(a: ModelState, b: ModelState, at: Variant = null) -> float:
 ## Whether two cylinders `gap` apart are within 1" of each other (exactly 1"
 ## included).
 static func is_within(p_gap: float) -> bool:
-	return p_gap <= DISTANCE + EPSILON
+	return Within.inches(p_gap, DISTANCE)
 
 
 ## The enemy models on the table within 1" of `model` (at `at`, if given,

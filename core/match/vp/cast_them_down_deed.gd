@@ -19,7 +19,7 @@ func configure(settings: Dictionary, source: String, errors: PackedStringArray) 
 
 
 func observe(state: GameState, match_state: MatchState, event: GameEvent, events: Array[GameEvent]) -> void:
-	if not Falling.is_fall(event) or float(event.data.get("height", 0.0)) < inches - 0.0001:
+	if not Falling.is_fall(event) or not Within.at_least(float(event.data.get("height", 0.0)), inches):
 		return
 	var pair: Array[ModelState] = enemies_of(state, event)
 	if pair.is_empty():

@@ -78,7 +78,7 @@ static func for_model(state: GameState, model: ModelState) -> SightCylinder:
 ## centre at `position`, tilted to the floor there.
 static func at(state: GameState, position: Vector3, base_mm: int, p_model_id: int = -1) -> SightCylinder:
 	var cylinder: SightCylinder = SightCylinder.new(
-		position, tilt_at(state, position), BaseSizes.mm_to_inches(base_mm) / 2.0,
+		position, tilt_at(state, position), BaseSizes.radius_inches(base_mm),
 		BaseSizes.height_inches(base_mm), p_model_id
 	)
 	cylinder.base_mm = base_mm

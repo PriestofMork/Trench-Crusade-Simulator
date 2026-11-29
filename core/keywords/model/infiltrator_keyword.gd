@@ -20,7 +20,7 @@ func deploys_last(_value: Variant) -> bool:
 
 
 func late_placement_error(state: GameState, player: int, position: Vector3, base_mm: int, _value: Variant) -> String:
-	var radius: float = BaseSizes.mm_to_inches(base_mm) / 2.0
+	var radius: float = BaseSizes.radius_inches(base_mm)
 	var height: float = BaseSizes.height_inches(base_mm)
 	var enemies: Array[ModelState] = []
 	# Cheap first: the distance to every enemy, then sight only if all are far enough.
@@ -28,7 +28,7 @@ func late_placement_error(state: GameState, player: int, position: Vector3, base
 		if model.player == player:
 			continue
 		var gap: float = MeleeZone.cylinder_gap(position, radius, height, model.position, model.base_radius_inches(), model.height_inches())
-		if gap < MIN_DISTANCE - 0.0001:
+		if not Within.at_least(gap, MIN_DISTANCE):
 			return "Infiltrator: %.1f\" from enemy model %d; it must be at least 8\" from every enemy." % [gap, model.id]
 		enemies.append(model)
 	var candidate: SightCylinder = SightCylinder.at(state, position, base_mm)
