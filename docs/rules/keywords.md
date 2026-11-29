@@ -8,13 +8,13 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | ARMOUR PIERCING | The target's Armour counts as 1 lower. |
 | ASSAULT | The model can shoot and still charge or fight in the same activation. |
 | AUTOMATIC (X) | Ranged attacks only (in melee a weapon makes one attack). The Shoot action makes X ranged attacks, one after another. The targets may differ, as long as all targets of one Shoot action are within 6" of each other (earlier targets included). Every attack needs its own line of sight and range. |
-| BLAST (X) | The attack targets a point: either a point on the ground, or a model, in which case the point is the centre of its base. Roll to hit against that point. On a hit, every model within X" of the point that the point can see is hit, friendly ones too, plus friendly models within 1" of a hit enemy; each gets its own injury roll. Only the chosen target gets the extra critical injury die. |
+| BLAST (X) | The attack targets a point: either a point on the ground, or a model, in which case the point is the centre of its base. Roll to hit against that point. On a hit, every model within X" of the point that the point can see is hit, friendly ones too, plus friendly models within 1" of a hit enemy; each gets its own injury roll. Only the chosen target gets the extra critical injury die. If the target model is in melee, every model in that melee is hit too, each model once (see "Shooting into melee" in `attacks.md`); no shooting-into-melee d6 is rolled. |
 | BLOCK | Attackers that charged this model this activation get -1 die. |
 | CLEAVE (X) | Makes X melee attacks. |
 | CRITICAL | A critical gives +2 injury dice instead of +1. |
 | CUMBERSOME | Always needs two hands. |
 | DEADLY | One extra base die on the injury roll (3d6; 4d6 with a Bloodbath). |
-| FIRE, GAS, SHRAPNEL | After the injury roll, place one extra blood marker on the target, even if the injury roll itself placed none. Nothing if the target went Out of Action. |
+| FIRE, GAS, SHRAPNEL | After the injury roll, place one extra blood marker on the target, even if the injury roll itself placed none. Nothing if the target went Out of Action. Each of these keywords adds its own marker: a weapon with FIRE and GAS adds two. |
 | FLAMETHROWER | The attack needs a target in line of sight and range as usual, but makes no attack roll: it hits automatically, so it can never crit. |
 | HEAVY | Only one per model. No charge bonus: the model charges with its Movement only, without the D6. In one activation the model can either move or shoot with this weapon, not both. Moving means any move action and Dash; standing up is not moving. |
 | IGNORE ARMOUR | The target's Armour is ignored. |
@@ -25,7 +25,7 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | HELD | The item always takes one melee hand and one ranged hand (shields). With two hands of each, the model can then only also use a one-handed weapon of each kind. |
 | IGNORE LONG RANGE | The long range penalty does not apply to this weapon. |
 | FUMBLE | If the attack roll totals 2 (two 1s; success rolls have no flat modifiers, so nothing else gives 2), the attack lands at the attacker's feet: it is resolved as a hit against the attacker itself (for a BLAST weapon, the point is the centre of the attacker's base). No critical die. |
-| GRENADE | Takes no hand, does not count as a weapon carried, can be used any number of times. A GRENADE with BLAST must target a model; it cannot target a point on the ground. |
+| GRENADE | Takes no hand, does not count as a weapon carried, can be used any number of times unless it has USES PER GAME (X), which limits it. A GRENADE with BLAST must target a model; it cannot target a point on the ground. |
 | SHOTGUN | At long range, -1 injury die instead of -1 die on the attack roll. |
 
 ## Hands
@@ -56,6 +56,8 @@ list it have it). The exceptions are keywords whose own rule text says "has X"
 - 1 or less: no effect. 2–6: a **minor hit** (one blood marker). 7–8: Down. 9+: Out
   of Action. "Down results become minor hits" (Steadfast) means a 7–8 result places
   only the one blood marker.
+- Result conversions stack, model keywords first: an Out of Action that TOUGH or
+  GOLEM turns into Down is then a minor hit for a model with Steadfast.
 
 ## Model keywords
 

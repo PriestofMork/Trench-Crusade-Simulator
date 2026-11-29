@@ -16,7 +16,7 @@ func read(data: Dictionary, catalog: ItemCatalog, source: String, errors: Packed
 
 
 func item_error(context: Context, item: Weapon) -> String:
-	if categories.has(item.kind) and items.has(item.id):
+	if item.in_categories(categories) and items.has(item.id):
 		return "%s may not take %s." % [context.unit.name, item.name]
 	return ""
 

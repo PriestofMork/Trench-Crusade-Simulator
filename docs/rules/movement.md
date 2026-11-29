@@ -75,7 +75,9 @@ Sheer, is a sheer surface and needs the climb below.
   dangerous terrain.
 - The charge ends when the charger's base touches the target's base.
 - If the distance is not enough to reach the target, the charger stops where its
-  movement runs out, along the charge path.
+  movement runs out, along the charge path, stepping back if needed to the last
+  point there that is outside every enemy's 1" zone (it may only come within 1" of
+  an enemy by reaching its charge target).
 - **Interposing:** if the path would bring the charger within 1" of a different enemy
   model, the charger must charge that model instead.
 - **Multi-charge:** after touching the target's base, the charger may spend remaining
@@ -118,8 +120,9 @@ Sheer, is a sheer surface and needs the climb below.
 - Exactly 1" apart is within melee ("within" always includes the exact distance).
 - Down models are ordinary models with the Down effect (see `markers.md`): they
   count as in melee and make the free attack against a retreating model.
-- After the free attacks, a retreating model may end its move while still in melee.
-  If a free attack puts it Down, its activation ends where it is.
+- After the free attacks, the retreat move ends outside every enemy's 1" zone. The
+  player may instead choose not to move at all (the model stays where it is, still
+  in melee). If a free attack puts it Down, its activation ends where it is.
 
 Brief 007 built an earlier reading of several of these points; brief 008b brings
 the game in line.

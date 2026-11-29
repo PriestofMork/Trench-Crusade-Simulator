@@ -55,7 +55,11 @@ Dice modifiers:
   attack misses.
 - Then resolve a normal attack against that model, working out range, cover and
   other modifiers for it.
-- A weapon with the BLAST keyword hits every model in that melee.
+- A weapon with the BLAST keyword makes no d6 roll. If its attack roll hits the
+  chosen model, every model in that melee is hit as well as the normal blast area
+  (see BLAST in `keywords.md`); each model is hit once, even if it is in both. The
+  melee is the target, every model within 1" of it, every model within 1" of those,
+  and so on. A scatter or a fumble hits only around its new point.
 
 ## Fight action
 

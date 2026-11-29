@@ -24,7 +24,8 @@ not real entries.
 ## Items
 
 - Each item has a category (ranged weapon, grenade, melee weapon, armour, shield,
-  equipment), hands, its numbers and keywords, and for the builder later a ducat
+  equipment); a weapon may have more than one weapon category (for example melee
+  and ranged), and is then used as each and takes its hands in each. It has hands, its numbers and keywords, and for the builder later a ducat
   cost and restrictions (for example "ELITE only").
 - **Armour:** adds to the model's Armour (body armour 1 or 2). A model wears at most
   one armour item.

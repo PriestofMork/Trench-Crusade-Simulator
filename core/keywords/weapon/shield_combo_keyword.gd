@@ -13,9 +13,4 @@ func _init() -> void:
 func shield_hands_freed(weapon: Weapon, model: ModelState) -> Vector2i:
 	if weapon.hands < 2 and not Keywords.always_two_handed(weapon, model):
 		return Vector2i.ZERO
-	match weapon.kind:
-		Weapon.Kind.MELEE:
-			return Vector2i(1, 0)
-		Weapon.Kind.RANGED:
-			return Vector2i(0, 1)
-	return Vector2i.ZERO
+	return Vector2i(1 if weapon.has_kind(Weapon.Kind.MELEE) else 0, 1 if weapon.has_kind(Weapon.Kind.RANGED) else 0)

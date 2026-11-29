@@ -34,6 +34,9 @@ const FIELDS: Array[String] = ["name", "tags", "cost", "limit", "restrictions", 
 var id: StringName
 var name: String
 var kind: Kind
+## Every type it has: one, or several weapon types (MELEE and RANGED on one
+## weapon; brief 013b ruling 2). `kind` is the first of them.
+var kinds: Array[Kind] = []
 ## 1 or 2 for weapons; 0 for grenades (ruling 18 of brief 010) and for
 ## equipment, armour and shields, whose keywords say what they take (HELD).
 var hands: int = 1
@@ -70,13 +73,26 @@ static func kind_name(p_kind: int) -> String:
 	return "?"
 
 
+## Whether it has type `p_kind` (among several, if it has several).
+func has_kind(p_kind: Kind) -> bool:
+	return kinds.has(p_kind) if not kinds.is_empty() else kind == p_kind
+
+
+## Whether it is in one of `categories` (loadout rules).
+func in_categories(categories: Array[Kind]) -> bool:
+	for k: Kind in categories:
+		if has_kind(k):
+			return true
+	return false
+
+
 ## Whether it is used with the Shoot action: a ranged weapon or a grenade.
 func is_ranged() -> bool:
-	return kind == Kind.RANGED or kind == Kind.GRENADE
+	return has_kind(Kind.RANGED) or has_kind(Kind.GRENADE)
 
 
 func is_melee() -> bool:
-	return kind == Kind.MELEE
+	return has_kind(Kind.MELEE)
 
 
 ## Whether it is no weapon: armour, a shield or other equipment (not a
@@ -129,7 +145,7 @@ func property_tag_texts() -> PackedStringArray:
 	var result: PackedStringArray = PackedStringArray()
 	if kind == Kind.GRENADE:
 		result.append(KeywordRegistry.label_of(GRENADE_KEYWORD).to_upper())
-	if kind == Kind.MELEE:
+	if is_melee():
 		result.append(tags.property(&"melee").text())
 	if is_ranged():
 		result.append(tags.property(&"ranged").text(range_inches))
@@ -139,7 +155,7 @@ func property_tag_texts() -> PackedStringArray:
 		result.append(tags.property(&"armour").text(armour))
 	if kind == Kind.EQUIPMENT:
 		result.append(tags.property(&"equipment").text())
-	if kind == Kind.RANGED or kind == Kind.MELEE:
+	if has_kind(Kind.RANGED) or is_melee():
 		result.append(tags.property(&"one_handed" if hands == 1 else &"two_handed").text())
 	if shoot_actions > 1:
 		result.append(tags.property(&"shoot_actions").text(shoot_actions))
@@ -276,7 +292,7 @@ func _read_tags(raw: Array, where: String, errors: PackedStringArray) -> bool:
 					return false
 	if not _read_type(types, where, errors):
 		return false
-	var handed: bool = kind == Kind.RANGED or kind == Kind.MELEE
+	var handed: bool = has_kind(Kind.RANGED) or is_melee()
 	if hand_counts.size() > 1:
 		errors.append("%s has both 1-HANDED and 2-HANDED." % where)
 		return false
@@ -292,7 +308,13 @@ func _read_tags(raw: Array, where: String, errors: PackedStringArray) -> bool:
 		return false
 	for pair: Array in keyword_tags:
 		var keyword: Keyword = pair[0]
-		var entry: KeywordEntry = KeywordRegistry.standard().entry_from_tag(keyword, pair[1], keyword.holder, kind, where, errors)
+		# On a weapon of several types, the keyword is checked against the type it is for.
+		var for_kind: Kind = kind
+		for k: Kind in kinds:
+			if keyword.kinds.is_empty() or keyword.kinds.has(k):
+				for_kind = k
+				break
+		var entry: KeywordEntry = KeywordRegistry.standard().entry_from_tag(keyword, pair[1], keyword.holder, for_kind, where, errors)
 		if entry == null:
 			return false
 		if keyword.holder == Keyword.Holder.MODEL:
@@ -306,31 +328,37 @@ func _read_tags(raw: Array, where: String, errors: PackedStringArray) -> bool:
 	return true
 
 
-## The kind, range and Armour from the type tags `types` (id -> value):
-## exactly one type, with RANGED(X) beside GRENADE and ARMOUR(X) beside
-## SHIELD. False, with the reason, if they do not make one.
+## The kinds, range and Armour from the type tags `types` (id -> value):
+## one type, with RANGED(X) beside GRENADE and ARMOUR(X) beside SHIELD, or
+## several weapon types (MELEE with RANGED(X) or GRENADE; brief 013b ruling
+## 2). False, with the reason, if they do not make an item.
 func _read_type(types: Dictionary[StringName, Variant], where: String, errors: PackedStringArray) -> bool:
-	var kinds: Array[Kind] = []
+	var found: Array[Kind] = []
 	if types.has(GRENADE_KEYWORD):
-		kinds.append(Kind.GRENADE)
+		found.append(Kind.GRENADE)
 	elif types.has(&"ranged"):
-		kinds.append(Kind.RANGED)
+		found.append(Kind.RANGED)
 	if types.has(&"melee"):
-		kinds.append(Kind.MELEE)
+		found.append(Kind.MELEE)
 	if types.has(&"shield"):
-		kinds.append(Kind.SHIELD)
+		found.append(Kind.SHIELD)
 	elif types.has(&"armour"):
-		kinds.append(Kind.ARMOUR)
+		found.append(Kind.ARMOUR)
 	if types.has(&"equipment"):
-		kinds.append(Kind.EQUIPMENT)
-	if kinds.size() != 1:
+		found.append(Kind.EQUIPMENT)
+	var weapon_kinds: int = 0
+	for k: Kind in found:
+		if k == Kind.MELEE or k == Kind.RANGED or k == Kind.GRENADE:
+			weapon_kinds += 1
+	if found.is_empty() or (found.size() > 1 and weapon_kinds != found.size()):
 		var names: PackedStringArray = PackedStringArray()
-		for k: Kind in kinds:
+		for k: Kind in found:
 			names.append(kind_name(k).to_upper())
-		errors.append("%s needs exactly one type: MELEE, RANGED(X), GRENADE with RANGED(X), SHIELD, ARMOUR(X) or EQUIPMENT (it has %s)." % [
+		errors.append("%s needs one type: MELEE, RANGED(X), GRENADE with RANGED(X), SHIELD, ARMOUR(X) or EQUIPMENT, or several weapon types (it has %s)." % [
 			where, "none" if names.is_empty() else ", ".join(names)
 		])
 		return false
+	kinds = found
 	kind = kinds[0]
 	if is_ranged():
 		if not types.has(&"ranged") or float(types[&"ranged"]) <= 0.0:

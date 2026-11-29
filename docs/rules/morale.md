@@ -17,6 +17,7 @@ Companion) and the project owner's answers. In our own words.
 - A 2d6 success roll for the warband, with dice modifiers like any success roll.
 - +1 die while the warband has at least one model with LEADER that is on the table
   and not Down.
+- No model makes the roll, so no blood or blessing markers can be spent on it.
 - Success: nothing happens, and a Shaken warband stops being Shaken.
 
 ## Failure

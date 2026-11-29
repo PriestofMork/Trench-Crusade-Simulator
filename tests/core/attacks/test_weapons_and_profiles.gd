@@ -47,14 +47,22 @@ func test_a_weapon_reads_every_tag() -> void:
 	assert_eq(weapon.tag_texts(), PackedStringArray(["RANGED(18)", "2-HANDED", "SHOOT ACTIONS(2)", "-1 DICE", "+2 INJURY DICE", "DEADLY", "AUTOMATIC(2)"]))
 
 
+func test_an_item_may_be_a_melee_and_a_ranged_weapon() -> void:
+	var parsed: Array = _parse({"name": "Gun Axe", "tags": ["MELEE", "RANGED(10)", "1-HANDED"]})
+	assert_eq(parsed[1], PackedStringArray())
+	var weapon: Weapon = parsed[0]
+	assert_true(weapon.is_melee())
+	assert_true(weapon.is_ranged())
+	assert_eq(Hands.of_item(weapon, ModelState.new(0, 0, Vector3.ZERO, 32)), Vector2i(1, 1), "a hand of each kind")
+
+
 func test_bad_items_are_refused_with_a_clear_error() -> void:
 	for case: Array in [
 		[{"tags": ["RANGED(10)", "1-HANDED"]}, "has no \"name\""],
 		[{"name": "Gun"}, "needs \"tags\""],
 		[{"name": "Gun", "tags": ["RANGED(10)"], "hands": 1}, "has \"hands\""],
 		[{"name": "Gun", "tags": ["RANGED(10)"]}, "needs 1-HANDED or 2-HANDED"],
-		[{"name": "Gun", "tags": ["1-HANDED"]}, "exactly one type"],
-		[{"name": "Gun", "tags": ["MELEE", "RANGED(10)", "1-HANDED"]}, "exactly one type"],
+		[{"name": "Gun", "tags": ["1-HANDED"]}, "needs one type"],
 		[{"name": "Gun", "tags": ["RANGED(0)", "1-HANDED"]}, "range of more than 0"],
 		[{"name": "Gun", "tags": ["MELEE", "3-HANDED"]}, "unknown tag '3-HANDED'"],
 		[{"name": "Gun", "tags": ["MELEE", "1-HANDED", "2-HANDED"]}, "both"],

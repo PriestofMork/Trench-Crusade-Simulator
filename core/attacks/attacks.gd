@@ -443,7 +443,8 @@ static func _begin_attack(state: GameState, slot: int, target_id: int, events: A
 		started["point"] = attack.point
 		started["blast"] = Keywords.blast_radius(weapon, attacker)
 	events.append(GameEvent.new(GameEvent.Kind.ATTACK_STARTED, attacker.player, attacker.id, started))
-	# A BLAST attack makes no shooting-into-melee d6 (ruling 6 of brief 014).
+	# A BLAST attack makes no shooting-into-melee d6: it hits the whole melee
+	# instead (see _blast).
 	if attack.attack_kind == RANGED and not attack.has_point and shoots_into_melee(state, attacker, weapon, target):
 		var request: RollRequest = RollRequest.d6(attacker.player, attacker.id, target_id, attack.action_id, "Shooting into melee")
 		request.weapon_id = weapon.id
@@ -592,6 +593,12 @@ static func _blast(state: GameState, critical_id: int, critical: bool, events: A
 	var weapon: Weapon = attacker.weapon_in(state.rules.items, attack.slot)
 	var radius: float = Keywords.blast_radius(weapon, attacker)
 	var hit: Array[int] = Blast.hits(state, attack.point, radius, attack.player)
+	# A hit on a model in melee (not a scatter or a fumble) also hits every
+	# model in that melee, each once (attacks.md, "Shooting into melee").
+	if critical_id != -1:
+		for id: int in Blast.melee_of(state, state.get_model(critical_id)):
+			if not hit.has(id):
+				hit.append(id)
 	if critical_id != -1 and hit.has(critical_id):
 		hit.erase(critical_id)
 		hit.push_front(critical_id)

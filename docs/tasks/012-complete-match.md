@@ -66,8 +66,8 @@ Follow them, and restate them in your report.
    turn and activation flow (who activates first each turn already works).
 9. **Morale:** at the end of every turn, after all activations, per `morale.md`.
    Threshold: half or more of the warband's models Down or Out of Action. A 2d6
-   success roll through the roll pipeline, with markers offered as for any success
-   roll (assumed; say so in the report), +1 die while the warband has a LEADER on
+   success roll through the roll pipeline, with no markers (no model makes the
+   roll, so none can be spent; confirmed in brief 018), +1 die while the warband has a LEADER on
    the table and not Down. First failure: the player chooses (pending decision)
    between Shaken and fleeing. Shaken: all its models' success rolls are risky (the
    existing warband flag), and it must check at the end of the next turn even if

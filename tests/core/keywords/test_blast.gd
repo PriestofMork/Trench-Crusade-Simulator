@@ -83,6 +83,22 @@ func test_no_into_melee_d6_for_a_blast() -> void:
 	assert_eq(_hit_ids(result.events).size(), 2, "the enemy and the friend in its melee")
 
 
+func test_a_blast_on_a_model_in_melee_hits_the_whole_melee_once_each() -> void:
+	# b's melee: a friend of the shooter, and another enemy in melee with that friend.
+	var friend: int = AttackHelper.place(state, 0, Vector3(20, 0, 11.4))
+	var far_enemy: int = AttackHelper.place(state, 1, Vector3(20, 0, 13.2))  # 2.6" from the point, 0.5" from the friend
+	var bystander: int = AttackHelper.place(state, 1, Vector3(20, 0, 20))
+	state.get_model(a).weapons = [&"test_mortar"] as Array[StringName]
+	TurnHelper.ready_to_act(state, a)
+	var result: CommandResult = _shoot([4, 4, 1, 1, 1, 1, 1, 1])
+	var ids: Array[int] = _hit_ids(result.events)
+	assert_eq(ids.size(), 3, "b, the friend and the far enemy, each once")
+	assert_true(ids.has(far_enemy), "in the melee, outside BLAST(1)")
+	assert_false(ids.has(bystander))
+	assert_eq(ids[0], b, "the target first")
+	assert_true(ids.has(friend))
+
+
 func test_a_ground_point_needs_sight_and_range_and_gets_no_cover() -> void:
 	_arm(&"test_launcher")
 	AttackHelper.piece(state, Vector2(14, 20), Vector3(4, 3, 0.3))

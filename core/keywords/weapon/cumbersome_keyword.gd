@@ -15,9 +15,8 @@ func always_two_handed() -> bool:
 
 
 func adjust_hands(need: Vector2i, weapon: Weapon) -> Vector2i:
-	match weapon.kind:
-		Weapon.Kind.MELEE:
-			need.x = maxi(need.x, 2)
-		Weapon.Kind.RANGED:
-			need.y = maxi(need.y, 2)
+	if weapon.has_kind(Weapon.Kind.MELEE):
+		need.x = maxi(need.x, 2)
+	if weapon.has_kind(Weapon.Kind.RANGED):
+		need.y = maxi(need.y, 2)
 	return need

@@ -119,7 +119,7 @@ func test_item_load_errors_are_clear() -> void:
 	var cases: Array = [
 		[{"name": "Coat", "tags": ["ARMOUR"]}, "needs a number: ARMOUR(X)"],
 		[{"name": "Coat", "tags": ["ARMOUR(0)"]}, "of at least 1"],
-		[{"name": "Blade", "tags": ["MELEE", "1-HANDED", "ARMOUR(1)"]}, "exactly one type"],
+		[{"name": "Blade", "tags": ["MELEE", "1-HANDED", "ARMOUR(1)"]}, "needs one type"],
 		[{"name": "Board", "tags": ["SHIELD", "ARMOUR(1)"]}, "must be HELD"],
 		[{"name": "Coat", "tags": ["ARMOUR(1)", "1-HANDED"]}, "only MELEE and RANGED weapons take hands"],
 		[{"name": "Coat", "category": "armour", "tags": ["ARMOUR(1)"]}, "has \"category\""],

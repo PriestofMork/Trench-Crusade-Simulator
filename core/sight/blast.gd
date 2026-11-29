@@ -92,6 +92,23 @@ static func hits(state: GameState, point: Vector3, radius: float, attacker_playe
 	return ids
 
 
+## The melee `target` is in (ids, `target` first): it, the enemies within
+## 1" of it, the enemies within 1" of those, and so on. Empty if it is not
+## in melee. A blast that hits `target` hits all of them as well as its area.
+static func melee_of(state: GameState, target: ModelState) -> Array[int]:
+	var ids: Array[int] = []
+	if target == null or not target.on_table() or not MeleeZone.in_melee(state, target):
+		return ids
+	ids.append(target.id)
+	var k: int = 0
+	while k < ids.size():
+		for other: ModelState in MeleeZone.enemies_within(state, state.get_model(ids[k])):
+			if not ids.has(other.id):
+				ids.append(other.id)
+		k += 1
+	return ids
+
+
 ## Why `point` is not on a floor of the table, or "".
 static func floor_error(state: GameState, point: Vector3) -> String:
 	if state.height_field().surfaces_matching(Vector2(point.x, point.z), point.y, FLOOR_TOLERANCE).is_empty():

@@ -14,11 +14,11 @@ extends RefCounted
 ## melee hands, y ranged hands.
 static func of_item(item: Weapon, model: ModelState) -> Vector2i:
 	var need: Vector2i = Vector2i.ZERO
-	match item.kind:
-		Weapon.Kind.MELEE:
-			need.x = item.hands
-		Weapon.Kind.RANGED:
-			need.y = item.hands
+	# A weapon of several types takes its hands in each (MELEE and RANGED).
+	if item.has_kind(Weapon.Kind.MELEE):
+		need.x = item.hands
+	if item.has_kind(Weapon.Kind.RANGED):
+		need.y = item.hands
 	for entry: KeywordEntry in Keywords.active(item, [model]):
 		need = entry.keyword.adjust_hands(need, item)
 	return need

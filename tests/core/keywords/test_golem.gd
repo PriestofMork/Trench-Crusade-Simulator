@@ -42,6 +42,16 @@ func test_out_of_action_becomes_down() -> void:
 	assert_eq(AttackHelper.of_kind(result.events, E.MODEL_OUT_OF_ACTION).size(), 0)
 
 
+func test_with_steadfast_the_converted_down_is_a_minor_hit() -> void:
+	# Conversions stack: Out of Action -> Down (GOLEM) -> minor hit (Steadfast).
+	state.get_model(b).abilities.append(AbilityRegistry.standard().get_ability(&"steadfast"))
+	_shoot([6, 5, 6, 6])
+	var golem: ModelState = state.get_model(b)
+	assert_true(golem.on_table())
+	assert_false(golem.down)
+	assert_eq(golem.marker_count(Markers.BLOOD), 1)
+
+
 func test_other_results_are_left_alone() -> void:
 	var result: CommandResult = _shoot([6, 5, 4, 3])
 	assert_true(state.get_model(b).down, "a 7 is Down anyway")
