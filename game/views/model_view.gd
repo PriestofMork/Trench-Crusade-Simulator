@@ -27,7 +27,7 @@ var _ring: MeshInstance3D
 var _tween: Tween
 var _label: Label3D
 var _selected: bool = false
-## Marked as one the hovered charge position would also charge (brief 007).
+## Marked as one the hovered charge position would also charge (multi-charge).
 var _highlighted: bool = false
 var _activated: bool = false
 var _down: bool = false

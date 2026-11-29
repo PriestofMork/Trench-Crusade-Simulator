@@ -87,14 +87,6 @@ static func attack_count(item: Weapon, wielder: ModelState, attack_kind: StringN
 	return count
 
 
-## Whether an attack with `item` by `attacker` against `target` makes an attack roll.
-static func makes_attack_roll(item: Weapon, attacker: ModelState, target: ModelState) -> bool:
-	for entry: KeywordEntry in active(item, [attacker, target]):
-		if not entry.keyword.makes_attack_roll():
-			return false
-	return true
-
-
 ## The first keyword of `item` that stops it making an attack roll, or null.
 static func no_roll_entry(item: Weapon, attacker: ModelState, target: ModelState) -> KeywordEntry:
 	for entry: KeywordEntry in active(item, [attacker, target]):
@@ -232,7 +224,6 @@ static func two_handed_melee(item: Weapon, model: ModelState) -> bool:
 	return counts_as_melee(item, model) and (item.hands >= 2 or always_two_handed(item, model))
 
 
-
 # --- Model keywords (brief 010b) ----------------------------------------------
 
 
@@ -265,15 +256,6 @@ static func owner_may_remove_blood(model: ModelState) -> bool:
 		if entry.keyword.locks_own_blood_removal():
 			return false
 	return true
-
-
-## The model keyword of `model` that blocks its own player removing its
-## blood markers, or null.
-static func blood_lock_entry(model: ModelState) -> KeywordEntry:
-	for entry: KeywordEntry in model.active_keywords():
-		if entry.keyword.locks_own_blood_removal():
-			return entry
-	return null
 
 
 ## The declared target of `charge` reacts to it, if a model keyword of its

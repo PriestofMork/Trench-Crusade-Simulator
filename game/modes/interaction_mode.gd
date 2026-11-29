@@ -1,7 +1,7 @@
 class_name InteractionMode
 extends RefCounted
-## One interaction mode (move, charge, retreat, a contact choice; later shoot
-## and fight): what hovering, a click and a key mean while it is active.
+## One interaction mode (move, charge, retreat, shoot, fight, deployment, a
+## contact choice): what hovering, a click and a key mean while it is active.
 ## main.gd keeps exactly one mode active and routes input to it; a mode that
 ## does not handle hover or a click leaves it to the default mode (Move).
 ## Modes share everything through the Session, never through each other.

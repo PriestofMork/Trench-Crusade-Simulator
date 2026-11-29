@@ -75,11 +75,6 @@ static func needs_roll(kind: Kind) -> bool:
 	return kind != Kind.NONE and RULES[kind]["roll"]
 
 
-## Whether this kind can be taken with no roll at all.
-static func allowed_without_roll(kind: Kind) -> bool:
-	return kind != Kind.NONE and not RULES[kind]["roll"]
-
-
 ## Whether the kind climbs a wall (so the wall must reach down to the lower floor).
 static func climbs(kind: Kind) -> bool:
 	return kind in [Kind.OPEN_CLIMB, Kind.LADDER_UP, Kind.SHEER_CLIMB_UP, Kind.LADDER_DOWN, Kind.SHEER_CLIMB_DOWN]
@@ -162,13 +157,6 @@ static func roll_free_wall_kind(
 ) -> Kind:
 	return pick_wall_kind(wall_options(going_up, wall_height, tag, low_obstacle), going_up, wall_height, false)
 
-
-## The way across a wall a move takes when rolls are allowed (see pick_wall_kind()).
-static func wall_kind(
-	going_up: bool, wall_height: float, tag: TerrainPiece.Tag, low_obstacle: bool, preferred: Kind = Kind.NONE,
-	mode: DescentMode = DescentMode.DROP
-) -> Kind:
-	return pick_wall_kind(wall_options(going_up, wall_height, tag, low_obstacle, mode), going_up, wall_height, true, preferred)
 
 
 ## A short name for showing a crossing that needs a roll.

@@ -60,12 +60,6 @@ func is_running(slot: StringName) -> bool:
 	return _jobs.has(slot)
 
 
-## The key of the job in `slot`, or "".
-func key_of(slot: StringName) -> String:
-	var job: Job = _jobs.get(slot)
-	return job.key if job != null else ""
-
-
 ## Blocks until the job in `slot` is done and drops it (`done` is not called).
 func wait(slot: StringName) -> void:
 	var job: Job = _jobs.get(slot)

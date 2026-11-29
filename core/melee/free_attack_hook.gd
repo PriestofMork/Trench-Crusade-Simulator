@@ -1,8 +1,8 @@
 class_name FreeAttackHook
 extends RefCounted
-## The seam for free melee attacks (Retreat, ruling 10 of brief 007): resolve
-## a free melee attack by `attacker_id` against `target_id`. Reached through
-## GameState.rules.free_attack, so brief 009 only replaces the implementation.
+## The seam for free melee attacks (Retreat): resolve a free melee attack by
+## `attacker_id` against `target_id`. Reached through
+## GameState.rules.free_attack (MeleeFreeAttack implements it).
 ##
 ## The attack may finish at once or later, after rolls and their pending
 ## decisions (later commands): either way the implementation calls

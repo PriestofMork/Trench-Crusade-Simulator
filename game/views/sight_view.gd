@@ -123,12 +123,6 @@ func hide_cylinders() -> void:
 	_set_mesh(_cylinder_edges, PackedVector3Array())
 
 
-func clear_all() -> void:
-	hide_line()
-	show_not_visible(null, [] as Array[int])
-	_set_mesh(_marks, PackedVector3Array())
-
-
 ## A bar of square section from a to b.
 static func _add_bar(vertices: PackedVector3Array, a: Vector3, b: Vector3, width: float) -> void:
 	var along: Vector3 = b - a

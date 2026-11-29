@@ -11,8 +11,6 @@ extends ActionPlan
 
 ## No D6 result reaches the end of the route (ruling 5: "cannot reach").
 const CANNOT_REACH: int = -1
-## The name brief 007 used.
-const OUT_OF_REACH: int = CANNOT_REACH
 
 var charger_id: int = -1
 var declared_id: int = -1

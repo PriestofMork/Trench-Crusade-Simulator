@@ -67,7 +67,7 @@ func show_ghost(position: Variant, base_mm: int, allowed: bool) -> void:
 		_ghost.visible = false
 		return
 	var cylinder: CylinderMesh = _ghost.mesh as CylinderMesh
-	var radius: float = BaseSizes.mm_to_inches(base_mm) / 2.0
+	var radius: float = BaseSizes.radius_inches(base_mm)
 	var height: float = BaseSizes.height_inches(base_mm)
 	if cylinder == null or not is_equal_approx(cylinder.top_radius, radius):
 		cylinder = CylinderMesh.new()
@@ -79,10 +79,6 @@ func show_ghost(position: Variant, base_mm: int, allowed: bool) -> void:
 	_ghost.position = at + Vector3(0, height / 2.0, 0)
 	_ghost_material.albedo_color = ALLOWED_COLOUR if allowed else REFUSED_COLOUR
 	_ghost.visible = true
-
-
-func ghost_visible() -> bool:
-	return _ghost.visible
 
 
 func ghost_allowed() -> bool:

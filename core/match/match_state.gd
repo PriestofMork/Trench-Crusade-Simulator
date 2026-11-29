@@ -88,11 +88,6 @@ func deed_done(id: StringName, player: int) -> bool:
 	return deeds.has(id) and bool(deeds[id][player])
 
 
-## The models of `player` still to place (both stages), counted.
-func left_to_place(player: int) -> int:
-	return to_place[player].size() + late[player].size()
-
-
 ## The entries of the stage under way for `player`.
 func stage_entries(player: int) -> Array:
 	return late[player] if late_stage else to_place[player]

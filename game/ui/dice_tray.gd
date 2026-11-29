@@ -175,10 +175,6 @@ func ask_choice(decision: PendingDecision) -> void:
 	visible = true
 
 
-func is_asking() -> bool:
-	return _prompt_box.visible
-
-
 ## Presses the prompt's button for `amount` (as a click would).
 func press_choice(amount: int) -> bool:
 	var button: Button = _prompt_buttons.get_node_or_null("Spend%d" % amount)
@@ -219,7 +215,7 @@ func press_choices(amounts: Array[int]) -> bool:
 	return true
 
 
-## Lines of text with no dice (brief 007: the temporary free attacks).
+## Lines of text with no dice.
 func show_notes(title: String, lines: PackedStringArray) -> void:
 	_finish_animation(true)
 	_roll = null
