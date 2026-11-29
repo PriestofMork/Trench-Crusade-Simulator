@@ -9,6 +9,10 @@ const TRAY_WIDTH: float = 420.0
 ## piece instead, so each copy gets its own level of detail (a MultiMesh
 ## spread over the table is always "near").
 const SHARED_MAX_TRIANGLES: int = 2000
+## A drawn mesh heavier than this casts no shadow: the shadow passes drew
+## more triangles than the view on Relic Hunt (brief 018), and the heavy
+## pieces (lanterns, poles) shade little of the table.
+const SHADOW_MAX_TRIANGLES: int = 2000
 
 
 ## The ground and, for a map (brief 016), each placed kit piece's visual
@@ -34,7 +38,16 @@ static func build_table(root: Node3D, state: GameState, map: GameMap = null) -> 
 			var visual: Node3D = kit_visual(map.pieces[i])
 			if visual != null:
 				visual.name = "Kit%d" % i
+				_no_shadows_if_heavy(visual)
 				root.add_child(visual)
+
+
+## Heavy meshes under `node` cast no shadow (SHADOW_MAX_TRIANGLES).
+static func _no_shadows_if_heavy(node: Node) -> void:
+	for child: Node in node.get_children():
+		if child is MeshInstance3D and _triangles((child as MeshInstance3D).mesh) > SHADOW_MAX_TRIANGLES:
+			(child as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_no_shadows_if_heavy(child)
 
 
 ## The transform a placed kit piece's visual stands at.

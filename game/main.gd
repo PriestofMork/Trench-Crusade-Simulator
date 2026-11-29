@@ -71,6 +71,7 @@ var _net_attached: bool = false
 
 
 func _ready() -> void:
+	GraphicsSettings.apply(get_viewport())
 	if net != null:
 		state = net.state
 	elif match_config.has("record"):
