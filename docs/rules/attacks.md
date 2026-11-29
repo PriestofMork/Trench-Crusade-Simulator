@@ -105,7 +105,8 @@ Dice modifiers:
 | Blessing markers spent by the target's player | -1 each |
 | Weapon keywords, abilities, skills | as stated |
 
-- Then add up the dice and subtract the target's Armour from the total. Armour
+- Then add up the dice, add any flat injury modifier (+X INJURY MODIFIER, see
+  `keywords.md`), and subtract the target's Armour from the total. Armour
   (after keywords such as ARMOUR PIERCING) is at most 3.
 - Result:
 

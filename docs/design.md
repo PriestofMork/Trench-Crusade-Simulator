@@ -10,7 +10,7 @@ Standing decisions. Changed only from the planning thread; execution sessions fo
 
 ## Scope
 
-- Two human players. Hotseat first, online later. No AI opponent.
+- Two human players, hot seat or online (host-authoritative, see `docs/multiplayer.md`). No AI opponent.
 - Rules are "Trench Crusade in spirit, as simple as possible to automate" and are
   written down in `docs/rules/`.
 - Models are static (no rigging, no animation). They are the existing Tabletop
@@ -67,7 +67,9 @@ Two layers with a one-way dependency: `game/` knows `core/`, never the reverse.
 | Model shape for rules | Every model is a cylinder defined by its base diameter and a height. The visual mesh is never used for rules. |
 | Cylinder height | One fixed height per base size, from a single tunable table (values in `docs/rules/line-of-sight.md`). |
 | Models and sight | Other models block line of sight, friendly and enemy alike. |
-| Line of sight | Any point of the attacker's cylinder to any point of the target's cylinder, against simplified terrain volumes. Cover is deferred. See `docs/rules/line-of-sight.md`. |
+| Line of sight | Any point of the attacker's cylinder to any point of the target's cylinder, against simplified terrain volumes. See `docs/rules/line-of-sight.md`. |
+| Cover | Per-piece cover width tag; in cover when within 1" of a piece that is partly between and the whole base is not seen. See `docs/rules/attacks.md`. |
+| Within | "Within X" always includes exactly X, measured edge to edge between the cylinders in 3D. One helper in core (`Within`) does every such comparison. |
 | Terrain collision | Hand-blocked simple shapes (boxes, ramps), separate from the visual mesh. Used for both movement and line of sight. |
 | Movement | Free, not grid-based. Select a model, see reachable distance, click to move. |
 | Terrain data | Terrain is defined as plain data in core (simple shapes). The 3D scene, the navigation mesh and the rules checks are all built from that one definition. |
@@ -84,12 +86,10 @@ Two layers with a one-way dependency: `game/` knows `core/`, never the reverse.
 | Models on slopes | The visual model and its base tilt to sit flush on the surface under them. For line of sight the rules cylinder tilts the same way (core works out the tilt, the view draws it). For movement, support, the melee zone and headroom the cylinder stays vertical. |
 | Undo | Every command can be undone, back to the start of the game, by restoring a snapshot of the full state including the dice state. Take-backs are agreed between players, not policed. Online play will need both players to accept an undo. |
 | Manual override | A way to set markers or move a model by hand must exist, so games are playable before every rule is automated. |
-| Maps | Imported from Tabletop Simulator saves where possible, with collision blocked out by hand. A map editor comes later. |
+| Maps | Built from kit pieces in the map editor plugin (`addons/tc_map_editor`), or imported from Tabletop Simulator saves (`tools/tts_import.py`), with collision blocks per kit piece. See `docs/making-maps.md`. |
+| Graphics | FXAA by default; one project setting (`trench_crusade/graphics/anti_aliasing`) picks MSAA instead. Meshes over 2,000 triangles cast no shadow. |
 | Warband builder | Built in, later. Modelled on Trench Companion. |
 
 ## Open questions
 
-- Cover mechanics (deferred).
-- Table size and whether it varies per scenario.
-- Order of the blood and blessing prompts when both players can spend on one roll.
-- Going down: climbing down and jumping down from a height.
+- None at the moment (table size is set per scenario, see `docs/rules/scenarios.md`).

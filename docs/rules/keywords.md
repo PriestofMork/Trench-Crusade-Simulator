@@ -27,6 +27,13 @@ reaction or action setting in `core/`, never a special case in the roll resolver
 | FUMBLE | If the attack roll totals 2 (two 1s; success rolls have no flat modifiers, so nothing else gives 2), the attack lands at the attacker's feet: it is resolved as a hit against the attacker itself (for a BLAST weapon, the point is the centre of the attacker's base). No critical die. |
 | GRENADE | Takes no hand, does not count as a weapon carried, can be used any number of times unless it has USES PER GAME (X), which limits it. A GRENADE with BLAST must target a model; it cannot target a point on the ground. |
 | SHOTGUN | At long range, -1 injury die instead of -1 die on the attack roll. |
+| +X / -X DICE | X plus or minus dice on the attack roll with this weapon. |
+| +X / -X INJURY DICE | X plus or minus dice on the injury roll of a hit with this weapon. |
+| +X INJURY MODIFIER | X is added to the total of the injury roll of a hit with this weapon, after the dice are added up (as Armour is subtracted). |
+| IGNORE COVER | The cover modifier does not apply to attacks with this weapon. |
+| SHIELD COMBO | Beside this two-handed weapon, a shield takes no hand of the weapon's kind. |
+| BAYONET LUG | A bayonet may only be taken together with a ranged weapon that has this keyword. |
+| CONSUMABLE | Campaign only (the item is lost after the game it is used in); no effect in a single game. |
 
 ## Hands
 
@@ -64,10 +71,11 @@ list it have it). The exceptions are keywords whose own rule text says "has X"
 | Keyword | Effect |
 |---|---|
 | BLESSED (X) | Starts the game with X blessing markers. |
+| COVER | The model always counts as in cover (IGNORE COVER on the attacker's weapon still removes it). |
 | DEMONIC | Has NEGATE FIRE. |
 | FEAR | Melee attacks against it get -1 die. A model with FEAR ignores FEAR on others. |
-| FIRETEAM | Comes as a pair with another FIRETEAM model (warband building). |
-| FLYING | Moves, retreats and charges through the air. It still cannot end on impassable terrain, still takes the risky roll for dangerous terrain, and makes no injury roll when it falls. |
+| FIRETEAM | Comes as a pair with another FIRETEAM model (warband building). Not implemented yet. |
+| FLYING | Not implemented yet. Moves, retreats and charges through the air. It still cannot end on impassable terrain, still takes the risky roll for dangerous terrain, and makes no injury roll when it falls. |
 | GOLEM | An Out of Action result counts as Down instead, unless it came from a Bloodbath. Only an injury total of 9 or more on a Bloodbath takes it Out of Action. Its own player can never remove or heal its blood markers (REGENERATE or any other effect). Has NEGATE FEAR and NEGATE GAS. No model has both GOLEM and TOUGH; if one did, GOLEM would not apply. |
 | INFILTRATOR | Deploys after the other models, anywhere out of every enemy's line of sight and at least 8" from the closest enemy. |
 | LEADER | +1 die on morale rolls while a LEADER is on the table and not Down or Out of Action. |

@@ -1,6 +1,7 @@
 # Line of sight
 
-Status: visibility (yes or no) is implemented by brief 008. Cover is still open.
+Status: visibility (yes or no) is implemented by brief 008. Cover is defined in
+`attacks.md` (brief 009).
 
 ## Principle
 
@@ -54,5 +55,4 @@ never be hard-coded where they are used.
 
 ## Open questions
 
-1. **Cover.** Defined in `attacks.md`.
-2. **Height advantage.** Any effect from shooting from higher ground?
+None. Cover and the elevated-position modifier are in `attacks.md`.

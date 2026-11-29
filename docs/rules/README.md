@@ -26,5 +26,5 @@ rulebook, these files win. Do not paste official rules text here: the repository
 | `scenarios.md` | scenarios, victory points, deployment, the dummy scenario | Confirmed |
 | `markers.md` | blood, blessing, Down | Open questions |
 | `morale.md` | morale tests | Open questions |
-| `line-of-sight.md` | cylinders, visibility | Cover deferred |
+| `line-of-sight.md` | cylinders, visibility | Confirmed |
 | `terrain.md` | tags, slopes, walls, low obstacles, where a model can stand | Mostly confirmed |

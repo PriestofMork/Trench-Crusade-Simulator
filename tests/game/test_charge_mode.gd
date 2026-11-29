@@ -12,7 +12,7 @@ func before_each() -> void:
 	main = load("res://game/main.tscn").instantiate()
 	main.include_private = false
 	add_child_autoqfree(main)
-	await wait_frames(3)
+	await wait_process_frames(3)
 	TurnHelper.settle(main.state)
 
 
@@ -24,19 +24,19 @@ func _wait_ready() -> void:
 	for i: int in 600:
 		if main.charge.is_ready():
 			return
-		await wait_frames(1)
+		await wait_process_frames(1)
 
 
 func test_hovering_never_searches_and_a_second_click_costs_nothing() -> void:
 	main.select_model(15)
-	await wait_frames(2)
+	await wait_process_frames(2)
 	var fields: int = ReachField.built
 	assert_eq(main.enter_mode(main.charge), "")
 	assert_eq(main.charge.declarations().get(16, "missing"), "", "16 can be declared")
 	assert_eq(main.charge.label_text(16), "can charge")
 	assert_eq(_searches(), 0, "opening charge mode searched nothing")
 	main.set_hover_override(main.state.get_model(16).position)
-	await wait_frames(5)
+	await wait_process_frames(5)
 	assert_eq(main.charge.hovered(), 16, "16 is highlighted")
 	assert_eq(_searches(), 0, "hovering searched nothing")
 	assert_eq(ReachField.built, fields, "no reach field was built")

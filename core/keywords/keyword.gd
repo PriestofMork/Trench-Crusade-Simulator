@@ -245,7 +245,7 @@ func one_handed_two_hander() -> bool:
 
 ## Model keywords that, on the same model, make this one not apply (GOLEM
 ## yields to TOUGH; ruling 5 of brief 010b). Data giving a model both is
-## warned about, not refused (KeywordRegistry.parse()).
+## warned about, not refused (KeywordRegistry.warn_yielding()).
 func yields_to() -> Array[StringName]:
 	return []
 

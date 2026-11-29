@@ -1,7 +1,7 @@
 # Models
 
 Status: **confirmed** as a structure. Armour is subtracted from the injury total (see `attacks.md`).
-written up one by one when they are implemented.
+Abilities and keywords are written up one by one when they are implemented.
 
 ## Profile
 

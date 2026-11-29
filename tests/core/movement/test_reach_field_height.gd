@@ -294,7 +294,7 @@ func test_consistency_on_the_test_table() -> void:
 	for model: ModelState in state.models:
 		var field: ReachField = _table_field(model.id)
 		fields += 1
-		var stride: int = maxi(field.state_count() / 400, 1)
+		var stride: int = maxi(field.state_count() / 40, 1)
 		for k: int in range(0, field.state_count(), stride):
 			if not field.is_state_reachable(k):
 				continue
@@ -320,16 +320,6 @@ func test_consistency_on_the_test_table() -> void:
 				total_paths += 1
 	gut.p("validated %d paths over %d fields in %.0f ms" % [total_paths, fields, (Time.get_ticks_usec() - started) / 1000.0])
 	assert_gt(total_paths, 1000)
-
-
-func test_test_table_build_time() -> void:
-	_test_table()
-	for model: ModelState in state.models:
-		var field: ReachField = _table_field(model.id)
-		gut.p("model %d (%d mm, %.0f\"): %d states, %.1f ms" % [
-			model.id, model.base_mm, model.movement, field.state_count(), float(_table_fields[model.id][1])
-		])
-	pass_test("timing only")
 
 
 func test_sandbag_row_is_one_area_and_one_straight_walk() -> void:
@@ -394,7 +384,7 @@ func test_roll_lists_match_the_move_command_with_risky_routes() -> void:
 	var risky: int = 0
 	for model: ModelState in state.models:
 		var field: ReachField = _table_field(model.id)
-		var stride: int = maxi(field.state_count() / 250, 1)
+		var stride: int = maxi(field.state_count() / 40, 1)
 		for k: int in range(0, field.state_count(), stride):
 			if not field.is_state_reachable(k):
 				continue

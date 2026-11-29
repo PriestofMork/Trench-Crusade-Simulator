@@ -54,7 +54,7 @@ func _build() -> void:
 		PropertyTag.new(&"shoot_actions", "SHOOT ACTIONS", PropertyTag.Group.NUMBER,
 			"This many separate Shoot actions with this weapon per activation.", PropertyTag.Value.WHOLE),
 		PropertyTag.new(&"uses_per_game", "USES PER GAME", PropertyTag.Group.NUMBER,
-			"Can be used this many times per game (not enforced yet: brief 014).", PropertyTag.Value.WHOLE),
+			"Can be used this many times per game.", PropertyTag.Value.WHOLE),
 	]:
 		_add_property(property)
 	for faction: String in FACTIONS:

@@ -29,7 +29,7 @@ func _both() -> Array[RollChoice.Option]:
 
 func test_two_options_lay_out_as_two_short_rows() -> void:
 	tray.ask_choice(_decision(_both()))
-	await wait_frames(3)
+	await wait_process_frames(3)
 	for i: int in 2:
 		var row: Control = tray.find_child("Row%d" % i, true, false)
 		assert_not_null(row)
@@ -44,7 +44,7 @@ func test_two_options_lay_out_as_two_short_rows() -> void:
 
 func test_picking_counts_and_spending_answers_one_count_each() -> void:
 	tray.ask_choice(_decision(_both()))
-	await wait_frames(2)
+	await wait_process_frames(2)
 	# As a click does: toggling the button on.
 	tray.prompt_button("Pick0_2").button_pressed = true
 	tray.prompt_button("Pick1_3").button_pressed = true
@@ -56,7 +56,7 @@ func test_picking_counts_and_spending_answers_one_count_each() -> void:
 
 func test_nothing_picked_spends_nothing() -> void:
 	tray.ask_choice(_decision(_both()))
-	await wait_frames(2)
+	await wait_process_frames(2)
 	tray.prompt_button("SpendPicked").pressed.emit()
 	assert_eq(answers[0], [0, 0] as Array[int])
 
@@ -64,7 +64,7 @@ func test_nothing_picked_spends_nothing() -> void:
 func test_one_option_answers_with_one_click() -> void:
 	var options: Array[RollChoice.Option] = [RollChoice.Option.new(Markers.INFECTION, "Infection", 2, 1)]
 	tray.ask_choice(_decision(options))
-	await wait_frames(2)
+	await wait_process_frames(2)
 	assert_null(tray.prompt_button("SpendPicked"))
 	tray.prompt_button("Spend2").pressed.emit()
 	assert_eq(answers[0], [2] as Array[int])
