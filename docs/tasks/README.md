@@ -24,6 +24,8 @@ catch rule mistakes cheaply, not to prove every case.
 - **Test data:** only what the brief needs. Do not build generators or large
   fixtures.
 - Run the full GUT suite once at the end, not repeatedly.
+- **No user guides:** do not write how-to docs or walkthroughs unless the brief
+  explicitly asks. The "How to test by hand" list in the report is enough.
 
 ## What a session reports back
 
@@ -57,7 +59,8 @@ catch rule mistakes cheaply, not to prove every case.
 | `015-online-multiplayer.md` | Done |
 | `016-map-editor.md` | Done |
 | `017-tts-map-import.md` | Done |
-| `018-codebase-review.md` | Ready |
+| `018-codebase-review.md` | In progress (phase 2) |
+| `019-windows-build.md` | Ready (after 018) |
 
 ## Planned next (not yet written)
 
