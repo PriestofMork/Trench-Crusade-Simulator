@@ -804,12 +804,13 @@ func _build_jump_targets() -> void:
 	for a: HeightField.Surface in field.surfaces:
 		if a.is_table():
 			continue
-		for b: HeightField.Surface in field.surfaces:
+		# Only surfaces whose bounds come within the jump limit (the height
+		# field's grid; lowest index first, as a full scan would give).
+		for index: int in field.surfaces_near_box(a.bounds_min, a.bounds_max, limit):
+			var b: HeightField.Surface = field.surfaces[index]
 			if b.is_table() or b.index == a.index or field.same_level(a.index, b.index):
 				continue
-			var apart: Vector2 = (b.bounds_min - a.bounds_max).max(a.bounds_min - b.bounds_max)
-			if apart.x <= limit and apart.y <= limit:
-				_jump_targets[a.index].append(b.index)
+			_jump_targets[a.index].append(b.index)
 
 
 ## How far from a wall a node may be and still walk to it and cross it.

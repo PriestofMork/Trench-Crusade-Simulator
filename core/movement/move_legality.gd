@@ -462,7 +462,11 @@ func jump_cost(u: Vector2, su: int, v: Vector2, sv: int) -> float:
 func _gap_is_open(u: Vector2, v: Vector2, su: int, sv: int, low_ledge: float, high_ledge: float) -> bool:
 	var length: float = u.distance_to(v)
 	var slack: float = (TOUCH_SLACK + HeightField.EDGE_SLACK) / length
-	for s: HeightField.Surface in field.surfaces:
+	var low: Vector2 = u.min(v)
+	var high: Vector2 = u.max(v)
+	# Only floors whose bounds meet the line can lie under it.
+	for index: int in field.surfaces_near_box(low, high, HeightField.BOUNDS_SLACK):
+		var s: HeightField.Surface = field.surfaces[index]
 		var span: Vector2 = PlanarGeometry.segment_polygon_clip(u, v, s.polygon)
 		var t0: float = maxf(span.x, slack)
 		var t1: float = minf(span.y, 1.0 - slack)
@@ -480,7 +484,8 @@ func _gap_is_open(u: Vector2, v: Vector2, su: int, sv: int, low_ledge: float, hi
 	for ledge: int in [su, sv]:
 		for member: int in field.level_members(ledge):
 			ledge_pieces[field.surface_piece_id(member)] = true
-	for solid: HeightField.Solid in field.solids:
+	for index: int in field.solids_near_box(low, high, radius + HeightField.BOUNDS_SLACK):
+		var solid: HeightField.Solid = field.solids[index]
 		if ledge_pieces.has(solid.piece.id):
 			continue
 		if solid.bottom >= high_ledge + model_height:

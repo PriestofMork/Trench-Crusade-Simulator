@@ -401,13 +401,28 @@ func roll_free_levels(legality: MoveLegality) -> Dictionary:
 		queue.append(s)
 	while not queue.is_empty():
 		var a: int = queue.pop_back()
-		for b: int in field.surface_count():
+		for b: int in _link_candidates(field, a):
 			if reached.has(b) or not _roll_free_link(field, a, b):
 				continue
 			reached[b] = true
 			queue.append(b)
 	cache.put_levels(key, reached)
 	return reached
+
+
+## The floors _roll_free_link() can link `a` to, lowest index first: its level,
+## the floors it joins, and those whose bounds come within LEVEL_NEAR.
+static func _link_candidates(field: HeightField, a: int) -> PackedInt32Array:
+	var sa: HeightField.Surface = field.surfaces[a]
+	var all: PackedInt32Array = field.surfaces_near_box(sa.bounds_min, sa.bounds_max, LEVEL_NEAR)
+	all.append_array(field.level_members(a))
+	all.append_array(field.joined_surfaces(a))
+	all.sort()
+	var result: PackedInt32Array = PackedInt32Array()
+	for b: int in all:
+		if result.is_empty() or result[result.size() - 1] != b:
+			result.append(b)
+	return result
 
 
 ## Whether a model might get from floor `a` onto floor `b` with no roll (see

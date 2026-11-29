@@ -96,6 +96,8 @@ class Solid:
 	var top_gradient: Vector2
 	## Whether its top is a floor.
 	var walkable: bool
+	var bounds_min: Vector2
+	var bounds_max: Vector2
 
 	func top_at(p: Vector2) -> float:
 		return top_at_origin + top_gradient.dot(p)
@@ -112,6 +114,8 @@ class Obstacle:
 	## Bounding circle of the polygon, for quick rejects.
 	var center: Vector2
 	var reach: float
+	var bounds_min: Vector2
+	var bounds_max: Vector2
 	## For a walkable top: the obstacle only counts where
 	## exempt_normal.dot(p) + exempt_offset > 0 (its top is above the floor at
 	## the base centre p). Elsewhere it is the floor continuing.
@@ -141,16 +145,20 @@ var cells_x: int
 var cells_z: int
 
 ## For each surface, the obstacles for passing (the layer just above the
-## floor), as an array indexed by solid (null where the solid is not in the way).
+## floor), as a Dictionary[int, Obstacle] from solid index, in index order.
+## Only solids within OBSTACLE_REACH of the surface are listed.
 var _passing: Array = []
-## Model height -> per surface obstacles for headroom.
+## Model height -> per surface obstacles for headroom. Filled on first use,
+## possibly from worker threads, so only under _headroom_lock.
 var _headroom_cache: Dictionary = {}
+var _headroom_lock: Mutex = Mutex.new()
 ## Per surface, the surfaces it joins.
 var _joins: Array[PackedInt32Array] = []
 ## Per surface, its level group (an index into _group_members).
 var _level_group: PackedInt32Array = PackedInt32Array()
 var _group_members: Array[PackedInt32Array] = []
-## Per surface, the floor that supports a base there, as non-overlapping convex shapes.
+## Per surface, the floor that supports a base there, as non-overlapping convex
+## shapes (one array shared by the surfaces of a level group).
 var _support_shapes: Array = []
 ## Per level group, its outline without the seams (see _build_group_outlines()).
 var _group_outlines: Array[PackedVector2Array] = []
@@ -161,6 +169,26 @@ var _surface_of_piece: Dictionary[int, int] = {}
 ## How far around a seam a joined floor of another plane counts as support:
 ## more than the largest base radius.
 const SUPPORT_REACH: float = 1.5
+## A surface only lists obstacles for solids whose bounds come within this of
+## its own: no query on it can be changed by one further away. The furthest
+## look is stand_value() for a base just beyond a seam's support (SUPPORT_REACH
+## plus a radius off the surface), where an obstacle within a radius plus the
+## value (at most another radius) still counts: SUPPORT_REACH plus three of the
+## largest base radius (NEAR_DISTANCE - NEAR_CAP), with some slack.
+const OBSTACLE_REACH: float = SUPPORT_REACH + 3.0 * (NEAR_DISTANCE - NEAR_CAP) + 0.1
+## Size of the coarse grid over bounds used to find pieces near each other.
+const BUCKET_SIZE: float = 4.0
+## Bounds closer than this may touch (for the pure rejects before clipping).
+const BOUNDS_SLACK: float = 0.01
+## Size of the squares _add_disjoint() files pieces by.
+const PIECE_BUCKET: float = 2.0
+
+## Coarse grid over the table: per bucket, the surfaces and the solids whose
+## bounds reach it (pieces off the table go in the edge buckets).
+var _buckets_x: int
+var _buckets_z: int
+var _surface_buckets: Array[PackedInt32Array] = []
+var _solid_buckets: Array[PackedInt32Array] = []
 
 ## Per cell, the surfaces and the solids whose footprint may reach it.
 var _cell_surfaces: Array[PackedInt32Array] = []
@@ -194,6 +222,9 @@ func _init(state: GameState) -> void:
 		solid.top_gradient = piece.top_gradient()
 		solid.top_at_origin = piece.top_at_center() - solid.top_gradient.dot(piece.footprint_center)
 		solid.walkable = piece.has_floor()
+		var bounds: PackedVector2Array = _around(solid.polygon, 0.0)
+		solid.bounds_min = bounds[0]
+		solid.bounds_max = bounds[1]
 		solids.append(solid)
 		if not solid.walkable:
 			continue
@@ -205,20 +236,23 @@ func _init(state: GameState) -> void:
 		surface.height_at_origin = solid.top_at_origin
 		surface.gradient = solid.top_gradient
 		surface.slope_degrees = piece.slope_degrees()
-		surface.bounds_min = Vector2(INF, INF)
-		surface.bounds_max = Vector2(-INF, -INF)
-		for corner: Vector2 in solid.polygon:
-			surface.bounds_min = surface.bounds_min.min(corner)
-			surface.bounds_max = surface.bounds_max.max(corner)
+		surface.bounds_min = solid.bounds_min
+		surface.bounds_max = solid.bounds_max
 		surfaces.append(surface)
+	_build_buckets()
+	var plane_memo: Dictionary = {}
 	for surface: Surface in surfaces:
-		_passing.append(_obstacles_for(surface, TOLERANCE))
+		_passing.append(_obstacles_for(surface, TOLERANCE, plane_memo))
 		surface.low_obstacle_height = _low_obstacle_height(surface)
 		_surface_of_piece[surface.piece_id()] = surface.index
 	_build_joins()
 	_build_group_outlines()
+	var group_support: Dictionary[int, Array] = {}
 	for surface: Surface in surfaces:
-		_support_shapes.append(_build_support(surface.index))
+		var group: int = _level_group[surface.index]
+		if not group_support.has(group):
+			group_support[group] = _build_support(surface.index)
+		_support_shapes.append(group_support[group])
 	_build_cells()
 
 
@@ -340,9 +374,9 @@ func level_visible_value(p: Vector2, surface: int, cap: float = NEAR_CAP) -> flo
 
 ## Raises `best` to positive inside terrain that covers `surface` at p.
 func _uncovered(p: Vector2, surface: int, best: float) -> float:
-	var by_solid: Array = _passing[surface]
+	var by_solid: Dictionary[int, Obstacle] = _passing[surface]
 	for index: int in _near_solids[_cell_at(p)]:
-		var obstacle: Obstacle = by_solid[index]
+		var obstacle: Obstacle = by_solid.get(index)
 		if obstacle == null or p.distance_to(obstacle.center) - obstacle.reach >= -best:
 			continue
 		best = maxf(best, -obstacle.shape.signed_distance(p))
@@ -354,15 +388,30 @@ func _uncovered(p: Vector2, surface: int, best: float) -> float:
 func _build_group_outlines() -> void:
 	for members: PackedInt32Array in _group_members:
 		var outline: PackedVector2Array = PackedVector2Array()
+		var rank: Dictionary[int, int] = {}
+		for k: int in members.size():
+			rank[members[k]] = k
 		for member: int in members:
+			# The other pieces of the group that may touch this one, in group order.
+			var ranks: PackedInt32Array = PackedInt32Array()
+			for other: int in surfaces_near_box(surfaces[member].bounds_min, surfaces[member].bounds_max, BOUNDS_SLACK):
+				if other != member and rank.has(other):
+					ranks.append(rank[other])
+			ranks.sort()
+			var touching: PackedInt32Array = PackedInt32Array()
+			for k: int in ranks:
+				touching.append(members[k])
 			var polygon: PackedVector2Array = surfaces[member].polygon
 			for i: int in polygon.size():
 				var a: Vector2 = polygon[i]
 				var b: Vector2 = polygon[(i + 1) % polygon.size()]
 				# Cut out the parts of the edge that lie on another piece.
 				var keep: Array[Vector2] = [Vector2(0, 1)]
-				for other: int in members:
-					if other == member:
+				var edge_min: Vector2 = a.min(b)
+				var edge_max: Vector2 = a.max(b)
+				for other: int in touching:
+					# Pure reject: the edge cannot reach the other piece, grown or not.
+					if _boxes_apart(edge_min, edge_max, surfaces[other].bounds_min, surfaces[other].bounds_max) > BOUNDS_SLACK:
 						continue
 					var grown: PackedVector2Array = _grown(surfaces[other].polygon, EDGE_SLACK * 2.0)
 					var span: Vector2 = PlanarGeometry.segment_polygon_clip(a, b, grown)
@@ -398,15 +447,16 @@ static func _grown(polygon: PackedVector2Array, distance: float) -> PackedVector
 ## (docs/rules/markers.md, "Going Down next to a ledge"): a point on the edge
 ## of the floor the base stands on (its level group; the seams between pieces
 ## of one level are no edge, the table's own edge is no ledge) where the floor
-## beyond is more than `min_drop` lower. Only ledges closer than `within` to
-## the edge of the base count (exactly `within` away is not within, as for the
-## 1" melee zone). Returns {} or {"point": Vector3 on the edge at the floor's
-## height, "normal": Vector2 pointing off the floor, "distance": from the
-## base edge, "drop": inches}. Edges are sampled LEDGE_STEP apart. Plain data
-## only, for core.
+## beyond is more than `min_drop` lower. Only ledges within `within` of the
+## edge of the base count, exactly `within` away included (docs/rules/attacks.md,
+## "Clarifications"; as MeleeZone.is_within). Returns {} or {"point": Vector3
+## on the edge at the floor's height, "normal": Vector2 pointing off the floor,
+## "distance": from the base edge, "drop": inches}. Edges are sampled
+## LEDGE_STEP apart. Plain data only, for core.
 func ledge_near(p: Vector2, surface: int, radius: float, within: float, min_drop: float) -> Dictionary:
 	var best: Dictionary = {}
-	var best_distance: float = within - EPSILON
+	# Candidates must be closer than this: within, the exact distance included.
+	var best_distance: float = within + EPSILON
 	var members: PackedInt32Array = level_members(surface)
 	for member: int in members:
 		var s: Surface = surfaces[member]
@@ -559,7 +609,16 @@ func walk_clear(a: Vector2, b: Vector2, surface: int, radius: float) -> bool:
 			return false
 	var ab: Vector2 = b - a
 	var ab_length_sq: float = ab.length_squared()
-	for obstacle: Obstacle in _passing[surface]:
+	var by_solid: Dictionary[int, Obstacle] = _passing[surface]
+	# Only solids that can come within the radius of the segment: for a short
+	# walk those near the cell of its middle (_near_solids), else from the buckets.
+	var candidates: PackedInt32Array
+	if sqrt(ab_length_sq) * 0.5 + radius + EDGE_SLACK < NEAR_DISTANCE:
+		candidates = _near_solids[_cell_at((a + b) * 0.5)]
+	else:
+		candidates = solids_near_box(a.min(b), a.max(b), radius + BOUNDS_SLACK)
+	for index: int in candidates:
+		var obstacle: Obstacle = by_solid.get(index)
 		if obstacle == null:
 			continue
 		# Quick reject: the obstacle's bounding circle is out of reach of the segment.
@@ -605,9 +664,9 @@ func clearance(p: Vector2, surface: int, radius: float, cap: float = NEAR_CAP) -
 	var s: Surface = surfaces[surface]
 	if not s.is_table():
 		best = minf(best, -s.shape.signed_distance(p))
-	var by_solid: Array = _passing[surface]
+	var by_solid: Dictionary[int, Obstacle] = _passing[surface]
 	for index: int in _near_solids[_cell_at(p)]:
-		var obstacle: Obstacle = by_solid[index]
+		var obstacle: Obstacle = by_solid.get(index)
 		if obstacle == null or p.distance_to(obstacle.center) - obstacle.reach - radius >= best:
 			continue
 		best = minf(best, obstacle.shape.signed_distance(p) - radius)
@@ -630,24 +689,48 @@ func stand_value(p: Vector2, surface: int, radius: float, model_height: float, c
 
 ## Per surface, the obstacles for a model of this height standing there:
 ## anything that fills any of the space up to model_height above the floor.
+## Safe to call from several threads at once (MoveLegality does, on workers).
 func headroom_obstacles(model_height: float) -> Array:
 	var key: int = roundi(model_height * 10000.0)
+	_headroom_lock.lock()
 	if not _headroom_cache.has(key):
 		var per_surface: Array = []
+		var plane_memo: Dictionary = {}
 		for surface: Surface in surfaces:
-			per_surface.append(_obstacles_for(surface, model_height))
+			per_surface.append(_obstacles_for(surface, model_height, plane_memo))
 		_headroom_cache[key] = per_surface
-	return _headroom_cache[key]
+	var result: Array = _headroom_cache[key]
+	_headroom_lock.unlock()
+	return result
 
 
-## Obstacles on one surface for the layer from its plane up to `layer` above it.
-func _obstacles_for(surface: Surface, layer: float) -> Array:
-	var result: Array = []
-	result.resize(solids.size())
-	for solid_index: int in solids.size():
+## Obstacles on one surface for the layer from its plane up to `layer` above it,
+## by solid index (see _passing). They depend only on the plane, so surfaces in
+## exactly the same plane share them through `plane_memo` (one per layer):
+## plane -> solid index -> Obstacle, or null where the solid is not in the way.
+func _obstacles_for(surface: Surface, layer: float, plane_memo: Dictionary) -> Dictionary[int, Obstacle]:
+	var result: Dictionary[int, Obstacle] = {}
+	var plane: Array = [surface.height_at_origin, surface.gradient.x, surface.gradient.y]
+	if not plane_memo.has(plane):
+		plane_memo[plane] = {}
+	var memo: Dictionary = plane_memo[plane]
+	var candidates: PackedInt32Array
+	if surface.is_table():
+		candidates.resize(solids.size())
+		for k: int in solids.size():
+			candidates[k] = k
+	else:
+		candidates = solids_near_box(surface.bounds_min, surface.bounds_max, OBSTACLE_REACH)
+	for solid_index: int in candidates:
 		var solid: Solid = solids[solid_index]
 		if surface.piece == solid.piece:
 			continue
+		if memo.has(solid_index):
+			var known: Obstacle = memo[solid_index]
+			if known != null:
+				result[solid_index] = known
+			continue
+		memo[solid_index] = null
 		# Where the solid's top is more than TOLERANCE above the floor plane ...
 		var top_normal: Vector2 = solid.top_gradient - surface.gradient
 		var top_offset: float = solid.top_at_origin - surface.height_at_origin - TOLERANCE
@@ -671,10 +754,14 @@ func _obstacles_for(surface: Surface, layer: float) -> Array:
 		obstacle.reach = 0.0
 		for corner: Vector2 in polygon:
 			obstacle.reach = maxf(obstacle.reach, centre.distance_to(corner))
+		var bounds: PackedVector2Array = _around(polygon, 0.0)
+		obstacle.bounds_min = bounds[0]
+		obstacle.bounds_max = bounds[1]
 		if solid.walkable and top_normal.length_squared() > 1e-12:
 			obstacle.can_be_exempt = true
 			obstacle.exempt_normal = top_normal
 			obstacle.exempt_offset = top_offset
+		memo[solid_index] = obstacle
 		result[solid_index] = obstacle
 	return result
 
@@ -690,7 +777,8 @@ func _low_obstacle_height(surface: Surface) -> float:
 		return 0.0
 	if piece.base_height <= TOLERANCE:
 		return piece.height
-	for solid: Solid in solids:
+	for index: int in solids_near_box(piece.footprint_center, piece.footprint_center, BOUNDS_SLACK):
+		var solid: Solid = solids[index]
 		if solid.piece == piece:
 			continue
 		if (
@@ -708,9 +796,9 @@ static func _clip(polygon: PackedVector2Array, normal: Vector2, offset: float) -
 	return PlanarGeometry.clip_polygon(polygon, normal, offset)
 
 
-func _overlaps_any(p: Vector2, radius: float, by_solid: Array) -> bool:
+func _overlaps_any(p: Vector2, radius: float, by_solid: Dictionary[int, Obstacle]) -> bool:
 	for index: int in _near_solids[_cell_at(p)]:
-		var obstacle: Obstacle = by_solid[index]
+		var obstacle: Obstacle = by_solid.get(index)
 		if obstacle == null or p.distance_to(obstacle.center) >= obstacle.reach + radius:
 			continue
 		if not obstacle.counts_at(p):
@@ -720,10 +808,10 @@ func _overlaps_any(p: Vector2, radius: float, by_solid: Array) -> bool:
 	return false
 
 
-func _obstacle_value(p: Vector2, radius: float, by_solid: Array, cap: float) -> float:
+func _obstacle_value(p: Vector2, radius: float, by_solid: Dictionary[int, Obstacle], cap: float) -> float:
 	var best: float = cap
 	for index: int in _near_solids[_cell_at(p)]:
-		var obstacle: Obstacle = by_solid[index]
+		var obstacle: Obstacle = by_solid.get(index)
 		if obstacle == null or p.distance_to(obstacle.center) - obstacle.reach - radius >= best:
 			continue
 		if not obstacle.counts_at(p):
@@ -758,7 +846,11 @@ func _build_joins() -> void:
 	_joins.resize(n)
 	var join_regions: Dictionary[int, PackedVector2Array] = {}
 	for a: int in n:
-		for b: int in range(a + 1, n):
+		# Only pairs whose bounds may touch can join (lowest index first, as
+		# with every pair).
+		for b: int in surfaces_near_box(surfaces[a].bounds_min, surfaces[a].bounds_max, BOUNDS_SLACK):
+			if b <= a:
+				continue
 			var region: PackedVector2Array = _join_region(surfaces[a], surfaces[b])
 			if region.is_empty():
 				continue
@@ -813,14 +905,15 @@ static func _coplanar(a: Surface, b: Surface) -> bool:
 
 ## The floor under a base on `surface`, as non-overlapping convex pieces: the
 ## surface, the rest of its level group, and, near each seam, the floors of
-## another plane joined to them (less where terrain covers those).
+## another plane joined to them (less where terrain covers those). The same
+## for every surface of a level group, so it is built once per group.
 func _build_support(surface: int) -> Array:
 	var pieces: Array[PackedVector2Array] = []
+	var piece_bounds: PackedVector2Array = PackedVector2Array()
+	var piece_grid: Dictionary[Vector2i, PackedInt32Array] = {}
 	var members: PackedInt32Array = level_members(surface)
-	_add_disjoint(pieces, surfaces[surface].polygon)
 	for member: int in members:
-		if member != surface:
-			_add_disjoint(pieces, surfaces[member].polygon)
+		_add_disjoint(pieces, piece_bounds, piece_grid, surfaces[member].polygon)
 	var n: int = surfaces.size()
 	for member: int in members:
 		for other: int in _joins[member]:
@@ -831,15 +924,19 @@ func _build_support(surface: int) -> Array:
 			if part.size() < 3:
 				continue
 			var parts: Array[PackedVector2Array] = [part]
-			for obstacle: Obstacle in _passing[other]:
-				if obstacle == null:
+			var part_bounds: PackedVector2Array = _around(part, 0.0)
+			var by_solid: Dictionary[int, Obstacle] = _passing[other]
+			for index: int in by_solid:
+				var obstacle: Obstacle = by_solid[index]
+				# Pure reject: subtracting what misses the part leaves it whole.
+				if _boxes_apart(obstacle.bounds_min, obstacle.bounds_max, part_bounds[0], part_bounds[1]) > BOUNDS_SLACK:
 					continue
 				var next: Array[PackedVector2Array] = []
 				for piece: PackedVector2Array in parts:
 					next.append_array(_subtract(piece, obstacle.polygon))
 				parts = next
 			for piece: PackedVector2Array in parts:
-				_add_disjoint(pieces, piece)
+				_add_disjoint(pieces, piece_bounds, piece_grid, piece)
 	var shapes: Array = []
 	for piece: PackedVector2Array in pieces:
 		shapes.append(ConvexShape.from_polygon(piece))
@@ -850,26 +947,77 @@ func _build_support(surface: int) -> Array:
 ## Slivers too small to keep are dropped as soon as they appear (brief 016:
 ## a ring of turned ramps made them multiply against every later piece; they
 ## and everything cut from them were left out at the end anyway).
-static func _add_disjoint(pieces: Array[PackedVector2Array], polygon: PackedVector2Array) -> void:
+## `bounds` holds each piece's bounding box (two entries per piece) and `grid`
+## the pieces by PIECE_BUCKET square their box reaches; both are kept in step
+## with `pieces`. Pieces whose box misses the polygon's are left out: they
+## would leave every part of it whole.
+static func _add_disjoint(
+	pieces: Array[PackedVector2Array], bounds: PackedVector2Array,
+	grid: Dictionary[Vector2i, PackedInt32Array], polygon: PackedVector2Array
+) -> void:
 	var rest: Array[PackedVector2Array] = [polygon]
-	for existing: PackedVector2Array in pieces:
+	var rest_bounds: PackedVector2Array = _around(polygon, 0.0)
+	var candidates: PackedInt32Array = PackedInt32Array()
+	for key: Vector2i in _piece_keys(rest_bounds[0], rest_bounds[1]):
+		if grid.has(key):
+			candidates.append_array(grid[key])
+	candidates.sort()
+	var last: int = -1
+	for k: int in candidates:
+		if k == last:
+			continue
+		last = k
+		var existing: PackedVector2Array = pieces[k]
+		var existing_min: Vector2 = bounds[2 * k]
+		var existing_max: Vector2 = bounds[2 * k + 1]
 		var next: Array[PackedVector2Array] = []
-		for piece: PackedVector2Array in rest:
+		var next_bounds: PackedVector2Array = PackedVector2Array()
+		for j: int in rest.size():
+			var piece: PackedVector2Array = rest[j]
+			# Pure reject: far apart, the piece stays whole (as _subtract() would leave it).
+			if _boxes_apart(rest_bounds[2 * j], rest_bounds[2 * j + 1], existing_min, existing_max) > BOUNDS_SLACK:
+				next.append(piece)
+				next_bounds.append(rest_bounds[2 * j])
+				next_bounds.append(rest_bounds[2 * j + 1])
+				continue
 			for part: PackedVector2Array in _subtract(piece, existing):
 				if absf(PlanarGeometry.polygon_double_area(part)) > 1e-9:
 					next.append(part)
+					next_bounds.append_array(_around(part, 0.0))
 		rest = next
+		rest_bounds = next_bounds
 		if rest.is_empty():
 			return
-	for piece: PackedVector2Array in rest:
-		if absf(PlanarGeometry.polygon_double_area(piece)) > 1e-9:
-			pieces.append(piece)
+	for j: int in rest.size():
+		if absf(PlanarGeometry.polygon_double_area(rest[j])) > 1e-9:
+			for key: Vector2i in _piece_keys(rest_bounds[2 * j], rest_bounds[2 * j + 1]):
+				var filed: PackedInt32Array = grid.get(key, PackedInt32Array())
+				filed.append(pieces.size())
+				grid[key] = filed
+			pieces.append(rest[j])
+			bounds.append(rest_bounds[2 * j])
+			bounds.append(rest_bounds[2 * j + 1])
+
+
+## The PIECE_BUCKET squares a box (grown by BOUNDS_SLACK) reaches.
+static func _piece_keys(low: Vector2, high: Vector2) -> Array[Vector2i]:
+	var keys: Array[Vector2i] = []
+	for iz: int in range(floori((low.y - BOUNDS_SLACK) / PIECE_BUCKET), floori((high.y + BOUNDS_SLACK) / PIECE_BUCKET) + 1):
+		for ix: int in range(floori((low.x - BOUNDS_SLACK) / PIECE_BUCKET), floori((high.x + BOUNDS_SLACK) / PIECE_BUCKET) + 1):
+			keys.append(Vector2i(ix, iz))
+	return keys
 
 
 ## Convex p minus convex q, as convex pieces.
 static func _subtract(p: PackedVector2Array, q: PackedVector2Array) -> Array[PackedVector2Array]:
 	var result: Array[PackedVector2Array] = []
 	if q.size() < 3 or absf(PlanarGeometry.polygon_double_area(q)) <= 1e-12:
+		result.append(p)
+		return result
+	# Pure reject: far apart, p stays whole (as the clipping below would leave it).
+	var p_bounds: PackedVector2Array = _around(p, 0.0)
+	var q_bounds: PackedVector2Array = _around(q, 0.0)
+	if _boxes_apart(p_bounds[0], p_bounds[1], q_bounds[0], q_bounds[1]) > BOUNDS_SLACK:
 		result.append(p)
 		return result
 	var orientation: float = signf(PlanarGeometry.polygon_double_area(q))
@@ -983,6 +1131,80 @@ func _cells_over(polygon: PackedVector2Array, grow: float = 0.0) -> PackedInt32A
 	for iz: int in range(z_from, z_to + 1):
 		for ix: int in range(x_from, x_to + 1):
 			result.append(iz * cells_x + ix)
+	return result
+
+
+## The surfaces whose bounds come within `grow` of the box from `low` to `high`
+## on both axes, lowest index first.
+func surfaces_near_box(low: Vector2, high: Vector2, grow: float) -> PackedInt32Array:
+	var result: PackedInt32Array = PackedInt32Array()
+	for index: int in _from_buckets(_surface_buckets, low, high, grow):
+		var s: Surface = surfaces[index]
+		if _boxes_apart(s.bounds_min, s.bounds_max, low, high) <= grow:
+			result.append(index)
+	return result
+
+
+## The solids whose bounds come within `grow` of the box from `low` to `high`
+## on both axes, lowest index first.
+func solids_near_box(low: Vector2, high: Vector2, grow: float) -> PackedInt32Array:
+	var result: PackedInt32Array = PackedInt32Array()
+	for index: int in _from_buckets(_solid_buckets, low, high, grow):
+		var solid: Solid = solids[index]
+		if _boxes_apart(solid.bounds_min, solid.bounds_max, low, high) <= grow:
+			result.append(index)
+	return result
+
+
+## How far apart two boxes are along the axis where they are furthest apart
+## (negative where they overlap on both).
+static func _boxes_apart(a_min: Vector2, a_max: Vector2, b_min: Vector2, b_max: Vector2) -> float:
+	var apart: Vector2 = (b_min - a_max).max(a_min - b_max)
+	return maxf(apart.x, apart.y)
+
+
+func _build_buckets() -> void:
+	_buckets_x = maxi(ceili(table_width / BUCKET_SIZE), 1)
+	_buckets_z = maxi(ceili(table_depth / BUCKET_SIZE), 1)
+	_surface_buckets.resize(_buckets_x * _buckets_z)
+	_solid_buckets.resize(_buckets_x * _buckets_z)
+	for surface: Surface in surfaces:
+		for bucket: int in _buckets_over(surface.bounds_min, surface.bounds_max, BOUNDS_SLACK):
+			_surface_buckets[bucket].append(surface.index)
+	for index: int in solids.size():
+		for bucket: int in _buckets_over(solids[index].bounds_min, solids[index].bounds_max, BOUNDS_SLACK):
+			_solid_buckets[bucket].append(index)
+
+
+## The buckets the box from low to high, grown by `grow`, touches.
+func _buckets_over(low: Vector2, high: Vector2, grow: float) -> PackedInt32Array:
+	var x_from: int = clampi(floori((low.x - grow) / BUCKET_SIZE), 0, _buckets_x - 1)
+	var x_to: int = clampi(floori((high.x + grow) / BUCKET_SIZE), 0, _buckets_x - 1)
+	var z_from: int = clampi(floori((low.y - grow) / BUCKET_SIZE), 0, _buckets_z - 1)
+	var z_to: int = clampi(floori((high.y + grow) / BUCKET_SIZE), 0, _buckets_z - 1)
+	var result: PackedInt32Array = PackedInt32Array()
+	for iz: int in range(z_from, z_to + 1):
+		for ix: int in range(x_from, x_to + 1):
+			result.append(iz * _buckets_x + ix)
+	return result
+
+
+## The indices listed in the buckets the box (grown by `grow`) touches, each
+## once, lowest first. A superset: callers test each.
+func _from_buckets(buckets: Array[PackedInt32Array], low: Vector2, high: Vector2, grow: float) -> PackedInt32Array:
+	var over: PackedInt32Array = _buckets_over(low, high, grow + BOUNDS_SLACK)
+	if over.size() == 1:
+		return buckets[over[0]]
+	var all: PackedInt32Array = PackedInt32Array()
+	for bucket: int in over:
+		all.append_array(buckets[bucket])
+	all.sort()
+	var result: PackedInt32Array = PackedInt32Array()
+	var last: int = -1
+	for index: int in all:
+		if index != last:
+			result.append(index)
+			last = index
 	return result
 
 

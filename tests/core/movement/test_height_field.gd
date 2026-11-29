@@ -237,3 +237,13 @@ func test_pieces_of_different_heights_do_not_support_each_other() -> void:
 	assert_almost_eq(field.support_fraction(Vector2(12, 10), b, R32), 0.5, 1e-6, "only its own half")
 	assert_false(field.stoppable(Vector2(11.999, 10), b, R32, H32), "lower ground never counts")
 	assert_almost_eq(field.stop_surcharge(a, PackedInt32Array([high])), 0.5, 0.0001)
+
+
+func test_a_ledge_exactly_one_inch_from_the_base_is_within() -> void:
+	# docs/rules/attacks.md, "Clarifications": "within" includes the exact distance.
+	var box: int = _piece(Vector2(10, 10), Vector3(4, 2, 4))
+	var field: HeightField = HeightField.new(state)
+	var top: int = _surface_of(field, box)
+	var ledge: Dictionary = field.ledge_near(Vector2(12 - 1 - R32, 10), top, R32, 1.0, 1.0)
+	assert_false(ledge.is_empty(), "the base edge is exactly 1\" from the ledge")
+	assert_true(field.ledge_near(Vector2(12 - 1.01 - R32, 10), top, R32, 1.0, 1.0).is_empty())
