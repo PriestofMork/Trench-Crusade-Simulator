@@ -96,19 +96,17 @@ static func on_resolved(state: GameState, result: RollResult, events: Array[Game
 	decision.options = options
 	for option: Vector2i in options:
 		decision.option_labels.append(ability.option_label(state, option))
-	decision.on_choice = AbilityAction.on_choice
+	# Bound to the action, so a model with two such abilities (Treat and God
+	# is With Us! both offer (model id, 0)) gets the one it used.
+	decision.on_choice = AbilityAction.on_choice.bind(result.request.action_id)
 	TurnFlow.ask(state, decision, events)
 
 
-## Answers the OPTION_CHOICE (static).
-static func on_choice(state: GameState, option: Vector2i, events: Array[GameEvent]) -> void:
+## Answers the OPTION_CHOICE (static) of the action `p_action_id`.
+static func on_choice(state: GameState, option: Vector2i, events: Array[GameEvent], p_action_id: StringName) -> void:
 	var model: ModelState = state.get_model(state.turn.active_model_id)
-	var ability: AbilityAction = null
-	if model != null:
-		for each: Ability in model.abilities:
-			if each is AbilityAction and (each as AbilityAction).options_for(state, model).has(option):
-				ability = each
-	if ability != null:
+	var ability: AbilityAction = of_action(state, p_action_id)
+	if model != null and ability != null:
 		ability.apply_option(state, model, option, events)
 
 

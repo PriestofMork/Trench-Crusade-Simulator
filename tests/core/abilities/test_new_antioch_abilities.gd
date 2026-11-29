@@ -87,6 +87,20 @@ func test_god_is_with_us_gives_a_blessing_marker() -> void:
 	assert_eq(state.get_model(a).marker_count(Markers.BLESSING), 0)
 
 
+func test_option_choice_runs_the_ability_whose_action_was_taken() -> void:
+	# Treat offers (friend, 0) too; God is With Us! must still be the one used.
+	var friend: int = _friend(Vector3(10, 0, 11.8))
+	state.get_model(friend).set_markers(Markers.BLOOD, 1)
+	_give(a, [&"god_is_with_us", &"treat"])
+	TurnHelper.ready_to_act(state, a)
+	state.dice = AttackHelper.LoadedDice.new([6, 6])
+	assert_eq(state.execute(BeginActionCommand.new(0, a, GodIsWithUsAbility.ACTION)), "")
+	AttackHelper.spend_nothing(state)
+	assert_eq(state.execute(ChooseOptionCommand.new(0, state.pending.options.find(Vector2i(friend, 0)))), "")
+	assert_eq(state.get_model(friend).marker_count(Markers.BLESSING), 1)
+	assert_eq(state.get_model(friend).marker_count(Markers.BLOOD), 1, "not treated")
+
+
 func test_shock_charge_one_more_die_on_the_charge_bonus() -> void:
 	_give(a, [&"shock_charge"])
 	var request: RollRequest = RollRequest.d6(0, a, b, &"charge", "Charge")

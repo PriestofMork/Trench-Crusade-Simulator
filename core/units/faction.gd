@@ -46,6 +46,10 @@ var items: Dictionary[StringName, ItemEntry] = {}
 ## The faction file for `p_id` (public folder first, then private), or null
 ## with the reason in `errors`.
 static func find(p_id: StringName, errors: PackedStringArray) -> Faction:
+	# The id may come from a received warband: a plain id only, never a path.
+	if not String(p_id).is_valid_ascii_identifier():
+		errors.append("No faction '%s'." % String(p_id).left(40))
+		return null
 	for folder: String in [FOLDER, PRIVATE_FOLDER]:
 		var path: String = folder.path_join(String(p_id) + ".json")
 		if FileAccess.file_exists(path):

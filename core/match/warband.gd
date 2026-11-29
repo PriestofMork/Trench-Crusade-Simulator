@@ -79,6 +79,13 @@ static func parse(
 	if not models is Array or (models as Array).is_empty():
 		errors.append("%s: a warband needs a \"models\" list with at least one model." % source)
 		return null
+	# The faction is read once (its costs are needed for every model).
+	var found: Faction = null
+	if data.has("faction"):
+		found = Faction.find(StringName(String(data["faction"])), errors)
+		if found == null:
+			return null
+	var costs: Dictionary = found.costs() if found != null else {}
 	var failed: bool = false
 	for i: int in (models as Array).size():
 		var raw: Variant = models[i]
@@ -115,7 +122,7 @@ static func parse(
 			errors.append("%s: unknown unit '%s'." % [where, entry.unit_id])
 			failed = true
 			continue
-		var loadout: String = unit.loadout_error(entry.items, items, _faction_costs(data))
+		var loadout: String = unit.loadout_error(entry.items, items, costs)
 		if loadout != "":
 			errors.append("%s (%s): %s" % [where, unit.name, loadout])
 			failed = true
@@ -123,23 +130,13 @@ static func parse(
 		warband.entries.append(entry)
 	if failed:
 		return null
-	if data.has("faction"):
-		warband.faction = Faction.find(StringName(String(data["faction"])), errors)
-		if warband.faction == null:
-			return null
+	if found != null:
+		warband.faction = found
 		var error: String = warband.faction.warband_error(warband.entries, units, items)
 		if error != "":
 			errors.append("%s: %s" % [source, error])
 			return null
 	return warband
-
-
-## The item costs of the warband's faction, if it names one (for max_cost rules).
-static func _faction_costs(data: Dictionary) -> Dictionary:
-	if not data.has("faction"):
-		return {}
-	var faction: Faction = Faction.find(StringName(String(data["faction"])), PackedStringArray())
-	return faction.costs() if faction != null else {}
 
 
 func size() -> int:

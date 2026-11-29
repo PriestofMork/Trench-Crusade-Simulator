@@ -51,7 +51,7 @@ static func covering_pieces(state: GameState, attacker: ModelState, target: Mode
 			continue
 		if stands_on(piece, target) or stands_on(piece, attacker):
 			continue
-		if piece_gap(piece, target) >= DISTANCE - EPSILON:
+		if piece_gap(piece, target) > DISTANCE + EPSILON:
 			continue
 		if hull.is_empty():
 			hull = bases_hull(attacker, target)

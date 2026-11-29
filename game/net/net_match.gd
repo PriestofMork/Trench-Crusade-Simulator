@@ -193,7 +193,8 @@ func _send(peer: int, type: String, fields: Dictionary = {}) -> void:
 
 func _refuse_message(reason: String) -> void:
 	last_refusal = reason
-	print("Net: %s" % reason)
+	push_warning("Net: %s" % reason)
+	status.emit(reason)
 
 
 func _on_received(peer: int, bytes: PackedByteArray) -> void:
@@ -213,7 +214,12 @@ func _on_received(peer: int, bytes: PackedByteArray) -> void:
 				"request": _on_request(message)
 				"ack": _on_ack(message)
 				"ask": _on_ask(message)
-				"answer": _on_answer(bool(message["accept"]))
+				# Only the host's own ask is the client's to answer.
+				"answer":
+					if asking():
+						_on_answer(bool(message["accept"]))
+					else:
+						_refuse_message("An answer, but the host asked nothing.")
 				_: _refuse_message("A client may not send \"%s\"." % type)
 	else:
 		if peer != NetTransport.HOST_PEER:
@@ -275,7 +281,12 @@ func _on_hello(peer: int, message: Dictionary) -> void:
 func _send_record(notice: String) -> void:
 	_hashes.clear()
 	_hashes[_seq] = StateHash.of(state)
-	_send(_client, "setup", {"record": MatchRecord.of(state), "seq": _seq, "you": CLIENT_PLAYER, "notice": notice})
+	var fields: Dictionary = {"record": MatchRecord.of(state), "seq": _seq, "you": CLIENT_PLAYER, "notice": notice}
+	var bytes: PackedByteArray = NetMessages.encode("setup", fields)
+	if bytes.size() > NetMessages.SETUP_MAX_BYTES:
+		status.emit("The match is too big to send (%d KB): save it and load it on both sides." % (bytes.size() / 1024))
+		return
+	transport.send(_client, bytes)
 
 
 func _on_refused(message: Dictionary) -> void:
@@ -443,8 +454,10 @@ func _client_apply(message: Dictionary) -> bool:
 
 ## Host: the client's hash after a step; out of step -> resync (ruling 8).
 func _on_ack(message: Dictionary) -> void:
+	# Every kept step is checked, not only the newest: an ack that arrives
+	# after the host has moved on still shows a desync.
 	var seq: int = int(message["seq"])
-	if seq != _seq or not _hashes.has(seq):
+	if not _hashes.has(seq):
 		return
 	if String(message["hash"]) != _hashes[seq]:
 		_send_record("Out of step with the host: your game was rebuilt from the host's.")

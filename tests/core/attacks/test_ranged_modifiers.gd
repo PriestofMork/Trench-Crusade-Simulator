@@ -148,10 +148,10 @@ func test_no_cover_when_the_piece_is_behind_the_target() -> void:
 
 
 func test_no_cover_from_a_piece_more_than_1_inch_away() -> void:
+	AttackHelper.piece(state, Vector2(15 - R32 - 1.35, 10), Vector3(0.5, 1.0, 3))
+	assert_false(_in_cover(), "1.1\" from the base edge")
 	AttackHelper.piece(state, Vector2(15 - R32 - 1.25, 10), Vector3(0.5, 1.0, 3))
-	assert_false(_in_cover(), "1.0\" from the base edge")
-	AttackHelper.piece(state, Vector2(15 - R32 - 0.95, 10), Vector3(0.1, 1.0, 3))
-	assert_true(_in_cover(), "0.9\"")
+	assert_true(_in_cover(), "exactly 1\" is within")
 
 
 func test_pieces_under_half_an_inch_are_ignored() -> void:

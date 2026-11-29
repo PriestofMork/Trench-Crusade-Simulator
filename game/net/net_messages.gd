@@ -1,12 +1,16 @@
 class_name NetMessages
 extends RefCounted
 ## The messages two games exchange (ruling 3 of brief 015): JSON text with a
-## type "t" and basic values only. decode() refuses anything over 256 KB,
+## type "t" and basic values only. decode() refuses anything over 256 KB
+## (a "setup", which carries the whole match record, may be as big as a
+## save: SETUP_MAX_BYTES),
 ## anything that is not UTF-8 JSON, an unknown type and a field of the wrong
 ## type. Nothing received is ever turned into an object or loaded; commands
 ## inside are read by CommandData, set-ups and saves by MatchRecord.
 
 const MAX_BYTES: int = 256 * 1024
+## A "setup" carries the whole match record, which grows with every command.
+const SETUP_MAX_BYTES: int = SaveGames.MAX_BYTES
 const PROTOCOL: int = 1
 
 ## Every message type and its fields (name -> Variant type).
@@ -47,8 +51,8 @@ static func encode(type: String, fields: Dictionary = {}) -> PackedByteArray:
 
 ## The message in `bytes`, or {} with the reason in `errors`.
 static func decode(bytes: PackedByteArray, errors: PackedStringArray) -> Dictionary:
-	if bytes.size() > MAX_BYTES:
-		errors.append("Message refused: %d bytes is over the %d KB limit." % [bytes.size(), MAX_BYTES / 1024])
+	if bytes.size() > SETUP_MAX_BYTES:
+		errors.append("Message refused: %d bytes is over the %d KB limit." % [bytes.size(), SETUP_MAX_BYTES / 1024])
 		return {}
 	var text: String = bytes.get_string_from_utf8()
 	if text == "" and not bytes.is_empty():
@@ -62,6 +66,9 @@ static func decode(bytes: PackedByteArray, errors: PackedStringArray) -> Diction
 	var type: Variant = message.get("t")
 	if not type is String or not FIELDS.has(type):
 		errors.append("Message refused: unknown type %s." % str(type).left(40))
+		return {}
+	if type != "setup" and bytes.size() > MAX_BYTES:
+		errors.append("Message refused: %d bytes is over the %d KB limit." % [bytes.size(), MAX_BYTES / 1024])
 		return {}
 	var fields: Dictionary = FIELDS[type]
 	for key: String in fields:
