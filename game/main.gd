@@ -63,7 +63,7 @@ var _mode: InteractionMode
 var _overrides: OverridePanel
 var _net_panel: NetPanel = null
 ## Whether this screen listens to `net` (undone before the scene goes).
-var _net_attached: bool = false
+var _online: OnlineLink = null
 
 @onready var _camera: TableCamera = $TableCamera
 @onready var _table_root: Node3D = $Table
@@ -341,25 +341,22 @@ func _refresh_all() -> void:
 	if _mode == null or is_busy():
 		return
 	_sync_views()
-	# Deployment (brief 012): the deploy mode while a model is to be placed.
+	# The modes that answer a pending decision of this screen's player
+	# (deployment, a contact choice, a scatter, the next target): open while
+	# it is pending, left when it is not.
 	var mine: bool = _session.decides(state.pending)
-	if DeployMode.is_pending(state) and mine and _mode != deploy:
-		_session.selection.set_id(-1)
-		_switch_to(deploy)
-	elif not (DeployMode.is_pending(state) and mine) and _mode == deploy:
-		_leave_mode()
-	if ContactMode.is_pending(state) and mine and _mode != contact:
-		_switch_to(contact)
-	elif not (ContactMode.is_pending(state) and mine) and _mode == contact:
-		_leave_mode()
-	if ScatterMode.is_pending(state) and mine and _mode != scatter:
-		_switch_to(scatter)
-	elif not (ScatterMode.is_pending(state) and mine) and _mode == scatter:
-		_leave_mode()
-	if NextTargetMode.is_pending(state) and mine and _mode != next_target:
-		_switch_to(next_target)
-	elif not (NextTargetMode.is_pending(state) and mine) and _mode == next_target:
-		_leave_mode()
+	for entry: Array in [
+		[deploy, DeployMode.is_pending], [contact, ContactMode.is_pending],
+		[scatter, ScatterMode.is_pending], [next_target, NextTargetMode.is_pending],
+	]:
+		var decision_mode: InteractionMode = entry[0]
+		var wanted: bool = mine and (entry[1] as Callable).call(state)
+		if wanted and _mode != decision_mode:
+			if decision_mode == deploy:
+				_session.selection.set_id(-1)
+			_switch_to(decision_mode)
+		elif not wanted and _mode == decision_mode:
+			_leave_mode()
 	var selection: Selection = _session.selection
 	for model: ModelState in state.models:
 		var view: ModelView = _session.views[model.id]
@@ -555,71 +552,13 @@ func _build_net_panel(layer: CanvasLayer) -> void:
 	if net == null:
 		_net_panel.setup("Hot seat: both players share this screen.", true)
 		return
-	var me: int = net.local_player
-	_session.local_player = me
-	_session.hud.local_player = me
-	_session.match_hud.local_player = me
-	_session.sender.attach(net)
-	_net_panel.setup("Online: you are %s (%s)." % [UiStyle.player_bb(me), "host" if net.is_host() else "joined"], net.is_host())
-	_net_panel.answered.connect(_on_answer_pressed)
-	net.asked.connect(_on_asked)
-	net.answered.connect(_on_answered)
-	net.started.connect(_on_net_started)
-	net.paused_changed.connect(_on_paused)
-	net.status.connect(_on_net_status)
-	_net_attached = true
-	if start_notice != "":
-		_net_panel.show_notice(start_notice)
+	_online = OnlineLink.new(net, _session, _net_panel, self, _refresh_all)
+	_online.attach(start_notice)
 
 
 func _detach_net() -> void:
-	if not _net_attached:
-		return
-	_net_attached = false
-	_session.sender.detach()
-	net.asked.disconnect(_on_asked)
-	net.answered.disconnect(_on_answered)
-	net.started.disconnect(_on_net_started)
-	net.paused_changed.disconnect(_on_paused)
-	net.status.disconnect(_on_net_status)
-
-
-func _on_answer_pressed(accept: bool) -> void:
-	net.answer(accept)
-
-
-func _on_asked(_kind: String, text: String) -> void:
-	_net_panel.show_ask(text)
-
-
-func _on_answered(accepted: bool) -> void:
-	_session.message("Your opponent %s." % ("accepted" if accepted else "declined"))
-
-
-## The match was set up again: on the host a rejoin (its state is the same);
-## on a client a rejoin or a resync, so the table is built anew from it.
-func _on_net_started(notice: String) -> void:
-	if net.is_host():
-		_net_panel.show_notice(notice)
-		_refresh_all()
-		return
-	_detach_net()
-	var next: Node = load(StartScreen.MAIN_SCENE).instantiate()
-	next.set("net", net)
-	next.set("start_notice", notice if notice != "" else "Reconnected: the game goes on.")
-	var tree: SceneTree = get_tree()
-	tree.root.add_child(next)
-	tree.current_scene = next
-	queue_free()
-
-
-func _on_paused(paused: bool, text: String) -> void:
-	_net_panel.show_notice(Session.bad(text) if paused else "Connection back: play on.")
-	_session.message(Session.bad(text) if paused else "")
-
-
-func _on_net_status(text: String) -> void:
-	_net_panel.show_notice(text)
+	if _online != null:
+		_online.detach()
 
 
 ## Saves the match to user://saves/ (ruling 10 of brief 015).
@@ -627,8 +566,3 @@ func save_game() -> String:
 	var path: String = SaveGames.save(state)
 	_session.message("Saved as %s." % path.get_file() if path != "" else Session.bad("The game could not be saved."))
 	return path
-
-
-## The online panel (for scripted checks).
-func net_panel() -> NetPanel:
-	return _net_panel

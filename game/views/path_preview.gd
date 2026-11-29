@@ -29,6 +29,9 @@ var _path_material: StandardMaterial3D
 var _marker_material: StandardMaterial3D
 var _markers: Array[Node3D] = []
 var _radius: float = -1.0
+## The path the meshes were last built for: hover shows the same one every
+## frame, so they are rebuilt only when it changes (brief 018).
+var _built_for: Array = []
 
 
 func _init() -> void:
@@ -112,25 +115,23 @@ func show_preview(
 	_ghost_ring.visible = true
 	_risky_mesh.visible = false
 	if reachable:
-		var points: Array[Vector3] = [start]
-		points.append_array(path)
-		if risky_parts.is_empty():
-			_path_mesh.mesh = _polyline_mesh(points)
-		else:
-			var safe: Array[bool] = []
-			for part: bool in risky_parts:
-				safe.append(not part)
-			_path_mesh.mesh = _polyline_mesh(points, safe)
-			_risky_mesh.mesh = _polyline_mesh(points, risky_parts)
-			_risky_mesh.visible = true
+		var key: Array = [start, path, risky_parts]
+		if key != _built_for:
+			_built_for = key.duplicate(true)
+			var points: Array[Vector3] = [start]
+			points.append_array(path)
+			if risky_parts.is_empty():
+				_path_mesh.mesh = _polyline_mesh(points)
+			else:
+				var safe: Array[bool] = []
+				for part: bool in risky_parts:
+					safe.append(not part)
+				_path_mesh.mesh = _polyline_mesh(points, safe)
+				_risky_mesh.mesh = _polyline_mesh(points, risky_parts)
+		_risky_mesh.visible = not risky_parts.is_empty()
 		_path_mesh.visible = true
 	else:
 		_path_mesh.visible = false
-
-
-## Whether risky parts of the path are drawn (for scripted checks).
-func shows_risky_parts() -> bool:
-	return _risky_mesh.visible and _risky_mesh.mesh != null and _risky_mesh.mesh.get_surface_count() > 0
 
 
 ## A ribbon along `points`; with `only`, just the segments marked true.
