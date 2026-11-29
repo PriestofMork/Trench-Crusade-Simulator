@@ -59,8 +59,8 @@ catch rule mistakes cheaply, not to prove every case.
 | `015-online-multiplayer.md` | Done |
 | `016-map-editor.md` | Done |
 | `017-tts-map-import.md` | Done |
-| `018-codebase-review.md` | In progress (phase 2) |
-| `019-windows-build.md` | Ready (after 018) |
+| `018-codebase-review.md` | Done |
+| `019-windows-build.md` | Ready |
 
 ## Planned next (not yet written)
 
