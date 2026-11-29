@@ -56,6 +56,8 @@ var paused: bool = false
 var before_change: Callable = Callable()
 ## The last message refused (for tests and the log).
 var last_refusal: String = ""
+## This game's build id (BuildInfo); a joiner with another one is refused.
+var build_id: String = BuildInfo.id()
 
 ## Host: what it offers (the scenario id and its warband data, or a saved
 ## match to play on). Client: its warband data, and where it joined.
@@ -149,7 +151,7 @@ func poll(delta: float = 0.0) -> void:
 
 func _on_joined(peer: int) -> void:
 	if role == Role.CLIENT:
-		_send(NetTransport.HOST_PEER, "hello", {"protocol": NetMessages.PROTOCOL, "rules": _rules, "warband": _warband if state == null else {}})
+		_send(NetTransport.HOST_PEER, "hello", {"protocol": NetMessages.PROTOCOL, "build": build_id, "rules": _rules, "warband": _warband if state == null else {}})
 		status.emit("Connected; waiting for the host…")
 	elif _client != -1 and _client != peer:
 		transport.kick(peer)
@@ -242,6 +244,12 @@ func _on_received(peer: int, bytes: PackedByteArray) -> void:
 func _on_hello(peer: int, message: Dictionary) -> void:
 	if _client != -1 and _client != peer:
 		transport.kick(peer)
+		return
+	var theirs_build: String = String(message["build"]).left(64)
+	if theirs_build != build_id:
+		var reason: String = "The two games are different builds (host %s, joiner %s), so the game is refused." % [build_id, theirs_build]
+		_send(peer, "refused", {"reason": reason, "files": []})
+		status.emit("Refused a player: %s" % reason)
 		return
 	if int(message["protocol"]) != NetMessages.PROTOCOL:
 		_send(peer, "refused", {"reason": "The two games are different versions.", "files": []})

@@ -16,8 +16,9 @@ const PROTOCOL: int = 1
 ## Every message type and its fields (name -> Variant type).
 const FIELDS: Dictionary = {
 	# Client -> host, first thing after connecting. "warband" is the joiner's
-	# warband file data ({} on a rejoin); "rules" the rules data hashes.
-	"hello": {"protocol": TYPE_FLOAT, "rules": TYPE_DICTIONARY, "warband": TYPE_DICTIONARY},
+	# warband file data ({} on a rejoin); "rules" the rules data hashes;
+	# "build" the BuildInfo id.
+	"hello": {"protocol": TYPE_FLOAT, "build": TYPE_STRING, "rules": TYPE_DICTIONARY, "warband": TYPE_DICTIONARY},
 	# Host -> client: the game is refused (rules data differ: "files").
 	"refused": {"reason": TYPE_STRING, "files": TYPE_ARRAY},
 	# Host -> client: the match (MatchRecord), the last sequence number, and

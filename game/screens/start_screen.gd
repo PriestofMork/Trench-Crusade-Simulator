@@ -104,6 +104,10 @@ func _build_menu() -> void:
 	var title: Label = UiStyle.label("Trench Crusade Simulator", 40, UiStyle.GOLD_COLOUR)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_menu.add_child(title)
+	var build: Label = UiStyle.label("Build %s" % BuildInfo.id(), 14, UiStyle.GOLD_COLOUR.darkened(0.3))
+	build.name = "BuildLabel"
+	build.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_menu.add_child(build)
 	for entry: Array in [["Local game", "NewGameButton", show_setup], ["Host online game", "HostButton", show_host], ["Join online game", "JoinButton", show_join], ["Load saved game", "LoadButton", show_load], ["Test table", "TestTableButton", open_test_table], ["Quit", "QuitButton", quit]]:
 		var button: Button = UiStyle.button(entry[0], entry[1])
 		button.custom_minimum_size = Vector2(360, 48)

@@ -16,3 +16,6 @@ Thumbs.db
 
 # Private game data (real units and items). Never commit while the repo is public.
 data/private/
+
+# Build id written by tools/build_windows.ps1 for an export only
+/build_id.txt

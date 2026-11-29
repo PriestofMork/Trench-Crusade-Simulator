@@ -84,6 +84,27 @@ func test_an_out_of_step_client_is_rebuilt_from_the_host() -> void:
 	assert_eq(StateHash.of(client.state), StateHash.of(host.state))
 
 
+func test_a_different_build_is_refused_before_the_rules_data() -> void:
+	var pair: Array[FakeTransport] = FakeTransport.pair()
+	var other_host: NetMatch = NetMatch.new(NetMatch.Role.HOST, pair[0])
+	var joiner: NetMatch = NetMatch.new(NetMatch.Role.CLIENT, pair[1])
+	other_host.build_id = "2026-11-29-aaaaaaa"
+	joiner.build_id = "2026-11-28-bbbbbbb"
+	joiner._rules = {"rules/made_up.json": "x"}
+	var lines: PackedStringArray = PackedStringArray()
+	joiner.status.connect(func(text: String) -> void: lines.append(text))
+	other_host.host_new(24566, "dummy", "no_mans_land", MatchHelper.warband(["drill_trooper"]).to_data())
+	joiner.join("127.0.0.1", 24566, MatchHelper.warband(["drill_trooper"]).to_data())
+	for i: int in 8:
+		other_host.poll()
+		joiner.poll()
+	assert_null(joiner.state, "not set up")
+	var said: String = " | ".join(lines)
+	assert_string_contains(said, "2026-11-29-aaaaaaa")
+	assert_string_contains(said, "2026-11-28-bbbbbbb")
+	assert_false(said.contains("made_up"), "refused before the rules data are compared")
+
+
 func test_the_host_refuses_the_wrong_player() -> void:
 	var host_refusals: PackedStringArray = PackedStringArray()
 	host.refused.connect(func(reason: String) -> void: host_refusals.append(reason))
