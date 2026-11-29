@@ -60,7 +60,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `016-map-editor.md` | Done |
 | `017-tts-map-import.md` | Done |
 | `018-codebase-review.md` | Done |
-| `019-windows-build.md` | Ready |
+| `019-windows-build.md` | Done |
 
 ## Planned next (not yet written)
 
