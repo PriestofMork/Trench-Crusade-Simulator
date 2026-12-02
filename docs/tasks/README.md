@@ -63,8 +63,8 @@ catch rule mistakes cheaply, not to prove every case.
 | `019-windows-build.md` | Done |
 | `020-miniature-models.md` | Done |
 | `021-ground-shaping.md` | Done |
-| `021b-trench-walls.md` | Ready |
-| `020b-figure-fitting.md` | Ready (after 021b) |
+| `021b-trench-walls.md` | Done |
+| `020b-figure-fitting.md` | Ready |
 
 ## Planned next (not yet written)
 
