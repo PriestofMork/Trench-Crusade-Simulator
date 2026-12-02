@@ -13,6 +13,8 @@ extends RefCounted
 ## The target is in cover when some piece can cover it and the attacker
 ## cannot see every sample point on its base (Sight.sees_whole_base()). A
 ## defended obstacle is a piece that can cover the target (no sight test).
+## The shaped ground (brief 021) covers like a piece where it rises MIN_HEIGHT
+## above the ground the target stands on (ground_covers()).
 ## Models never give cover, and neither does a piece the target or the
 ## attacker stands on (its floor is not between them; a reading of the rule,
 ## see the brief 009 report).
@@ -30,14 +32,50 @@ const STANDING_SLACK: float = 0.05
 
 ## Whether `target` is in cover from `attacker`.
 static func in_cover(state: GameState, attacker: ModelState, target: ModelState) -> bool:
-	if covering_pieces(state, attacker, target).is_empty():
+	if not behind_obstacle(state, attacker, target):
 		return false
 	return not state.rules.sight.sees_whole_base(state, attacker, target)
 
 
 ## Whether `target` is behind a defended obstacle against `attacker`.
 static func behind_obstacle(state: GameState, attacker: ModelState, target: ModelState) -> bool:
-	return not covering_pieces(state, attacker, target).is_empty()
+	return not covering_pieces(state, attacker, target).is_empty() or ground_covers(state, attacker, target)
+
+
+## Whether the ground meets conditions 1 and 2 for `target` against
+## `attacker`: within 1" of it and between the two bases it rises at least
+## MIN_HEIGHT above the plane of the ground under the target. So the slope it
+## stands on does not count; a trench wall or a bank beside it does.
+static func ground_covers(state: GameState, attacker: ModelState, target: ModelState) -> bool:
+	var ground: Ground = state.ground
+	if ground == null or attacker == null or target == null:
+		return false
+	var p: Vector2 = Vector2(target.position.x, target.position.z)
+	var radius: float = target.base_radius_inches()
+	var reach: float = radius + DISTANCE
+	var grow: Vector2 = Vector2(reach, reach)
+	if ground.is_flat_box(p - grow, p + grow):
+		return false
+	var up: Vector3 = state.height_field().floor_up_at(target.position, radius)
+	var gradient: Vector2 = Vector2(-up.x, -up.z) / up.y
+	var y: float = target.position.y
+	var hull: PackedVector2Array = bases_hull(attacker, target)
+	for wall: Ground.Wall in ground.walls_near(p, p, reach):
+		var t: float = wall.along(p)
+		for k: float in [t, 0.0, 0.5, 1.0]:
+			var q: Vector2 = wall.a.lerp(wall.b, k)
+			if not Within.inches(p.distance_to(q) - radius, DISTANCE) or (p - q).dot(wall.high) > 0.0:
+				continue
+			if wall.top_at(k) - y - gradient.dot(q - p) >= MIN_HEIGHT - EPSILON and Geometry2D.is_point_in_polygon(q, hull):
+				return true
+	for iz: int in range(maxi(ceili((p.y - reach) / Ground.CELL), 0), mini(floori((p.y + reach) / Ground.CELL), ground.cells_z) + 1):
+		for ix: int in range(maxi(ceili((p.x - reach) / Ground.CELL), 0), mini(floori((p.x + reach) / Ground.CELL), ground.cells_x) + 1):
+			var q: Vector2 = Vector2(ix, iz) * Ground.CELL
+			if ground.corner_height(ix, iz) - y - gradient.dot(q - p) < MIN_HEIGHT - EPSILON:
+				continue
+			if Within.inches(p.distance_to(q) - radius, DISTANCE) and Geometry2D.is_point_in_polygon(q, hull):
+				return true
+	return false
 
 
 ## The pieces that meet conditions 1 and 2 for `target` against `attacker`.

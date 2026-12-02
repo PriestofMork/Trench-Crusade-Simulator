@@ -86,7 +86,7 @@ func validate(state: GameState) -> String:
 		or position.z - radius < -EPSILON
 		or position.x + radius > state.table_width + EPSILON
 		or position.z + radius > state.table_depth + EPSILON
-		or position.y < -EPSILON
+		or (position.y < -EPSILON and state.ground == null)
 	):
 		return "Base would lie outside the table."
 

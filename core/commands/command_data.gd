@@ -35,6 +35,7 @@ static func types() -> Dictionary[String, Callable]:
 		"start_game": StartGameCommand.from_data,
 		"down_result_override": DownResultOverride.from_data,
 		"set_down_override": SetDownOverride.from_data,
+		"set_ground": SetGroundCommand.from_data,
 		"set_markers_override": SetMarkersOverride.from_data,
 		"set_warband_flag_override": SetWarbandFlagOverride.from_data,
 	}
@@ -85,7 +86,7 @@ static func list_from_data(list: Variant, errors: PackedStringArray, rules: Rule
 ## The player who sends `command` (its `player` field), or -1 for a command
 ## that has none (set-up, overrides that name no player).
 static func sender_of(command: Command) -> int:
-	if command is OverrideCommand or command is SetupMatchCommand or command is PlaceTerrainCommand or command is PlaceModelCommand:
+	if command is OverrideCommand or command is SetupMatchCommand or command is SetGroundCommand or command is PlaceTerrainCommand or command is PlaceModelCommand:
 		return -1
 	var value: Variant = command.get("player")
 	return int(value) if value != null else -1

@@ -6,11 +6,13 @@ extends RefCounted
 const DEFAULT_TABLE_SIZE_INCHES: float = 48.0
 
 ## The table spans x in [0, table_width] and z in [0, table_depth], inches.
-## The tabletop is the plane y = 0.
+## The tabletop is the plane y = 0, unless the ground is shaped.
 var table_width: float
 var table_depth: float
 var models: Array[ModelState] = []
 var terrain: Array[TerrainPiece] = []
+## The shaped ground (brief 021), or null for a flat table. Never changed.
+var ground: Ground = null
 var dice: Dice
 ## The seed the dice service started from (with the command log, the whole game).
 var seed_value: int = 0
@@ -194,8 +196,15 @@ func charge_routes() -> ChargeRouteCache:
 ## and kept until the terrain changes; never changed by callers.
 func sight_terrain() -> SightTerrain:
 	if _sight_terrain == null:
-		_sight_terrain = SightTerrain.new(terrain)
+		_sight_terrain = SightTerrain.new(terrain, ground)
 	return _sight_terrain
+
+
+## Only for commands: shapes the ground.
+func set_ground(p_ground: Ground) -> void:
+	ground = p_ground
+	_height_field = null
+	_sight_terrain = null
 
 
 ## Only for commands: adds a terrain piece and returns it.

@@ -73,6 +73,9 @@ const EPSILON: float = 0.0001
 const CLEARANCE_CAP: float = 2.0
 const NO_NODE: int = -1
 const NONE: int = -1
+## How far beyond the edge of a wall of the shaped ground a centre on that
+## edge is put.
+const GROUND_STEP: float = 0.005
 ## Bisection steps when snapping to the closest destination (2^-11 of the step).
 const SNAP_ITERATIONS: int = 11
 ## The most rolls a route offered by the field may make.
@@ -138,6 +141,8 @@ var route_choice: RouteChoice = RouteChoice.SAFEST
 ## "tier_<n>_ms" (wall-clock; diagnostics only, never used for rules).
 var timings: Dictionary = {}
 
+## Whether the table has shaped ground.
+var _rough: bool = false
 var _start_2d: Vector2
 var _start_node: int = NO_NODE
 var _radius: float = 0.0
@@ -279,6 +284,7 @@ func _init(
 		_step_lengths.append(Vector2(step).length() * cell_size)
 	var t0: int = Time.get_ticks_usec()
 	_build_grid(state)
+	_rough = field.ground != null
 	_build_states()
 	_build_wall_lists()
 	_build_jump_targets()
@@ -994,6 +1000,10 @@ func _expand_walks(state: int) -> void:
 	var via_cost: float = _anchor_cost[via]
 	var cost_here: float = _cost[state]
 	var here_clearance: float = _clearance[state]
+	# On shaped ground a straight walk is longer than its ends are apart: the
+	# step's length is worked out, the line from further back is when it is
+	# confirmed (_confirm_parent()).
+	var rough: bool = _rough and surface == HeightField.TABLE
 	for s: int in _STEPS.size():
 		var nx: int = ix + _STEPS[s].x
 		var nz: int = iz + _STEPS[s].y
@@ -1012,6 +1022,10 @@ func _expand_walks(state: int) -> void:
 		var step_cost: float = cost_here + here_3d.distance_to(there_3d)
 		if minf(lazy_cost, step_cost) >= _cost[next] and step_cost >= _checked_cost[next]:
 			continue
+		if rough:
+			step_cost = cost_here + field.ground.step_length(here, _state_pos_2d[next], here_3d.y, there_3d.y)
+			if minf(lazy_cost, step_cost) >= _cost[next] and step_cost >= _checked_cost[next]:
+				continue
 		# The grid step itself must be legal, so the fallback always has one.
 		if (
 			minf(here_clearance, _clearance[next]) < _step_lengths[s] * 0.5
@@ -1024,7 +1038,7 @@ func _expand_walks(state: int) -> void:
 		if lazy_cost < _cost[next]:
 			_cost[next] = lazy_cost
 			_parent[next] = via
-			_parent_checked[next] = 1 if via == own else 0
+			_parent_checked[next] = 1 if via == own and not rough else 0
 			_heap_push(lazy_cost + _state_h[next], next)
 		elif step_cost < _cost[next]:
 			_cost[next] = step_cost
@@ -1063,7 +1077,10 @@ func _expand_switches(state: int) -> void:
 			var gap_here: float = _state_pos[state].y - field.surface_height(other, here)
 			var gap_there: float = field.surface_height(surface, there) - _state_pos[next].y
 			var slack: float = HeightField.TOLERANCE * 0.5
-			if (gap_here > slack and gap_there > slack) or (gap_here < -slack and gap_there < -slack):
+			if _rough:
+				if minf(absf(gap_here), absf(gap_there)) > 2.0:
+					continue
+			elif (gap_here > slack and gap_there > slack) or (gap_here < -slack and gap_there < -slack):
 				continue
 			var meet: Variant = _meeting_point(here, there, surface, other)
 			if meet == null:
@@ -1092,6 +1109,8 @@ func _meeting_point(a: Vector2, b: Vector2, from: int, to: int) -> Variant:
 	var t1: float = minf(range_from.y, range_to.y)
 	if t0 > t1:
 		return null
+	if _rough and (from == HeightField.TABLE or to == HeightField.TABLE):
+		return _ground_meeting(a.lerp(b, t0), a.lerp(b, t1), from, to)
 	var f0: float = field.surface_height(from, a) - field.surface_height(to, a)
 	var f1: float = field.surface_height(from, b) - field.surface_height(to, b)
 	var t: float = t0
@@ -1104,6 +1123,34 @@ func _meeting_point(a: Vector2, b: Vector2, from: int, to: int) -> Variant:
 	if not field.is_floor(q, from) or not field.is_floor(q, to):
 		return null
 	return q
+
+
+## _meeting_point() where one of the two floors is the shaped ground.
+func _ground_meeting(a: Vector2, b: Vector2, from: int, to: int) -> Variant:
+	var count: int = 6
+	var last_t: float = 0.0
+	var last_gap: float = 0.0
+	for k: int in count + 1:
+		var t: float = float(k) / count
+		var gap: float = field.surface_height(from, a.lerp(b, t)) - field.surface_height(to, a.lerp(b, t))
+		if k > 0 and gap * last_gap < 0.0:
+			var low: float = last_t
+			var high: float = t
+			for _i: int in 12:
+				var middle: float = (low + high) * 0.5
+				var q: Vector2 = a.lerp(b, middle)
+				if (field.surface_height(from, q) - field.surface_height(to, q)) * last_gap > 0.0:
+					low = middle
+				else:
+					high = middle
+			t = (low + high) * 0.5
+			gap = field.surface_height(from, a.lerp(b, t)) - field.surface_height(to, a.lerp(b, t))
+		if absf(gap) <= HeightField.TOLERANCE * 0.5:
+			var meet: Vector2 = a.lerp(b, t)
+			return meet if field.is_floor(meet, from) and field.is_floor(meet, to) else null
+		last_t = t
+		last_gap = gap
+	return null
 
 
 ## Wall crossings from a state near a wall (up) or near the edge of its surface (down).
@@ -1125,6 +1172,8 @@ func _expand_walls(state: int) -> void:
 		if field.surface_height(high, top) <= field.surface_height(surface, touch) + HeightField.TOLERANCE:
 			continue
 		_try_wall(state, touch, surface, top, high)
+	if _rough:
+		_expand_ground_walls(state)
 	# Down: walk to the edge of this surface and step off it.
 	if surface == HeightField.TABLE:
 		return
@@ -1157,6 +1206,121 @@ func _expand_walls(state: int) -> void:
 				_try_wall(state, at, surface, land, below)
 
 
+## Crossings of the shaped ground's walls from a state near one: up from its
+## low side, down (and jumps) from its high side. The nearest wall each way,
+## and the nearest one facing another way.
+func _expand_ground_walls(state: int) -> void:
+	var surface: int = _state_surface[state]
+	var here: Vector2 = _state_pos_2d[state]
+	var ground: Ground = field.ground
+	var reach: float = cell_size
+	if ground.wall_distance(here) > _radius + reach or _clearance[state] > reach:
+		return
+	var y: float = _state_pos[state].y
+	var up: Array[Dictionary] = []
+	var down: Array[Dictionary] = []
+	for wall: Ground.Wall in ground.walls_near(here, here, _radius + reach):
+		var t: float = wall.along(here)
+		var q: Vector2 = wall.a.lerp(wall.b, t)
+		var d: float = here.distance_to(q)
+		if wall.rise_at(t) < Ground.MIN_STEP or d < EPSILON:
+			continue
+		if (here - q).dot(wall.high) < 0.0:
+			if d <= _radius + reach and wall.top_at(t) > y + HeightField.TOLERANCE:
+				_keep_nearest(up, d, q, wall.high)
+		elif surface == HeightField.TABLE and d <= reach:
+			_keep_nearest(down, d, q, wall.high)
+	for found: Dictionary in up:
+		var q: Vector2 = found["q"]
+		if _arrival_near_is_as_cheap(q, HeightField.TABLE, _cost[state] + here.distance_to(q), 0, _tier):
+			continue
+		var low: Vector2 = _clear_of_walls(q + (here - q).normalized() * _radius, surface)
+		var high: Vector2 = q + (q - low).normalized() * GROUND_STEP
+		_try_wall(state, low, surface, high, HeightField.TABLE)
+	for found: Dictionary in down:
+		var q: Vector2 = found["q"]
+		var normal: Vector2 = found["high"]
+		var at: Vector2 = q + normal * GROUND_STEP
+		_try_ground_jump(state, at, -normal)
+		if _arrival_near_is_as_cheap(q - normal * _radius, HeightField.TABLE, _cost[state] + here.distance_to(q) + _radius, 0, _tier):
+			continue
+		var land: Vector2 = _clear_of_walls(q - normal * _radius, HeightField.TABLE)
+		var edge_height: float = ground.height_at(at)
+		var below: int = NONE
+		for s: int in field.surfaces_at(land):
+			if field.surface_height(s, land) < edge_height - HeightField.TOLERANCE:
+				below = s
+		if below != NONE:
+			_try_wall(state, at, HeightField.TABLE, land, below)
+
+
+## Keeps the nearest wall found, and the nearest facing well away from it.
+static func _keep_nearest(list: Array[Dictionary], d: float, q: Vector2, high: Vector2) -> void:
+	var entry: Dictionary = {"d": d, "q": q, "high": high}
+	if list.is_empty():
+		list.append(entry)
+	elif d < float(list[0]["d"]):
+		if high.dot(list[0]["high"]) < 0.5:
+			if list.size() > 1:
+				list[1] = list[0]
+			else:
+				list.append(list[0])
+		elif list.size() > 1 and high.dot(list[1]["high"]) >= 0.5:
+			list.remove_at(1)
+		list[0] = entry
+	elif high.dot(list[0]["high"]) < 0.5 and (list.size() < 2 or d < float(list[1]["d"])):
+		if list.size() > 1:
+			list[1] = entry
+		else:
+			list.append(entry)
+
+
+## p moved off the walls of the shaped ground a base there would stick into.
+func _clear_of_walls(p: Vector2, surface: int) -> Vector2:
+	var target: float = _radius - Ground.WALL_SLACK * 0.3
+	for _i: int in 4:
+		var y: float = field.surface_height(surface, p)
+		var moved: bool = false
+		for wall: Ground.Wall in field.ground.walls_near(p, p, _radius):
+			var t: float = wall.along(p)
+			var q: Vector2 = wall.a.lerp(wall.b, t)
+			var d: float = p.distance_to(q)
+			if d >= target or d < EPSILON or (p - q).dot(wall.high) > 0.0 or wall.top_at(t) - y <= Ground.MIN_STEP:
+				continue
+			p += (p - q) / d * (target - d + 0.0005)
+			moved = true
+		if not moved:
+			break
+	return p
+
+
+## Jumps off the edge of the shaped ground at `at` along `direction`: to the
+## first ground wall facing back, or the first piece's edge.
+func _try_ground_jump(state: int, at: Vector2, direction: Vector2) -> void:
+	if legality.jump_limit < MoveLegality.MIN_GAP:
+		return
+	var from: Vector2 = at + direction * GROUND_STEP * 2.0
+	var far: Vector2 = at + direction * legality.jump_limit
+	_try_jump_to_ground(state, at, from, far, HeightField.TABLE)
+	for target: int in field.surfaces_near_box(at.min(far), at.max(far), 0.0):
+		if target == HeightField.TABLE:
+			continue
+		var span: Vector2 = PlanarGeometry.segment_polygon_clip(at, far, field.surfaces[target].polygon)
+		if span.x <= span.y and span.x * at.distance_to(far) >= MoveLegality.MIN_GAP:
+			_try_wall(state, at, HeightField.TABLE, at.lerp(far, span.x), target, true)
+
+
+func _try_jump_to_ground(state: int, at: Vector2, from: Vector2, far: Vector2, surface: int) -> void:
+	var length: float = from.distance_to(far)
+	if length < MoveLegality.MIN_GAP:
+		return
+	for crossing: Vector2 in field.ground.crossings(from, far):
+		if crossing.y > 0.0:
+			var to: Vector2 = from.lerp(far, minf(crossing.x + GROUND_STEP / length, 1.0))
+			_try_wall(state, at, surface, to, HeightField.TABLE, true)
+			return
+
+
 ## Outward unit normal of edge i of a convex polygon (`orientation` is the sign
 ## of its area).
 static func _outward_normal(polygon: PackedVector2Array, i: int, orientation: float) -> Vector2:
@@ -1168,6 +1332,8 @@ static func _outward_normal(polygon: PackedVector2Array, i: int, orientation: fl
 ## along the edge's outward normal (and the corner's bisector), to the first
 ## surface within the jump limit that way.
 func _try_jumps(state: int, at: Vector2, surface: int, direction: Vector2) -> void:
+	if _rough and legality.jump_limit >= MoveLegality.MIN_GAP:
+		_try_jump_to_ground(state, at, at, at + direction * legality.jump_limit, surface)
 	var targets: PackedInt32Array = _jump_targets[surface]
 	if targets.is_empty():
 		return
@@ -1284,6 +1450,8 @@ func _arrival_near_is_as_cheap(p: Vector2, surface: int, cost: float, tier_from:
 					if _anchor_surface[anchor] != surface:
 						continue
 					var at: Vector3 = _anchor_pos[anchor]
+					if _rough and absf(at.y - field.surface_height(surface, p)) > Ground.MIN_STEP:
+						continue
 					if _anchor_cost[anchor] + Vector2(at.x, at.z).distance_to(p) <= cost:
 						return true
 	return false
@@ -1324,8 +1492,14 @@ func _confirm_parent(state: int) -> bool:
 			or legality.walk_ok(from, here, surface)
 		)
 	):
-		_parent_checked[state] = 1
-		return true
+		if not (_rough and surface == HeightField.TABLE):
+			_parent_checked[state] = 1
+			return true
+		var walked: float = _anchor_cost[parent] + field.ground.walk_length(from, here)
+		if walked <= _checked_cost[state]:
+			_cost[state] = walked
+			_parent_checked[state] = 1
+			return true
 	_cost[state] = _checked_cost[state]
 	_parent[state] = _checked_parent[state]
 	_parent_checked[state] = 1

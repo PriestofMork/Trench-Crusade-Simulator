@@ -29,6 +29,7 @@ func _samples() -> Array[Command]:
 		RollChoiceCommand.new(1, 0, [1, 0, 2] as Array[int]),
 		RollOffCommand.new(0),
 		ScatterCommand.new(0, Vector3(5, 0, 6.5)),
+		SetGroundCommand.new(Ground.make(2.0, 2.0, PackedFloat32Array())),
 		SetupMatchCommand.new(MatchHelper.scenario(MatchHelper.CLAIM), MatchHelper.map(), [a, b] as Array[Warband]),
 		StartGameCommand.new(),
 		DownResultOverride.new(3),

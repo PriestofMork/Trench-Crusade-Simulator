@@ -127,11 +127,11 @@ func to_data() -> Dictionary:
 
 ## Its collision blocks placed in the world (ruling 2: moved, turned and
 ## scaled with the piece; brief 017: per-axis scale and a visual tilt). See
-## MapBlock.placed().
-func placed_blocks(at: Vector3, turn_degrees: float, scale: Vector3 = Vector3.ONE, tilt: Vector2 = Vector2.ZERO) -> Array[Dictionary]:
+## MapBlock.placed() (`below` too).
+func placed_blocks(at: Vector3, turn_degrees: float, scale: Vector3 = Vector3.ONE, tilt: Vector2 = Vector2.ZERO, below: bool = false) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for entry: Dictionary in blocks:
-		result.append(MapBlock.placed(entry, at, turn_degrees, scale, tilt))
+		result.append(MapBlock.placed(entry, at, turn_degrees, scale, tilt, below))
 	return result
 
 

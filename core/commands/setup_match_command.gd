@@ -40,6 +40,8 @@ func validate(state: GameState) -> String:
 		return "The table already has models; a match places its own."
 	if state.terrain.size() != map.terrain_count():
 		return "The table must hold exactly the map's %d terrain pieces (it has %d)." % [map.terrain_count(), state.terrain.size()]
+	if (state.ground == null) != (map.shape == null) or (state.ground != null and not state.ground.same_as(map.shape)):
+		return "The table's ground is not the map's."
 	if not is_equal_approx(state.table_width, scenario.table_width) or not is_equal_approx(state.table_depth, scenario.table_depth):
 		return "The table is %s\" × %s\"; the scenario needs %s\" × %s\"." % [state.table_width, state.table_depth, scenario.table_width, scenario.table_depth]
 	if not is_equal_approx(map.table_width, scenario.table_width) or not is_equal_approx(map.table_depth, scenario.table_depth):

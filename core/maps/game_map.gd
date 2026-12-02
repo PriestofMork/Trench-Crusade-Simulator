@@ -17,6 +17,8 @@ extends RefCounted
 ##   [x, z] degrees, drawn by the visual only (brief 017: the collision stays
 ##   upright, the box around the tilted blocks), "name": optional label}],
 ##  "blocks": [MapBlock entries in table coordinates],
+##  "shape": optional, the heights of the ground (Ground.to_data(); brief
+##   021). With it pieces and blocks may reach below 0 and are not cut,
 ##  "notes": optional text}
 ##
 ## The rules terrain (terrain_entries()) is every placed piece's collision
@@ -34,7 +36,7 @@ const MAX_BLOCKS: int = 4096
 const MAX_NOTES: int = 4000
 const MIN_SCALE: float = 0.01
 const MAX_SCALE: float = 100.0
-const KEYS: Array[String] = ["format", "name", "table", "ground", "pieces", "blocks", "notes", "description"]
+const KEYS: Array[String] = ["format", "name", "table", "ground", "pieces", "blocks", "notes", "description", "shape"]
 const PIECE_KEYS: Array[String] = ["kit", "at", "turn", "scale", "tilt", "name"]
 
 
@@ -66,6 +68,8 @@ var pieces: Array[Placement] = []
 ## Blockout blocks, MapBlock entries in table coordinates.
 var blocks: Array[Dictionary] = []
 var notes: String = ""
+## The shaped ground, or null for a flat table.
+var shape: Ground = null
 ## The kit pieces it places, by id (read when the map is loaded).
 var kits: Dictionary[StringName, KitPiece] = {}
 ## Whether it places a private kit piece (then it belongs in data/private/maps/).
@@ -145,6 +149,10 @@ static func parse(p_id: StringName, data: Variant, source: String, errors: Packe
 		errors.append("%s: \"notes\" must be text." % source)
 		return null
 	made.notes = String(notes).left(MAX_NOTES)
+	if raw.has("shape"):
+		made.shape = Ground.parse(raw["shape"], made.table_width, made.table_depth, source, errors)
+		if made.shape == null:
+			return null
 
 	var pieces: Variant = raw.get("pieces", [])
 	if not pieces is Array or (pieces as Array).size() > MAX_PIECES:
@@ -167,7 +175,7 @@ static func parse(p_id: StringName, data: Variant, source: String, errors: Packe
 		errors.append("%s: \"blocks\" must be a list of at most %d blocks." % [source, MAX_BLOCKS])
 		return null
 	for i: int in (blocks as Array).size():
-		var entry: Dictionary = MapBlock.parse(blocks[i], "%s, block %d" % [source, i + 1], errors)
+		var entry: Dictionary = MapBlock.parse(blocks[i], "%s, block %d" % [source, i + 1], errors, made.shape != null)
 		if not entry.is_empty():
 			made.blocks.append(entry)
 	return made if errors.size() == before else null
@@ -253,6 +261,8 @@ func to_data() -> Dictionary:
 		"format": FORMAT, "name": name, "table": {"width": table_width, "depth": table_depth}, "ground": ground,
 		"pieces": piece_list, "blocks": block_list,
 	}
+	if shape != null:
+		out["shape"] = shape.to_data()
 	if notes != "":
 		out["notes"] = notes
 	return out
@@ -269,7 +279,7 @@ func terrain_entries() -> Array[Dictionary]:
 		var kit: KitPiece = kits[placement.kit]
 		var label: String = placement.name if placement.name != "" else "%s (piece %d)" % [kit.name, i + 1]
 		var k: int = 0
-		for entry: Dictionary in kit.placed_blocks(placement.at, placement.turn, placement.scale, placement.tilt):
+		for entry: Dictionary in kit.placed_blocks(placement.at, placement.turn, placement.scale, placement.tilt, shape != null):
 			k += 1
 			entry["source"] = "piece"
 			entry["index"] = i
@@ -294,10 +304,15 @@ func terrain_count() -> int:
 	return count
 
 
-## The commands that place its terrain, in terrain_entries() order.
+## The commands that shape its ground, if it has any, and place its terrain,
+## in terrain_entries() order.
 func commands() -> Array[Command]:
 	var entries: Array = terrain_entries()
-	return TableSetup.commands({"terrain": entries}, false)
+	var result: Array[Command] = []
+	if shape != null:
+		result.append(SetGroundCommand.new(shape))
+	result.append_array(TableSetup.commands({"terrain": entries}, false))
+	return result
 
 
 ## The terrain (indices into terrain_entries()) that makes up the objective at

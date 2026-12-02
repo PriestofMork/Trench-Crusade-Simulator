@@ -430,6 +430,9 @@ static func _link_candidates(field: HeightField, a: int) -> PackedInt32Array:
 static func _roll_free_link(field: HeightField, a: int, b: int) -> bool:
 	if field.same_level(a, b) or field.joined_surfaces(a).has(b):
 		return true
+	if field.ground != null and (a == HeightField.TABLE or b == HeightField.TABLE):
+		# Shaped ground is no plane: anything near it may be linked to it.
+		return true
 	var sa: HeightField.Surface = field.surfaces[a]
 	var sb: HeightField.Surface = field.surfaces[b]
 	var apart: Vector2 = (sb.bounds_min - sa.bounds_max).max(sa.bounds_min - sb.bounds_max)
@@ -478,7 +481,7 @@ func interposing(path: Array[Vector3], target_id: int) -> int:
 			others.append(other)
 	if others.is_empty():
 		return -1
-	for point: Vector3 in sample_path(charger.position, path, PATH_STEP):
+	for point: Vector3 in sample_path(charger.position, path, PATH_STEP, state.height_field()):
 		if MeleeZone.is_within(MeleeZone.gap(charger, target, point)):
 			return -1
 		var found: int = -1
@@ -494,14 +497,15 @@ func interposing(path: Array[Vector3], target_id: int) -> int:
 
 
 ## Points along a path from `start` through `points`, no more than `step`
-## apart, both ends included.
-static func sample_path(start: Vector3, points: Array[Vector3], step: float) -> Array[Vector3]:
+## apart, both ends included (following shaped ground, given its field).
+static func sample_path(start: Vector3, points: Array[Vector3], step: float, field: HeightField = null) -> Array[Vector3]:
 	var result: Array[Vector3] = [start]
 	var previous: Vector3 = start
 	for point: Vector3 in points:
 		var count: int = maxi(ceili(previous.distance_to(point) / step), 1)
 		for j: int in range(1, count + 1):
-			result.append(previous.lerp(point, float(j) / count))
+			var at: Vector3 = previous.lerp(point, float(j) / count)
+			result.append(field.on_way(previous, point, at) if field != null else at)
 		previous = point
 	return result
 

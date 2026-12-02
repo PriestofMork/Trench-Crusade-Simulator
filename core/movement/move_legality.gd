@@ -52,6 +52,10 @@ const ENEMY_DISTANCE_INCHES: float = 1.0
 const ZONE_SLACK: float = 0.001
 ## How exactly a wall crossing must start at the touch point and end above it.
 const TOUCH_SLACK: float = 0.002
+## Shaped ground: how far from the edge of a wall a centre "on the edge" may
+## be, and how far from the wall the base below may be.
+const GROUND_EDGE: float = 0.02
+const GROUND_TOUCH: float = 0.1
 ## A jump must cross at least this much gap (less is a seam between floors).
 const MIN_GAP: float = 0.05
 ## How far from where a model falls or fails the closest place to stop is looked for.
@@ -239,9 +243,7 @@ func stop_result_if_passing(p: Vector2, surface: int) -> Result:
 
 ## Whether the base may walk straight from a to b on `surface`.
 func walk_result(a: Vector2, b: Vector2, surface: int) -> Result:
-	if field.walk_clear(a, b, surface, radius) and _enemies_clear(
-		a, b, field.surface_height(surface, a), field.surface_height(surface, b)
-	):
+	if walk_ok(a, b, surface):
 		return Result.OK
 	if not field.base_on_table(a, radius) or not field.base_on_table(b, radius):
 		return Result.OFF_TABLE
@@ -255,9 +257,14 @@ func walk_result(a: Vector2, b: Vector2, surface: int) -> Result:
 
 ## walk_result() == OK, without working out why not (for searches).
 func walk_ok(a: Vector2, b: Vector2, surface: int) -> bool:
-	return field.walk_clear(a, b, surface, radius) and _enemies_clear(
-		a, b, field.surface_height(surface, a), field.surface_height(surface, b)
-	)
+	if not field.walk_clear(a, b, surface, radius):
+		return false
+	if field.ground != null and surface == HeightField.TABLE:
+		if _enemies_near(a, b).is_empty():
+			return true
+		var heights: Vector2 = field.ground.walk_range(a, b)
+		return _enemies_clear(a, b, heights.x, heights.y)
+	return _enemies_clear(a, b, field.surface_height(surface, a), field.surface_height(surface, b))
 
 
 ## passing_result() == OK, without working out why not (for searches).
@@ -268,7 +275,21 @@ func passes(p: Vector2, surface: int) -> bool:
 
 ## Cost of walking from a to b on `surface`: the length along the surface.
 func walk_length(a: Vector2, b: Vector2, surface: int) -> float:
+	if field.ground != null and surface == HeightField.TABLE:
+		return field.ground.walk_length(a, b)
 	return on_surface(a, surface).distance_to(on_surface(b, surface))
+
+
+## Whether `low` and `high` are the two sides of one wall of the shaped
+## ground, `high` at its very edge.
+func _across_ground_wall(low: Vector2, high: Vector2) -> bool:
+	if field.ground == null:
+		return false
+	var horizontal: float = low.distance_to(high)
+	if horizontal < EPSILON:
+		return false
+	var crossed: PackedVector2Array = field.ground.crossings(low, high)
+	return crossed.size() == 1 and crossed[0].y > 0.0 and (1.0 - crossed[0].x) * horizontal <= GROUND_EDGE
 
 
 ## Cost of crossing a wall from u on surface su to v on surface sv, or INF if
@@ -291,12 +312,17 @@ func wall_cost(u: Vector2, su: int, v: Vector2, sv: int, preferred: Transitions.
 	if wall_height <= HeightField.TOLERANCE:
 		return INF
 	var piece: TerrainPiece = field.surfaces[high_surface].piece
-	if piece == null:
-		return INF
+	var ground_wall: bool = piece == null
+	var horizontal: float = low.distance_to(high)
+	if ground_wall:
+		# The outline of a ground wall bends, so the base touches it only roughly.
+		if horizontal < radius - Ground.WALL_SLACK - TOUCH_SLACK or horizontal > radius + GROUND_TOUCH:
+			return INF
+		if not _across_ground_wall(low, high):
+			return INF
 	var shape: ConvexShape = field.surfaces[high_surface].shape
 	# The low end touches the wall, the high end is on its top edge, a base radius away.
-	var horizontal: float = low.distance_to(high)
-	if (
+	if not ground_wall and (
 		absf(horizontal - radius) > TOUCH_SLACK
 		or shape.signed_distance(low) < radius - TOUCH_SLACK
 		or shape.signed_distance(high) > HeightField.EDGE_SLACK
@@ -308,12 +334,10 @@ func wall_cost(u: Vector2, su: int, v: Vector2, sv: int, preferred: Transitions.
 			var y: float = field.surface_height(s, low)
 			if y > low_y + HeightField.TOLERANCE and y < high_y - HeightField.TOLERANCE:
 				return INF
-	var options: Array[Transitions.Kind] = Transitions.wall_options(
-		going_up, wall_height, piece.tag, going_up and field.is_low_obstacle(high_surface), descent_mode
-	)
+	var options: Array[Transitions.Kind] = _wall_options(going_up, wall_height, piece, high_surface)
 	# A climb needs the wall to reach down to the low floor; dropping or
 	# hopping off anything is fine.
-	if piece.base_height > low_y + HeightField.TOLERANCE:
+	if piece != null and piece.base_height > _wall_foot(high, low_surface, low_y) + HeightField.TOLERANCE:
 		var off: Array[Transitions.Kind] = []
 		for option: Transitions.Kind in options:
 			if not Transitions.climbs(option):
@@ -361,21 +385,20 @@ func level_change_cost(u: Vector3, v: Vector3, max_horizontal: float) -> float:
 	var best: float = INF
 	for su: int in surfaces_at(u):
 		for sv: int in surfaces_at(v):
-			if field.same_level(su, sv):
+			var ground_only: bool = field.ground != null and su == HeightField.TABLE and sv == HeightField.TABLE
+			if field.same_level(su, sv) and not ground_only:
 				continue
 			var yu: float = field.surface_height(su, u2)
 			var yv: float = field.surface_height(sv, v2)
 			var going_up: bool = yv > yu
 			var high_surface: int = sv if going_up else su
 			var piece: TerrainPiece = field.surfaces[high_surface].piece
-			if piece == null:
+			if piece == null and (field.ground == null or field.ground.crossings(u2, v2).size() != 1):
 				continue
 			var wall_height: float = absf(yv - yu)
 			var low_y: float = minf(yu, yv)
-			var options: Array[Transitions.Kind] = Transitions.wall_options(
-				going_up, wall_height, piece.tag, going_up and field.is_low_obstacle(high_surface), descent_mode
-			)
-			if piece.base_height > low_y + HeightField.TOLERANCE:
+			var options: Array[Transitions.Kind] = _wall_options(going_up, wall_height, piece, high_surface)
+			if piece != null and piece.base_height > _wall_foot(v2 if going_up else u2, su if going_up else sv, low_y) + HeightField.TOLERANCE:
 				var off: Array[Transitions.Kind] = []
 				for option: Transitions.Kind in options:
 					if not Transitions.climbs(option):
@@ -404,18 +427,44 @@ func level_change_cost(u: Vector3, v: Vector3, max_horizontal: float) -> float:
 	return best
 
 
+## The ways across a wall whose top is `high_surface` (piece null: a wall of
+## the shaped ground, which is untagged and free to step up when low).
+func _wall_options(going_up: bool, wall_height: float, piece: TerrainPiece, high_surface: int) -> Array[Transitions.Kind]:
+	if piece == null:
+		return Transitions.wall_options(going_up, wall_height, TerrainPiece.Tag.NONE, going_up, descent_mode)
+	return Transitions.wall_options(
+		going_up, wall_height, piece.tag, going_up and field.is_low_obstacle(high_surface), descent_mode
+	)
+
+
+## How high a piece's underside may be for its wall to reach down to the low
+## floor: that floor, or on shaped ground the ground below the wall itself.
+func _wall_foot(high: Vector2, low_surface: int, low_y: float) -> float:
+	if field.ground == null or low_surface != HeightField.TABLE:
+		return low_y
+	return maxf(low_y, field.ground.height_at(high)) + HeightField.GROUND_GAP
+
+
+## Whether p is on the ledge of `surface`: its edge, or just beyond the top of
+## a wall of the shaped ground.
+func _on_ledge(p: Vector2, surface: int) -> bool:
+	if surface != HeightField.TABLE:
+		return absf(field.surfaces[surface].shape.signed_distance(p)) <= TOUCH_SLACK
+	return field.ground != null and not field.ground.edges_near(p, GROUND_EDGE).is_empty()
+
+
 ## Cost of a gap jump from u on the ledge of su straight across to v on the
 ## ledge of sv, or INF if that is not a legal jump (last_result says why;
 ## TOO_WIDE if only the jump limit is in the way). See the class notes.
 func jump_cost(u: Vector2, su: int, v: Vector2, sv: int) -> float:
 	last_kind = Transitions.Kind.NONE
 	last_result = Result.NO_WAY
-	if su == sv or su == HeightField.TABLE or sv == HeightField.TABLE or field.same_level(su, sv):
+	if field.ground == null and (su == HeightField.TABLE or sv == HeightField.TABLE):
 		return INF
-	var a: HeightField.Surface = field.surfaces[su]
-	var b: HeightField.Surface = field.surfaces[sv]
+	if field.same_level(su, sv) and not (field.ground != null and su == HeightField.TABLE):
+		return INF
 	# Both ends at their ledges.
-	if absf(a.shape.signed_distance(u)) > TOUCH_SLACK or absf(b.shape.signed_distance(v)) > TOUCH_SLACK:
+	if not _on_ledge(u, su) or not _on_ledge(v, sv):
 		return INF
 	var width: float = u.distance_to(v)
 	if width < MIN_GAP:
@@ -466,6 +515,8 @@ func _gap_is_open(u: Vector2, v: Vector2, su: int, sv: int, low_ledge: float, hi
 	var high: Vector2 = u.max(v)
 	# Only floors whose bounds meet the line can lie under it.
 	for index: int in field.surfaces_near_box(low, high, HeightField.BOUNDS_SLACK):
+		if index == HeightField.TABLE and field.ground != null:
+			continue
 		var s: HeightField.Surface = field.surfaces[index]
 		var span: Vector2 = PlanarGeometry.segment_polygon_clip(u, v, s.polygon)
 		var t0: float = maxf(span.x, slack)
@@ -477,6 +528,8 @@ func _gap_is_open(u: Vector2, v: Vector2, su: int, sv: int, low_ledge: float, hi
 		var top: float = maxf(s.height_at(u.lerp(v, t0)), s.height_at(u.lerp(v, t1)))
 		if top > low_ledge - HeightField.TOLERANCE:
 			return false
+	if field.ground != null and not _ground_gap_is_open(u, v, length, low_ledge, high_ledge):
+		return false
 	# The whole base must clear terrain along the way (terrain.md, "Gaps and
 	# jumps"): no solid within a base radius of the line rises above the lower
 	# ledge, other than the pieces the two ledges are the tops of.
@@ -498,6 +551,25 @@ func _gap_is_open(u: Vector2, v: Vector2, su: int, sv: int, low_ledge: float, hi
 		if top > low_ledge - HeightField.TOLERANCE:
 			last_result = Result.TERRAIN
 			return false
+	return true
+
+
+## The same for the shaped ground: all lower than the lower ledge under the
+## centre line, and nowhere under the base's width above the ledges.
+func _ground_gap_is_open(u: Vector2, v: Vector2, length: float, low_ledge: float, high_ledge: float) -> bool:
+	if field.ground.max_in(u.min(v) - Vector2(radius, radius), u.max(v) + Vector2(radius, radius)) <= low_ledge - HeightField.TOLERANCE:
+		return true
+	var slack: float = minf(GROUND_EDGE * 2.0 / length, 0.4)
+	var count: int = maxi(ceili(length / 0.1), 2)
+	var side: Vector2 = Vector2(u.y - v.y, v.x - u.x) / length * radius
+	for k: int in count + 1:
+		var p: Vector2 = u.lerp(v, clampf(float(k) / count, slack, 1.0 - slack))
+		if field.ground.height_at(p) > low_ledge - HeightField.TOLERANCE:
+			return false
+		for q: Vector2 in [p + side, p - side, p + side * 0.5, p - side * 0.5]:
+			if field.ground.height_at(q) > high_ledge + Ground.MIN_STEP:
+				last_result = Result.TERRAIN
+				return false
 	return true
 
 
@@ -527,7 +599,7 @@ func segment_cost(u: Vector3, v: Vector3, preferred: Transitions.Kind = Transiti
 			reason = walk
 	for su: int in su_list:
 		for sv: int in sv_list:
-			if su == sv:
+			if su == sv and (field.ground == null or su != HeightField.TABLE):
 				continue
 			for jump: bool in [false, true]:
 				var cost: float = jump_cost(u2, su, v2, sv) if jump else wall_cost(u2, su, v2, sv, preferred)
@@ -607,6 +679,15 @@ func surface_below(p: Vector2, y: float) -> int:
 ## Searched on rings of growing radius, so it is within a ring step of exact.
 func closest_stop(p: Vector2, surface: int) -> Variant:
 	var surfaces: PackedInt32Array = field.level_members(surface)
+	if field.ground != null and surface == HeightField.TABLE:
+		# On the floor fallen onto, not up the side of the trench.
+		var here: Variant = _ring_search(p, surfaces, true)
+		if here != null:
+			return here
+	return _ring_search(p, surfaces, false)
+
+
+func _ring_search(p: Vector2, surfaces: PackedInt32Array, same_floor: bool) -> Variant:
 	var found: Variant = _stop_on(p, surfaces)
 	if found != null:
 		return found
@@ -615,7 +696,10 @@ func closest_stop(p: Vector2, surface: int) -> Variant:
 		var count: int = maxi(8, ceili(TAU * r / STOP_RING_STEP))
 		for k: int in count:
 			var angle: float = TAU * k / count
-			var at: Variant = _stop_on(p + Vector2(cos(angle), sin(angle)) * r, surfaces)
+			var q: Vector2 = p + Vector2(cos(angle), sin(angle)) * r
+			var at: Variant = _stop_on(q, surfaces)
+			if at != null and same_floor and field.ground.step_between(p, q) >= Ground.MIN_STEP:
+				continue
 			if at != null:
 				return at
 		r += STOP_RING_STEP
@@ -714,7 +798,11 @@ func clearance(p: Vector2, surface: int, cap: float = INF) -> float:
 	var best: float = field.clearance(p, surface, radius, cap)
 	var y: float = field.surface_height(surface, p)
 	for i: int in _enemies_near(p, p, cap):
-		var limit: float = _enemy_limit(i, y, y, _enemy_pass[i])
+		var limit: float = (
+			_enemy_limit(i, y, y, _enemy_pass[i]) if field.ground == null
+			# The base rises and sinks with the ground: no height keeps it clear.
+			else _enemy_limit(i, _enemy_bottoms[i], _enemy_bottoms[i], _enemy_pass[i])
+		)
 		if limit > 0.0:
 			best = minf(best, p.distance_to(_enemy_centres[i]) - limit)
 	return best

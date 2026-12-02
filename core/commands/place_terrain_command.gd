@@ -34,10 +34,10 @@ func _init(
 	blocks_sight = p_blocks_sight
 
 
-func validate(_state: GameState) -> String:
+func validate(state: GameState) -> String:
 	if size.x <= 0.0 or size.y <= 0.0 or size.z <= 0.0:
 		return "Terrain size must be positive, got %s." % str(size)
-	if base_height < 0.0:
+	if base_height < 0.0 and state.ground == null:
 		return "Terrain may not reach below the table, got base height %s." % base_height
 	if cover_max_base_mm != TerrainPiece.COVERS_EVERY_BASE and not TerrainPiece.COVER_WIDTHS.has(cover_max_base_mm):
 		return "A cover width tag must be one of %s mm, got %d." % [str(TerrainPiece.COVER_WIDTHS), cover_max_base_mm]

@@ -25,8 +25,9 @@ const MIN_HEIGHT: float = 0.05
 
 
 ## The checked, complete entry of `raw`, or an empty dictionary with the
-## reason (naming `where`) in `errors`. Unknown fields are refused.
-static func parse(raw: Variant, where: String, errors: PackedStringArray) -> Dictionary:
+## reason (naming `where`) in `errors`. Unknown fields are refused. Only with
+## `below` (a map with shaped ground) may its base be under the tabletop.
+static func parse(raw: Variant, where: String, errors: PackedStringArray, below: bool = false) -> Dictionary:
 	if not raw is Dictionary:
 		errors.append("%s: a block must be an object." % where)
 		return {}
@@ -45,7 +46,7 @@ static func parse(raw: Variant, where: String, errors: PackedStringArray) -> Dic
 		return {}
 	var base: Variant = data.get("base", 0.0)
 	var turn: Variant = data.get("turn", 0.0)
-	if not _is_number(base) or float(base) < -0.0001:
+	if not _is_number(base) or (float(base) < -0.0001 and not below):
 		errors.append("%s: \"base\" must be a number of at least 0." % where)
 		return {}
 	if not _is_number(turn):
@@ -77,7 +78,7 @@ static func parse(raw: Variant, where: String, errors: PackedStringArray) -> Dic
 	var entry: Dictionary = {
 		"center": [float(center[0]), float(center[1])],
 		"size": [float(size[0]), float(size[1]), float(size[2])],
-		"base": maxf(float(base), 0.0),
+		"base": float(base) if below else maxf(float(base), 0.0),
 		"turn": float(turn),
 		"shape": shape,
 		"tag": tag,
@@ -125,8 +126,9 @@ static func to_data(entry: Dictionary) -> Dictionary:
 ## the transformed block, measured along the block's own turned axes (exact
 ## for an even scale, and for an uneven one when the block is turned by a
 ## multiple of 90°). A part below the tabletop (y < 0) is cut off; a block
-## wholly below keeps MIN_HEIGHT at the tabletop. Labels are kept.
-static func placed(entry: Dictionary, at: Vector3, turn_degrees: float, scale: Vector3, tilt: Vector2 = Vector2.ZERO) -> Dictionary:
+## wholly below keeps MIN_HEIGHT at the tabletop; with `below` (a map with
+## shaped ground) nothing is cut. Labels are kept.
+static func placed(entry: Dictionary, at: Vector3, turn_degrees: float, scale: Vector3, tilt: Vector2 = Vector2.ZERO, below: bool = false) -> Dictionary:
 	var size: Array = entry["size"]
 	var own_turn: float = float(entry.get("turn", 0.0))
 	var own: Basis = Basis(Vector3.UP, deg_to_rad(own_turn))
@@ -148,7 +150,7 @@ static func placed(entry: Dictionary, at: Vector3, turn_degrees: float, scale: V
 	var z: float = at.z - middle.x * sin(theta) + middle.z * cos(theta)
 	var base: float = at.y + lo.y
 	var height: float = hi.y - lo.y
-	if base < 0.0:
+	if base < 0.0 and not below:
 		height = maxf(height + base, MIN_HEIGHT)
 		base = 0.0
 	var out: Dictionary = entry.duplicate()

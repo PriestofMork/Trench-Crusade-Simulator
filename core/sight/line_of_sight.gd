@@ -6,7 +6,8 @@ extends Sight
 ## - the target is visible if some segment from a sample point of the
 ##   viewer's cylinder to a sample point of the target's is not blocked
 ##   (SightCylinder.sample_points(), ruling 3);
-## - every terrain piece that blocks sight, the tabletop and the cylinder of
+## - every terrain piece that blocks sight, the tabletop (or the shaped
+##   ground, brief 021) and the cylinder of
 ##   every other model on the table block (ruling 4); touching is not
 ##   blocking (SightGeometry.TOLERANCE, ruling 6);
 ## - the check always runs from the cylinder that comes first in a fixed
@@ -78,15 +79,62 @@ func sees_whole_base(state: GameState, viewer: ModelState, target: ModelState) -
 		if SightGeometry.boxes_overlap(cylinder.bounds_min, cylinder.bounds_max, box_min, box_max):
 			cylinders.append(cylinder)
 	var from_points: PackedVector3Array = a.sample_points()
+	var ground: Ground = _ground_between(state, box_min, box_max)
+	var flat: bool = state.ground == null
 	for q: Vector3 in b.base_points():
 		var seen: bool = false
-		for p: Vector3 in from_points:
-			if _all_blockers(p, q, solids, cylinders).is_empty():
+		# Which columns of points of the viewer the ground hides q from.
+		var hidden: PackedByteArray = PackedByteArray()
+		hidden.resize(COLUMNS)
+		if ground != null:
+			# The rim of a base on uneven ground lies on it, not in it.
+			var floor_height: float = ground.height_at(Vector2(q.x, q.z))
+			if floor_height > q.y and floor_height - q.y < Ground.MIN_STEP:
+				q.y = floor_height
+		for pi: int in from_points.size():
+			var p: Vector3 = from_points[pi]
+			if ground != null:
+				var column: int = _column(pi)
+				if hidden[column] == 1:
+					continue
+				var top: Vector3 = from_points[_column_top(column)]
+				if hidden[column] == 0:
+					hidden[column] = 1 if ground.blocks_segment(top, q) else 2
+					if hidden[column] == 1:
+						continue
+				if p != top and ground.blocks_segment(p, q):
+					continue
+			if _all_blockers(p, q, solids, cylinders, flat).is_empty():
 				seen = true
 				break
 		if not seen:
 			return false
 	return true
+
+
+## The shaped ground, if it reaches up into the box between two cylinders.
+static func _ground_between(state: GameState, box_min: Vector3, box_max: Vector3) -> Ground:
+	var ground: Ground = state.sight_terrain().ground
+	if ground == null or ground.max_in(Vector2(box_min.x, box_min.z), Vector2(box_max.x, box_max.z)) <= box_min.y + Ground.SIGHT_SLACK:
+		return null
+	return ground
+
+
+## The sample points stand in columns, one per rim direction and the axis:
+## where the ground hides the top of one column from the top of another, it
+## hides everything lower too.
+const COLUMNS: int = SightCylinder.RING_POINTS + 1
+
+
+static func _column(index: int) -> int:
+	var axis: int = SightCylinder.AXIS_LEVELS.size()
+	return 0 if index < axis else 1 + (index - axis) % SightCylinder.RING_POINTS
+
+
+static func _column_top(column: int) -> int:
+	if column == 0:
+		return SightCylinder.AXIS_LEVELS.find(1.0)
+	return SightCylinder.AXIS_LEVELS.size() + SightCylinder.RING_LEVELS.find(1.0) * SightCylinder.RING_POINTS + column - 1
 
 
 ## A model's sight cylinder where it stands now (kept until it moves).
@@ -145,7 +193,9 @@ func _search(state: GameState, a: SightCylinder, b: SightCylinder, ignored_ids: 
 	_mutex.unlock()
 	var from_points: PackedVector3Array = a.sample_points()
 	var to_points: PackedVector3Array = b.sample_points()
-	if solids.is_empty() and cylinders.is_empty():
+	var ground: Ground = _ground_between(state, box_min, box_max)
+	var flat: bool = state.ground == null
+	if solids.is_empty() and cylinders.is_empty() and ground == null:
 		return SightResult.clear(from_points[0], to_points[0])
 	# Probes: a few sample pairs that are most often clear. Any clear one
 	# answers; the blockers that stopped them are the ones to try to prove
@@ -154,8 +204,8 @@ func _search(state: GameState, a: SightCylinder, b: SightCylinder, ignored_ids: 
 	for pair: Vector2i in _probes(a, b):
 		var p: Vector3 = from_points[pair.x]
 		var q: Vector3 = to_points[pair.y]
-		var found: PackedInt32Array = _all_blockers(p, q, solids, cylinders)
-		if found.is_empty():
+		var found: PackedInt32Array = _all_blockers(p, q, solids, cylinders, flat)
+		if found.is_empty() and (ground == null or not ground.blocks_segment(p, q)):
 			return SightResult.clear(p, q)
 		for index: int in found:
 			if index >= 0 and not stoppers.has(index):
@@ -197,6 +247,18 @@ func _search(state: GameState, a: SightCylinder, b: SightCylinder, ignored_ids: 
 		_cylinder_codes(cylinders[i], from_points, codes_a, (solid_count + i) * na)
 		_cylinder_codes(cylinders[i], to_points, codes_b, (solid_count + i) * nb)
 	var hull: PackedInt32Array = SightCylinder.hull_indices()
+	# Per pair of columns: 0 not known, 1 hidden by the ground, 2 not.
+	var columns: PackedByteArray = PackedByteArray()
+	var open_column: bool = ground == null
+	if ground != null:
+		columns.resize(COLUMNS * COLUMNS)
+		for ca_index: int in COLUMNS:
+			for cb_index: int in COLUMNS:
+				var hides: bool = ground.blocks_segment(from_points[_column_top(ca_index)], to_points[_column_top(cb_index)])
+				columns[ca_index * COLUMNS + cb_index] = 1 if hides else 2
+				open_column = open_column or not hides
+	if not open_column:
+		return SightResult.blocked()
 	# The blocker that stopped the last segment, tried first.
 	var last: int = -1
 	for pi: int in na:
@@ -207,7 +269,9 @@ func _search(state: GameState, a: SightCylinder, b: SightCylinder, ignored_ids: 
 			continue
 		for qi: int in nb:
 			var q: Vector3 = to_points[qi]
-			if p.y < -SightGeometry.TOLERANCE or q.y < -SightGeometry.TOLERANCE:
+			if ground != null and columns[_column(pi) * COLUMNS + _column(qi)] == 1:
+				continue
+			if flat and (p.y < -SightGeometry.TOLERANCE or q.y < -SightGeometry.TOLERANCE):
 				continue  # Into the tabletop (SightGeometry.segment_blocked_by_table()).
 			var blocked: bool = false
 			for k: int in total + 1:
@@ -229,7 +293,7 @@ func _search(state: GameState, a: SightCylinder, b: SightCylinder, ignored_ids: 
 					last = i
 					blocked = true
 					break
-			if not blocked:
+			if not blocked and (ground == null or not ground.blocks_segment(p, q)):
 				return SightResult.clear(p, q)
 	return SightResult.blocked()
 
@@ -265,12 +329,13 @@ static func _blocks_hull_from(
 
 ## Everything in the lists that blocks the segment: indices of solids, or
 ## the number of solids plus the index of a cylinder; -2 for the tabletop.
-## Empty if the segment is clear.
+## Empty if the segment is clear. Not `flat`: no tabletop (the ground is
+## asked separately).
 static func _all_blockers(
-	p: Vector3, q: Vector3, solids: Array[SightGeometry.Solid], cylinders: Array[SightCylinder]
+	p: Vector3, q: Vector3, solids: Array[SightGeometry.Solid], cylinders: Array[SightCylinder], flat: bool = true
 ) -> PackedInt32Array:
 	var result: PackedInt32Array = PackedInt32Array()
-	if SightGeometry.segment_blocked_by_table(p, q):
+	if flat and SightGeometry.segment_blocked_by_table(p, q):
 		result.append(-2)
 	var lo: Vector3 = p.min(q)
 	var hi: Vector3 = p.max(q)

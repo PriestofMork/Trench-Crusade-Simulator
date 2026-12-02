@@ -293,7 +293,7 @@ static func stop_short(state: GameState, model: ModelState, segments: Array[Move
 			var count: int = maxi(ceili(segment.from.distance_to(segment.to) / STOP_STEP), 1)
 			for j: int in range(1, count + 1):
 				var t: float = float(j) / count
-				candidates.append([segment.from.lerp(segment.to, t), spent + segment.cost * t, i, t])
+				candidates.append([normal.field.on_way(segment.from, segment.to, segment.from.lerp(segment.to, t)), spent + segment.cost * t, i, t])
 		else:
 			candidates.append([segment.to, spent + segment.cost, i, 1.0])
 		spent += segment.cost

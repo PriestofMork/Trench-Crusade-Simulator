@@ -78,7 +78,7 @@ static func for_model(state: GameState, model: ModelState) -> SightCylinder:
 ## centre at `position`, tilted to the floor there.
 static func at(state: GameState, position: Vector3, base_mm: int, p_model_id: int = -1) -> SightCylinder:
 	var cylinder: SightCylinder = SightCylinder.new(
-		position, tilt_at(state, position), BaseSizes.radius_inches(base_mm),
+		position, tilt_at(state, position, BaseSizes.radius_inches(base_mm)), BaseSizes.radius_inches(base_mm),
 		BaseSizes.height_inches(base_mm), p_model_id
 	)
 	cylinder.base_mm = base_mm
@@ -87,9 +87,9 @@ static func at(state: GameState, position: Vector3, base_mm: int, p_model_id: in
 
 ## The up direction of a model whose underside centre is at `position`: the
 ## normal of the floor there. The one source of a model's tilt, for sight and
-## for drawing (ruling 2).
-static func tilt_at(state: GameState, position: Vector3) -> Vector3:
-	return state.height_field().floor_up_at(position)
+## for drawing (ruling 2). `radius` is its base's.
+static func tilt_at(state: GameState, position: Vector3, radius: float = 0.5) -> Vector3:
+	return state.height_field().floor_up_at(position, radius)
 
 
 ## The rotation from upright to this cylinder's axis (the same rotation the

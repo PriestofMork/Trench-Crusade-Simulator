@@ -54,6 +54,11 @@ const SUPPORT_TO_STOP: float = 0.5
 ## the edge the floor below is looked for.
 const LEDGE_STEP: float = 0.05
 const LEDGE_PROBE: float = 0.02
+## Shaped ground and a piece's top this close in height hold a base up together.
+const LEVEL_REACH: float = 0.1
+## An upright piece on a slope may hang this far above the ground at its
+## downhill side and still count as standing on it.
+const GROUND_GAP: float = 0.5
 ## Index of the tabletop in `surfaces`.
 const TABLE: int = 0
 
@@ -83,6 +88,16 @@ class Surface:
 
 	func is_table() -> bool:
 		return piece == null
+
+
+## The shaped ground (brief 021) as the TABLE surface: one height per point of
+## the table, but not one plane, and cut by the ground's walls.
+class GroundSurface:
+	extends Surface
+	var ground: Ground
+
+	func height_at(p: Vector2) -> float:
+		return ground.height_at(p)
 
 
 ## One terrain piece as a solid.
@@ -122,9 +137,29 @@ class Obstacle:
 	var can_be_exempt: bool = false
 	var exempt_normal: Vector2
 	var exempt_offset: float
+	## Whether counts_at() depends on the ground's height (GroundObstacle).
+	var on_ground: bool = false
 
 	func counts_at(p: Vector2) -> bool:
 		return not can_be_exempt or exempt_normal.dot(p) + exempt_offset > 0.0
+
+
+## A solid on ground that is not flat around it: in the way of a base at p if
+## it fills some of the layer above the ground there. A walkable top that is no
+## higher than the ground at p is the floor continuing.
+class GroundObstacle:
+	extends Obstacle
+	var ground: Ground
+	var layer: float
+	var top_low: float
+	var top_high: float
+
+	func counts_at(p: Vector2) -> bool:
+		var floor_height: float = ground.height_at(p)
+		if solid.bottom >= floor_height + layer:
+			return false
+		var top: float = clampf(solid.top_at(p), top_low, top_high) if solid.walkable else top_high
+		return top > floor_height + TOLERANCE
 
 
 ## A floor at a point, as listed per cell.
@@ -139,6 +174,11 @@ class Floor:
 
 var table_width: float
 var table_depth: float
+## The shaped ground, or null for a flat table.
+var ground: Ground = null
+## Per surface: the ground may rise above it or lie level with it somewhere
+## a base on it could reach.
+var _near_ground: PackedByteArray = PackedByteArray()
 var surfaces: Array[Surface] = []
 var solids: Array[Solid] = []
 var cells_x: int
@@ -200,7 +240,11 @@ var _near_solids: Array[PackedInt32Array] = []
 func _init(state: GameState) -> void:
 	table_width = state.table_width
 	table_depth = state.table_depth
+	ground = state.ground
 	var table: Surface = Surface.new()
+	if ground != null:
+		table = GroundSurface.new()
+		(table as GroundSurface).ground = ground
 	table.index = TABLE
 	table.polygon = PackedVector2Array([
 		Vector2(0, 0), Vector2(table_width, 0), Vector2(table_width, table_depth), Vector2(0, table_depth)
@@ -240,6 +284,8 @@ func _init(state: GameState) -> void:
 		surface.bounds_max = solid.bounds_max
 		surfaces.append(surface)
 	_build_buckets()
+	if ground != null:
+		_find_near_ground()
 	var plane_memo: Dictionary = {}
 	for surface: Surface in surfaces:
 		_passing.append(_obstacles_for(surface, TOLERANCE, plane_memo))
@@ -262,6 +308,20 @@ func surface_count() -> int:
 
 func surface_height(surface: int, p: Vector2) -> float:
 	return surfaces[surface].height_at(p)
+
+
+## The point `at` of the straight line from u to v, put on the shaped ground
+## if both ends are on it and no wall is crossed (a walk along it), else as it is.
+func on_way(u: Vector3, v: Vector3, at: Vector3) -> Vector3:
+	if ground == null:
+		return at
+	var a: Vector2 = Vector2(u.x, u.z)
+	var b: Vector2 = Vector2(v.x, v.z)
+	if absf(ground.height_at(a) - u.y) > STANDING_TOLERANCE or absf(ground.height_at(b) - v.y) > STANDING_TOLERANCE:
+		return at
+	if ground.is_flat_box(a.min(b), a.max(b)) or not ground.crossings(a, b).is_empty():
+		return at
+	return Vector3(at.x, ground.height_at(Vector2(at.x, at.z)), at.z)
 
 
 ## Piece id of a surface, -1 for the tabletop.
@@ -323,6 +383,8 @@ func surfaces_at(p: Vector2) -> PackedInt32Array:
 			continue
 		if _is_covered(surface, p):
 			continue
+		if ground != null and index != TABLE and _ground_covers(surface, p):
+			continue
 		result.append(index)
 	return _sorted_by_height(result, p)
 
@@ -331,6 +393,8 @@ func surfaces_at(p: Vector2) -> PackedInt32Array:
 func is_floor(p: Vector2, surface: int) -> bool:
 	var s: Surface = surfaces[surface]
 	if s.shape.signed_distance(p) > EDGE_SLACK:
+		return false
+	if ground != null and surface != TABLE and _ground_covers(s, p):
 		return false
 	return not _is_covered(s, p)
 
@@ -379,7 +443,11 @@ func _uncovered(p: Vector2, surface: int, best: float) -> float:
 		var obstacle: Obstacle = by_solid.get(index)
 		if obstacle == null or p.distance_to(obstacle.center) - obstacle.reach >= -best:
 			continue
+		if obstacle.on_ground and not obstacle.counts_at(p):
+			continue
 		best = maxf(best, -obstacle.shape.signed_distance(p))
+	if ground != null and surface != TABLE and _ground_covers(surfaces[surface], p):
+		best = maxf(best, TOLERANCE)
 	return best
 
 
@@ -458,6 +526,8 @@ func ledge_near(p: Vector2, surface: int, radius: float, within: float, min_drop
 	# Candidates must be closer than this: within, the exact distance included.
 	var best_distance: float = within + EPSILON
 	var members: PackedInt32Array = level_members(surface)
+	if ground != null and surface == TABLE:
+		return _ground_ledge_near(p, radius, best_distance, min_drop)
 	for member: int in members:
 		var s: Surface = surfaces[member]
 		if s.is_table():
@@ -486,6 +556,27 @@ func ledge_near(p: Vector2, surface: int, radius: float, within: float, min_drop
 	return best
 
 
+## ledge_near() on the shaped ground: its walls that drop away from p.
+func _ground_ledge_near(p: Vector2, radius: float, best_distance: float, min_drop: float) -> Dictionary:
+	var best: Dictionary = {}
+	var reach: float = radius + best_distance
+	for wall: Ground.Wall in ground.walls_near(p, p, reach):
+		var t: float = wall.along(p)
+		var q: Vector2 = wall.a.lerp(wall.b, t)
+		var distance: float = maxf(p.distance_to(q) - radius, -radius)
+		if distance >= best_distance or (p - q).dot(wall.high) <= 0.0 or wall.rise_at(t) <= min_drop:
+			continue
+		# On the floor p is on, not on another one beyond it.
+		if absf(ground.step_between(p, q + wall.high * 0.01)) >= Ground.MIN_STEP:
+			continue
+		var top: float = wall.top_at(t)
+		var drop: float = _drop_beyond(q, -wall.high, top, PackedInt32Array())
+		if drop > min_drop + Transitions.HEIGHT_SLACK:
+			best_distance = distance
+			best = {"point": Vector3(q.x, top, q.y), "normal": -wall.high, "distance": distance, "drop": drop}
+	return best
+
+
 ## How far the floor drops just beyond the edge point q (off its floor along
 ## `normal`), from height y: 0 where another piece of the same level, or
 ## terrain reaching up to near y, is there.
@@ -494,7 +585,7 @@ func _drop_beyond(q: Vector2, normal: Vector2, y: float, members: PackedInt32Arr
 	for member: int in members:
 		if surfaces[member].shape.signed_distance(o) <= EDGE_SLACK:
 			return 0.0
-	var fill: float = 0.0
+	var fill: float = minf(ground.height_at(o), y) if ground != null else 0.0
 	for index: int in _cell_solids[_cell_at(o)]:
 		var solid: Solid = solids[index]
 		if solid.bottom > y - TOLERANCE or solid.shape.signed_distance(o) > EDGE_SLACK:
@@ -522,7 +613,8 @@ const STANDING_TOLERANCE: float = 0.02
 ## the air). Where two floors meet at `base` (the foot of a ramp), the one
 ## the base centre is deeper inside wins. The one source of a model's tilt,
 ## for the sight cylinder and for drawing it (ruling 2 of brief 008).
-func floor_up_at(base: Vector3) -> Vector3:
+## `radius` is the base's: shaped ground is fitted under the whole base.
+func floor_up_at(base: Vector3, radius: float = 0.5) -> Vector3:
 	var p: Vector2 = Vector2(base.x, base.z)
 	var best: int = -1
 	var best_depth: float = INF
@@ -533,6 +625,8 @@ func floor_up_at(base: Vector3) -> Vector3:
 			best = s
 	if best == -1:
 		return Vector3.UP
+	if best == TABLE and ground != null:
+		return ground.up_at(p, radius)
 	var gradient: Vector2 = surfaces[best].gradient
 	return Vector3(-gradient.x, 1.0, -gradient.y).normalized()
 
@@ -560,7 +654,38 @@ func passable(p: Vector2, surface: int, radius: float) -> bool:
 		and surfaces[surface].shape.signed_distance(p) > EDGE_SLACK
 	):
 		return false
+	if ground != null and _ground_blocks(p, surface, radius):
+		return false
 	return not _overlaps_any(p, radius, _passing[surface])
+
+
+## Whether the ground rises into a base at p on `surface`.
+func _ground_blocks(p: Vector2, surface: int, radius: float) -> bool:
+	if surface != TABLE:
+		if _near_ground[surface] == 0:
+			return false
+		if _ground_covers(surfaces[surface], p):
+			return true
+	var reach: float = radius - Ground.WALL_SLACK
+	return ground.blocking_distance(p, surfaces[surface].height_at(p), reach) < reach
+
+
+## Whether the ground lies above a piece's floor at p.
+func _ground_covers(s: Surface, p: Vector2) -> bool:
+	return _near_ground[s.index] == 1 and ground.height_at(p) > s.height_at(p) + TOLERANCE
+
+
+func _find_near_ground() -> void:
+	_near_ground.resize(surfaces.size())
+	var grow: Vector2 = Vector2(SUPPORT_REACH, SUPPORT_REACH)
+	for s: Surface in surfaces:
+		if s.is_table():
+			continue
+		var lowest: float = INF
+		for corner: Vector2 in s.polygon:
+			lowest = minf(lowest, s.height_at(corner))
+		if ground.max_in(s.bounds_min - grow, s.bounds_max + grow) > lowest - LEVEL_REACH:
+			_near_ground[s.index] = 1
 
 
 ## Whether a model may end a move there, as far as terrain goes.
@@ -586,7 +711,7 @@ func headroom_clear(p: Vector2, surface: int, radius: float, per_surface: Array)
 func support_fraction(p: Vector2, surface: int, radius: float) -> float:
 	var s: Surface = surfaces[surface]
 	if s.is_table():
-		return 1.0
+		return 1.0 if ground == null else _ground_support(p, radius)
 	if s.shape.signed_distance(p) <= -radius:
 		return 1.0
 	var total: float = 0.0
@@ -594,7 +719,54 @@ func support_fraction(p: Vector2, surface: int, radius: float) -> float:
 		if p.distance_to(shape.bound_center) >= shape.bound_radius + radius:
 			continue
 		total += PlanarGeometry.circle_polygon_area(p, radius, shape.polygon)
-	return minf(total / (PI * radius * radius), 1.0)
+	var share: float = minf(total / (PI * radius * radius), 1.0)
+	if ground != null and _near_ground[surface] == 1 and share < 1.0:
+		share = maxf(share, _support_with_ground(p, surface, radius))
+	return share
+
+
+## The share of a base on the ground at p that is held up: by the ground of
+## its floor, or by pieces level with it.
+func _ground_support(p: Vector2, radius: float) -> float:
+	if ground.edges_near(p, radius).is_empty():
+		return 1.0
+	var near: Array[Ground.Wall] = ground.walls_near(p, p, radius)
+	var height: float = ground.height_at(p)
+	var points: PackedVector2Array = Ground.disc_points()
+	var held: int = 0
+	for offset: Vector2 in points:
+		var q: Vector2 = p + offset * radius
+		if ground.step_between(p, q, near) > -Ground.MIN_STEP or _piece_level_at(q, height):
+			held += 1
+	return held / float(points.size())
+
+
+func _piece_level_at(q: Vector2, height: float) -> bool:
+	for index: int in _cell_surfaces[_cell_at(q)]:
+		if index == TABLE or absf(surfaces[index].height_at(q) - height) > LEVEL_REACH:
+			continue
+		if surfaces[index].shape.signed_distance(q) <= 0.0:
+			return true
+	return false
+
+
+## The share of a base on a piece that is held up by the floors it joins or by
+## ground level with it.
+func _support_with_ground(p: Vector2, surface: int, radius: float) -> float:
+	var points: PackedVector2Array = Ground.disc_points()
+	var s: Surface = surfaces[surface]
+	var held: int = 0
+	for offset: Vector2 in points:
+		var q: Vector2 = p + offset * radius
+		var on: bool = absf(ground.height_at(q) - s.height_at(q)) <= LEVEL_REACH
+		if not on:
+			for shape: ConvexShape in _support_shapes[surface]:
+				if shape.signed_distance(q) <= 0.0:
+					on = true
+					break
+		if on:
+			held += 1
+	return held / float(points.size())
 
 
 ## Whether the base may walk straight from a to b on `surface`: every point of
@@ -641,8 +813,29 @@ func walk_clear(a: Vector2, b: Vector2, surface: int, radius: float) -> bool:
 			elif fb <= 0.0:
 				to = a.lerp(b, fa / (fa - fb))
 		if obstacle.shape.segment_distance(from, to) < radius - EPSILON:
+			if obstacle.on_ground and not _counts_along(obstacle, a, b, radius):
+				continue
 			return false
+	if ground != null:
+		if surface == TABLE:
+			return ground.walk_clear(a, b, radius)
+		if _near_ground[surface] == 1:
+			var count: int = maxi(ceili(a.distance_to(b) / CELL_SIZE), 1)
+			for k: int in count + 1:
+				if _ground_blocks(a.lerp(b, float(k) / count), surface, radius):
+					return false
 	return true
+
+
+## Whether an obstacle on ground that is not flat is in the way of a base
+## somewhere on the straight way from a to b.
+func _counts_along(obstacle: Obstacle, a: Vector2, b: Vector2, radius: float) -> bool:
+	var count: int = maxi(ceili(a.distance_to(b) / (CELL_SIZE * 0.5)), 1)
+	for k: int in count + 1:
+		var p: Vector2 = a.lerp(b, float(k) / count)
+		if obstacle.counts_at(p) and obstacle.shape.signed_distance(p) < radius - EPSILON:
+			return true
+	return false
 
 
 func base_on_table(p: Vector2, radius: float) -> bool:
@@ -664,6 +857,11 @@ func clearance(p: Vector2, surface: int, radius: float, cap: float = NEAR_CAP) -
 	var s: Surface = surfaces[surface]
 	if not s.is_table():
 		best = minf(best, -s.shape.signed_distance(p))
+	if ground != null:
+		if surface == TABLE:
+			best = minf(best, ground.freedom(p, radius, 1.0))
+		elif _near_ground[surface] == 1:
+			return -1.0
 	var by_solid: Dictionary[int, Obstacle] = _passing[surface]
 	for index: int in _near_solids[_cell_at(p)]:
 		var obstacle: Obstacle = by_solid.get(index)
@@ -682,9 +880,29 @@ func stand_value(p: Vector2, surface: int, radius: float, model_height: float, c
 	var s: Surface = surfaces[surface]
 	if not s.is_table():
 		best = minf(best, _support_value(p, s, radius))
+	if ground != null:
+		if surface == TABLE:
+			var support: float = _ground_support_value(p, radius)
+			if support < radius:
+				best = minf(best, support)
+		if surface == TABLE or _near_ground[surface] == 1:
+			# Only near the edge of where it may stand does the value matter.
+			var reach: float = minf(best, 0.5) + radius
+			var blocked: float = ground.blocking_distance(p, s.height_at(p), reach)
+			if blocked < reach:
+				best = minf(best, blocked - radius + Ground.WALL_SLACK)
+			if surface != TABLE and _ground_covers(s, p):
+				best = minf(best, -TOLERANCE)
 	best = minf(best, _obstacle_value(p, radius, _passing[surface], best))
 	best = minf(best, _obstacle_value(p, radius, headroom_obstacles(model_height)[surface], best))
 	return best
+
+
+func _ground_support_value(p: Vector2, radius: float) -> float:
+	var value: float = ground.support_value(p, radius)
+	if value < 0.0 and _ground_support(p, radius) >= SUPPORT_TO_STOP:
+		return EPSILON
+	return value
 
 
 ## Per surface, the obstacles for a model of this height standing there:
@@ -724,6 +942,11 @@ func _obstacles_for(surface: Surface, layer: float, plane_memo: Dictionary) -> D
 	for solid_index: int in candidates:
 		var solid: Solid = solids[solid_index]
 		if surface.piece == solid.piece:
+			continue
+		if ground != null and surface.is_table():
+			var on_ground: Obstacle = _ground_obstacle(solid, solid_index, layer)
+			if on_ground != null:
+				result[solid_index] = on_ground
 			continue
 		if memo.has(solid_index):
 			var known: Obstacle = memo[solid_index]
@@ -766,6 +989,55 @@ func _obstacles_for(surface: Surface, layer: float, plane_memo: Dictionary) -> D
 	return result
 
 
+## The obstacle a solid is on the shaped ground, or null.
+func _ground_obstacle(solid: Solid, solid_index: int, layer: float) -> Obstacle:
+	var grow: Vector2 = Vector2(OBSTACLE_REACH, OBSTACLE_REACH)
+	var flat: bool = ground.is_flat_box(solid.bounds_min - grow, solid.bounds_max + grow)
+	var level: float = ground.height_at(solid.piece.footprint_center)
+	var obstacle: Obstacle
+	var polygon: PackedVector2Array = solid.polygon
+	if flat:
+		# As on a flat table, at the ground's height.
+		var offset: float = solid.top_at_origin - level - TOLERANCE
+		if solid.bottom >= level + layer:
+			return null
+		polygon = _clip(polygon, solid.top_gradient, offset)
+		if polygon.is_empty():
+			return null
+		obstacle = Obstacle.new()
+		if solid.walkable and solid.top_gradient.length_squared() > 1e-12:
+			obstacle.can_be_exempt = true
+			obstacle.exempt_normal = solid.top_gradient
+			obstacle.exempt_offset = offset
+	else:
+		var made: GroundObstacle = GroundObstacle.new()
+		made.ground = ground
+		made.layer = layer
+		made.on_ground = true
+		made.top_low = INF
+		made.top_high = -INF
+		for corner: Vector2 in polygon:
+			made.top_low = minf(made.top_low, solid.top_at(corner))
+			made.top_high = maxf(made.top_high, solid.top_at(corner))
+		if solid.bottom >= ground.max_in(solid.bounds_min - grow, solid.bounds_max + grow) + layer:
+			return null
+		obstacle = made
+	obstacle.solid = solid
+	obstacle.solid_index = solid_index
+	obstacle.polygon = polygon
+	obstacle.shape = ConvexShape.from_polygon(polygon)
+	var centre: Vector2 = Vector2.ZERO
+	for corner: Vector2 in polygon:
+		centre += corner
+	obstacle.center = centre / polygon.size()
+	for corner: Vector2 in polygon:
+		obstacle.reach = maxf(obstacle.reach, obstacle.center.distance_to(corner))
+	var bounds: PackedVector2Array = _around(polygon, 0.0)
+	obstacle.bounds_min = bounds[0]
+	obstacle.bounds_max = bounds[1]
+	return obstacle
+
+
 ## A low obstacle is a box no higher than the low obstacle height standing on
 ## a floor (the table or the top of another piece), so a thin floating deck is
 ## not one. Returns its height, or 0.
@@ -773,9 +1045,15 @@ func _low_obstacle_height(surface: Surface) -> float:
 	var piece: TerrainPiece = surface.piece
 	if piece == null or piece.shape != TerrainPiece.Shape.BOX:
 		return 0.0
+	if ground != null:
+		# On the ground what counts is how far it stands out of it.
+		var level: float = ground.height_at(piece.footprint_center)
+		if piece.base_height <= level + GROUND_GAP and piece.top_max() > level + TOLERANCE:
+			var out: float = piece.top_max() - level
+			return out if out <= TerrainRules.LOW_OBSTACLE_HEIGHT + Transitions.HEIGHT_SLACK else 0.0
 	if piece.height > TerrainRules.LOW_OBSTACLE_HEIGHT + Transitions.HEIGHT_SLACK:
 		return 0.0
-	if piece.base_height <= TOLERANCE:
+	if piece.base_height <= TOLERANCE and ground == null:
 		return piece.height
 	for index: int in solids_near_box(piece.footprint_center, piece.footprint_center, BOUNDS_SLACK):
 		var solid: Solid = solids[index]
@@ -849,7 +1127,7 @@ func _build_joins() -> void:
 		# Only pairs whose bounds may touch can join (lowest index first, as
 		# with every pair).
 		for b: int in surfaces_near_box(surfaces[a].bounds_min, surfaces[a].bounds_max, BOUNDS_SLACK):
-			if b <= a:
+			if b <= a or (a == TABLE and ground != null):
 				continue
 			var region: PackedVector2Array = _join_region(surfaces[a], surfaces[b])
 			if region.is_empty():
