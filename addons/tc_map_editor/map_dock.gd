@@ -2,11 +2,15 @@
 extends VBoxContainer
 ## The "TC Map" dock (brief 016, ruling 4): snapping switches, hex snap and
 ## its size, the rules view, the scenario overlay, Check, Export map and
-## Export kit piece. Acts on the scene open in the editor.
+## Export kit piece, and the ground brushes (brief 021). Acts on the scene open in the editor.
 
 var _output: RichTextLabel
 var _scenario: OptionButton
 var _scenario_ids: PackedStringArray = PackedStringArray()
+## The brush settings' rows, each with the brushes it is shown for.
+var _brush_rows: Array[Control] = []
+var _brush_uses: Array[Array] = []
+var _brush_hint: Label
 
 
 func _ready() -> void:
@@ -36,6 +40,7 @@ func _ready() -> void:
 	_scenario.item_selected.connect(_on_scenario)
 	add_child(_scenario)
 	_fill_scenarios()
+	_add_brushes()
 	add_child(HSeparator.new())
 	_button("Check", _check)
 	_button("Export map", _export_map)
@@ -46,6 +51,87 @@ func _ready() -> void:
 	_output.custom_minimum_size = Vector2(200, 160)
 	_output.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(_output)
+
+
+func _add_brushes() -> void:
+	add_child(_heading("Ground brush (map root selected)"))
+	var picker: OptionButton = OptionButton.new()
+	for text: String in GroundSheet.BRUSH_NAMES:
+		picker.add_item(text)
+	picker.selected = TcMapSettings.painting[&"brush"]
+	picker.item_selected.connect(func(index: int) -> void:
+		TcMapSettings.painting[&"brush"] = index
+		_show_brush_rows()
+	)
+	add_child(picker)
+	var land: Array = [GroundSheet.Brush.RAISE, GroundSheet.Brush.LOWER, GroundSheet.Brush.SMOOTH, GroundSheet.Brush.FLATTEN, GroundSheet.Brush.SET]
+	var dig: Array = [GroundSheet.Brush.TRENCH]
+	var heap: Array = [GroundSheet.Brush.MOUND]
+	_slider("Radius", &"radius", 0.25, 12.0, 0.25, land + [GroundSheet.Brush.ERASE])
+	_slider("Strength", &"strength", 0.05, 1.0, 0.05, land)
+	_slider("Soft edge", &"soft", 0.0, 1.0, 0.05, land)
+	_slider("Height", &"set_height", -6.0, 10.0, 0.25, [GroundSheet.Brush.SET])
+	_slider("Width", &"trench_width", 1.0, 6.0, 0.1, dig + [GroundSheet.Brush.RAMP])
+	_slider("Depth", &"trench_depth", 0.5, 4.0, 0.1, dig)
+	var styles: OptionButton = OptionButton.new()
+	for k: int in range(1, Ground.STYLE_NAMES.size()):
+		styles.add_item("Wall: %s" % Ground.STYLE_NAMES[k])
+	styles.selected = int(TcMapSettings.painting[&"style"]) - 1
+	styles.item_selected.connect(func(index: int) -> void: TcMapSettings.painting[&"style"] = index + 1)
+	add_child(styles)
+	_brush_rows.append(styles)
+	_brush_uses.append(dig)
+	_slider("Width", &"mound_width", 1.0, 24.0, 0.25, heap)
+	_slider("Height", &"mound_height", 0.25, 8.0, 0.25, heap)
+	_slider("Steepness", &"mound_steepness", 5.0, 60.0, 1.0, heap)
+	_brush_hint = Label.new()
+	_brush_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	add_child(_brush_hint)
+	_show_brush_rows()
+
+
+func _slider(text: String, setting: StringName, low: float, high: float, step: float, uses: Array) -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	add_child(row)
+	var label: Label = Label.new()
+	label.text = text
+	label.custom_minimum_size = Vector2(76, 0)
+	row.add_child(label)
+	var slider: HSlider = HSlider.new()
+	slider.min_value = low
+	slider.max_value = high
+	slider.step = step
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	slider.value = TcMapSettings.painting[setting]
+	row.add_child(slider)
+	var number: Label = Label.new()
+	number.text = str(snappedf(slider.value, 0.01))
+	number.custom_minimum_size = Vector2(36, 0)
+	row.add_child(number)
+	slider.value_changed.connect(func(value: float) -> void:
+		TcMapSettings.painting[setting] = value
+		number.text = str(snappedf(value, 0.01))
+	)
+	_brush_rows.append(row)
+	_brush_uses.append(uses)
+
+
+## Only the settings of the picked brush are shown.
+func _show_brush_rows() -> void:
+	var brush: int = TcMapSettings.painting[&"brush"]
+	for k: int in _brush_rows.size():
+		_brush_rows[k].visible = _brush_uses[k].has(brush)
+	match brush:
+		GroundSheet.Brush.RAISE, GroundSheet.Brush.LOWER:
+			_brush_hint.text = "Shift swaps raise and lower."
+		GroundSheet.Brush.FLATTEN:
+			_brush_hint.text = "Flattens to the height where the stroke begins."
+		GroundSheet.Brush.RAMP:
+			_brush_hint.text = "Drag from low ground to high ground."
+		_:
+			_brush_hint.text = ""
+	_brush_hint.visible = _brush_hint.text != ""
 
 
 func _heading(text: String) -> Label:

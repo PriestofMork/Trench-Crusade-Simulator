@@ -54,8 +54,11 @@ static func patch_points(polygon: PackedVector2Array, lift: float, ground: Groun
 		for index: int in Geometry2D.triangulate_polygon(polygon):
 			points.append(Vector3(polygon[index].x, lift, polygon[index].y))
 		return points
-	for iz: int in ground.cells_z:
-		for ix: int in ground.cells_x:
+	var box: Rect2 = Rect2(polygon[0] / Ground.CELL, Vector2.ZERO)
+	for p: Vector2 in polygon:
+		box = box.expand(p / Ground.CELL)
+	for iz: int in range(maxi(floori(box.position.y), 0), mini(ceili(box.end.y), ground.cells_z)):
+		for ix: int in range(maxi(floori(box.position.x), 0), mini(ceili(box.end.x), ground.cells_x)):
 			if Geometry2D.is_point_in_polygon((Vector2(ix, iz) + Vector2(0.5, 0.5)) * Ground.CELL, polygon):
 				ground.cell_triangles(ix, iz, points, PackedVector3Array())
 	for k: int in points.size():

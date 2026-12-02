@@ -117,7 +117,7 @@ var _near_walls: Dictionary[int, PackedInt32Array] = {}
 var _lock: Mutex = Mutex.new()
 var _NO_WALLS: PackedInt32Array = PackedInt32Array()
 
-static var _rise: float = CELL * tan(deg_to_rad(TerrainRules.STEEP_SLOPE_DEGREES)) + 0.0001
+const RISE: float = CELL * tan(deg_to_rad(TerrainRules.STEEP_SLOPE_DEGREES)) + 0.0001
 
 
 func _init(width: float, depth: float, p_heights: PackedFloat32Array = PackedFloat32Array(), p_marks: PackedByteArray = PackedByteArray()) -> void:
@@ -270,10 +270,10 @@ func _relax(read: Rect2i, kept: Rect2i) -> void:
 		for ix: int in range(read.position.x, read.end.x):
 			var n: int = iz * nodes_x + ix
 			var h: float = heights[n]
-			if ix < cells_x and absf(heights[n + 1] - h) > _rise:
+			if ix < cells_x and absf(heights[n + 1] - h) > RISE:
 				slot[2 * n] = ids.size()
 				ids.append(2 * n)
-			if iz < cells_z and absf(heights[n + nodes_x] - h) > _rise:
+			if iz < cells_z and absf(heights[n + nodes_x] - h) > RISE:
 				slot[2 * n + 1] = ids.size()
 				ids.append(2 * n + 1)
 	var count: int = ids.size()
@@ -419,9 +419,9 @@ func cell_triangles(ix: int, iz: int, triangles: PackedVector3Array, faces: Pack
 		var at_l: Vector3 = Vector3(at_k.x, h[l], at_k.z)
 		triangles.append_array([corner[k], at_k, mid_k, at_l, corner[l], mid_l])
 		if h[k] > h[l]:
-			faces.append_array([at_k, mid_k, mid_l, at_l])
+			faces.append_array([mid_k, at_k, at_l, mid_l])
 		else:
-			faces.append_array([mid_l, at_l, at_k, mid_k])
+			faces.append_array([at_l, mid_l, mid_k, at_k])
 
 
 func has_wall(ix: int, iz: int) -> bool:

@@ -62,6 +62,7 @@ func is_ramp() -> bool:
 
 func _enter_tree() -> void:
 	add_to_group(TcMapSettings.GROUP)
+	TcMapSettings.note_new(self)
 
 
 func _ready() -> void:
@@ -72,6 +73,8 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_LOCAL_TRANSFORM_CHANGED and Engine.is_editor_hint() and _kit_instance() == null:
 		TcMapSettings.snap_node(self, false)
+		if _in_map():
+			TcMapSettings.follow_ground(self)
 
 
 ## The KitInstance this block belongs to (a placed piece's collision), or null.
@@ -117,9 +120,10 @@ func entry_in(ancestor: Node, problems: PackedStringArray) -> Dictionary:
 		entry["group"] = group.strip_edges()
 	if auto:
 		entry["auto"] = true
-	if t.origin.y < -0.001:
+	var shaped: bool = ancestor is MapRoot and (ancestor as MapRoot).sheet != null
+	if t.origin.y < -0.001 and not shaped:
 		problems.append("%s reaches below the table (its underside is at %s\")." % [name, snappedf(t.origin.y, 0.01)])
-	var checked: Dictionary = MapBlock.parse(entry, String(name), problems)
+	var checked: Dictionary = MapBlock.parse(entry, String(name), problems, shaped)
 	return MapBlock.to_data(checked) if not checked.is_empty() else {}
 
 

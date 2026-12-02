@@ -17,6 +17,9 @@ static func map_data(root: MapRoot, problems: PackedStringArray) -> Dictionary:
 		"format": GameMap.FORMAT, "name": root.map_name, "table": {"width": root.table_width, "depth": root.table_depth},
 		"ground": root.ground, "pieces": pieces, "blocks": blocks,
 	}
+	var shape: Dictionary = root.shape_data(problems)
+	if not shape.is_empty():
+		data["shape"] = shape
 	if root.notes.strip_edges() != "":
 		data["notes"] = root.notes.strip_edges()
 	return data

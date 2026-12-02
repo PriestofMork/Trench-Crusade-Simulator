@@ -8,6 +8,8 @@ extends Node3D
 ## BlockRamp nodes under it (directly or inside plain Node3D folders). With a
 ## scenario picked for the overlay, its deployment zones and objective points
 ## are drawn on the table. Editor only: the game loads the exported JSON.
+## Shaped ground (brief 021) is painted with the TC Map dock's ground brushes
+## (GroundSheet) and kept in the scene as `ground_shape`.
 
 ## The map's file name: data/maps/<map_id>.json (data/private/maps/ when it
 ## places a private kit piece). Letters, digits and underscores.
@@ -16,10 +18,12 @@ extends Node3D
 @export var table_width: float = 48.0:
 	set(value):
 		table_width = maxf(value, 1.0)
+		_fit_sheet()
 		redraw()
 @export var table_depth: float = 48.0:
 	set(value):
 		table_depth = maxf(value, 1.0)
+		_fit_sheet()
 		redraw()
 ## A folder of assets/textures/ground/, or "plain".
 @export var ground: String = GameMap.PLAIN_GROUND:
@@ -32,11 +36,46 @@ extends Node3D
 		scenario_overlay = value
 		redraw()
 @export_multiline var notes: String = ""
+## The painted ground as the scene file keeps it; {} for a flat table.
+@export_storage var ground_shape: Dictionary = {}:
+	get:
+		if _stale:
+			ground_shape = sheet.to_data() if sheet != null else {}
+			_stale = false
+		return ground_shape
+	set(value):
+		ground_shape = value
+		_stale = false
+		sheet = GroundSheet.from_data(value, table_width, table_depth) if not value.is_empty() else null
+		_unread = not value.is_empty() and sheet == null
+		redraw()
+
+## The ground being painted, or null for a flat table.
+var sheet: GroundSheet = null
+var _stale: bool = false
+## The scene's ground could not be read (it is kept as it is).
+var _unread: bool = false
+var _chunks: Dictionary[Vector2i, MeshInstance3D] = {}
+var _ground_material: StandardMaterial3D = null
+## For the rules view's colours: the ground with the rules' lookups.
+var _indexed: Ground = null
 
 var _drawn: Array[Node] = []
+var _overlay_drawn: Array[Node] = []
 
 const ZONE_COLOURS: Array[Color] = [Color(0.25, 0.5, 1.0, 0.25), Color(1.0, 0.3, 0.25, 0.25)]
 const OBJECTIVE_COLOUR: Color = Color(1.0, 0.82, 0.2, 0.9)
+## The ground in the rules view.
+const FLAT_COLOUR: Color = Color(0.35, 0.5, 0.35)
+const SLOPE_COLOUR: Color = Color(0.85, 0.7, 0.25)
+const WALL_COLOUR: Color = Color(0.85, 0.2, 0.15)
+const NO_STAND_COLOUR: Color = Color(0.5, 0.25, 0.75)
+## Ground up to this steep is drawn as flat there, degrees.
+const FLAT_DEGREES: float = 5.0
+## How deep the sides of the painted table are drawn, inches.
+const SIDE_DEPTH: float = 5.0
+## A 32 mm base, inches.
+const STAND_RADIUS: float = 0.63
 
 
 func _validate_property(property: Dictionary) -> void:
@@ -72,40 +111,69 @@ func redraw() -> void:
 	for node: Node in _drawn:
 		node.queue_free()
 	_drawn.clear()
+	_chunks.clear()
 	if not Engine.is_editor_hint():
 		return
-	_add(GroundView.build(table_width, table_depth, ground))
+	var shape: Ground = sheet.ground if sheet != null else null
+	if shape == null:
+		_add(GroundView.build(table_width, table_depth, ground))
+	else:
+		_ground_material = _rules_material() if TcMapSettings.rules_view else GroundView.material_for(ground)
+		_indexed = Ground.make(table_width, table_depth, shape.heights) if TcMapSettings.rules_view else null
+		for cz: int in GroundMesh.chunks_z(shape):
+			for cx: int in GroundMesh.chunks_x(shape):
+				var part: MeshInstance3D = MeshInstance3D.new()
+				part.material_override = _ground_material
+				_chunks[Vector2i(cx, cz)] = part
+				_draw_chunk(Vector2i(cx, cz))
+				_add(part)
+	_draw_overlay()
+
+
+func _draw_overlay() -> void:
+	for node: Node in _overlay_drawn:
+		node.queue_free()
+	_overlay_drawn.clear()
+	if not Engine.is_editor_hint() or not is_inside_tree():
+		return
+	var shape: Ground = sheet.ground if sheet != null else null
 	var scenario: Scenario = overlay()
 	if scenario == null:
 		return
 	for i: int in scenario.zones.size():
 		var zone: DeploymentZone = scenario.zones[i]
 		var mesh: MeshInstance3D = MeshInstance3D.new()
-		mesh.mesh = _flat_polygon(zone.polygon, 0.03)
+		mesh.mesh = _patch(DeploymentView.patch_points(zone.polygon, 0.03 if shape == null else 0.06, shape))
 		mesh.material_override = _overlay_material(ZONE_COLOURS[i % ZONE_COLOURS.size()])
-		_add(mesh)
-		_add(_label(zone.name, Vector3(_centroid(zone.polygon).x, 0.5, _centroid(zone.polygon).y)))
+		_add_overlay(mesh)
+		_add_overlay(_label(zone.name, Vector3(_centroid(zone.polygon).x, ground_height(_centroid(zone.polygon)) + 0.5, _centroid(zone.polygon).y)))
 	for objective: Scenario.Objective in scenario.objectives:
+		var height: float = ground_height(objective.at)
 		var pole: MeshInstance3D = MeshInstance3D.new()
 		var cylinder: CylinderMesh = CylinderMesh.new()
 		cylinder.top_radius = 0.2
 		cylinder.bottom_radius = 0.2
 		cylinder.height = 6.0
 		pole.mesh = cylinder
-		pole.position = Vector3(objective.at.x, 3.0, objective.at.y)
+		pole.position = Vector3(objective.at.x, height + 3.0, objective.at.y)
 		pole.material_override = _overlay_material(OBJECTIVE_COLOUR)
-		_add(pole)
+		_add_overlay(pole)
 		var ring: MeshInstance3D = MeshInstance3D.new()
 		var torus: TorusMesh = TorusMesh.new()
 		torus.inner_radius = 0.85
 		torus.outer_radius = 1.0
 		ring.mesh = torus
-		ring.position = Vector3(objective.at.x, 0.05, objective.at.y)
+		ring.position = Vector3(objective.at.x, height + 0.05, objective.at.y)
 		ring.material_override = _overlay_material(OBJECTIVE_COLOUR)
-		_add(ring)
-		_add(_label(objective.name, Vector3(objective.at.x, 6.8, objective.at.y)))
+		_add_overlay(ring)
+		_add_overlay(_label(objective.name, Vector3(objective.at.x, height + 6.8, objective.at.y)))
 	if not is_equal_approx(scenario.table_width, table_width) or not is_equal_approx(scenario.table_depth, table_depth):
-		_add(_label("%s needs a %s\" × %s\" table" % [scenario.name, scenario.table_width, scenario.table_depth], Vector3(table_width / 2.0, 4.0, -2.0)))
+		_add_overlay(_label("%s needs a %s\" × %s\" table" % [scenario.name, scenario.table_width, scenario.table_depth], Vector3(table_width / 2.0, 4.0, -2.0)))
+
+
+func _add_overlay(node: Node) -> void:
+	add_child(node, false, Node.INTERNAL_MODE_FRONT)
+	_overlay_drawn.append(node)
 
 
 func _add(node: Node) -> void:
@@ -141,11 +209,101 @@ static func _centroid(polygon: PackedVector2Array) -> Vector2:
 	return sum / maxf(polygon.size(), 1)
 
 
-## A flat polygon on the table at height `y` (triangulated).
-static func _flat_polygon(polygon: PackedVector2Array, y: float) -> ArrayMesh:
+static func _patch(points: PackedVector3Array) -> ArrayMesh:
 	var tool: SurfaceTool = SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var indices: PackedInt32Array = Geometry2D.triangulate_polygon(polygon)
-	for index: int in indices:
-		tool.add_vertex(Vector3(polygon[index].x, y, polygon[index].y))
+	for p: Vector3 in points:
+		tool.add_vertex(p)
 	return tool.commit()
+
+
+# --- The ground -----------------------------------------------------------
+
+
+func ground_height(p: Vector2) -> float:
+	return sheet.ground.height_at(p) if sheet != null else 0.0
+
+
+## The ground as the exported map has it, or {} for a flat table.
+func shape_data(problems: PackedStringArray) -> Dictionary:
+	if _unread:
+		problems.append("The scene's painted ground cannot be read.")
+	var data: Dictionary = ground_shape.duplicate()
+	data.erase("base")
+	return data
+
+
+## The sheet to paint on, made now if the table was flat; null if the scene's
+## ground could not be read.
+func sheet_to_paint() -> GroundSheet:
+	if sheet == null and not _unread:
+		sheet = GroundSheet.new(table_width, table_depth)
+		redraw()
+	return sheet
+
+
+## Redraws the ground of these cells (while a stroke is painted).
+func draw_cells(cells: Rect2i) -> void:
+	if not cells.has_area():
+		return
+	_stale = true
+	var low: Vector2i = cells.position / GroundMesh.CHUNK
+	var high: Vector2i = (cells.end - Vector2i.ONE) / GroundMesh.CHUNK
+	for cz: int in range(low.y, high.y + 1):
+		for cx: int in range(low.x, high.x + 1):
+			_draw_chunk(Vector2i(cx, cz))
+
+
+## After a whole stroke over these cells: the rules view's colours near it and
+## the scenario overlay follow it.
+func stroke_done(cells: Rect2i) -> void:
+	_stale = true
+	if TcMapSettings.rules_view:
+		_indexed = Ground.make(table_width, table_depth, sheet.ground.heights)
+		draw_cells(cells.grow(ceili(STAND_RADIUS / Ground.CELL) + Ground.RELAX_ROUNDS).intersection(Rect2i(0, 0, _indexed.cells_x, _indexed.cells_z)))
+	if scenario_overlay != "":
+		_draw_overlay()
+
+
+## For undo and redo.
+func put_patch(patch: GroundSheet.Patch, which: int) -> void:
+	var to_paint: GroundSheet = sheet_to_paint()
+	if to_paint == null or not Rect2i(0, 0, to_paint.ground.nodes_x, to_paint.ground.nodes_z).encloses(patch.corners):
+		return
+	var cells: Rect2i = to_paint.put(patch, which)
+	draw_cells(cells)
+	stroke_done(cells)
+
+
+func _fit_sheet() -> void:
+	if sheet != null:
+		sheet = sheet.fitted(table_width, table_depth)
+		_stale = true
+
+
+func _draw_chunk(at: Vector2i) -> void:
+	if not _chunks.has(at):
+		return
+	var rules: bool = TcMapSettings.rules_view
+	_chunks[at].mesh = GroundMesh.chunk(sheet.ground, at.x, at.y, -SIDE_DEPTH, _rules_colour if rules else Callable())
+
+
+func _rules_colour(a: Vector3, b: Vector3, c: Vector3, wall: bool) -> Color:
+	if wall:
+		return WALL_COLOUR
+	var middle: Vector3 = (a + b + c) / 3.0
+	var p: Vector2 = Vector2(middle.x, middle.z)
+	# While a stroke is painted the lookups are those before it; walls it made
+	# show at once, where nothing can stand when it ends.
+	if _indexed != null and _indexed.wall_distance(p) < STAND_RADIUS + Ground.CELL:
+		var here: float = _indexed.height_at(p)
+		if _indexed.blocking_distance(p, here, STAND_RADIUS) < STAND_RADIUS - Ground.WALL_SLACK or _indexed.support_share(p, STAND_RADIUS) < 0.5:
+			return NO_STAND_COLOUR
+	var up: Vector3 = (b - a).cross(c - a).normalized()
+	return SLOPE_COLOUR if absf(up.y) < cos(deg_to_rad(FLAT_DEGREES)) else FLAT_COLOUR
+
+
+static func _rules_material() -> StandardMaterial3D:
+	var material: StandardMaterial3D = StandardMaterial3D.new()
+	material.vertex_color_use_as_albedo = true
+	return material

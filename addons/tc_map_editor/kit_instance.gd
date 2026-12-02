@@ -30,6 +30,7 @@ func _validate_property(property: Dictionary) -> void:
 
 func _enter_tree() -> void:
 	add_to_group(TcMapSettings.GROUP)
+	TcMapSettings.note_new(self)
 
 
 func _ready() -> void:
@@ -40,6 +41,7 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_LOCAL_TRANSFORM_CHANGED and Engine.is_editor_hint():
 		TcMapSettings.snap_node(self, true)
+		TcMapSettings.follow_ground(self)
 
 
 func redraw() -> void:

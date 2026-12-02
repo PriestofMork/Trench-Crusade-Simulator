@@ -8,7 +8,9 @@ extends RefCounted
 ##   on a block it touches is fine, one dug into it is not).
 ## - A placed kit piece has no collision blocks.
 ## - A block floats above nothing: its underside is above the table and no
-##   other block reaches up to it under or beside its footprint.
+##   other block reaches up to it under or beside its footprint. On shaped
+##   ground (brief 021): above all the ground under it.
+## - A block is buried: its top is under all the ground over its footprint.
 ## - An objective point of a scenario has no terrain on it.
 ## - A block reaches outside the table.
 ## - A kit piece still has a starting box from the TTS importer ("auto",
@@ -79,8 +81,16 @@ static func problems(map: GameMap, scenarios: Array[Scenario] = []) -> PackedStr
 		result.append("%s and %s overlap." % [entries[pair.x]["label"], entries[pair.y]["label"]])
 
 	for i: int in pieces.size():
-		if auto[i] == 0 and pieces[i].base_height > TOLERANCE and not _supported(pieces, i):
-			result.append("%s floats %s\" above nothing." % [entries[i]["label"], num(pieces[i].base_height)])
+		if auto[i] == 1:
+			continue
+		var under: Vector2 = ground_under(map.shape, pieces[i])
+		if pieces[i].base_height > under.y + TOLERANCE and not _supported(pieces, i):
+			if map.shape == null:
+				result.append("%s floats %s\" above nothing." % [entries[i]["label"], num(pieces[i].base_height)])
+			else:
+				result.append("%s floats %s\" above the ground." % [entries[i]["label"], num(pieces[i].base_height - under.y)])
+		elif map.shape != null and pieces[i].top_max() <= under.x + TOLERANCE:
+			result.append("%s is buried in the ground." % entries[i]["label"])
 
 	var table: Rect2 = Rect2(0, 0, map.table_width, map.table_depth).grow(TOLERANCE)
 	for i: int in pieces.size():
@@ -95,6 +105,24 @@ static func problems(map: GameMap, scenarios: Array[Scenario] = []) -> PackedStr
 			if GameMap.objective_indices(entries, objective.at).is_empty():
 				result.append("%s: objective \"%s\" at (%s, %s) has no terrain on it." % [scenario.name, objective.name, num(objective.at.x), num(objective.at.y)])
 	return result
+
+
+## The lowest and highest ground under a block's footprint (looked at every
+## 0.25" or so).
+static func ground_under(shape: Ground, piece: TerrainPiece) -> Vector2:
+	if shape == null:
+		return Vector2.ZERO
+	var x_axis: Vector2 = piece.local_x_axis()
+	var z_axis: Vector2 = Vector2(-x_axis.y, x_axis.x)
+	var half: Vector2 = piece.footprint_half_extents()
+	var nx: int = maxi(ceili(half.x * 2.0 / Ground.CELL), 1)
+	var nz: int = maxi(ceili(half.y * 2.0 / Ground.CELL), 1)
+	var found: Vector2 = Vector2(INF, -INF)
+	for iz: int in nz + 1:
+		for ix: int in nx + 1:
+			var h: float = shape.height_at(piece.footprint_center + x_axis * half.x * (2.0 * ix / nx - 1.0) + z_axis * half.y * (2.0 * iz / nz - 1.0))
+			found = Vector2(minf(found.x, h), maxf(found.y, h))
+	return found
 
 
 ## A number for messages: 18 rather than 18.0, at most two decimals.

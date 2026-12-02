@@ -28,7 +28,71 @@ static var hex: bool = false
 static var hex_size: float = 4.0
 ## Draw every collision block as a coloured translucent box.
 static var rules_view: bool = false
+## The ground brushes' settings (GroundSheet's own names).
+static var painting: Dictionary[StringName, Variant] = {
+	&"brush": GroundSheet.Brush.NONE, &"radius": 2.0, &"strength": 0.5, &"soft": 0.7, &"set_height": 1.0,
+	&"trench_width": 2.7, &"trench_depth": 2.0, &"style": Ground.Style.BOARD,
+	&"mound_width": 6.0, &"mound_height": 2.0, &"mound_steepness": 35.0,
+}
 static var _busy: bool = false
+## Pieces placed in this editing session that still follow the ground, with
+## the place they were last put.
+static var _following: Dictionary[int, Vector3] = {}
+static var _seen: Dictionary[int, bool] = {}
+## A piece this near the ground lies on it, inches.
+const GROUND_REACH: float = 0.15
+
+
+static func _map_of(node: Node) -> MapRoot:
+	var parent: Node = node.get_parent()
+	while parent != null:
+		if parent is MapRoot:
+			return parent
+		parent = parent.get_parent()
+	return null
+
+
+static func _table_point(node: Node3D, root: MapRoot) -> Vector2:
+	var at: Vector3 = relative_transform(node, root).origin
+	return Vector2(at.x, at.z)
+
+
+static func _table_height(node: Node3D, root: MapRoot) -> float:
+	return relative_transform(node, root).origin.y
+
+
+## A node just added in the editor (it has no owner yet; one loaded with the
+## scene does) and not set at a height of its own: it lies on the ground, and
+## follows it until it is moved up or down by hand (brief 021).
+static func note_new(node: Node3D) -> void:
+	if not Engine.is_editor_hint() or node.owner != null or _seen.has(node.get_instance_id()):
+		return
+	_seen[node.get_instance_id()] = true
+	var root: MapRoot = _map_of(node)
+	if root == null or root.sheet == null:
+		return
+	if node.position == Vector3.ZERO or absf(root.ground_height(_table_point(node, root)) - _table_height(node, root)) < GROUND_REACH:
+		_following[node.get_instance_id()] = node.position
+		follow_ground(node)
+
+
+## Puts a new piece onto the ground after it was moved about.
+static func follow_ground(node: Node3D) -> void:
+	var id: int = node.get_instance_id()
+	if _busy or not _following.has(id):
+		return
+	var root: MapRoot = _map_of(node)
+	if root == null:
+		return
+	var lift: float = node.position.y - _following[id].y
+	var moved: bool = not Vector2(node.position.x, node.position.z).is_equal_approx(Vector2(_following[id].x, _following[id].z))
+	if not moved and absf(lift) > MOVE_STEP / 2.0:
+		_following.erase(id)
+		return
+	_busy = true
+	node.position.y += root.ground_height(_table_point(node, root)) - _table_height(node, root)
+	_busy = false
+	_following[id] = node.position
 
 
 ## Snaps `node`'s position and turn about the vertical axis after the user
@@ -46,6 +110,11 @@ static func snap_node(node: Node3D, piece: bool) -> void:
 		position = position.snapped(Vector3.ONE * MOVE_STEP)
 		turn = snappedf(turn, TURN_STEP)
 	var rotation: Vector3 = Vector3(node.rotation.x, deg_to_rad(turn), node.rotation.z)
+	# On the ground it stays exactly on it, whatever its height.
+	var root: MapRoot = _map_of(node)
+	if root != null and root.sheet != null and absf(node.position.y - position.y) < MOVE_STEP:
+		if absf(root.ground_height(_table_point(node, root)) - _table_height(node, root)) < GROUND_REACH:
+			position.y = node.position.y
 	if position.is_equal_approx(node.position) and is_equal_approx(rotation.y, node.rotation.y):
 		return
 	_busy = true
