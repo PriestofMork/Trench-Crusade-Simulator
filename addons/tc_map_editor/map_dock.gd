@@ -67,7 +67,7 @@ func _add_brushes() -> void:
 	var land: Array = [GroundSheet.Brush.RAISE, GroundSheet.Brush.LOWER, GroundSheet.Brush.SMOOTH, GroundSheet.Brush.FLATTEN, GroundSheet.Brush.SET]
 	var dig: Array = [GroundSheet.Brush.TRENCH]
 	var heap: Array = [GroundSheet.Brush.MOUND]
-	_slider("Radius", &"radius", 0.25, 12.0, 0.25, land + [GroundSheet.Brush.ERASE])
+	_slider("Radius", &"radius", 0.25, 12.0, 0.25, land + [GroundSheet.Brush.ERASE, GroundSheet.Brush.NO_DUCKBOARD, GroundSheet.Brush.DUCKBOARD])
 	_slider("Strength", &"strength", 0.05, 1.0, 0.05, land)
 	_slider("Soft edge", &"soft", 0.0, 1.0, 0.05, land)
 	_slider("Height", &"set_height", -6.0, 10.0, 0.25, [GroundSheet.Brush.SET])

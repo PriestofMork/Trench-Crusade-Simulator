@@ -35,6 +35,16 @@ extends Node3D
 	set(value):
 		scenario_overlay = value
 		redraw()
+## Everything random in the drawn trenches comes from this (brief 021b).
+@export_range(0, 1000000000) var trench_seed: int = 1:
+	set(value):
+		trench_seed = clampi(value, 0, GameMap.MAX_SEED)
+		redraw()
+## Planks on the trench floors and ramps.
+@export var duckboards: bool = true:
+	set(value):
+		duckboards = value
+		redraw()
 @export_multiline var notes: String = ""
 ## The painted ground as the scene file keeps it; {} for a flat table.
 @export_storage var ground_shape: Dictionary = {}:
@@ -56,6 +66,9 @@ var _stale: bool = false
 ## The scene's ground could not be read (it is kept as it is).
 var _unread: bool = false
 var _chunks: Dictionary[Vector2i, MeshInstance3D] = {}
+## The drawn trenches of each square, and the squares to draw again.
+var _trenches: Dictionary[Vector2i, Node3D] = {}
+var _to_draw: Dictionary[Vector2i, bool] = {}
 var _ground_material: StandardMaterial3D = null
 ## For the rules view's colours: the ground with the rules' lookups.
 var _indexed: Ground = null
@@ -76,6 +89,8 @@ const FLAT_DEGREES: float = 5.0
 const SIDE_DEPTH: float = 5.0
 ## A 32 mm base, inches.
 const STAND_RADIUS: float = 0.63
+## How far from a change its drawn trenches may change too, cells.
+const TRENCH_REACH: int = 5
 
 
 func _validate_property(property: Dictionary) -> void:
@@ -112,6 +127,8 @@ func redraw() -> void:
 		node.queue_free()
 	_drawn.clear()
 	_chunks.clear()
+	_trenches.clear()
+	_to_draw.clear()
 	if not Engine.is_editor_hint():
 		return
 	var shape: Ground = sheet.ground if sheet != null else null
@@ -125,8 +142,8 @@ func redraw() -> void:
 				var part: MeshInstance3D = MeshInstance3D.new()
 				part.material_override = _ground_material
 				_chunks[Vector2i(cx, cz)] = part
-				_draw_chunk(Vector2i(cx, cz))
 				_add(part)
+		_draw_squares(_chunks.keys())
 	_draw_overlay()
 
 
@@ -242,16 +259,65 @@ func sheet_to_paint() -> GroundSheet:
 	return sheet
 
 
-## Redraws the ground of these cells (while a stroke is painted).
+## Redraws the ground of these cells (while a stroke is painted). Squares
+## with trenches follow in _process(), a few each frame.
 func draw_cells(cells: Rect2i) -> void:
 	if not cells.has_area():
 		return
 	_stale = true
-	var low: Vector2i = cells.position / GroundMesh.CHUNK
-	var high: Vector2i = (cells.end - Vector2i.ONE) / GroundMesh.CHUNK
+	var grown: Rect2i = cells
+	var trench: bool = not TcMapSettings.rules_view and _has_trench(cells.grow(TRENCH_REACH))
+	if trench:
+		grown = cells.grow(TRENCH_REACH).intersection(Rect2i(0, 0, sheet.ground.cells_x, sheet.ground.cells_z))
+	var low: Vector2i = grown.position / GroundMesh.CHUNK
+	var high: Vector2i = (grown.end - Vector2i.ONE) / GroundMesh.CHUNK
 	for cz: int in range(low.y, high.y + 1):
 		for cx: int in range(low.x, high.x + 1):
-			_draw_chunk(Vector2i(cx, cz))
+			if trench or _trenches.has(Vector2i(cx, cz)):
+				_to_draw[Vector2i(cx, cz)] = true
+			else:
+				_draw_chunk(Vector2i(cx, cz), null)
+
+
+func _has_trench(cells: Rect2i) -> bool:
+	var ground_now: Ground = sheet.ground
+	cells = cells.intersection(Rect2i(0, 0, ground_now.cells_x, ground_now.cells_z))
+	for iz: int in range(cells.position.y, cells.end.y):
+		for ix: int in range(cells.position.x, cells.end.x):
+			if ground_now.marks[iz * ground_now.cells_x + ix] != 0:
+				return true
+	return false
+
+
+func _process(_delta: float) -> void:
+	if _to_draw.is_empty() or sheet == null:
+		return
+	# One square a frame, so painting stays quick.
+	var next: Vector2i = _to_draw.keys()[0]
+	_to_draw.erase(next)
+	_draw_squares([next])
+
+
+## Draws squares of the ground with their trenches.
+func _draw_squares(squares: Array) -> void:
+	if squares.is_empty():
+		return
+	var layout: TrenchLayout = null
+	if not TcMapSettings.rules_view:
+		var box: Rect2i = Rect2i(squares[0], Vector2i.ONE)
+		for at: Vector2i in squares:
+			box = box.merge(Rect2i(at, Vector2i.ONE))
+		layout = TrenchLayout.make(sheet.ground, trench_seed, duckboards, box)
+	for at: Vector2i in squares:
+		if _trenches.has(at):
+			_drawn.erase(_trenches[at])
+			_trenches[at].queue_free()
+			_trenches.erase(at)
+		_draw_chunk(at, layout)
+		var walls: Node3D = TrenchView.build(layout, at, ground) if layout != null else null
+		if walls != null:
+			_trenches[at] = walls
+			_add(walls)
 
 
 ## After a whole stroke over these cells: the rules view's colours near it and
@@ -281,11 +347,11 @@ func _fit_sheet() -> void:
 		_stale = true
 
 
-func _draw_chunk(at: Vector2i) -> void:
+func _draw_chunk(at: Vector2i, layout: TrenchLayout) -> void:
 	if not _chunks.has(at):
 		return
 	var rules: bool = TcMapSettings.rules_view
-	_chunks[at].mesh = GroundMesh.chunk(sheet.ground, at.x, at.y, -SIDE_DEPTH, _rules_colour if rules else Callable())
+	_chunks[at].mesh = GroundMesh.chunk(sheet.ground, at.x, at.y, -SIDE_DEPTH, _rules_colour if rules else Callable(), layout)
 
 
 func _rules_colour(a: Vector3, b: Vector3, c: Vector3, wall: bool) -> Color:

@@ -12,8 +12,8 @@ extends RefCounted
 ## which gives its Patch for undo. Works without the editor's window.
 
 const STEP: float = Ground.HEIGHT_STEP
-enum Brush { NONE, RAISE, LOWER, SMOOTH, FLATTEN, SET, TRENCH, ERASE, MOUND, RAMP }
-const BRUSH_NAMES: Array[String] = ["Off", "Raise", "Lower", "Smooth", "Flatten", "Set height", "Trench", "Erase trench or ramp", "Mound", "Ramp"]
+enum Brush { NONE, RAISE, LOWER, SMOOTH, FLATTEN, SET, TRENCH, ERASE, MOUND, RAMP, NO_DUCKBOARD, DUCKBOARD }
+const BRUSH_NAMES: Array[String] = ["Off", "Raise", "Lower", "Smooth", "Flatten", "Set height", "Trench", "Erase trench or ramp", "Mound", "Ramp", "Remove duckboards", "Add duckboards"]
 ## Raise and lower at full strength, inches a second.
 const RAISE_SPEED: float = 4.0
 ## How fast the other land brushes work at full strength, shares a second.
@@ -155,7 +155,7 @@ func reach() -> float:
 			return trench_width / 2.0 + (trench_depth if style == Ground.Style.BANK else 0.0)
 		Brush.RAMP:
 			return trench_width / 2.0
-		Brush.ERASE:
+		Brush.ERASE, Brush.NO_DUCKBOARD, Brush.DUCKBOARD:
 			return maxf(radius, 0.25)
 		Brush.MOUND:
 			return mound_width / 2.0
@@ -221,6 +221,8 @@ func drag_to(at: Vector2) -> Rect2i:
 			return _heap(from, at)
 		Brush.RAMP:
 			return _lay_ramp(at)
+		Brush.NO_DUCKBOARD, Brush.DUCKBOARD:
+			return _set_duckboards(from, at)
 	return Rect2i()
 
 
@@ -424,6 +426,21 @@ func _lay_ramp(at: Vector2) -> Rect2i:
 							ground.marks[z * ground.cells_x + x] |= Ground.RAMP
 		if old.has_area():
 			box = box.merge(old)
+	return _changed(box)
+
+
+## Takes the planks off the trench cells in reach, or puts them back.
+func _set_duckboards(a: Vector2, b: Vector2) -> Rect2i:
+	var box: Rect2i = _corners_near(a, b, reach())
+	for iz: int in range(box.position.y, mini(box.end.y, ground.cells_z)):
+		for ix: int in range(box.position.x, mini(box.end.x, ground.cells_x)):
+			var cell: int = iz * ground.cells_x + ix
+			if ground.marks[cell] == 0 or _distance(Vector2(ix + 0.5, iz + 0.5) * Ground.CELL, a, b) > reach():
+				continue
+			if brush == Brush.NO_DUCKBOARD:
+				ground.marks[cell] |= Ground.NO_DUCKBOARD
+			else:
+				ground.marks[cell] &= ~Ground.NO_DUCKBOARD
 	return _changed(box)
 
 

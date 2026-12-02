@@ -20,6 +20,7 @@ static func map_data(root: MapRoot, problems: PackedStringArray) -> Dictionary:
 	var shape: Dictionary = root.shape_data(problems)
 	if not shape.is_empty():
 		data["shape"] = shape
+		data["trench"] = {"seed": root.trench_seed, "duckboards": root.duckboards}
 	if root.notes.strip_edges() != "":
 		data["notes"] = root.notes.strip_edges()
 	return data
