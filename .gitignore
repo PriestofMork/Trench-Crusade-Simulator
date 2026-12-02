@@ -19,3 +19,6 @@ data/private/
 
 # Build id written by tools/build_windows.ps1 for an export only
 /build_id.txt
+
+# The miniature models. Never commit while the repo is public.
+assets/glbModels/
