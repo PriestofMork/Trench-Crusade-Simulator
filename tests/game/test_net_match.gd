@@ -171,3 +171,41 @@ func test_undo_is_a_request_the_opponent_accepts() -> void:
 	client.answer(false)
 	_pump()
 	assert_eq(host.state.history.size(), size - 1)
+
+
+## The joiner clicks a destination without pressing Move first: the action and
+## the move go out one after the other (this crashed the joiner's game).
+func test_the_joiner_moves_by_clicking_a_destination() -> void:
+	_deploy()
+	for guard: int in 10:
+		if host.state.pending == null or host.state.pending.kind == PendingDecision.Kind.CHOOSE_FIRST_PLAYER:
+			break
+		host.submit(RollOffCommand.new(0))
+		_pump()
+	if host.state.pending != null:
+		var chooser: int = host.state.pending.player
+		assert_eq(_game_of(chooser).submit(ChooseFirstPlayerCommand.new(chooser, NetMatch.CLIENT_PLAYER)), "")
+		_pump()
+	var model: ModelState = null
+	for each: ModelState in client.state.models:
+		if each.player == NetMatch.CLIENT_PLAYER and TurnFlow.activation_error(client.state, each.player, each) == "":
+			model = each
+			break
+	assert_not_null(model, "the joiner may activate a model")
+	var main: Node3D = load("res://game/main.tscn").instantiate()
+	main.net = client
+	main.include_private = false
+	add_child_autoqfree(main)
+	await wait_process_frames(3)
+	main.select_model(model.id)
+	for i: int in 600:
+		if main.move.is_reach_ready():
+			break
+		await wait_process_frames(1)
+	assert_true(main.move.is_reach_ready())
+	var start: Vector3 = model.position
+	var step: float = 2.0 if start.x < 0.0 or start.x < 24.0 else -2.0
+	assert_eq(main.move.move_selected_to(start + Vector3(step, 0.0, 0.0)), "")
+	_pump()
+	assert_gt(host.state.get_model(model.id).position.distance_to(start), 1.0, "the host moved it")
+	assert_eq(StateHash.of(client.state), StateHash.of(host.state))

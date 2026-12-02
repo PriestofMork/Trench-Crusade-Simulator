@@ -119,11 +119,19 @@ func move_selected_to(point: Vector3) -> String:
 		return "Out of reach."
 	var state: GameState = session.state
 	var model: ModelState = state.get_model(id)
+	var mode: Transitions.DescentMode = _reach.descent_mode
+	if _move_pending_for(id):
+		return _send_move(id, path, mode)
+	return session.sender.send_then(
+		BeginActionCommand.new(model.player, model.id, CLICK_ACTION),
+		func() -> void: _send_move(id, path, mode)
+	)
+
+
+func _send_move(id: int, path: Array[Vector3], mode: Transitions.DescentMode) -> String:
 	if not _move_pending_for(id):
-		var error: String = session.send(BeginActionCommand.new(model.player, model.id, CLICK_ACTION))
-		if error != "":
-			return error
-	return session.send(MoveCommand.new(state.pending.player, model.id, path, _reach.descent_mode))
+		return "The move did not start."
+	return session.send(MoveCommand.new(session.state.pending.player, id, path, mode))
 
 
 func _move_pending_for(id: int) -> bool:

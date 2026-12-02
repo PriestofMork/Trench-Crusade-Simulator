@@ -24,6 +24,8 @@ func shows_zones() -> bool:
 
 
 func refresh() -> void:
+	if not is_pending(session.state):
+		return
 	session.melee_view.show_contact_arc(session.state.pending.positions)
 
 
@@ -41,7 +43,8 @@ func choose(index: int) -> String:
 
 func key(event: InputEventKey) -> bool:
 	if event.physical_keycode == KEY_ENTER or event.physical_keycode == KEY_KP_ENTER:
-		choose(session.state.pending.default_index)
+		if is_pending(session.state):
+			choose(session.state.pending.default_index)
 		return true
 	return false
 

@@ -19,6 +19,8 @@ var event_log: Array[GameEvent] = []
 
 var _session: Session
 ## Events waiting to be played back, and whether one is playing (dice, a slide).
+## What to do once the command sent last has been applied (send_then()).
+var _next: Callable = Callable()
 var _queue: Array[GameEvent] = []
 var _playing: bool = false
 ## VP scored since the last tray lines for them (brief 012).
@@ -81,6 +83,26 @@ func send(command: Command) -> String:
 	return ""
 
 
+## Sends `command`, then calls `next` once it has been applied. Online the
+## answer comes later (the host applies it first), so nothing may read what the
+## command led to right after send(). `next` is dropped if it is refused.
+func send_then(command: Command, next: Callable) -> String:
+	_next = next
+	var error: String = send(command)
+	if error != "":
+		_next = Callable()
+	elif net == null:
+		_run_next()
+	return error
+
+
+func _run_next() -> void:
+	var next: Callable = _next
+	_next = Callable()
+	if next.is_valid():
+		next.call()
+
+
 func _play_result(result: CommandResult, message: String = "") -> void:
 	_state_changed()
 	_session.message(message)
@@ -91,12 +113,15 @@ func _play_result(result: CommandResult, message: String = "") -> void:
 func _on_net_applied(result: CommandResult) -> void:
 	if result.ok():
 		_play_result(result)
+		_run_next()
 	else:
+		_next = Callable()
 		_state_changed()
 		_session.refresh_all()
 
 
 func _on_net_undone() -> void:
+	_next = Callable()
 	var tray: DiceTray = _session.tray
 	if tray.is_animating():
 		tray.skip()
@@ -110,6 +135,7 @@ func _on_net_redone(result: CommandResult) -> void:
 
 
 func _on_net_refused(reason: String) -> void:
+	_next = Callable()
 	_session.message(Session.bad(reason))
 	_session.refresh_all()
 
