@@ -19,6 +19,8 @@ extends RefCounted
 ##  "blocks": [MapBlock entries in table coordinates],
 ##  "shape": optional, the heights of the ground (Ground.to_data(); brief
 ##   021). With it pieces and blocks may reach below 0 and are not cut,
+##  "trench": optional, how its trenches are drawn (brief 021b): {"seed",
+##   "duckboards"}; the rules never read it,
 ##  "notes": optional text}
 ##
 ## The rules terrain (terrain_entries()) is every placed piece's collision
@@ -34,9 +36,10 @@ const PLAIN_GROUND: String = "plain"
 const MAX_PIECES: int = 4096
 const MAX_BLOCKS: int = 4096
 const MAX_NOTES: int = 4000
+const MAX_SEED: int = 1000000000
 const MIN_SCALE: float = 0.01
 const MAX_SCALE: float = 100.0
-const KEYS: Array[String] = ["format", "name", "table", "ground", "pieces", "blocks", "notes", "description", "shape"]
+const KEYS: Array[String] = ["format", "name", "table", "ground", "pieces", "blocks", "notes", "description", "shape", "trench"]
 const PIECE_KEYS: Array[String] = ["kit", "at", "turn", "scale", "tilt", "name"]
 
 
@@ -70,6 +73,10 @@ var blocks: Array[Dictionary] = []
 var notes: String = ""
 ## The shaped ground, or null for a flat table.
 var shape: Ground = null
+## For drawing the trenches: where everything random in them comes from, and
+## whether they have duckboards.
+var trench_seed: int = 1
+var duckboards: bool = true
 ## The kit pieces it places, by id (read when the map is loaded).
 var kits: Dictionary[StringName, KitPiece] = {}
 ## Whether it places a private kit piece (then it belongs in data/private/maps/).
@@ -153,6 +160,13 @@ static func parse(p_id: StringName, data: Variant, source: String, errors: Packe
 		made.shape = Ground.parse(raw["shape"], made.table_width, made.table_depth, source, errors)
 		if made.shape == null:
 			return null
+
+	var trench: Variant = raw.get("trench", {})
+	if not trench is Dictionary or not MapBlock._is_number((trench as Dictionary).get("seed", 1)) or not (trench as Dictionary).get("duckboards", true) is bool:
+		errors.append("%s: \"trench\" must be {\"seed\", \"duckboards\"}." % source)
+		return null
+	made.trench_seed = int(clampf(float(trench.get("seed", 1)), 0.0, MAX_SEED))
+	made.duckboards = trench.get("duckboards", true)
 
 	var pieces: Variant = raw.get("pieces", [])
 	if not pieces is Array or (pieces as Array).size() > MAX_PIECES:
@@ -263,6 +277,9 @@ func to_data() -> Dictionary:
 	}
 	if shape != null:
 		out["shape"] = shape.to_data()
+		out["trench"] = {"seed": trench_seed}
+		if not duckboards:
+			out["trench"]["duckboards"] = false
 	if notes != "":
 		out["notes"] = notes
 	return out

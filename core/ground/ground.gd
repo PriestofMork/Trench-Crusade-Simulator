@@ -42,11 +42,13 @@ const WALK_PART: float = 0.5
 const RELAX_ROUNDS: int = 8
 const TILE_CELLS: int = 4
 
-## Cell marks: the wall style of a trench cell (0: not a trench), plus RAMP.
+## Cell marks: the wall style of a trench cell (0: not a trench), plus RAMP and
+## NO_DUCKBOARD (brief 021b; only for drawing).
 enum Style { NONE, BOARD, MUD, BANK }
 const STYLE_NAMES: Array[String] = ["none", "board", "mud", "bank"]
 const STYLE_MASK: int = 3
 const RAMP: int = 4
+const NO_DUCKBOARD: int = 8
 
 enum Kind { FLAT, SLOPE, WALL }
 
@@ -207,7 +209,7 @@ static func parse_sheet(data: Variant, width: float, depth: float, where: String
 			errors.append("%s: the ground's \"trench\" cells cannot be read." % where)
 			return {}
 		for mark: int in cells:
-			if mark & ~(STYLE_MASK | RAMP) != 0:
+			if mark & ~(STYLE_MASK | RAMP | NO_DUCKBOARD) != 0:
 				errors.append("%s: unknown trench cell %d." % [where, mark])
 				return {}
 	return {"heights": values, "marks": cells}
@@ -469,7 +471,11 @@ func index() -> void:
 			if _fans.has(cell):
 				kind = Kind.WALL
 				wall += 1
-				_add_walls(ix, iz, tile)
+				var before: int = walls.size()
+				_add_walls(ix, iz, walls)
+				for i: int in range(before, walls.size()):
+					_tile_walls[tile].append(i)
+					_middles.append((walls[i].a + walls[i].b) * 0.5)
 			elif a != b or a != c or a != d:
 				kind = Kind.SLOPE
 			_kind[cell] = kind
@@ -480,7 +486,8 @@ func index() -> void:
 	_measure_walls()
 
 
-func _add_walls(ix: int, iz: int, tile: int) -> void:
+## The walls of a cell that has some, added to `into`.
+func _add_walls(ix: int, iz: int, into: Array[Wall]) -> void:
 	var h: PackedFloat64Array = _corners(ix, iz)
 	var x: PackedVector2Array = _crossings(ix, iz)
 	var fan: PackedFloat64Array = _fans[iz * cells_x + ix]
@@ -495,20 +502,20 @@ func _add_walls(ix: int, iz: int, tile: int) -> void:
 		var k: int = sides[0]
 		var m: int = sides[1]
 		_add_wall(
-			origin + x[k], origin + x[m], h[(k + 1) % 4], h[k], h[m], h[(m + 1) % 4], ix, iz, tile
+			origin + x[k], origin + x[m], h[(k + 1) % 4], h[k], h[m], h[(m + 1) % 4], ix, iz, into
 		)
 		return
 	var middle: Vector2 = origin + Vector2(fan[0], fan[1])
 	for k: int in sides:
 		var l: int = (k + 1) % 4
-		_add_wall(origin + x[k], middle, h[l], h[k], fan[2 + l], fan[2 + k], ix, iz, tile)
+		_add_wall(origin + x[k], middle, h[l], h[k], fan[2 + l], fan[2 + k], ix, iz, into)
 
 
 ## A wall from a to b (in cells) with the heights on the side of corner
 ## k + 1 (`one`) and of corner k (`other`), at a and at b. Going round the
 ## cell's corners, the side of corner k + 1 lies on the left of the way into
 ## the cell in the (x, z) plane as Vector2 (normal (d.y, -d.x)).
-func _add_wall(a: Vector2, b: Vector2, one_a: float, other_a: float, one_b: float, other_b: float, ix: int, iz: int, tile: int) -> void:
+func _add_wall(a: Vector2, b: Vector2, one_a: float, other_a: float, one_b: float, other_b: float, ix: int, iz: int, into: Array[Wall]) -> void:
 	var wall: Wall = Wall.new()
 	wall.a = a * CELL
 	wall.b = b * CELL
@@ -542,9 +549,7 @@ func _add_wall(a: Vector2, b: Vector2, one_a: float, other_a: float, one_b: floa
 		wall.low_a = one_a
 		wall.low_b = one_b
 	wall.cell = iz * cells_x + ix
-	_tile_walls[tile].append(walls.size())
-	walls.append(wall)
-	_middles.append((wall.a + wall.b) * 0.5)
+	into.append(wall)
 
 
 ## At least how far each cell is from the nearest wall.
@@ -1075,13 +1080,22 @@ func ray_distance(origin: Vector3, direction: Vector3) -> float:
 ## "points" (PackedVector2Array), "closed" (the last point joins the first),
 ## and per part between two points "styles" (Style), and per point "tops" and
 ## "floors" (heights). Only walls of trench cells are in it; a bank's edge is
-## a slope, so it has no outline here.
-func trench_outlines() -> Array[Dictionary]:
+## a slope, so it has no outline here. With `ramps` the walls beside ramps are
+## in it too ("marks" has the whole cell mark of each part). Only the cells in
+## `cells` are looked at, all of them by default. Needs no index().
+func trench_outlines(ramps: bool = false, cells: Rect2i = Rect2i(0, 0, 100000, 100000)) -> Array[Dictionary]:
 	var starts: Dictionary[Vector2i, PackedInt32Array] = {}
 	var parts: Array[Wall] = []
-	for wall: Wall in walls:
-		if marks[wall.cell] & STYLE_MASK == 0 or marks[wall.cell] & RAMP != 0:
-			continue
+	cells = cells.intersection(Rect2i(0, 0, cells_x, cells_z))
+	var found: Array[Wall] = []
+	for iz: int in range(cells.position.y, cells.end.y):
+		for ix: int in range(cells.position.x, cells.end.x):
+			var cell: int = iz * cells_x + ix
+			var mark: int = marks[cell]
+			if mark == 0 or not _fans.has(cell) or (not ramps and (mark & STYLE_MASK == 0 or mark & RAMP != 0)):
+				continue
+			_add_walls(ix, iz, found)
+	for wall: Wall in found:
 		# Every part runs with its high side on the same hand.
 		if Vector2(wall.b.y - wall.a.y, wall.a.x - wall.b.x).dot(wall.high) < 0.0:
 			var turned: Wall = Wall.new()
@@ -1114,6 +1128,7 @@ func trench_outlines() -> Array[Dictionary]:
 			var tops: PackedFloat32Array = PackedFloat32Array([parts[first].top_a])
 			var floors: PackedFloat32Array = PackedFloat32Array([parts[first].low_a])
 			var styles: PackedByteArray = PackedByteArray()
+			var cell_marks: PackedByteArray = PackedByteArray()
 			var at: int = first
 			while at != -1:
 				used[at] = 1
@@ -1122,6 +1137,7 @@ func trench_outlines() -> Array[Dictionary]:
 				tops.append(wall.top_b)
 				floors.append(wall.low_b)
 				styles.append(marks[wall.cell] & STYLE_MASK)
+				cell_marks.append(marks[wall.cell])
 				at = -1
 				for next: int in starts.get(_point_key(wall.b), PackedInt32Array()):
 					if used[next] == 0:
@@ -1132,7 +1148,7 @@ func trench_outlines() -> Array[Dictionary]:
 				points.remove_at(points.size() - 1)
 				tops.remove_at(tops.size() - 1)
 				floors.remove_at(floors.size() - 1)
-			result.append({"points": points, "closed": loops, "styles": styles, "tops": tops, "floors": floors})
+			result.append({"points": points, "closed": loops, "styles": styles, "marks": cell_marks, "tops": tops, "floors": floors})
 	return result
 
 
