@@ -15,6 +15,7 @@ extends MeshInstance3D
 ## glows on its own side of the shared edge and the blue outline is on top.
 
 ## The two looks, by tier: [fill, glow, line].
+const STEEP: float = tan(deg_to_rad(TerrainRules.STEEP_SLOPE_DEGREES))
 const SAFE_COLOURS: Array[Color] = [Color(0.15, 0.5, 1.0, 0.17), Color(0.3, 0.65, 1.0, 0.5), Color(0.6, 0.86, 1.0, 1.0)]
 const RISKY_COLOURS: Array[Color] = [Color(1.0, 0.5, 0.1, 0.17), Color(1.0, 0.58, 0.15, 0.55), Color(1.0, 0.75, 0.35, 1.0)]
 ## Outline width and inner glow width, inches.
@@ -109,10 +110,29 @@ func _add_fill(
 	layer: ReachField.Layer, field: ReachField, look: Array[Color]
 ) -> void:
 	for k: int in contour.triangles.size():
+		if k % 3 == 0 and vertices.size() >= 3:
+			_drop_if_over_wall(vertices, colours, 3, field)
 		vertices.append(_on_surface(_to_table(contour.triangles[k], layer, field), layer, field, FILL_HEIGHT))
 		var depth: float = maxf(-contour.triangle_values[k], 0.0)
 		var glow: float = clampf(1.0 - depth / GLOW_WIDTH, 0.0, 1.0)
 		colours.append(look[0].lerp(look[1], glow * glow))
+	if vertices.size() >= 3:
+		_drop_if_over_wall(vertices, colours, 3, field)
+
+
+## Takes back the last `count` vertices if they lie on both sides of a wall of
+## shaped ground (the area is drawn on the floors, not up the walls).
+static func _drop_if_over_wall(vertices: PackedVector3Array, colours: PackedColorArray, count: int, field: ReachField) -> void:
+	if field.field.ground == null:
+		return
+	var first: int = vertices.size() - count
+	for k: int in range(first, vertices.size()):
+		for l: int in range(k + 1, vertices.size()):
+			var d: Vector3 = vertices[l] - vertices[k]
+			if absf(d.y) > Ground.MIN_STEP and absf(d.y) > STEEP * Vector2(d.x, d.z).length():
+				vertices.resize(first)
+				colours.resize(first)
+				return
 
 
 func _add_outline(
@@ -140,6 +160,7 @@ func _add_outline(
 			vertices.append_array([v[0], v[1], v[2], v[0], v[2], v[3]])
 			for _k: int in 6:
 				colours.append(look[2])
+			_drop_if_over_wall(vertices, colours, 6, field)
 
 
 ## Chain in layer grid coordinates -> table points (world x, z), with
