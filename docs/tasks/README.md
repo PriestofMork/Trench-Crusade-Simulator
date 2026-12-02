@@ -62,15 +62,14 @@ catch rule mistakes cheaply, not to prove every case.
 | `018-codebase-review.md` | Done |
 | `019-windows-build.md` | Done |
 | `020-miniature-models.md` | Done |
-| `021-ground-shaping.md` | Ready |
+| `021-ground-shaping.md` | Done |
+| `021b-trench-walls.md` | Ready |
+| `020b-figure-fitting.md` | Ready (after 021b) |
 
 ## Planned next (not yet written)
 
 In this order:
 
-- 021b: generated trench walls (board, mud, bank), duckboards, ramp planks and the
-  weathering shader, following the owner's reference notes in
-  `assets/private/references/trench_generator/`. Textures from Poly Haven (CC0).
 - 021c: map editor ease of use: new-map button, kit palette with pictures,
   click to place on the ground
 - 022: warband builder in the game, for New Antioch

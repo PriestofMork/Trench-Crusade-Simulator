@@ -29,6 +29,14 @@ Every terrain piece starts untagged, which means open terrain. A piece can be ta
 - A slope of up to the steep angle is walked. The cost is the distance along the slope.
 - A steeper slope is a wall, and is treated by its height like any other wall.
 
+## Shaped ground
+
+- The ground itself can rise and fall, above and below table level. It is a floor
+  like any other: standing, sight, falling, ledges and cover all work on it.
+- Ground up to the steep angle is a slope. Steeper ground is a wall of its height.
+- Ground that rises at least 1/2" gives cover like a piece. The ground a model stands
+  on does not, but the wall of the trench it stands in does.
+
 ## Walls and steps (going up)
 
 The height of a wall is the vertical distance from the floor the model is on to the
