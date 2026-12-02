@@ -36,11 +36,12 @@ static func texture_path(ground_name: String) -> String:
 	return ""
 
 
-## The ground of a `width` × `depth` table: a slab, or the shaped ground.
-static func build(width: float, depth: float, ground_name: String, shape: Ground = null) -> Node3D:
+## The ground of a `width` × `depth` table: a slab, or the shaped ground with
+## its trenches (brief 021b) if their layout is given.
+static func build(width: float, depth: float, ground_name: String, shape: Ground = null, trenches: TrenchLayout = null) -> Node3D:
 	var material: StandardMaterial3D = material_for(ground_name)
 	if shape != null:
-		return _shaped(shape, material)
+		return _shaped(shape, material, ground_name, trenches)
 	var box: BoxMesh = BoxMesh.new()
 	box.size = Vector3(width, THICKNESS, depth)
 	var ground: MeshInstance3D = MeshInstance3D.new()
@@ -51,7 +52,7 @@ static func build(width: float, depth: float, ground_name: String, shape: Ground
 	return ground
 
 
-static func _shaped(shape: Ground, material: StandardMaterial3D) -> Node3D:
+static func _shaped(shape: Ground, material: StandardMaterial3D, ground_name: String, trenches: TrenchLayout) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = "TableTop"
 	var bottom: float = -GroundMesh.SIDE_DEPTH
@@ -60,9 +61,12 @@ static func _shaped(shape: Ground, material: StandardMaterial3D) -> Node3D:
 	for cz: int in GroundMesh.chunks_z(shape):
 		for cx: int in GroundMesh.chunks_x(shape):
 			var part: MeshInstance3D = MeshInstance3D.new()
-			part.mesh = GroundMesh.chunk(shape, cx, cz, bottom)
+			part.mesh = GroundMesh.chunk(shape, cx, cz, bottom, Callable(), trenches)
 			part.material_override = material
 			root.add_child(part)
+			var walls: Node3D = TrenchView.build(trenches, Vector2i(cx, cz), ground_name) if trenches != null else null
+			if walls != null:
+				root.add_child(walls)
 	return root
 
 

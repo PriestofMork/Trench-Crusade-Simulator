@@ -20,13 +20,17 @@ static func chunks_z(ground: Ground) -> int:
 
 
 ## The mesh of chunk (cx, cz). `colour`, if given, is asked for the colour of
-## each triangle (its three corners, and whether it is part of a wall).
-static func chunk(ground: Ground, cx: int, cz: int, side_bottom: float, colour: Callable = Callable()) -> ArrayMesh:
+## each triangle (its three corners, and whether it is part of a wall). With
+## `trenches` the ground their drawn walls cover is left out (brief 021b).
+static func chunk(ground: Ground, cx: int, cz: int, side_bottom: float, colour: Callable = Callable(), trenches: TrenchLayout = null) -> ArrayMesh:
 	var tops: PackedVector3Array = PackedVector3Array()
 	var faces: PackedVector3Array = PackedVector3Array()
 	for iz: int in range(cz * CHUNK, mini((cz + 1) * CHUNK, ground.cells_z)):
 		for ix: int in range(cx * CHUNK, mini((cx + 1) * CHUNK, ground.cells_x)):
-			ground.cell_triangles(ix, iz, tops, faces)
+			if trenches == null:
+				ground.cell_triangles(ix, iz, tops, faces)
+			else:
+				_add_cell(ground, ix, iz, trenches, tops, faces)
 			if colour.is_null():
 				_add_sides(ground, ix, iz, side_bottom, faces)
 	var st: SurfaceTool = SurfaceTool.new()
@@ -40,6 +44,41 @@ static func chunk(ground: Ground, cx: int, cz: int, side_bottom: float, colour: 
 		_add_triangle(st, faces[k], faces[k + 2], faces[k + 3], colour, true)
 	st.generate_normals()
 	return st.commit()
+
+
+## A cell next to drawn trenches.
+static func _add_cell(ground: Ground, ix: int, iz: int, trenches: TrenchLayout, tops: PackedVector3Array, faces: PackedVector3Array) -> void:
+	if TrenchMesh.is_bank(ground, ix, iz):
+		return
+	# The drawn walls stand in for the faces of trench cells.
+	var mine: PackedVector3Array = PackedVector3Array()
+	var covered: bool = ground.marks[iz * ground.cells_x + ix] != 0
+	ground.cell_triangles(ix, iz, mine, PackedVector3Array() if covered else faces)
+	var bank: bool = ground.marks[iz * ground.cells_x + ix] & Ground.STYLE_MASK == Ground.Style.BANK
+	if bank or not trenches.is_near(Vector2(ix + 0.5, iz + 0.5) * Ground.CELL):
+		tops.append_array(mine)
+		return
+	for k: int in range(0, mine.size(), 3):
+		var past: PackedFloat32Array = PackedFloat32Array()
+		for j: int in 3:
+			past.append(trenches.past_cut(Vector2(mine[k + j].x, mine[k + j].z)))
+		var middle: Vector3 = (mine[k] + mine[k + 1] + mine[k + 2]) / 3.0
+		if minf(past[0], minf(past[1], past[2])) >= 0.0 or not trenches.is_behind(middle):
+			tops.append_array([mine[k], mine[k + 1], mine[k + 2]])
+			continue
+		# Keep what lies past the cut.
+		var kept: PackedVector3Array = PackedVector3Array()
+		for j: int in 3:
+			var a: Vector3 = mine[k + j]
+			var b: Vector3 = mine[k + (j + 1) % 3]
+			var da: float = past[j]
+			var db: float = past[(j + 1) % 3]
+			if da >= 0.0:
+				kept.append(a)
+			if (da >= 0.0) != (db >= 0.0):
+				kept.append(a.lerp(b, da / (da - db)))
+		for j: int in range(1, kept.size() - 1):
+			tops.append_array([kept[0], kept[j], kept[j + 1]])
 
 
 static func _add_triangle(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, colour: Callable, wall: bool) -> void:

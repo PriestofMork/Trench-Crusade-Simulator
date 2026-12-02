@@ -21,7 +21,10 @@ const SHADOW_MAX_TRIANGLES: int = 2000
 ## ruling 10: Relic Hunt places about 1,100 pieces from 58 kit pieces),
 ## unless its meshes are heavy (SHARED_MAX_TRIANGLES).
 static func build_table(root: Node3D, state: GameState, map: GameMap = null) -> void:
-	root.add_child(GroundView.build(state.table_width, state.table_depth, map.ground if map != null else GameMap.PLAIN_GROUND, state.ground))
+	var trenches: TrenchLayout = null
+	if state.ground != null:
+		trenches = TrenchLayout.make(state.ground, map.trench_seed if map != null else 1, map == null or map.duckboards)
+	root.add_child(GroundView.build(state.table_width, state.table_depth, map.ground if map != null else GameMap.PLAIN_GROUND, state.ground, trenches))
 	if map == null:
 		return
 	var by_kit: Dictionary[StringName, Array] = {}
