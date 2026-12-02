@@ -39,7 +39,7 @@ func _init() -> void:
 func show_blast(state: GameState, point: Vector3, radius: float, hit_ids: Array[int], player: int, valid: bool = true) -> void:
 	var circle: PackedVector3Array = PackedVector3Array()
 	var lifted: Vector3 = point + Vector3(0.0, LIFT, 0.0)
-	MeleeView._add_ring(circle, lifted, radius, WIDTH)
+	MeleeView._add_ring(circle, lifted, radius, WIDTH, state.ground)
 	MeleeView._add_disc(circle, lifted, 0.12)
 	MeleeView._set_mesh(_blast if valid else _invalid, circle)
 	MeleeView._set_mesh(_invalid if valid else _blast, PackedVector3Array())
@@ -48,7 +48,7 @@ func show_blast(state: GameState, point: Vector3, radius: float, hit_ids: Array[
 	for id: int in hit_ids:
 		var model: ModelState = state.get_model(id)
 		var ring: PackedVector3Array = friends if model.player == player else enemies
-		MeleeView._add_ring(ring, model.position + Vector3(0.0, LIFT + 0.01, 0.0), model.base_radius_inches() + 0.08, WIDTH * 1.4)
+		MeleeView._add_ring(ring, model.position + Vector3(0.0, LIFT + 0.01, 0.0), model.base_radius_inches() + 0.08, WIDTH * 1.4, state.ground)
 		if model.player == player:
 			friends = ring
 		else:
@@ -59,9 +59,9 @@ func show_blast(state: GameState, point: Vector3, radius: float, hit_ids: Array[
 
 ## The ring a scattering point moves onto (exactly `distance` from `from`),
 ## with `spots` on it marked valid (blue) or not (red), as `valid` says.
-func show_scatter(from: Vector3, distance: float, spots: Array[Vector3] = [], valid: Array[bool] = []) -> void:
+func show_scatter(from: Vector3, distance: float, spots: Array[Vector3] = [], valid: Array[bool] = [], ground: Ground = null) -> void:
 	var circle: PackedVector3Array = PackedVector3Array()
-	MeleeView._add_ring(circle, from + Vector3(0.0, LIFT, 0.0), distance, WIDTH * 0.6)
+	MeleeView._add_ring(circle, from + Vector3(0.0, LIFT, 0.0), distance, WIDTH * 0.6, ground)
 	MeleeView._add_disc(circle, from + Vector3(0.0, LIFT, 0.0), 0.08)
 	var bad: PackedVector3Array = PackedVector3Array()
 	for i: int in spots.size():

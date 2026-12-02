@@ -29,14 +29,12 @@ func _init() -> void:
 
 
 ## Builds a patch per zone of `scenario` (once).
-func setup(scenario: Scenario) -> void:
+func setup(scenario: Scenario, ground: Ground = null) -> void:
 	for zone: DeploymentZone in scenario.zones:
 		var mesh: ImmediateMesh = ImmediateMesh.new()
-		var triangles: PackedInt32Array = Geometry2D.triangulate_polygon(zone.polygon)
 		mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-		for index: int in triangles:
-			var p: Vector2 = zone.polygon[index]
-			mesh.surface_add_vertex(Vector3(p.x, LIFT, p.y))
+		for p: Vector3 in patch_points(zone.polygon, LIFT, ground):
+			mesh.surface_add_vertex(p)
 		mesh.surface_end()
 		var patch: MeshInstance3D = MeshInstance3D.new()
 		patch.name = "Zone_%s" % zone.name
@@ -46,6 +44,23 @@ func setup(scenario: Scenario) -> void:
 		add_child(patch)
 		_zones.append(patch)
 		_materials.append(material)
+
+
+## The triangles of a flat polygon `lift` above the table, or lying on the
+## shaped ground (its cells whose middle is in the polygon).
+static func patch_points(polygon: PackedVector2Array, lift: float, ground: Ground = null) -> PackedVector3Array:
+	var points: PackedVector3Array = PackedVector3Array()
+	if ground == null:
+		for index: int in Geometry2D.triangulate_polygon(polygon):
+			points.append(Vector3(polygon[index].x, lift, polygon[index].y))
+		return points
+	for iz: int in ground.cells_z:
+		for ix: int in ground.cells_x:
+			if Geometry2D.is_point_in_polygon((Vector2(ix, iz) + Vector2(0.5, 0.5)) * Ground.CELL, polygon):
+				ground.cell_triangles(ix, iz, points, PackedVector3Array())
+	for k: int in points.size():
+		points[k].y += lift
+	return points
 
 
 ## Shows the zones during deployment, in their owners' colours, the zone of

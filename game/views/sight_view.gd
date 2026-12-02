@@ -89,7 +89,7 @@ func show_seen(state: GameState, seen: Array[int]) -> void:
 	for id: int in seen:
 		var model: ModelState = state.get_model(id)
 		if model != null:
-			_add_ring(vertices, model.position + Vector3(0.0, 0.05, 0.0), model.base_radius_inches() + 0.3, 0.12)
+			_add_ring(vertices, model.position + Vector3(0.0, 0.05, 0.0), model.base_radius_inches() + 0.3, 0.12, state.ground)
 	_set_mesh(_marks, vertices)
 
 
@@ -147,9 +147,10 @@ static func _add_dot(vertices: PackedVector3Array, p: Vector3, size: float) -> v
 		vertices.append_array([a, b, p + Vector3.UP * size, a, b, p + Vector3.DOWN * size])
 
 
-static func _add_ring(vertices: PackedVector3Array, centre: Vector3, radius: float, width: float) -> void:
+static func _add_ring(vertices: PackedVector3Array, centre: Vector3, radius: float, width: float, ground: Ground = null) -> void:
 	var inner: float = radius - width / 2.0
 	var outer: float = radius + width / 2.0
+	var first: int = vertices.size()
 	for k: int in SEGMENTS:
 		var d0: Vector3 = Vector3(cos(TAU * k / SEGMENTS), 0, sin(TAU * k / SEGMENTS))
 		var d1: Vector3 = Vector3(cos(TAU * (k + 1) / SEGMENTS), 0, sin(TAU * (k + 1) / SEGMENTS))
@@ -157,6 +158,9 @@ static func _add_ring(vertices: PackedVector3Array, centre: Vector3, radius: flo
 			centre + d0 * inner, centre + d1 * inner, centre + d1 * outer,
 			centre + d0 * inner, centre + d1 * outer, centre + d0 * outer,
 		])
+	if GroundMesh.lies_on(ground, centre):
+		for k: int in range(first, vertices.size()):
+			vertices[k] = GroundMesh.over(ground, vertices[k])
 
 
 static func _set_mesh(instance: MeshInstance3D, vertices: PackedVector3Array) -> void:

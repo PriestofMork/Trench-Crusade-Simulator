@@ -4,7 +4,8 @@ extends RefCounted
 ## tabletop (y = 0, x in [0, width], z in [0, depth]), textured with the
 ## ground texture a map names: assets/textures/ground/<name>/albedo.(jpg|png),
 ## tiled every TILE_INCHES. "plain", or a name with no texture, gives the
-## plain fallback colour. Used by the game and by the map editor.
+## plain fallback colour. With shaped ground (brief 021) it is the ground's own
+## mesh instead (GroundMesh). Used by the game and by the map editor.
 
 const FOLDER: String = "res://assets/textures/ground"
 const THICKNESS: float = 1.0
@@ -35,10 +36,39 @@ static func texture_path(ground_name: String) -> String:
 	return ""
 
 
-## The ground slab for a `width` × `depth` table.
-static func build(width: float, depth: float, ground_name: String) -> MeshInstance3D:
+## The ground of a `width` × `depth` table: a slab, or the shaped ground.
+static func build(width: float, depth: float, ground_name: String, shape: Ground = null) -> Node3D:
+	var material: StandardMaterial3D = material_for(ground_name)
+	if shape != null:
+		return _shaped(shape, material)
 	var box: BoxMesh = BoxMesh.new()
 	box.size = Vector3(width, THICKNESS, depth)
+	var ground: MeshInstance3D = MeshInstance3D.new()
+	ground.name = "TableTop"
+	ground.mesh = box
+	ground.material_override = material
+	ground.position = Vector3(width / 2.0, -THICKNESS / 2.0, depth / 2.0)
+	return ground
+
+
+static func _shaped(shape: Ground, material: StandardMaterial3D) -> Node3D:
+	var root: Node3D = Node3D.new()
+	root.name = "TableTop"
+	var bottom: float = -GroundMesh.SIDE_DEPTH
+	for h: float in shape.heights:
+		bottom = minf(bottom, h - GroundMesh.SIDE_DEPTH)
+	for cz: int in GroundMesh.chunks_z(shape):
+		for cx: int in GroundMesh.chunks_x(shape):
+			var part: MeshInstance3D = MeshInstance3D.new()
+			part.mesh = GroundMesh.chunk(shape, cx, cz, bottom)
+			part.material_override = material
+			root.add_child(part)
+	return root
+
+
+## The material of ground `ground_name`, projected along the world's axes, so
+## it does not stretch on walls.
+static func material_for(ground_name: String) -> StandardMaterial3D:
 	var material: StandardMaterial3D = StandardMaterial3D.new()
 	material.albedo_color = PLAIN_COLOUR
 	var path: String = texture_path(ground_name)
@@ -53,9 +83,4 @@ static func build(width: float, depth: float, ground_name: String) -> MeshInstan
 			material.roughness = 1.0
 	elif ground_name != GameMap.PLAIN_GROUND:
 		push_warning("GroundView: no ground texture '%s'; using the plain ground." % ground_name)
-	var ground: MeshInstance3D = MeshInstance3D.new()
-	ground.name = "TableTop"
-	ground.mesh = box
-	ground.material_override = material
-	ground.position = Vector3(width / 2.0, -THICKNESS / 2.0, depth / 2.0)
-	return ground
+	return material

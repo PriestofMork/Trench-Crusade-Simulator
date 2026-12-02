@@ -25,7 +25,7 @@ func setup(state: GameState) -> void:
 	for i: int in m.objective_pieces.size():
 		var low: Vector2 = Vector2(INF, INF)
 		var high: Vector2 = Vector2(-INF, -INF)
-		var top: float = 0.0
+		var top: float = 0.0 if state.ground == null else -INF
 		for piece: TerrainPiece in state.terrain:
 			if not m.objective_pieces[i].has(piece.id):
 				continue
@@ -46,6 +46,12 @@ func setup(state: GameState) -> void:
 		material.albedo_color = NEUTRAL
 		ring.material_override = material
 		ring.position = Vector3(centre.x, 0.05, centre.y)
+		if state.ground != null:
+			var on_ground: PackedVector3Array = PackedVector3Array()
+			MeleeView._add_ring(on_ground, GroundMesh.over(state.ground, ring.position), radius, 0.24, state.ground)
+			ring.position = Vector3.ZERO
+			MeleeView._set_mesh(ring, on_ground)
+			material.cull_mode = BaseMaterial3D.CULL_DISABLED
 		add_child(ring)
 		var label: Label3D = Label3D.new()
 		label.name = "ObjectiveLabel%d" % i

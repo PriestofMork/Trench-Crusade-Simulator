@@ -414,7 +414,7 @@ func _build_match_views(layer: CanvasLayer) -> void:
 	if state.match_state == null:
 		return
 	_session.deployment_view = DeploymentView.new()
-	_session.deployment_view.setup(state.match_state.scenario)
+	_session.deployment_view.setup(state.match_state.scenario, state.ground)
 	add_child(_session.deployment_view)
 	_session.objective_view = ObjectiveView.new()
 	_session.objective_view.setup(state)

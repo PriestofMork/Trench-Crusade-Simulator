@@ -189,6 +189,8 @@ static func _to_table(grid_point: Vector2, layer: ReachField.Layer, field: Reach
 
 
 static func _on_surface(p: Vector2, layer: ReachField.Layer, field: ReachField, lift: float) -> Vector3:
+	if layer.surface == HeightField.TABLE and field.field.ground != null:
+		lift += GroundMesh.LIFT
 	return Vector3(p.x, field.surface_height(layer.surface, p) + lift, p.y)
 
 

@@ -39,7 +39,14 @@ static func _pick(state: GameState, origin: Vector3, direction: Vector3) -> Hit:
 		var hit: Hit = _ray_piece(piece, origin, direction)
 		if hit != null and (best == null or hit.distance < best.distance):
 			best = hit
-	if direction.y < -0.000001:
+	if state.ground != null:
+		var along: float = state.ground.ray_distance(origin, direction)
+		if along < INF and (best == null or along < best.distance):
+			best = Hit.new()
+			best.point = origin + direction * along
+			best.distance = along
+			best.normal = Vector3.UP
+	elif direction.y < -0.000001:
 		var t: float = -origin.y / direction.y
 		var p: Vector3 = origin + direction * t
 		if (

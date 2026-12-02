@@ -509,7 +509,7 @@ func _play_move(event: GameEvent) -> void:
 	var path: Array[Vector3] = []
 	for point: Vector3 in raw:
 		path.append(point)
-	var shown: Array[Vector3] = ModelView.shown_path(path, event.data.get("kinds", []))
+	var shown: Array[Vector3] = ModelView.shown_path(path, event.data.get("kinds", []), _session.state.height_field())
 	slide_started.emit()
 	_playing = true
 	var end: Vector3 = path[path.size() - 1]

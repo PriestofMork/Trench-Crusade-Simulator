@@ -57,7 +57,7 @@ func show_links(state: GameState) -> void:
 		vertices.append_array([from - side, to - side, to + side, from - side, to + side, from + side])
 		# A diamond on each base, so a link reads even end-on.
 		for end: ModelState in [a, b]:
-			_add_ring(vertices, end.position + lift, end.base_radius_inches() + 0.22, 0.1)
+			_add_ring(vertices, end.position + lift, end.base_radius_inches() + 0.22, 0.1, state.ground)
 	_set_mesh(_links, vertices)
 
 
@@ -70,7 +70,7 @@ func show_zones(state: GameState, model: ModelState) -> void:
 			if other.player == model.player or not other.on_table():
 				continue
 			var at: Vector3 = other.position + Vector3(0.0, LIFT, 0.0)
-			_add_ring(vertices, at, other.base_radius_inches() + MeleeZone.DISTANCE, ZONE_WIDTH)
+			_add_ring(vertices, at, other.base_radius_inches() + MeleeZone.DISTANCE, ZONE_WIDTH, state.ground)
 	_set_mesh(_zones, vertices)
 
 
@@ -170,9 +170,11 @@ func clear_contact_arc() -> void:
 	_set_mesh(_arc_hover, PackedVector3Array())
 
 
-static func _add_ring(vertices: PackedVector3Array, centre: Vector3, radius: float, width: float) -> void:
+## A flat ring; on shaped ground (given it, and lying on it) it follows it.
+static func _add_ring(vertices: PackedVector3Array, centre: Vector3, radius: float, width: float, ground: Ground = null) -> void:
 	var inner: float = radius - width * 0.5
 	var outer: float = radius + width * 0.5
+	var first: int = vertices.size()
 	for k: int in SEGMENTS:
 		var d0: Vector3 = Vector3(cos(TAU * k / SEGMENTS), 0, sin(TAU * k / SEGMENTS))
 		var d1: Vector3 = Vector3(cos(TAU * (k + 1) / SEGMENTS), 0, sin(TAU * (k + 1) / SEGMENTS))
@@ -180,6 +182,9 @@ static func _add_ring(vertices: PackedVector3Array, centre: Vector3, radius: flo
 			centre + d0 * inner, centre + d1 * inner, centre + d1 * outer,
 			centre + d0 * inner, centre + d1 * outer, centre + d0 * outer,
 		])
+	if GroundMesh.lies_on(ground, centre):
+		for k: int in range(first, vertices.size()):
+			vertices[k] = GroundMesh.over(ground, vertices[k])
 
 
 static func _add_disc(vertices: PackedVector3Array, centre: Vector3, radius: float) -> void:

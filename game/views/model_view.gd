@@ -236,7 +236,7 @@ func _process(delta: float) -> void:
 func _target_up() -> Vector3:
 	if state == null:
 		return Vector3.UP
-	return SightCylinder.tilt_at(state, _base)
+	return SightCylinder.tilt_at(state, _base, radius)
 
 
 ## The up direction the model is drawn with now (eased towards the floor's
@@ -270,8 +270,9 @@ static func jump_arc(a: Vector3, b: Vector3, to_middle_only: bool = false) -> Ar
 
 ## A path as it is drawn and played, from its points (start first) and how
 ## each segment is taken: climbs straight up or down the wall at the touch
-## point, drops off the edge then straight down, jumps along an arc.
-static func shown_path(path: Array[Vector3], kinds: Array) -> Array[Vector3]:
+## point, drops off the edge then straight down, jumps along an arc. Given
+## the height field, walks follow shaped ground.
+static func shown_path(path: Array[Vector3], kinds: Array, field: HeightField = null) -> Array[Vector3]:
 	var shown: Array[Vector3] = [path[0]]
 	for i: int in range(1, path.size()):
 		var a: Vector3 = path[i - 1]
@@ -281,6 +282,10 @@ static func shown_path(path: Array[Vector3], kinds: Array) -> Array[Vector3]:
 			Transitions.Kind.GAP_JUMP:
 				shown.append_array(jump_arc(a, b))
 			Transitions.Kind.WALK, Transitions.Kind.NONE:
+				if field != null and field.ground != null:
+					var count: int = maxi(ceili(a.distance_to(b) / Ground.CELL), 1)
+					for k: int in range(1, count):
+						shown.append(field.on_way(a, b, a.lerp(b, float(k) / count)))
 				shown.append(b)
 			_:
 				if b.y > a.y:

@@ -367,7 +367,7 @@ func _display_path(model: ModelState, p_plan: ChargePlan) -> Array:
 	var previous: Vector3 = model.position
 	for point: Vector3 in p_plan.path:
 		legality.segment_cost(previous, point)
-		var part: Array[Vector3] = ModelView.shown_path([previous, point] as Array[Vector3], [legality.last_kind])
+		var part: Array[Vector3] = ModelView.shown_path([previous, point] as Array[Vector3], [legality.last_kind], session.state.height_field())
 		var needs_roll: bool = Transitions.needs_roll(legality.last_kind)
 		for i: int in range(1, part.size()):
 			shown.append(part[i])

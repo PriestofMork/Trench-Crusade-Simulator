@@ -297,13 +297,13 @@ func _display_path(start: Vector3, path: Array[Vector3]) -> Array[Vector3]:
 	var kinds: Array = []
 	for i: int in range(1, points.size()):
 		kinds.append(_reach.segment_kind(points[i - 1], points[i]))
-	return ModelView.shown_path(points, kinds)
+	return ModelView.shown_path(points, kinds, session.state.height_field())
 
 
 ## Up direction of the floor a destination is on: the tilt core gives a
 ## model standing there (SightCylinder.tilt_at()).
 func _floor_normal(point: Vector3) -> Vector3:
-	return SightCylinder.tilt_at(session.state, point)
+	return SightCylinder.tilt_at(session.state, point, _reach.base_radius() if _reach != null else 0.5)
 
 
 ## Where the selected model's centre goes for a point on a floor: the closest

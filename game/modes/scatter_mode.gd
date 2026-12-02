@@ -43,7 +43,7 @@ func refresh() -> void:
 		var valid: Array[bool] = []
 		for spot: Vector3 in spots:
 			valid.append(Blast.scatter_error(state, decision.scatter_from, decision.budget, spot) == "")
-		session.blast_view.show_scatter(decision.scatter_from, decision.budget, spots, valid)
+		session.blast_view.show_scatter(decision.scatter_from, decision.budget, spots, valid, session.state.ground)
 	session.message("%s: the blast scatters exactly %d\". Click a blue spot on the ring (it must see the original point)." % [
 		UiStyle.player_bb(decision.player), int(decision.budget)
 	])
