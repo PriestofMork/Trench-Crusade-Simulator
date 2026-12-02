@@ -61,13 +61,21 @@ catch rule mistakes cheaply, not to prove every case.
 | `017-tts-map-import.md` | Done |
 | `018-codebase-review.md` | Done |
 | `019-windows-build.md` | Done |
+| `020-miniature-models.md` | Ready |
 
 ## Planned next (not yet written)
 
-- 017b: the owner's hex trench tiles as kit pieces (from Blender as .glb)
-- 017: import the miniature models and show them on their bases
-- 018: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
+In this order:
+
+- 021: ground shaping: height-map ground in the rules (below and above table level),
+  raise, lower, smooth and flatten brushes in the map editor, and a trench tool and
+  a mound tool that build from a drawn line or area
+- 022: warband builder in the game, for New Antioch
+- 023: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
   Fire, mines (Combat Engineer), Fortify, Dug In, Field Shrine, Heavy Ballistic
   Shield, Binoculars
-- 019: Heretic Legion through the importer
-- later: height-map ground (mounds), warband builder
+- 024 and on: the two-player scenarios, easiest first; each group of special rules
+  in its own brief
+- then: the campaign (Trauma, Promotions, Experience, Reinforcements, Exploration,
+  Quartermaster), built on the warband builder
+- unordered: the owner's hex trench tiles as kit pieces, Heretic Legion
