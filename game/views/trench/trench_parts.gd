@@ -201,8 +201,8 @@ static func bag_material() -> ShaderMaterial:
 		var own: bool = has_private_bags()
 		_cloth.set_shader_parameter("albedo", load(PRIVATE_COLOUR) if own else _texture("hessian_230_albedo.jpg"))
 		_cloth.set_shader_parameter("normals", load(PRIVATE_NORMAL) if own else _texture("hessian_230_normal.jpg"))
-		# What brings the texture's mean colour to sand (178, 150, 100).
-		_cloth.set_shader_parameter("tint", Vector3(1.0, 0.84, 0.66) if own else Vector3(1.72, 1.55, 1.2))
+		# What brings the texture to a dull sand colour.
+		_cloth.set_shader_parameter("tint", Vector3(1.0, 0.84, 0.66) if own else Vector3(0.85, 0.75, 0.62))
 		_cloth.set_shader_parameter("dirt", _dirt())
 	return _cloth
 
