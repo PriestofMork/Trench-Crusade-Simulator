@@ -87,9 +87,9 @@ func _init() -> void:
 	_sight_overview_button.tooltip_text = "Mark the enemies the selected model can see; dim the ones it cannot"
 	_sight_overview_button.pressed.connect(func() -> void: sight_overview_pressed.emit())
 	sight_row.add_child(_sight_overview_button)
-	_sight_debug_button = UiStyle.button("Sight cylinders (L)", "SightDebugButton")
+	_sight_debug_button = UiStyle.button("Rules cylinders (L)", "SightDebugButton")
 	_sight_debug_button.toggle_mode = true
-	_sight_debug_button.tooltip_text = "Debug: draw every model's sight cylinder, tilted as the rules use it"
+	_sight_debug_button.tooltip_text = "Draw every model as its rules cylinder instead of its figure, with its sight cylinder, tilted as the rules use it"
 	_sight_debug_button.pressed.connect(func() -> void: sight_debug_pressed.emit())
 	sight_row.add_child(_sight_debug_button)
 

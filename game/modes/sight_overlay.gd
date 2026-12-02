@@ -2,7 +2,8 @@ class_name SightOverlay
 extends RefCounted
 ## Brief 008, a helper the modes use rather than a mode: the sight line to
 ## the enemy under the cursor (Move), the overview (V: marks what the
-## selected model sees, dims the rest) and the debug cylinders (L). Sight
+## selected model sees, dims the rest) and the rules cylinders, drawn instead
+## of the figures together with the sight cylinders (L; brief 020). Sight
 ## answers come from core and are kept in the session's caches until the
 ## state changes; never worked out by a view.
 
@@ -106,6 +107,7 @@ func refresh(shown: bool) -> void:
 		unseen = split[1]
 	for id: int in _session.views:
 		_session.views[id].set_dimmed(unseen.has(id))
+		_session.views[id].show_cylinder(_debug)
 	sight_view.show_seen(state, seen)
 	_show_not_visible_labels(unseen)
 	if _debug:

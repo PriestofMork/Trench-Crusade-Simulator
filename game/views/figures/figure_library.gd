@@ -1,0 +1,76 @@
+class_name FigureLibrary
+extends RefCounted
+## Brief 020: the setup scenes of the miniatures, by unit and item id, read
+## from one private mapping file. With no file, id or scene the paths are "":
+## the model is drawn as its cylinder, the item not at all.
+##
+##   {"folder": "res://assets/glbModels/setup/",
+##    "units": {"yeoman": {"plain": "Yeoman.tscn", "2h-melee": "Yeoman-2h-melee.tscn"},
+##              "captain": {"plain": "Captain.tscn",
+##                          "with": {"big_armour": {"plain": "Captain-Armour.tscn"}}}},
+##    "items": {"rifle": "Rifle.tscn", "bayonet": {"scene": "Knife.tscn", "carry": "Hip"}}}
+##
+## "with": the poses used instead while the unit carries that item. "carry":
+## "Hip" hangs a two-handed item there rather than on the back.
+
+const FILE: String = "res://data/private/models.json"
+
+static var _standard: FigureLibrary = null
+
+var _folder: String = ""
+var _units: Dictionary = {}
+var _items: Dictionary = {}
+
+
+func _init(data: Dictionary = {}) -> void:
+	_folder = String(data.get("folder", ""))
+	_units = data.get("units", {})
+	_items = data.get("items", {})
+
+
+## The library of the mapping file (read once; empty if there is none).
+static func standard() -> FigureLibrary:
+	if _standard == null:
+		var data: Variant = null
+		if FileAccess.file_exists(FILE):
+			var errors: PackedStringArray = PackedStringArray()
+			data = DataFile.read_object(FILE, errors)
+			for error: String in errors:
+				push_error("FigureLibrary: %s" % error)
+		_standard = FigureLibrary.new(data if data is Dictionary else {})
+	return _standard
+
+
+## The figure's scene for a unit in `pose` (else in the plain pose), or "".
+func figure_path(unit_id: StringName, pose: String, item_ids: Array[StringName]) -> String:
+	var poses: Dictionary = _units.get(String(unit_id), {})
+	var with: Dictionary = poses.get("with", {})
+	for item_id: String in with:
+		if item_ids.has(StringName(item_id)):
+			poses = with[item_id]
+			break
+	for wanted: String in [pose, FigureChoice.PLAIN]:
+		var path: String = _existing(String(poses.get(wanted, "")))
+		if path != "":
+			return path
+	return ""
+
+
+## The item's scene, or "".
+func item_path(item_id: StringName) -> String:
+	var entry: Variant = _items.get(String(item_id), "")
+	if entry is Dictionary:
+		entry = (entry as Dictionary).get("scene", "")
+	return _existing(String(entry))
+
+
+## Whether the item hangs at the hip whatever its size.
+func carried_on_hip(item_id: StringName) -> bool:
+	var entry: Variant = _items.get(String(item_id), "")
+	return entry is Dictionary and String((entry as Dictionary).get("carry", "")) == FigureChoice.HIP
+
+
+func _existing(file: String) -> String:
+	if file == "" or not ResourceLoader.exists(_folder.path_join(file)):
+		return ""
+	return _folder.path_join(file)

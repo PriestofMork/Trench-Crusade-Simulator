@@ -1,6 +1,8 @@
 class_name ModelView
 extends MeshInstance3D
-## Draws one model as its rules cylinder: base diameter by height, coloured by owner.
+## Draws one model as its miniature (FigureView, brief 020), or as its rules
+## cylinder, coloured by owner: base diameter by height. The cylinder is drawn
+## when there is no figure for it here, or when asked for (show_cylinder()).
 ## A Down model lies on its side; an Out of Action model is not shown. Moves
 ## are played back segment by segment: walks slide, climbs go straight up or
 ## down the wall, jumps follow an arc and drops and falls come straight down.
@@ -41,6 +43,11 @@ var _up: Vector3 = Vector3.UP
 ## The game whose terrain decides the tilt (set by main; only read).
 var state: GameState = null
 
+var _cylinder: CylinderMesh
+## The miniature, or null.
+var _figure: FigureView = null
+var _show_cylinder: bool = false
+
 ## The underside of the base; the view follows it, tilting to the floor.
 var base_position: Vector3:
 	get:
@@ -59,13 +66,21 @@ func setup(model: ModelState) -> void:
 	cylinder.top_radius = radius
 	cylinder.bottom_radius = radius
 	cylinder.height = height
-	mesh = cylinder
+	_cylinder = cylinder
 	_material = StandardMaterial3D.new()
 	_colour = PLAYER_COLOURS[model.player]
 	_material.albedo_color = _colour
 	material_override = _material
 	_build_ring()
 	_build_label()
+	var catalog: ItemCatalog = state.rules.items if state != null else ItemCatalog.standard()
+	_figure = FigureView.create(model, catalog, FigureLibrary.standard(), _material)
+	if _figure != null:
+		_figure.position.y = -height / 2.0
+		add_child(_figure)
+		if state != null:
+			_turn_to(Vector3(state.table_width / 2.0, 0.0, state.table_depth / 2.0) - model.position)
+	_show_shape()
 	sync(model)
 
 
@@ -88,6 +103,27 @@ func sync(model: ModelState) -> void:
 		_label.position = Vector3(0.0, height / 2.0 + 0.5, 0.0)
 		_ring.position = Vector3(0.0, -height / 2.0 + 0.025, 0.0)
 		_ring.rotation = Vector3.ZERO
+
+
+## Draws the rules cylinder instead of the figure (the L toggle).
+func show_cylinder(on: bool) -> void:
+	if on == _show_cylinder:
+		return
+	_show_cylinder = on
+	_show_shape()
+
+
+func _show_shape() -> void:
+	var as_figure: bool = _figure != null and not _show_cylinder
+	mesh = null if as_figure else _cylinder
+	if _figure != null:
+		_figure.visible = as_figure
+
+
+## Turns the figure to face along `direction`, seen from above.
+func _turn_to(direction: Vector3) -> void:
+	if _figure != null and Vector2(direction.x, direction.z).length() > 0.01:
+		_figure.rotation.y = atan2(direction.x, direction.z)
 
 
 func set_selected(selected: bool) -> void:
@@ -146,6 +182,11 @@ func _apply_look() -> void:
 	else:
 		_material.emission = base.lerp(Color.WHITE, 0.6) if _selected else Color.BLACK
 		_material.emission_energy_multiplier = 0.35
+	if _figure != null:
+		_figure.show_look(
+			(FigureView.Look.ACTIVATED if _activated else 0) | (FigureView.Look.DIMMED if _dimmed else 0)
+			| (FigureView.Look.SELECTED if _selected else 0) | (FigureView.Look.HIGHLIGHTED if _highlighted else 0)
+		)
 
 
 ## Animates the view along `path` (positions of the base, start first, with
@@ -163,6 +204,7 @@ func slide_along(path: Array[Vector3], on_done: Callable) -> void:
 		if length < 0.0001:
 			continue
 		var falling: bool = step.y < -0.5 and Vector2(step.x, step.z).length() < 0.01
+		_tween.tween_callback(_turn_to.bind(step))
 		var speed: float = FALL_SPEED_INCHES_PER_SECOND if falling else SLIDE_SPEED_INCHES_PER_SECOND
 		var tweener: PropertyTweener = _tween.tween_property(self, "base_position", path[i], length / speed)
 		if falling:
