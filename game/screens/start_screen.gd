@@ -4,12 +4,13 @@ extends Control
 ## redo it): Local game (hot seat) → pick a scenario, a map (brief 016: the
 ## files of data/maps/ and data/private/maps/) and a warband for each player →
 ## Start; Test table opens the development sandbox (data/tables/
-## height_test_table.json); Quit. Warbands are the files in data/warbands/
-## and, when present, data/private/warbands/. Starting swaps this screen
+## height_test_table.json); Fitting room (brief 020b); Quit. Warbands are
+## the files in data/warbands/ and, when present, data/private/warbands/. Starting swaps this screen
 ## for the table scene (main.tscn) with the picks.
 
 const MAIN_SCENE: String = "res://game/main.tscn"
 const START_SCENE: String = "res://game/screens/start_screen.tscn"
+const FITTING_SCENE: String = "res://game/screens/fitting_room.tscn"
 
 var scenario_paths: PackedStringArray = PackedStringArray()
 var map_paths: PackedStringArray = PackedStringArray()
@@ -108,7 +109,7 @@ func _build_menu() -> void:
 	build.name = "BuildLabel"
 	build.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_menu.add_child(build)
-	for entry: Array in [["Local game", "NewGameButton", show_setup], ["Host online game", "HostButton", show_host], ["Join online game", "JoinButton", show_join], ["Load saved game", "LoadButton", show_load], ["Test table", "TestTableButton", open_test_table], ["Quit", "QuitButton", quit]]:
+	for entry: Array in [["Local game", "NewGameButton", show_setup], ["Host online game", "HostButton", show_host], ["Join online game", "JoinButton", show_join], ["Load saved game", "LoadButton", show_load], ["Test table", "TestTableButton", open_test_table], ["Fitting room", "FittingRoomButton", open_fitting_room], ["Quit", "QuitButton", quit]]:
 		var button: Button = UiStyle.button(entry[0], entry[1])
 		button.custom_minimum_size = Vector2(360, 48)
 		button.add_theme_font_size_override("font_size", 22)
@@ -255,6 +256,11 @@ func _size_mismatch() -> String:
 
 func open_test_table() -> void:
 	_swap_to(load(MAIN_SCENE).instantiate())
+
+
+## Brief 020b: placing weapons on the figures by hand.
+func open_fitting_room() -> void:
+	_swap_to(load(FITTING_SCENE).instantiate())
 
 
 func quit() -> void:
