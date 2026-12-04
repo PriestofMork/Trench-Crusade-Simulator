@@ -38,6 +38,7 @@ func test_one_set_drawn_the_other_sheathed() -> void:
 	assert_eq(_placed([&"snub_pistol", &"plank_shield"], both), ["RightHand", "LeftHand"] as Array[String])
 	# A sculpted weapon fills the right hand.
 	assert_eq(_placed([&"rivet_gun"], ["LeftHand"]), ["Back"] as Array[String])
+	assert_eq(_placed([&"great_hammer"], ["LeftHand"], true), ["LeftHand"] as Array[String], "two-handed melee in one hand")
 
 
 func test_shoot_charge_and_leaving_melee_switch_the_set() -> void:
@@ -76,3 +77,16 @@ func test_a_missing_figure_falls_back() -> void:
 	var model: ModelState = ModelState.new(1, 1, Vector3.ZERO, 32)
 	assert_null(FigureView.create(model, ItemCatalog.standard(), library, null), "drawn as a cylinder")
 	assert_eq(FigureFits.new().grip(&"rivet_gun"), Transform3D.IDENTITY, "no fits file")
+
+
+func test_a_weapon_the_pose_cannot_hold_stays_sheathed() -> void:
+	var items: Array[Weapon] = _items([&"rivet_gun", &"hook_blade"])
+	var unheld: Array[int] = [0]
+	var slots: Array[String] = []
+	for placement: FigureChoice.Placement in FigureChoice.placements(items, ["RightHand", "LeftHand"], false, [], {}, unheld):
+		slots.append(placement.slot)
+	assert_eq(slots, ["Back", "RightHand"] as Array[String], "ranged drawn, but the blade is held")
+	assert_eq(FigureChoice.pose(items, false, unheld), FigureChoice.PLAIN)
+	var fits: FigureFits = FigureFits.new({"figures": {"Fig": {"unheld": ["heavy gun"]}}})
+	assert_true(fits.is_unheld("Fig", &"mortar_tube", FigureChoice.HEAVY_GUN))
+	assert_false(fits.is_unheld("Fig", &"rivet_gun", FigureChoice.RIFLE))

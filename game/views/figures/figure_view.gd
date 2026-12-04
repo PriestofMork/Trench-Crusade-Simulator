@@ -63,13 +63,21 @@ static func create(
 	for id: StringName in ids:
 		if catalog.get_item(id) != null:
 			items.append(catalog.get_item(id))
-	var path: String = library.figure_path(model.unit.id, pose if pose != "" else FigureChoice.pose(items, melee), ids)
+	if fits == null:
+		fits = FigureFits.standard()
+	var wanted: String = pose if pose != "" else FigureChoice.pose(items, melee)
+	var path: String = library.figure_path(model.unit.id, wanted, ids)
+	if pose == "" and path != "":
+		# A weapon this pose cannot hold stays sheathed: the pose follows what
+		# is held instead.
+		var unheld: Array[int] = unheld_items(items, library, fits, FigureLibrary.key_of(path))
+		var again: String = FigureChoice.pose(items, melee, unheld)
+		if again != wanted and library.figure_path(model.unit.id, again, ids) != "":
+			path = library.figure_path(model.unit.id, again, ids)
 	var scene: PackedScene = load(path) as PackedScene if path != "" else null
 	var figure: Node3D = scene.instantiate() as Node3D if scene != null else null
 	if figure == null:
 		return null
-	if fits == null:
-		fits = FigureFits.standard()
 	var view: FigureView = FigureView.new()
 	view.name = "Figure"
 	view.key = FigureLibrary.key_of(path)
@@ -136,7 +144,8 @@ func _add_items(figure: Node3D, items: Array[Weapon], library: FigureLibrary, fi
 	for hand: String in [FigureChoice.RIGHT_HAND, FigureChoice.LEFT_HAND]:
 		if figure.has_node(hand):
 			hands.append(hand)
-	for placement: FigureChoice.Placement in FigureChoice.placements(drawn, hands, melee, small, chosen):
+	var unheld: Array[int] = unheld_items(drawn, library, fits, key)
+	for placement: FigureChoice.Placement in FigureChoice.placements(drawn, hands, melee, small, chosen, unheld):
 		var item: Weapon = drawn[placement.index]
 		var scene: PackedScene = load(library.item_path(item.id)) as PackedScene
 		if scene == null:
@@ -161,6 +170,15 @@ func _add_items(figure: Node3D, items: Array[Weapon], library: FigureLibrary, fi
 		part.source = source[0]
 		part.frame.transform = saved if saved is Transform3D else marker_frame(placement.slot, placement.count, part.grip)
 		parts.append(part)
+
+
+## The items (by index) the figure pose `figure_key` cannot hold.
+static func unheld_items(items: Array[Weapon], library: FigureLibrary, fits: FigureFits, figure_key: String) -> Array[int]:
+	var result: Array[int] = []
+	for i: int in items.size():
+		if fits.is_unheld(figure_key, items[i].id, FigureChoice.kind_of(items[i], library.item_kind(items[i].id))):
+			result.append(i)
+	return result
 
 
 ## Where an item goes when nothing was saved for it (brief 020): at the

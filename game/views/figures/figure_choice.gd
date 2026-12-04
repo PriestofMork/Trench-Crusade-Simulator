@@ -99,18 +99,19 @@ static func in_set(item: Weapon, melee: bool) -> bool:
 
 ## Whether the melee set is drawn, `melee` asked for: the other set when the
 ## asked one has no weapon and the other has (a rifleman in melee keeps his
-## rifle in his hands).
-static func drawn_melee(items: Array[Weapon], melee: bool) -> bool:
-	if _main_weapon(items, melee) == -1 and _main_weapon(items, not melee) != -1:
+## rifle in his hands). `unheld`: the items (by index) the figure cannot hold
+## believably (FigureFits.is_unheld()); they are always sheathed.
+static func drawn_melee(items: Array[Weapon], melee: bool, unheld: Array[int] = []) -> bool:
+	if _main_weapon(items, melee, unheld) == -1 and _main_weapon(items, not melee, unheld) != -1:
 		return not melee
 	return melee
 
 
 ## The pose for a model carrying `items` with the melee set drawn (`melee`)
 ## or the ranged one: a two-handed weapon in the hands takes its pose.
-static func pose(items: Array[Weapon], melee: bool = false) -> String:
-	var drawn: bool = drawn_melee(items, melee)
-	var main: int = _main_weapon(items, drawn)
+static func pose(items: Array[Weapon], melee: bool = false, unheld: Array[int] = []) -> String:
+	var drawn: bool = drawn_melee(items, melee, unheld)
+	var main: int = _main_weapon(items, drawn, unheld)
 	if main == -1 or items[main].hands != 2:
 		return PLAIN
 	return MELEE_2H if drawn else RANGED_2H
@@ -118,7 +119,8 @@ static func pose(items: Array[Weapon], melee: bool = false) -> String:
 
 ## Where each of `items` goes (leave out those with no mesh first), the
 ## melee set drawn (`melee`) or the ranged one. In the hands: the drawn
-## set's main weapon in the right hand, a shield, or a second one-handed
+## set's main weapon in the right hand (in the left, if the right holds a
+## sculpted weapon, unless it is a two-handed gun), a shield, or a second one-handed
 ## weapon, or else a HELD item in the left. Sheathed: the rest, on the back
 ## (two-handed, shields, HELD) or the hips (left first). `hands`: the hand
 ## markers the figure has; a hand that holds a sculpted weapon has none, and
@@ -126,24 +128,32 @@ static func pose(items: Array[Weapon], melee: bool = false) -> String:
 ## if two-handed. `chosen`: slots the owner chose, by index:
 ## {"drawn": slot, "sheathed": slot}, either may be missing.
 static func placements(
-	items: Array[Weapon], hands: Array[String], melee: bool = false, small: Array[int] = [], chosen: Dictionary = {}
+	items: Array[Weapon], hands: Array[String], melee: bool = false, small: Array[int] = [], chosen: Dictionary = {},
+	unheld: Array[int] = []
 ) -> Array[Placement]:
-	var drawn: bool = drawn_melee(items, melee)
+	var drawn: bool = drawn_melee(items, melee, unheld)
 	var result: Array[Placement] = []
 	var left: Array[int] = []
 	var in_hand: Array[int] = []
 	for i: int in items.size():
 		left.append(i)
-		if in_set(items[i], drawn):
+		if in_set(items[i], drawn) and not unheld.has(i):
 			in_hand.append(i)
-	var main: int = _main_weapon(items, drawn)
+	var main: int = _main_weapon(items, drawn, unheld)
 	var both_hands: bool = false
-	if hands.has(RIGHT_HAND) and main != -1:
-		result.append(Placement.new(main, RIGHT_HAND))
+	var main_hand: String = ""
+	if main != -1 and hands.has(RIGHT_HAND):
+		main_hand = RIGHT_HAND
+	elif main != -1 and hands.has(LEFT_HAND) and (items[main].hands < 2 or not items[main].has_kind(Weapon.Kind.RANGED)):
+		# The right hand holds a sculpted weapon: the left takes the main
+		# weapon, a two-handed melee one in one hand; a two-handed gun stays slung.
+		main_hand = LEFT_HAND
+	if main_hand != "":
+		result.append(Placement.new(main, main_hand))
 		left.erase(main)
 		in_hand.erase(main)
 		both_hands = items[main].hands == 2
-	if hands.has(LEFT_HAND):
+	if hands.has(LEFT_HAND) and main_hand != LEFT_HAND:
 		var left_item: int = _left_item(items, in_hand, both_hands)
 		if left_item != -1:
 			result.append(Placement.new(left_item, LEFT_HAND))
@@ -171,13 +181,13 @@ static func placements(
 ## The drawn set's main weapon: a two-handed one of its kind, else a
 ## one-handed one of its kind that is no pistol, else any weapon of the set
 ## (a pistol); -1 if the set has no weapon.
-static func _main_weapon(items: Array[Weapon], melee: bool) -> int:
+static func _main_weapon(items: Array[Weapon], melee: bool, unheld: Array[int] = []) -> int:
 	var kind: Weapon.Kind = Weapon.Kind.MELEE if melee else Weapon.Kind.RANGED
 	var best: int = -1
 	var best_rank: int = 0
 	for i: int in items.size():
 		var item: Weapon = items[i]
-		if item.is_equipment() or not in_set(item, melee):
+		if item.is_equipment() or not in_set(item, melee) or unheld.has(i):
 			continue
 		var rank: int = 1
 		if item.has_kind(kind) and not item.has_keyword(PISTOL_KEYWORD):

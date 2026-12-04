@@ -12,11 +12,15 @@ extends RefCounted
 ## the same way (item, kind, then the item on every figure).
 ##
 ##   {"figures": {"Yeoman-2h-ranged": {"size": 1.0, "lift": 0.0, "hidden": ["bayonet"],
+##        "unheld": ["heavy gun", "heavy_flamethrower"],
 ##        "items": {"rifle_id": {"at": {"RightHand": FIT}, "slots": {"sheathed": "Back"}}},
 ##        "kinds": {"rifle": {"at": {"RightHand": FIT}}}}},
 ##    "items": {"rifle_id": {"grip": FIT, "slots": {"drawn": "RightHand"}}}}
 ##   FIT: {"position": [x, y, z], "rotation": [x, y, z] (degrees), "scale": s}
 ##
+## "unheld": kinds or item ids the figure pose cannot hold believably: they
+## stay sheathed even when their set is drawn (the figure keeps the other
+## set's weapon in hand if it has one).
 ## "figures" are keyed by the setup scene's file name without extension.
 ## Saved to FILE; an exported build cannot write there and saves to
 ## USER_FILE, which is read first when it exists.
@@ -129,6 +133,19 @@ func lift(figure: String) -> float:
 ## Whether the item is not drawn on this figure (it is sculpted on the body).
 func hidden(figure: String, item_id: StringName) -> bool:
 	return (_figure(figure).get("hidden", []) as Array).has(String(item_id))
+
+
+## Whether the figure pose cannot hold the item (by id or kind).
+func is_unheld(figure: String, item_id: StringName, kind: String) -> bool:
+	var list: Array = _figure(figure).get("unheld", [])
+	return list.has(String(item_id)) or list.has(kind)
+
+
+func set_unheld(figure: String, id: String, on: bool) -> void:
+	var list: Array = _figure(figure, true).get_or_add("unheld", [])
+	list.erase(id)
+	if on:
+		list.append(id)
 
 
 ## Whether anything was placed for `kind` on `figure` (by kind or by an
