@@ -560,6 +560,7 @@ func _build_panels() -> void:
 	item_scroll.custom_minimum_size = Vector2(0, 200)
 	left.add_child(item_scroll)
 	var item_list: VBoxContainer = VBoxContainer.new()
+	item_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	item_scroll.add_child(item_list)
 	var ids: Array[StringName] = library.item_ids()
 	ids.sort_custom(func(a: StringName, b: StringName) -> bool: return _item_name(a) < _item_name(b))
@@ -582,10 +583,10 @@ func _build_panels() -> void:
 		_item_checks[id] = check
 	var size_row: HBoxContainer = HBoxContainer.new()
 	left.add_child(size_row)
-	size_row.add_child(UiStyle.label("Figure size", 14, UiStyle.DIM_COLOUR))
-	_size_edit = _spin(size_row, 0.3, 3.0, 0.01, set_figure_size)
-	size_row.add_child(UiStyle.label("height", 14, UiStyle.DIM_COLOUR))
-	_lift_edit = _spin(size_row, -1.0, 1.0, 0.005, set_figure_lift)
+	size_row.add_child(_tag("Figure size"))
+	_size_edit = _spin(size_row, 0.3, 3.0, 0.001, set_figure_size, 0.01)
+	size_row.add_child(_tag("height"))
+	_lift_edit = _spin(size_row, -1.0, 1.0, 0.001, set_figure_lift, 0.01)
 	_status = UiStyle.rich(14)
 	left.add_child(_status)
 	left.add_child(UiStyle.label("Right drag turns, middle drag pans, wheel zooms. W E R: move, rotate, scale. Arrows, Page Up/Down: nudge (Shift finer). Ctrl+Z / Ctrl+Y.", 12, UiStyle.DIM_COLOUR))
@@ -600,7 +601,7 @@ func _build_panels() -> void:
 	_picked_box.add_child(_picked_title)
 	var slot_row: HBoxContainer = HBoxContainer.new()
 	_picked_box.add_child(slot_row)
-	slot_row.add_child(UiStyle.label("Slot", 14, UiStyle.DIM_COLOUR))
+	slot_row.add_child(_tag("Slot"))
 	_slot_pick = _option(slot_row, "SlotPick")
 	for slot: String in FigureChoice.SLOTS:
 		_slot_pick.add_item(slot)
@@ -625,12 +626,13 @@ func _build_panels() -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 4
 	_picked_box.add_child(grid)
-	for row: Array in [["Position", -10.0, 10.0, 0.001], ["Rotation", -360.0, 360.0, 0.5]]:
-		grid.add_child(UiStyle.label(row[0], 13, UiStyle.DIM_COLOUR))
+	# Fine steps so saved values show as they are; the arrows step coarser.
+	for row: Array in [["Position", -10.0, 10.0, 0.01], ["Rotation", -360.0, 360.0, 1.0]]:
+		grid.add_child(_tag(row[0]))
 		for axis: int in 3:
-			_number_edits.append(_spin(grid, row[1], row[2], row[3], _on_numbers))
-	grid.add_child(UiStyle.label("Scale", 13, UiStyle.DIM_COLOUR))
-	_number_edits.append(_spin(grid, 0.01, 20.0, 0.005, _on_numbers))
+			_number_edits.append(_spin(grid, row[1], row[2], 0.0001, _on_numbers, row[3]))
+	grid.add_child(_tag("Scale"))
+	_number_edits.append(_spin(grid, 0.01, 20.0, 0.0001, _on_numbers, 0.01))
 	var buttons: HFlowContainer = HFlowContainer.new()
 	_picked_box.add_child(buttons)
 	_hide_button = UiStyle.button("Hide on this figure", "HideButton")
@@ -659,6 +661,7 @@ func _build_panels() -> void:
 	missing_scroll.custom_minimum_size = Vector2(0, 160)
 	right.add_child(missing_scroll)
 	_missing_box = VBoxContainer.new()
+	_missing_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	missing_scroll.add_child(_missing_box)
 	set_mode(FittingGizmo.Mode.MOVE)
 
@@ -683,22 +686,32 @@ func _side_panel(layer: CanvasLayer, left: bool) -> VBoxContainer:
 	return box
 
 
+## A one-line dim label.
+func _tag(text: String) -> Label:
+	var label: Label = UiStyle.label(text, 13, UiStyle.DIM_COLOUR)
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	return label
+
+
 func _option(parent: Control, node_name: String) -> OptionButton:
 	var option: OptionButton = OptionButton.new()
 	option.name = node_name
 	option.focus_mode = Control.FOCUS_NONE
 	option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	option.fit_to_longest_item = false
+	option.clip_text = true
+	option.custom_minimum_size = Vector2(60, 0)
 	parent.add_child(option)
 	return option
 
 
-func _spin(parent: Control, low: float, high: float, step: float, on_change: Callable) -> SpinBox:
+func _spin(parent: Control, low: float, high: float, step: float, on_change: Callable, arrow_step: float = 0.0) -> SpinBox:
 	var spin: SpinBox = SpinBox.new()
 	spin.min_value = low
 	spin.max_value = high
 	spin.step = step
-	spin.custom_minimum_size = Vector2(72, 0)
+	spin.custom_arrow_step = arrow_step
+	spin.custom_minimum_size = Vector2(66, 0)
 	spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spin.select_all_on_focus = true
 	spin.value_changed.connect(func(value: float) -> void:
