@@ -1,7 +1,8 @@
 class_name FigureView
 extends Node3D
 ## Brief 020: one miniature: its base with the player's rim, the figure in its
-## pose, the items it carries, and one cheap shadow for all of it. Its origin
+## pose, the items it carries (brief 020b: one set drawn, the other sheathed,
+## placed by FigureFits), and one cheap shadow for all of it. Its origin
 ## is the underside of the base, its front is +Z. Drawing only.
 
 const BASE_HEIGHT: float = 0.1
@@ -9,7 +10,7 @@ const RIM_WIDTH: float = 0.07
 const BASE_COLOUR: Color = Color(0.17, 0.15, 0.13)
 ## The shadow is cast by the body at a coarse level of detail (this bias).
 const SHADOW_LOD_BIAS: float = 0.05
-## Third and later items at one marker move out by this each.
+## Later items at one marker move out by this each.
 const CARRY_STEP: float = 0.08
 
 ## How the figure is coloured now (flags); part of the shared materials' key.
@@ -25,9 +26,36 @@ var _own: Array[Array] = []
 var _look: int = 0
 
 
+## One item as drawn (brief 020b): its kind, slot, whether it is in the
+## hands, where its placement came from (FigureFits.ITEM, KIND or MARKER),
+## and its nodes: `frame` is the placement in the figure's space, `grip`
+## (under it) the item's grip on every figure.
+class Part:
+	var id: StringName
+	var kind: String
+	var slot: String
+	var drawn: bool
+	var source: String
+	var hidden: bool
+	var frame: Node3D
+	var grip: Node3D
+
+
+## The figure pose's key in FigureFits (its scene's name).
+var key: String = ""
+## The setup scene's root.
+var body: Node3D = null
+var parts: Array[Part] = []
+
+
 ## The figure of `model`, or null if its unit has none here. `rim` is the
-## material of the base's coloured rim (the cylinder's).
-static func create(model: ModelState, catalog: ItemCatalog, library: FigureLibrary, rim: Material) -> FigureView:
+## material of the base's coloured rim (the cylinder's). `melee`: the melee
+## set is drawn (else the ranged one). `fits`: the hand placements (the
+## standard ones if null). `pose`: this pose instead of the drawn set's.
+static func create(
+	model: ModelState, catalog: ItemCatalog, library: FigureLibrary, rim: Material,
+	melee: bool = false, fits: FigureFits = null, pose: String = ""
+) -> FigureView:
 	if model.unit == null:
 		return null
 	var ids: Array[StringName] = model.weapons + model.equipment
@@ -35,20 +63,25 @@ static func create(model: ModelState, catalog: ItemCatalog, library: FigureLibra
 	for id: StringName in ids:
 		if catalog.get_item(id) != null:
 			items.append(catalog.get_item(id))
-	var path: String = library.figure_path(model.unit.id, FigureChoice.pose(items), ids)
+	var path: String = library.figure_path(model.unit.id, pose if pose != "" else FigureChoice.pose(items, melee), ids)
 	var scene: PackedScene = load(path) as PackedScene if path != "" else null
 	var figure: Node3D = scene.instantiate() as Node3D if scene != null else null
 	if figure == null:
 		return null
+	if fits == null:
+		fits = FigureFits.standard()
 	var view: FigureView = FigureView.new()
 	view.name = "Figure"
-	figure.position.y += BASE_HEIGHT
+	view.key = FigureLibrary.key_of(path)
+	view.body = figure
+	figure.scale *= fits.size(view.key)
+	figure.position.y += BASE_HEIGHT + fits.lift(view.key)
 	view.add_child(figure)
 	view._collect(figure)
-	var body: Array[MeshInstance3D] = view._meshes.duplicate()
-	view._add_items(figure, items, library)
+	var body_meshes: Array[MeshInstance3D] = view._meshes.duplicate()
+	view._add_items(figure, items, library, fits, melee)
 	view._collect(view)
-	for mesh_instance: MeshInstance3D in body:
+	for mesh_instance: MeshInstance3D in body_meshes:
 		view._add_shadow(mesh_instance)
 	view._add_base(model.base_radius_inches(), rim)
 	return view
@@ -83,51 +116,91 @@ static func _tinted(own: Material, look: int) -> Material:
 	return material
 
 
-func _add_items(figure: Node3D, items: Array[Weapon], library: FigureLibrary) -> void:
+func _add_items(figure: Node3D, items: Array[Weapon], library: FigureLibrary, fits: FigureFits, melee: bool) -> void:
 	var drawn: Array[Weapon] = []
+	var kinds: Array[String] = []
 	var small: Array[int] = []
+	var chosen: Dictionary = {}
 	for item: Weapon in items:
-		if library.item_path(item.id) != "":
-			if library.carried_on_hip(item.id):
-				small.append(drawn.size())
-			drawn.append(item)
+		if library.item_path(item.id) == "":
+			continue
+		var kind: String = FigureChoice.kind_of(item, library.item_kind(item.id))
+		if library.carried_on_hip(item.id):
+			small.append(drawn.size())
+		chosen[drawn.size()] = {
+			"drawn": fits.chosen_slot(key, item.id, kind, true), "sheathed": fits.chosen_slot(key, item.id, kind, false),
+		}
+		drawn.append(item)
+		kinds.append(kind)
 	var hands: Array[String] = []
 	for hand: String in [FigureChoice.RIGHT_HAND, FigureChoice.LEFT_HAND]:
 		if figure.has_node(hand):
 			hands.append(hand)
-	var carried: Dictionary[String, int] = {}
-	for placement: FigureChoice.Placement in FigureChoice.placements(drawn, hands, small):
-		var marker: Node3D = figure.get_node_or_null(placement.marker) as Node3D
-		var scene: PackedScene = load(library.item_path(drawn[placement.index].id)) as PackedScene
-		if marker == null or scene == null:
+	for placement: FigureChoice.Placement in FigureChoice.placements(drawn, hands, melee, small, chosen):
+		var item: Weapon = drawn[placement.index]
+		var scene: PackedScene = load(library.item_path(item.id)) as PackedScene
+		if scene == null:
 			continue
-		var visual: Node3D = scene.instantiate() as Node3D
-		if hands.has(placement.marker):
-			marker.add_child(visual)
-			continue
-		var count: int = carried.get(placement.marker, 0)
-		carried[placement.marker] = count + 1
-		var spot: Node3D = marker if count == 0 else _further_spot(figure, marker, placement.marker, count)
-		spot.add_child(visual)
-		visual.transform = carried_transform(bounds(visual)) * visual.transform
+		var part: Part = Part.new()
+		part.id = item.id
+		part.kind = kinds[placement.index]
+		part.slot = placement.slot
+		part.drawn = placement.drawn
+		part.hidden = fits.hidden(key, item.id)
+		part.grip = Node3D.new()
+		part.grip.name = "Grip"
+		part.grip.transform = fits.grip(item.id)
+		part.grip.add_child(scene.instantiate())
+		part.frame = Node3D.new()
+		part.frame.name = "Item_%s" % item.id
+		part.frame.add_child(part.grip)
+		part.frame.visible = not part.hidden
+		figure.add_child(part.frame)
+		var source: Array = [""]
+		var saved: Variant = fits.placement(key, item.id, part.kind, part.slot, source)
+		part.source = source[0]
+		part.frame.transform = saved if saved is Transform3D else marker_frame(placement.slot, placement.count, part.grip)
+		parts.append(part)
 
 
-## The second item on the back crosses the first, on the hip it hangs on the
-## other side; later ones move out a little from those.
-func _further_spot(figure: Node3D, marker: Node3D, marker_name: String, count: int) -> Node3D:
-	var spot: Node3D = Node3D.new()
-	figure.add_child(spot)
-	spot.transform = marker.transform
-	if count % 2 == 1:
-		# The marker mirrored left to right (the item itself is not mirrored).
-		var q: Quaternion = marker.quaternion
-		spot.quaternion = Quaternion(q.x, -q.y, -q.z, q.w)
-		spot.scale = marker.scale
-		if marker_name == FigureChoice.HIP:
-			spot.position.x = -marker.position.x
-	var outward: int = count if marker_name == FigureChoice.BACK else count / 2
-	spot.position.z -= CARRY_STEP * outward
-	return spot
+## Where an item goes when nothing was saved for it (brief 020): at the
+## slot's marker; on the back or a hip hung along it (carried_transform()),
+## the second on the back crossing the first, later ones a little further
+## out. `grip`: the item's grip node (its bounds).
+func marker_frame(slot: String, count: int, grip: Node3D) -> Transform3D:
+	var marker: Transform3D = marker_transform(slot)
+	if slot == FigureChoice.RIGHT_HAND or slot == FigureChoice.LEFT_HAND:
+		return marker
+	if slot == FigureChoice.BACK and count % 2 == 1:
+		marker = FigureFits.mirrored(marker)
+	marker.origin.z -= CARRY_STEP * count
+	return marker * carried_transform(bounds(grip))
+
+
+## The slot's marker in the figure's space: RightHip is Hip mirrored when the
+## scene has none; a missing hand falls back to the back; else the origin.
+func marker_transform(slot: String) -> Transform3D:
+	var names: Dictionary[String, String] = {FigureChoice.LEFT_HIP: FigureChoice.HIP}
+	var node: Node3D = body.get_node_or_null(slot) as Node3D
+	if node == null and names.has(slot):
+		node = body.get_node_or_null(names[slot]) as Node3D
+	if node == null and slot == FigureChoice.RIGHT_HIP:
+		var left: Node3D = body.get_node_or_null(FigureChoice.HIP) as Node3D
+		if left != null:
+			return FigureFits.mirrored(_relative(left))
+	if node == null and slot != FigureChoice.BACK:
+		return marker_transform(FigureChoice.BACK)
+	return _relative(node) if node != null else Transform3D.IDENTITY
+
+
+## A node's transform in the figure's space.
+func _relative(node: Node3D) -> Transform3D:
+	var result: Transform3D = node.transform
+	var parent: Node = node.get_parent()
+	while parent != null and parent != body and parent is Node3D:
+		result = (parent as Node3D).transform * result
+		parent = parent.get_parent()
+	return result
 
 
 ## How an item with these bounds hangs at a marker: centred, its longest side

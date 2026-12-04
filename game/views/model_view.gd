@@ -47,6 +47,11 @@ var _cylinder: CylinderMesh
 ## The miniature, or null.
 var _figure: FigureView = null
 var _show_cylinder: bool = false
+## Brief 020b: the melee set is drawn (else the ranged one), and whether the
+## model was in melee when last shown (DrawnSet).
+var _melee_drawn: bool = false
+var _in_melee: bool = false
+var _model: ModelState = null
 
 ## The underside of the base; the view follows it, tilting to the floor.
 var base_position: Vector3:
@@ -73,15 +78,50 @@ func setup(model: ModelState) -> void:
 	material_override = _material
 	_build_ring()
 	_build_label()
-	var catalog: ItemCatalog = state.rules.items if state != null else ItemCatalog.standard()
-	_figure = FigureView.create(model, catalog, FigureLibrary.standard(), _material)
-	if _figure != null:
-		_figure.position.y = -height / 2.0
-		add_child(_figure)
-		if state != null:
-			_turn_to(Vector3(state.table_width / 2.0, 0.0, state.table_depth / 2.0) - model.position)
+	_model = model
+	_build_figure()
+	if _figure != null and state != null:
+		_turn_to(Vector3(state.table_width / 2.0, 0.0, state.table_depth / 2.0) - model.position)
 	_show_shape()
 	sync(model)
+
+
+## The figure with the set drawn now (replacing the one there was, facing
+## the same way).
+func _build_figure() -> void:
+	var facing: float = 0.0
+	if _figure != null:
+		facing = _figure.rotation.y
+		remove_child(_figure)
+		_figure.queue_free()
+	var catalog: ItemCatalog = state.rules.items if state != null else ItemCatalog.standard()
+	_figure = FigureView.create(_model, catalog, FigureLibrary.standard(), _material, _melee_drawn)
+	if _figure != null:
+		_figure.position.y = -height / 2.0
+		_figure.rotation.y = facing
+		add_child(_figure)
+
+
+## Brief 020b: draws the melee set (`melee`) or the ranged one.
+func set_melee_drawn(melee: bool) -> void:
+	if melee == _melee_drawn:
+		return
+	_melee_drawn = melee
+	if _figure == null:
+		return
+	_build_figure()
+	_show_shape()
+	_apply_look()
+
+
+func is_melee_drawn() -> bool:
+	return _melee_drawn
+
+
+## An event of this model was played: Shoot, Charge, Fight and free attacks
+## draw their set (DrawnSet).
+func note_event(event: GameEvent) -> void:
+	set_melee_drawn(DrawnSet.after_event(_melee_drawn, event))
 
 
 ## Puts the view where the model is, upright or lying Down, and hides it
@@ -149,6 +189,8 @@ func set_highlighted(highlighted: bool) -> void:
 ## Shows the model's id, markers and Down state above it (and "melee" when
 ## it is in melee), and greys out a model that has activated this turn.
 func show_status(model: ModelState, activated: bool, activating: bool, in_melee: bool = false) -> void:
+	set_melee_drawn(DrawnSet.after_melee(_melee_drawn, _in_melee, in_melee))
+	_in_melee = in_melee
 	_activated = activated and not activating
 	var parts: PackedStringArray = PackedStringArray([str(model.id)])
 	var short_names: Dictionary[StringName, String] = {

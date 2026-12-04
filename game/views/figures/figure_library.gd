@@ -11,7 +11,9 @@ extends RefCounted
 ##    "items": {"rifle": "Rifle.tscn", "bayonet": {"scene": "Knife.tscn", "carry": "Hip"}}}
 ##
 ## "with": the poses used instead while the unit carries that item. "carry":
-## "Hip" hangs a two-handed item there rather than on the back.
+## "Hip" hangs a two-handed item there rather than on the back. "kind": the
+## item's kind for placements (FigureChoice.KINDS) when its tags do not say
+## it ("polearm").
 
 const FILE: String = "res://data/private/models.json"
 
@@ -68,6 +70,52 @@ func item_path(item_id: StringName) -> String:
 func carried_on_hip(item_id: StringName) -> bool:
 	var entry: Variant = _items.get(String(item_id), "")
 	return entry is Dictionary and String((entry as Dictionary).get("carry", "")) == FigureChoice.HIP
+
+
+## The item's kind as the mapping file names it, or "".
+func item_kind(item_id: StringName) -> String:
+	var entry: Variant = _items.get(String(item_id), "")
+	return String((entry as Dictionary).get("kind", "")) if entry is Dictionary else ""
+
+
+## The units with a figure.
+func unit_ids() -> Array[StringName]:
+	var result: Array[StringName] = []
+	for id: String in _units:
+		result.append(StringName(id))
+	return result
+
+
+## The items with a scene.
+func item_ids() -> Array[StringName]:
+	var result: Array[StringName] = []
+	for id: String in _items:
+		if item_path(StringName(id)) != "":
+			result.append(StringName(id))
+	return result
+
+
+## Every figure pose there is: {"key": its fits key, "unit", "pose",
+## "with": the item that selects it or "", "path"}.
+func figures() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for unit_id: String in _units:
+		var poses: Dictionary = _units[unit_id]
+		var groups: Array = [["", poses]]
+		var with: Dictionary = poses.get("with", {})
+		for item_id: String in with:
+			groups.append([item_id, with[item_id]])
+		for group: Array in groups:
+			for pose: String in FigureChoice.POSES:
+				var path: String = _existing(String((group[1] as Dictionary).get(pose, "")))
+				if path != "":
+					result.append({"key": key_of(path), "unit": unit_id, "pose": pose, "with": group[0], "path": path})
+	return result
+
+
+## A figure's key in FigureFits: its scene's file name without extension.
+static func key_of(path: String) -> String:
+	return path.get_file().get_basename()
 
 
 func _existing(file: String) -> String:

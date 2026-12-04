@@ -246,6 +246,8 @@ func _play(event: GameEvent) -> void:
 	var hud: Hud = _session.hud
 	var tray: DiceTray = _session.tray
 	var views: Dictionary[int, ModelView] = _session.views
+	if views.has(event.model_id):
+		views[event.model_id].note_event(event)
 	match event.kind:
 		GameEvent.Kind.TURN_STARTED:
 			hud.show_message("Turn %d begins." % event.data["turn"])
