@@ -64,7 +64,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `020-miniature-models.md` | Done |
 | `021-ground-shaping.md` | Done |
 | `021b-trench-walls.md` | Done |
-| `020b-figure-fitting.md` | Ready |
+| `020b-figure-fitting.md` | Done |
 
 ## Planned next (not yet written)
 
