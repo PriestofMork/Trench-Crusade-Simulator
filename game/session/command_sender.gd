@@ -478,6 +478,32 @@ func _play_match(event: GameEvent) -> void:
 		GameEvent.Kind.GAME_ENDED:
 			_show_vp_lines("End of the game: victory points")
 			hud.show_message(String(event.data.get("reason", "")))
+		# Brief 023: New Antioch's rules.
+		GameEvent.Kind.FIRETEAM_JOINED:
+			hud.show_message("Fireteam: model %d activates with model %d; select either to act, switch after any action." % [event.model_id, int(event.data.get("with_id", -1))])
+		GameEvent.Kind.FIRETEAM_SWITCHED:
+			if _session.selection.id != event.model_id:
+				_session.select_model(event.model_id)
+		GameEvent.Kind.ACTIVATION_FORCED:
+			hud.show_message("Hold Your Fire!: %s must activate model %d next." % [UiStyle.player_bb(event.player), event.model_id])
+		GameEvent.Kind.MINE_SET:
+			_session.sync_views()
+			hud.show_message("Model %d mined terrain piece %d." % [event.model_id, int(event.data["piece_id"])])
+		GameEvent.Kind.MINE_DETONATED:
+			_session.sync_views()
+			tray.add_effect("mine goes off")
+			hud.show_message("A mine goes off under model %d!" % event.model_id)
+		GameEvent.Kind.MINE_DEFUSED:
+			_session.sync_views()
+			hud.show_message("Model %d defuses the mine on piece %d." % [event.model_id, int(event.data["piece_id"])])
+		GameEvent.Kind.COVER_CHANGED:
+			hud.show_message("Model %d %s." % [event.model_id, "is no longer in cover (it moved)" if event.data.get("lost", false) else "counts as in cover until it moves (%s)" % String(event.data.get("label", ""))])
+		GameEvent.Kind.DEPLOYABLE_PLACED:
+			_session.sync_views()
+			hud.show_message("%s set up %s (model %d)." % [UiStyle.player_bb(event.player), String(event.data.get("item", "")), event.model_id])
+		GameEvent.Kind.DEPLOYABLE_REMOVED:
+			_session.sync_views()
+			hud.show_message("Model %d (%s) is removed: %s." % [event.model_id, String(event.data.get("item", "")), String(event.data.get("reason", ""))])
 
 
 ## The VP scored since the last lines, as tray lines (after a short pause

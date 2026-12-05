@@ -56,9 +56,13 @@ var retreat: RetreatMode
 var shoot: ShootMode
 var fight: FightMode
 var deploy: DeployMode
+var deployable: DeployableMode
+var hold_fire: HoldFireMode
 var sight: SightOverlay
 
 var _session: Session = Session.new()
+## Brief 023: the marks on MINED terrain pieces.
+var _mines: MineView = MineView.new()
 var _mode: InteractionMode
 var _overrides: OverridePanel
 var _net_panel: NetPanel = null
@@ -104,6 +108,7 @@ func _ready() -> void:
 			push_error("Test table: %s" % error)
 	TableBuilder.build_table(_table_root, state, map)
 	TableBuilder.build_views(_table_root, _models_root, state, _session.views, map)
+	_table_root.add_child(_mines)
 	var layer: CanvasLayer = TableBuilder.build_overlays(self, _session)
 	_overrides = OverridePanel.new()
 	_overrides.send = func(command: Command) -> void: _session.send(command)
@@ -196,6 +201,8 @@ func _process(delta: float) -> void:
 	_session.jobs.poll()
 	if _mode == deploy and not is_busy():
 		deploy.hover()
+	elif _mode == deployable and not is_busy():
+		deployable.hover()
 	elif _mode == scatter and not is_busy():
 		scatter.hover()
 	elif _session.selection.id != -1 and not is_busy():
@@ -293,6 +300,8 @@ func _take_action(action_id: StringName) -> String:
 		return enter_mode(shoot)
 	if action_id == &"fight":
 		return enter_mode(fight)
+	if action_id == HoldYourFireAbility.ACTION:
+		return enter_mode(hold_fire)
 	return _session.send(BeginActionCommand.new(model.player, model.id, action_id))
 
 
@@ -348,11 +357,12 @@ func _refresh_all() -> void:
 	for entry: Array in [
 		[deploy, DeployMode.is_pending], [contact, ContactMode.is_pending],
 		[scatter, ScatterMode.is_pending], [next_target, NextTargetMode.is_pending],
+		[deployable, DeployableMode.is_pending],
 	]:
 		var decision_mode: InteractionMode = entry[0]
 		var wanted: bool = mine and (entry[1] as Callable).call(state)
 		if wanted and _mode != decision_mode:
-			if decision_mode == deploy:
+			if decision_mode == deploy or decision_mode == deployable:
 				_session.selection.set_id(-1)
 			_switch_to(decision_mode)
 		elif not wanted and _mode == decision_mode:
@@ -361,7 +371,8 @@ func _refresh_all() -> void:
 	for model: ModelState in state.models:
 		var view: ModelView = _session.views[model.id]
 		view.sync(model)
-		view.show_status(model, state.turn.has_activated(model.id), state.turn.active_model_id == model.id, MeleeZone.in_melee(state, model))
+		# A Fireteam's two models are both lit while they activate (brief 023).
+		view.show_status(model, state.turn.has_activated(model.id), state.turn.in_activation(model.id), MeleeZone.in_melee(state, model))
 	_session.hud.refresh(state, selection.id, selection.descent_mode(), retreat.attack_order(), charge.active, charge.is_rolls())
 	_session.hud.show_sight_toggles(sight.is_overview(), sight.is_debug())
 	_show_weapon_choice()
@@ -369,6 +380,7 @@ func _refresh_all() -> void:
 	_mode.refresh()
 	# Melee links, and the enemy zones while a model is selected to move or charge.
 	_session.melee_view.show_links(state)
+	_mines.refresh(state)
 	var selected: ModelState = selection.model()
 	_session.melee_view.show_zones(state, selected if selected != null and _mode.shows_zones() else null)
 	sight.refresh(_mode.shows_sight())
@@ -468,6 +480,8 @@ func _build_session() -> void:
 	shoot = ShootMode.new(session)
 	fight = FightMode.new(session)
 	deploy = DeployMode.new(session)
+	deployable = DeployableMode.new(session)
+	hold_fire = HoldFireMode.new(session)
 	session.set_view_sync(_sync_views)
 	_mode = move
 	move.active = true
@@ -517,6 +531,10 @@ func _build_session() -> void:
 		return
 	var match_view: MatchHud = session.match_hud
 	match_view.entry_picked.connect(func(entry: int) -> void: deploy.pick(entry))
+	match_view.deployable_skipped.connect(func() -> void:
+		if not is_busy():
+			deployable.skip()
+	)
 	match_view.zone_chosen.connect(func(zone: int) -> void:
 		if state.pending != null and state.pending.kind == PendingDecision.Kind.CHOOSE_ZONE and not is_busy():
 			session.send(ChooseZoneCommand.new(state.pending.player, zone))

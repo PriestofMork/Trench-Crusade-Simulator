@@ -583,15 +583,60 @@ func copy_model(index: int) -> void:
 	var entry: Warband.Entry = Warband.Entry.new()
 	entry.unit_id = source.unit_id
 	entry.items = source.items.duplicate()
+	entry.upgrades = source.upgrades.duplicate()
 	entry.name = source.name
 	warband.entries.insert(index + 1, entry)
+	# Fireteams name models by index: those after the copy move down one.
+	var teams: Array[Vector2i] = []
+	for pair: Vector2i in warband.fireteams:
+		teams.append(Vector2i(pair.x + (1 if pair.x > index else 0), pair.y + (1 if pair.y > index else 0)))
+	warband.fireteams = teams
 	picked = index + 1
 	_refresh()
 
 
 func remove_model(index: int) -> void:
 	warband.entries.remove_at(index)
+	var teams: Array[Vector2i] = []
+	for pair: Vector2i in warband.fireteams:
+		if pair.x == index or pair.y == index:
+			continue
+		teams.append(Vector2i(pair.x - (1 if pair.x > index else 0), pair.y - (1 if pair.y > index else 0)))
+	warband.fireteams = teams
 	picked = mini(picked, warband.entries.size() - 1)
+	_refresh()
+
+
+## Brief 023: buys or drops upgrade `upgrade_id` (Trench Mole) for the picked model.
+func toggle_upgrade(upgrade_id: StringName) -> void:
+	var entry: Warband.Entry = warband.entries[picked]
+	if entry.upgrades.has(upgrade_id):
+		entry.upgrades.erase(upgrade_id)
+	else:
+		entry.upgrades.append(upgrade_id)
+	_refresh()
+
+
+## The index of the model in a Fireteam with model `index`, or -1.
+func fireteam_partner(index: int) -> int:
+	for pair: Vector2i in warband.fireteams:
+		if pair.x == index:
+			return pair.y
+		if pair.y == index:
+			return pair.x
+	return -1
+
+
+## Brief 023: puts the picked model in a Fireteam with model `partner`
+## (-1: in none). Either model leaves any Fireteam it was in.
+func set_fireteam(partner: int) -> void:
+	var teams: Array[Vector2i] = []
+	for pair: Vector2i in warband.fireteams:
+		if pair.x != picked and pair.y != picked and pair.x != partner and pair.y != partner:
+			teams.append(pair)
+	if partner >= 0 and partner != picked:
+		teams.append(Vector2i(mini(picked, partner), maxi(picked, partner)))
+	warband.fireteams = teams
 	_refresh()
 
 
@@ -739,6 +784,12 @@ func _fill_models() -> void:
 		for item_id: StringName in unit.pre_equipped + entry.items:
 			var item: Weapon = rules.items.get_item(item_id)
 			names.append(item.name if item != null else String(item_id))
+		for upgrade: StringName in entry.upgrades:
+			var ability: Ability = unit.upgrade_ability(upgrade)
+			names.append("[%s]" % (ability.upgrade_label() if ability != null else String(upgrade)))
+		var partner: int = fireteam_partner(i)
+		if partner >= 0:
+			names.append("Fireteam with %d" % (partner + 1))
 		items.text = "[color=%s]%s[/color]" % [UiStyle.DIM_COLOUR.to_html(false), ", ".join(names) if not names.is_empty() else "no items"]
 		for problem: String in model.problems:
 			items.text += "\n[color=%s]%s[/color]" % [UiStyle.BAD_COLOUR.to_html(false), problem]
@@ -782,6 +833,33 @@ func _fill_detail() -> void:
 			var index: int = i
 			button.pressed.connect(func() -> void: choose_kit(index))
 			kit_row.add_child(button)
+	# Brief 023: upgrades its unit offers (Trench Mole), and its Fireteam.
+	for ability: Ability in unit.upgrade_abilities():
+		var upgrade: Button = UiStyle.button("%s (+%d ducats)" % [ability.upgrade_label(), ability.upgrade_cost()], "Upgrade_%s" % ability.upgrade_id())
+		upgrade.toggle_mode = true
+		upgrade.set_pressed_no_signal(entry.upgrades.has(ability.upgrade_id()))
+		upgrade.tooltip_text = ability.meaning
+		var upgrade_id: StringName = ability.upgrade_id()
+		upgrade.pressed.connect(func() -> void: toggle_upgrade(upgrade_id))
+		_detail_box.add_child(upgrade)
+	if warband.faction != null and warband.faction.fireteams > 0:
+		var team_row: HBoxContainer = HBoxContainer.new()
+		team_row.add_theme_constant_override("separation", 6)
+		_detail_box.add_child(team_row)
+		team_row.add_child(UiStyle.label("Fireteam with:", 15))
+		var team_pick: OptionButton = OptionButton.new()
+		team_pick.name = "FireteamPick"
+		team_pick.add_item("none", 0)
+		for i: int in warband.entries.size():
+			if i == picked:
+				continue
+			var other: Warband.Entry = warband.entries[i]
+			var other_unit: Unit = rules.units.get_unit(other.unit_id)
+			team_pick.add_item("%d. %s" % [i + 1, other.name if other.name != "" else (other_unit.name if other_unit != null else String(other.unit_id))], i + 1)
+		team_pick.select(team_pick.get_item_index(fireteam_partner(picked) + 1))
+		team_pick.tooltip_text = "Up to %d Fireteams of 2 models: they activate together." % warband.faction.fireteams
+		team_pick.item_selected.connect(func(position: int) -> void: set_fireteam(team_pick.get_item_id(position) - 1))
+		team_row.add_child(team_pick)
 	# What it took.
 	_detail_box.add_child(UiStyle.label("Carries", 17, UiStyle.GOLD_COLOUR))
 	var bought: int = 0

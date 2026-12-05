@@ -14,6 +14,8 @@ signal entry_picked(entry: int)
 signal zone_chosen(zone: int)
 ## MORALE_CHOICE: Shaken (false) or flee (true).
 signal morale_chosen(flee: bool)
+## PLACE_DEPLOYABLE (brief 023): the player skips setting the piece up.
+signal deployable_skipped
 
 var _panel: PanelContainer
 var _title: RichTextLabel
@@ -143,6 +145,9 @@ func _objectives_text(state: GameState) -> String:
 func _refresh_deployment(state: GameState, picked: int) -> void:
 	var m: MatchState = state.match_state
 	var pending: PendingDecision = state.pending
+	if pending != null and pending.kind == PendingDecision.Kind.PLACE_DEPLOYABLE:
+		_refresh_deployable(state)
+		return
 	var placing: bool = DeployMode.is_pending(state) and (local_player < 0 or pending.is_for(local_player))
 	if DeployMode.is_pending(state) and not placing:
 		_deploy_label.visible = true
@@ -177,6 +182,29 @@ func _refresh_deployment(state: GameState, picked: int) -> void:
 		button.add_theme_color_override("font_color", UiStyle.player_colour(player))
 		button.pressed.connect(func() -> void: entry_picked.emit(entry))
 		_deploy_box.add_child(button)
+
+
+## Brief 023: a deployable piece (the Field Shrine) waits to be set up.
+func _refresh_deployable(state: GameState) -> void:
+	var pending: PendingDecision = state.pending
+	var mine: bool = local_player < 0 or pending.is_for(local_player)
+	_deploy_label.visible = true
+	_deploy_box.visible = mine
+	if not mine:
+		_deploy_key = ""
+		_deploy_label.text = "[b]Deployment[/b]: waiting for %s to set up a piece." % UiStyle.player_bb(pending.player)
+		return
+	_deploy_label.text = "[b]Deployment[/b]: %s: %s Click the table:" % [UiStyle.player_bb(pending.player), pending.prompt]
+	var key: String = "deployable/%d/%d" % [pending.player, pending.model_id]
+	if key == _deploy_key:
+		return
+	_deploy_key = key
+	for child: Node in _deploy_box.get_children():
+		_deploy_box.remove_child(child)
+		child.queue_free()
+	var skip: Button = UiStyle.button("Skip (do not set it up)", "SkipDeployable")
+	skip.pressed.connect(func() -> void: deployable_skipped.emit())
+	_deploy_box.add_child(skip)
 
 
 func _refresh_prompt(state: GameState) -> void:

@@ -236,8 +236,12 @@ func refresh_status(state: GameState) -> void:
 		var text: String = "To act: %s" % UiStyle.player_bb(t.player_to_act)
 		if local_player >= 0:
 			text = "[b]Your activation[/b]" if t.player_to_act == local_player else "Opponent's activation (%s)" % UiStyle.player_bb(t.player_to_act)
-		if t.active_model_id != -1:
+		if t.team_ids.size() > 1:
+			text += "\nFireteam activating: models %s (select either)." % " and ".join(t.team_ids.map(func(id: int) -> String: return str(id)))
+		elif t.active_model_id != -1:
 			text += "\nModel %d is activating." % t.active_model_id
+		elif t.forced_model_id != -1:
+			text += "\nHold Your Fire!: model %d must activate next." % t.forced_model_id
 		else:
 			text += "\nSelect a model that has not activated."
 		_decision_label.text = text
@@ -332,7 +336,7 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 		return
 	var t: TurnState = state.turn
 	var status: String = "not activated"
-	if t.active_model_id == model.id:
+	if t.in_activation(model.id):
 		status = "[color=#%s]activating[/color]" % UiStyle.GOLD_COLOUR.to_html(false)
 	elif t.has_activated(model.id):
 		status = "[color=#%s]activated[/color]" % UiStyle.DIM_COLOUR.to_html(false)
@@ -406,6 +410,20 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 		lines.append("[color=#%s]Down[/color] (stands up when it activates, then moves half)" % UiStyle.BAD_COLOUR.to_html(false))
 	elif t.active_model_id == model.id and t.stood_up:
 		lines.append("Stood up this activation: half movement")
+	# Brief 023: New Antioch's states.
+	if model.is_deployable():
+		lines.append("A piece set up on the table: enemies may shoot, charge and fight it; any hit removes it.")
+	var partner: int = Fireteams.partner_of(state, model.id)
+	if partner != -1:
+		var parked: String = " (switch to it after any action)" if t.parked.has(partner) else ""
+		lines.append("Fireteam with model %d: they activate together%s." % [partner, parked])
+	if model.cover_until_moved != &"":
+		var cover_ability: Ability = AbilityRegistry.standard().get_ability(model.cover_until_moved)
+		lines.append("[color=#%s]In cover[/color] until it moves (%s)." % [
+			UiStyle.GOOD_COLOUR.to_html(false), cover_ability.label if cover_ability != null else String(model.cover_until_moved)
+		])
+	if t.forced_model_id == model.id:
+		lines.append("[color=#%s]Hold Your Fire![/color] It must be the next model its player activates." % UiStyle.BAD_COLOUR.to_html(false))
 	var melee: Array[int] = MeleeZone.enemy_ids_within(state, model)
 	var own_move: bool = (
 		state.pending != null and state.pending.kind == PendingDecision.Kind.MOVE and state.pending.model_id == model.id

@@ -288,6 +288,14 @@ func hover() -> bool:
 	label.text = "%.1f\" of %.1f\"" % [cost, _reach.budget]
 	if surcharge > 0.0:
 		label.text += "  (incl. %.1f\" to stop on the obstacle)" % surcharge
+	# Brief 023: the move stops where it first touches a MINED piece.
+	var full: Array[Vector3] = [model.position]
+	full.append_array(path)
+	var mine: Dictionary = Mines.first_contact_on_path(session.state, model, full)
+	if not mine.is_empty():
+		roll_points.append(mine["point"])
+		preview.show_roll_points(roll_points)
+		labels.append("stops at mined piece %d" % int(mine["piece_id"]))
 	if not labels.is_empty():
 		label.text = "  -  ".join(labels) + "\n" + label.text
 		if _pinned == null:

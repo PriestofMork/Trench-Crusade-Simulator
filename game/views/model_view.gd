@@ -201,6 +201,14 @@ func show_status(model: ModelState, activated: bool, activating: bool, in_melee:
 			parts.append("%s%d" % [short_names.get(kind, String(kind)), model.marker_count(kind)])
 	if model.down:
 		parts.append("DOWN")
+	# Brief 023: a deployed piece says what it is; a Fireteam member names its partner.
+	if model.is_deployable():
+		parts.append(String(model.deployable).capitalize())
+	var partner: int = Fireteams.partner_of(state, model.id) if state != null else -1
+	if partner != -1:
+		parts.append("team+%d" % partner)
+	if model.cover_until_moved != &"":
+		parts.append("cover")
 	if in_melee:
 		parts.append("melee")
 	if _activated:
