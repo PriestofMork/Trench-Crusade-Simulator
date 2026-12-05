@@ -2,7 +2,11 @@
 extends VBoxContainer
 ## The "TC Map" dock (brief 016, ruling 4): snapping switches, hex snap and
 ## its size, the rules view, the scenario overlay, Check, Export map and
-## Export kit piece, and the ground brushes (brief 021). Acts on the scene open in the editor.
+## Export kit piece, and the ground brushes (brief 021; lines, ramps and
+## duckboard runs: brief 021c). Acts on the scene open in the editor.
+
+## The Make ramp button was pressed.
+signal make_ramp
 
 var _output: RichTextLabel
 var _scenario: OptionButton
@@ -67,6 +71,20 @@ func _add_brushes() -> void:
 	var land: Array = [GroundSheet.Brush.RAISE, GroundSheet.Brush.LOWER, GroundSheet.Brush.SMOOTH, GroundSheet.Brush.FLATTEN, GroundSheet.Brush.SET]
 	var dig: Array = [GroundSheet.Brush.TRENCH]
 	var heap: Array = [GroundSheet.Brush.MOUND]
+	var lines: Array = []
+	lines.assign(GroundSheet.LINE_BRUSHES)
+	var modes: OptionButton = OptionButton.new()
+	modes.add_item("Freehand")
+	modes.add_item("Line")
+	modes.selected = 1 if TcMapSettings.painting[&"line"] else 0
+	modes.item_selected.connect(func(index: int) -> void:
+		TcMapSettings.painting[&"line"] = index == 1
+		_show_brush_rows()
+	)
+	add_child(modes)
+	_brush_rows.append(modes)
+	_brush_uses.append(lines)
+	_slider("Corners", &"corner_radius", 0.0, 6.0, 0.25, lines)
 	_slider("Radius", &"radius", 0.25, 12.0, 0.25, land + [GroundSheet.Brush.ERASE, GroundSheet.Brush.NO_DUCKBOARD, GroundSheet.Brush.DUCKBOARD])
 	_slider("Strength", &"strength", 0.05, 1.0, 0.05, land)
 	_slider("Soft edge", &"soft", 0.0, 1.0, 0.05, land)
@@ -84,6 +102,12 @@ func _add_brushes() -> void:
 	_slider("Width", &"mound_width", 1.0, 24.0, 0.25, heap)
 	_slider("Height", &"mound_height", 0.25, 8.0, 0.25, heap)
 	_slider("Steepness", &"mound_steepness", 5.0, 60.0, 1.0, heap)
+	var make: Button = Button.new()
+	make.text = "Make ramp"
+	make.pressed.connect(func() -> void: make_ramp.emit())
+	add_child(make)
+	_brush_rows.append(make)
+	_brush_uses.append([GroundSheet.Brush.RAMP])
 	_brush_hint = Label.new()
 	_brush_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_brush_hint)
@@ -122,13 +146,20 @@ func _show_brush_rows() -> void:
 	var brush: int = TcMapSettings.painting[&"brush"]
 	for k: int in _brush_rows.size():
 		_brush_rows[k].visible = _brush_uses[k].has(brush)
+	var line: bool = TcMapSettings.painting[&"line"] and GroundSheet.LINE_BRUSHES.has(brush)
 	match brush:
+		_ when line:
+			_brush_hint.text = "Click to add corners; Enter, a double click or clicking the last corner again finishes. Backspace takes back a corner, Escape cancels. Snaps to 15° steps and onto trenches' middle lines; Shift: 90° steps; Alt: no snapping."
 		GroundSheet.Brush.RAISE, GroundSheet.Brush.LOWER:
 			_brush_hint.text = "Shift swaps raise and lower."
 		GroundSheet.Brush.FLATTEN:
 			_brush_hint.text = "Flattens to the height where the stroke begins."
 		GroundSheet.Brush.RAMP:
-			_brush_hint.text = "Drag from low ground to high ground."
+			_brush_hint.text = "Click the foot, then the top. Drag either end to move it; Enter or Make ramp makes it, Escape cancels. Ends snap to the trench floor and the ground above, turns to 15° steps; Shift: 90° steps; Alt: no snapping."
+		GroundSheet.Brush.DUCKBOARD_RUN:
+			_brush_hint.text = "Drag to lay planks along the way (drawing only)."
+		GroundSheet.Brush.NO_DUCKBOARD:
+			_brush_hint.text = "Also takes away the hand-placed runs it touches."
 		_:
 			_brush_hint.text = ""
 	_brush_hint.visible = _brush_hint.text != ""

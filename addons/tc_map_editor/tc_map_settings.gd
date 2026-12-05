@@ -33,6 +33,7 @@ static var painting: Dictionary[StringName, Variant] = {
 	&"brush": GroundSheet.Brush.NONE, &"radius": 2.0, &"strength": 0.5, &"soft": 0.7, &"set_height": 1.0,
 	&"trench_width": 2.7, &"trench_depth": 2.0, &"style": Ground.Style.BOARD,
 	&"mound_width": 6.0, &"mound_height": 2.0, &"mound_steepness": 35.0,
+	&"line": false, &"corner_radius": 0.0,
 }
 static var _busy: bool = false
 ## Pieces placed in this editing session that still follow the ground, with
