@@ -1,41 +1,34 @@
 class_name FigureFits
 extends RefCounted
-## Brief 020b: the placements the owner made by hand in the fitting room,
-## one private JSON file. Not part of the rules-data hash. For an item on a
-## figure pose the most exact placement wins (ruling 3):
-##   1. this figure pose, this item, this slot;
-##   2. this figure pose, this kind of item (FigureChoice.KINDS), this slot;
-##   3. the marker of the slot in the pose's setup scene (brief 020).
-## Each item also has a grip (where its grip is, its true size) that applies
-## on every figure, under the placement. A placement is in the figure's own
-## space (its setup scene's root). The slot an item goes to can be chosen
-## the same way (item, kind, then the item on every figure).
+## Briefs 020b and 020c: what the owner set in the fitting room, one private
+## JSON file. Not part of the rules-data hash. Since 020c (format version 2)
+## it holds marks, not placements: where each hand holds on each figure pose,
+## where each weapon is held (GripMarks), and the few per-pair settings left:
+## pins, "cannot hold" and nudges. Weapons are clipped into hands from the
+## marks (GripFitting). The 020b placements ("figures", "items") are not read
+## any more but are left in the file untouched.
 ##
-##   {"figures": {"Yeoman-2h-ranged": {"size": 1.0, "lift": 0.0, "hidden": ["bayonet"],
-##        "unheld": ["heavy gun", "heavy_flamethrower"],
-##        "items": {"rifle_id": {"at": {"RightHand": FIT}, "slots": {"sheathed": "Back"}}},
-##        "kinds": {"rifle": {"at": {"RightHand": FIT}}}}},
-##    "items": {"rifle_id": {"grip": FIT, "slots": {"drawn": "RightHand"}}}}
-##   FIT: {"position": [x, y, z], "rotation": [x, y, z] (degrees), "scale": s}
+##   {"version": 2, "figures": {...020b...}, "items": {...020b...},
+##    "grips": {"margin": 0.3,
+##      "figures": {"Yeoman-2h-ranged": {"RightHand": HAND, "LeftHand": HAND,
+##          "Back": HAND, "ShieldBack": HAND, "LeftHip": HAND, "RightHip": HAND,
+##          "main": "RightHand", "pins": ["rifle", "heavy_flamethrower"],
+##          "cannot": ["polearm"], "nudges": {"heavy_flamethrower": FIT},
+##          "size": 1.0, "lift": 0.0}},
+##      "weapons": {"Heavy-Flamer": GRIPS}}}
+##   HAND and GRIPS: see GripMarks. FIT: {"position": [x, y, z], "rotation": [x, y, z] (degrees)}
 ##
-## "unheld": kinds or item ids the figure pose cannot hold believably: they
-## stay sheathed even when their set is drawn (the figure keeps the other
-## set's weapon in hand if it has one).
-## "poses": item id or kind to another pose of the same figure ("2h-ranged"),
-## taken when that item is in the hands (a polearm held like a rifle).
-## "figures" are keyed by the setup scene's file name without extension.
+## "figures" are keyed by the figure's setup scene's name, "weapons" by the
+## weapon's (FigureLibrary.key_of()): items sharing a mesh share its marks.
+## "main": the hand that holds the main grip (else GripMarks.both_hands()
+## picks). "pins": item ids or kinds this pose is taken for when drawn.
+## "cannot": item ids or kinds this pose never holds.
 ## Saved to FILE; an exported build cannot write there and saves to
 ## USER_FILE, which is read first when it exists.
 
 const FILE: String = "res://data/private/figure_fits.json"
 const USER_FILE: String = "user://figure_fits.json"
-
-## Where a change counts (the fitting room's scope).
-const ITEM: String = "item"
-const KIND: String = "kind"
-const EVERY: String = "every"
-## Where an item's placement came from.
-const MARKER: String = "marker"
+const VERSION: int = 2
 
 static var _standard: FigureFits = null
 
@@ -69,6 +62,7 @@ static func standard() -> FigureFits:
 func save() -> String:
 	if path == "":
 		return ""
+	data["version"] = VERSION
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
@@ -87,116 +81,83 @@ func restore(copy: Dictionary) -> void:
 	data = copy.duplicate(true)
 
 
-# --- Reading -----------------------------------------------------------------
+# --- Figure poses --------------------------------------------------------------
 
 
-## The saved placement of `item_id` (of `kind`) in `slot` on `figure`, or
-## null for the marker; with where it came from in `source[0]` if given.
-func placement(figure: String, item_id: StringName, kind: String, slot: String, source: Array = []) -> Variant:
-	var levels: Array = [[ITEM, String(item_id)], [KIND, kind]]
-	for level: Array in levels:
-		var fit: Variant = _entry(figure, level[0], level[1]).get("at", {}).get(slot)
-		if fit is Dictionary:
-			if source.size() > 0:
-				source[0] = level[0]
-			return from_fit(fit)
-	if source.size() > 0:
-		source[0] = MARKER
-	return null
+## Whether the pose has a record of marks at all (else its 020 markers stand in).
+func has_figure(figure: String) -> bool:
+	return _figures().has(figure)
 
 
-## The item's grip on every figure (identity if none was made).
-func grip(item_id: StringName) -> Transform3D:
-	var fit: Variant = _item(String(item_id)).get("grip")
-	return from_fit(fit) if fit is Dictionary else Transform3D.IDENTITY
+## A hand or sheath mark (GripMarks.FIGURE_MARKS) of the pose, or null.
+func mark(figure: String, name_: String) -> GripMarks.Hand:
+	return GripMarks.Hand.read(_figure(figure).get(name_))
 
 
-## The slot the owner chose for the item when it is drawn (`drawn`) or
-## sheathed, or "": item on this figure, kind on this figure, then the item
-## on every figure.
-func chosen_slot(figure: String, item_id: StringName, kind: String, drawn: bool) -> String:
-	var state: String = "drawn" if drawn else "sheathed"
-	for record: Dictionary in [_entry(figure, ITEM, String(item_id)), _entry(figure, KIND, kind), _item(String(item_id))]:
-		var slot: String = String(record.get("slots", {}).get(state, ""))
-		if slot != "":
-			return slot
-	return ""
+## Sets a mark; null removes it (an unmarked hand holds nothing).
+func set_mark(figure: String, name_: String, hand: GripMarks.Hand) -> void:
+	var record: Dictionary = _figure(figure, true)
+	if hand == null:
+		record.erase(name_)
+	else:
+		record[name_] = hand.write()
 
 
-## The figure's size (a factor) and its height on the base (inches).
-func size(figure: String) -> float:
-	return float(_figure(figure).get("size", 1.0))
+## The hand the pose names as the main one, or "".
+func main_hand(figure: String) -> String:
+	return String(_figure(figure).get("main", ""))
 
 
-func lift(figure: String) -> float:
-	return float(_figure(figure).get("lift", 0.0))
+func set_main_hand(figure: String, hand: String) -> void:
+	if hand == "":
+		_figure(figure, true).erase("main")
+	else:
+		_figure(figure, true)["main"] = hand
 
 
-## Whether the item is not drawn on this figure (it is sculpted on the body).
-func hidden(figure: String, item_id: StringName) -> bool:
-	return (_figure(figure).get("hidden", []) as Array).has(String(item_id))
+## Whether the pose is pinned to the item (by id or kind).
+func is_pinned(figure: String, item_id: StringName, kind: String) -> bool:
+	return _listed(figure, "pins", item_id, kind)
 
 
-## Whether the figure pose cannot hold the item (by id or kind).
-func is_unheld(figure: String, item_id: StringName, kind: String) -> bool:
-	var list: Array = _figure(figure).get("unheld", [])
-	return list.has(String(item_id)) or list.has(kind)
+## Whether the owner marked that the pose cannot hold the item (by id or kind).
+func cannot_hold(figure: String, item_id: StringName, kind: String) -> bool:
+	return _listed(figure, "cannot", item_id, kind)
 
 
-## The pose the figure takes instead of `figure` when the item (by id, then
-## kind) is in its hands, or "".
-func pose_for(figure: String, item_id: StringName, kind: String) -> String:
-	var poses: Dictionary = _figure(figure).get("poses", {})
-	return String(poses.get(String(item_id), poses.get(kind, "")))
-
-
-func set_unheld(figure: String, id: String, on: bool) -> void:
-	var list: Array = _figure(figure, true).get_or_add("unheld", [])
+## Adds or removes `id` (an item id or a kind) in the pose's "pins" or "cannot".
+func set_listed(figure: String, list_name: String, id: String, on: bool) -> void:
+	var list: Array = _figure(figure, true).get_or_add(list_name, [])
 	list.erase(id)
 	if on:
 		list.append(id)
 
 
-## Whether anything was placed for `kind` on `figure` (by kind or by an
-## item of that kind among `item_kinds`: item id to kind).
-func has_kind_placement(figure: String, kind: String, item_kinds: Dictionary) -> bool:
-	if not (_entry(figure, KIND, kind).get("at", {}) as Dictionary).is_empty():
-		return true
-	for item_id: String in _figure(figure).get("items", {}):
-		if item_kinds.get(item_id, "") == kind and not (_entry(figure, ITEM, item_id).get("at", {}) as Dictionary).is_empty():
-			return true
-	return false
+func listed(figure: String, list_name: String) -> Array:
+	return _figure(figure).get(list_name, [])
 
 
-# --- Changing -----------------------------------------------------------------
+## The nudge on top of the clipped item on this pose, or null.
+func nudge(figure: String, item_id: StringName) -> Variant:
+	var fit: Variant = _figure(figure).get("nudges", {}).get(String(item_id))
+	return from_fit(fit) if fit is Dictionary else null
 
 
-## Saves a placement for the item (`scope` ITEM, `id` the item) or its kind
-## (KIND, `id` the kind) in `slot` on `figure`; null removes it.
-func set_placement(figure: String, scope: String, id: String, slot: String, transform: Variant) -> void:
-	var at: Dictionary = _entry(figure, scope, id, true).get_or_add("at", {})
-	if transform is Transform3D:
-		at[slot] = to_fit(transform)
+func set_nudge(figure: String, item_id: StringName, transform: Variant) -> void:
+	var nudges: Dictionary = _figure(figure, true).get_or_add("nudges", {})
+	if transform is Transform3D and not (transform as Transform3D).is_equal_approx(Transform3D.IDENTITY):
+		nudges[String(item_id)] = to_fit(transform)
 	else:
-		at.erase(slot)
+		nudges.erase(String(item_id))
 
 
-func set_grip(item_id: StringName, transform: Transform3D) -> void:
-	if transform.is_equal_approx(Transform3D.IDENTITY):
-		_item(String(item_id), true).erase("grip")
-	else:
-		_item(String(item_id), true)["grip"] = to_fit(transform)
+## The figure's size (a factor) and its height on the base (inches).
+func size(figure: String) -> float:
+	return float(_figure(figure).get("size", _old_figure(figure).get("size", 1.0)))
 
 
-## Chooses the item's slot when drawn or sheathed, for `scope` (ITEM and
-## KIND on `figure`, EVERY on every figure); "" forgets the choice.
-func set_chosen_slot(figure: String, scope: String, id: String, drawn: bool, slot: String) -> void:
-	var record: Dictionary = _item(id, true) if scope == EVERY else _entry(figure, scope, id, true)
-	var slots: Dictionary = record.get_or_add("slots", {})
-	if slot == "":
-		slots.erase("drawn" if drawn else "sheathed")
-	else:
-		slots["drawn" if drawn else "sheathed"] = slot
+func lift(figure: String) -> float:
+	return float(_figure(figure).get("lift", _old_figure(figure).get("lift", 0.0)))
 
 
 func set_size(figure: String, value: float) -> void:
@@ -207,55 +168,74 @@ func set_lift(figure: String, value: float) -> void:
 	_figure(figure, true)["lift"] = value
 
 
-func set_hidden(figure: String, item_id: StringName, on: bool) -> void:
-	var list: Array = _figure(figure, true).get_or_add("hidden", [])
-	list.erase(String(item_id))
-	if on:
-		list.append(String(item_id))
+## Copies the pose's hand and sheath marks (and its main hand) to `to`.
+func copy_marks(from: String, to: String) -> void:
+	var source: Dictionary = _figure(from)
+	var target: Dictionary = _figure(to, true)
+	for name_: String in GripMarks.FIGURE_MARKS + ["main"]:
+		if source.has(name_):
+			var value: Variant = source[name_]
+			target[name_] = (value as Dictionary).duplicate(true) if value is Dictionary else value
+		else:
+			target.erase(name_)
 
 
-## Copies what `from` has saved for the item or kind (`scope`, `id`) to `to`.
-func copy_entry(from: String, to: String, scope: String, id: String) -> void:
-	var source: Dictionary = _entry(from, scope, id)
-	var group: Dictionary = _figure(to, true).get_or_add("items" if scope == ITEM else "kinds", {})
-	group[id] = source.duplicate(true)
+# --- Weapons ---------------------------------------------------------------
 
 
-# --- Transforms ---------------------------------------------------------------
+## The weapon's grip marks (defaults, not `marked`, if none were set).
+func grips(weapon: String) -> GripMarks.Grips:
+	return GripMarks.Grips.read(_weapons().get(weapon))
+
+
+func has_grips(weapon: String) -> bool:
+	return grips(weapon).marked
+
+
+## The weapon's raw record (the fitting room edits it).
+func weapon_record(weapon: String, make: bool = false) -> Dictionary:
+	var weapons: Dictionary = _weapons(make)
+	return weapons.get_or_add(weapon, {}) if make else weapons.get(weapon, {})
+
+
+## Sets one of the weapon's marks: a pole {"from", "to"}, a point [x, y, z],
+## a number; null removes it.
+func set_weapon_mark(weapon: String, name_: String, value: Variant) -> void:
+	var record: Dictionary = weapon_record(weapon, true)
+	if value == null:
+		record.erase(name_)
+	else:
+		record[name_] = value
+
+
+# --- Settings -------------------------------------------------------------------
+
+
+## How far a support grip may end from its hand.
+func margin() -> float:
+	return float(_grips().get("margin", GripMarks.MARGIN))
+
+
+func set_margin(value: float) -> void:
+	_grips(true)["margin"] = value
+
+
+# --- Transforms -----------------------------------------------------------------
 
 
 static func to_fit(transform: Transform3D) -> Dictionary:
-	var scale: Vector3 = transform.basis.get_scale()
 	var euler: Vector3 = transform.basis.orthonormalized().get_euler()
 	return {
 		"position": [_round(transform.origin.x), _round(transform.origin.y), _round(transform.origin.z)],
 		"rotation": [_round(rad_to_deg(euler.x)), _round(rad_to_deg(euler.y)), _round(rad_to_deg(euler.z))],
-		"scale": _round((scale.x + scale.y + scale.z) / 3.0),
 	}
 
 
 static func from_fit(fit: Dictionary) -> Transform3D:
 	var p: Array = fit.get("position", [0, 0, 0])
 	var r: Array = fit.get("rotation", [0, 0, 0])
-	var s: float = float(fit.get("scale", 1.0))
 	var euler: Vector3 = Vector3(deg_to_rad(float(r[0])), deg_to_rad(float(r[1])), deg_to_rad(float(r[2])))
-	return Transform3D(Basis.from_euler(euler).scaled(Vector3.ONE * s), Vector3(float(p[0]), float(p[1]), float(p[2])))
-
-
-## The same placement on the other side of the figure (X mirrored); the
-## item keeps its own handedness.
-static func mirrored(transform: Transform3D) -> Transform3D:
-	var flip: Basis = Basis(Vector3(-1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
-	return Transform3D(flip * transform.basis * flip, Vector3(-transform.origin.x, transform.origin.y, transform.origin.z))
-
-
-## The slot on the other side ("" for the back).
-static func opposite(slot: String) -> String:
-	var pairs: Dictionary[String, String] = {
-		FigureChoice.RIGHT_HAND: FigureChoice.LEFT_HAND, FigureChoice.LEFT_HAND: FigureChoice.RIGHT_HAND,
-		FigureChoice.RIGHT_HIP: FigureChoice.LEFT_HIP, FigureChoice.LEFT_HIP: FigureChoice.RIGHT_HIP,
-	}
-	return pairs.get(slot, "")
+	return Transform3D(Basis.from_euler(euler), Vector3(float(p[0]), float(p[1]), float(p[2])))
 
 
 static func _round(value: float) -> float:
@@ -265,18 +245,27 @@ static func _round(value: float) -> float:
 # --- Records ------------------------------------------------------------------
 
 
+func _listed(figure: String, list_name: String, item_id: StringName, kind: String) -> bool:
+	var list: Array = _figure(figure).get(list_name, [])
+	return list.has(String(item_id)) or (kind != "" and list.has(kind))
+
+
+func _grips(make: bool = false) -> Dictionary:
+	return data.get_or_add("grips", {}) if make else data.get("grips", {})
+
+
+func _figures(make: bool = false) -> Dictionary:
+	return _grips(make).get_or_add("figures", {}) if make else _grips().get("figures", {})
+
+
+func _weapons(make: bool = false) -> Dictionary:
+	return _grips(make).get_or_add("weapons", {}) if make else _grips().get("weapons", {})
+
+
 func _figure(figure: String, make: bool = false) -> Dictionary:
-	var figures: Dictionary = data.get_or_add("figures", {}) if make else data.get("figures", {})
-	return figures.get_or_add(figure, {}) if make else figures.get(figure, {})
+	return _figures(true).get_or_add(figure, {}) if make else _figures().get(figure, {})
 
 
-func _entry(figure: String, scope: String, id: String, make: bool = false) -> Dictionary:
-	var group_name: String = "items" if scope == ITEM else "kinds"
-	var record: Dictionary = _figure(figure, make)
-	var group: Dictionary = record.get_or_add(group_name, {}) if make else record.get(group_name, {})
-	return group.get_or_add(id, {}) if make else group.get(id, {})
-
-
-func _item(item_id: String, make: bool = false) -> Dictionary:
-	var items: Dictionary = data.get_or_add("items", {}) if make else data.get("items", {})
-	return items.get_or_add(item_id, {}) if make else items.get(item_id, {})
+## The pose's 020b record (only its size and lift are still read).
+func _old_figure(figure: String) -> Dictionary:
+	return data.get("figures", {}).get(figure, {})

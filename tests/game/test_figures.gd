@@ -1,7 +1,7 @@
 extends GutTest
-## Briefs 020 and 020b: which pose a figure takes, where its items go, which
-## set is drawn, the placement fallback, and the fallback when there is no
-## figure. Public items only.
+## Briefs 020, 020b and 020c: where a figure's items go, which set is drawn,
+## the fallback when there is no figure, and clipping weapons into hands by
+## grip marks (hand-built marks, no meshes). Public items only.
 
 
 func _items(ids: Array[StringName]) -> Array[Weapon]:
@@ -19,12 +19,13 @@ func _placed(ids: Array[StringName], hands: Array[String], melee: bool = false) 
 	return result
 
 
-func test_the_pose_follows_the_drawn_set() -> void:
-	var rifle_and_hammer: Array[Weapon] = _items([&"rivet_gun", &"great_hammer"])
-	assert_eq(FigureChoice.pose(rifle_and_hammer), FigureChoice.RANGED_2H, "ranged by default")
-	assert_eq(FigureChoice.pose(rifle_and_hammer, true), FigureChoice.MELEE_2H)
-	assert_eq(FigureChoice.pose(_items([&"snub_pistol", &"great_hammer"])), FigureChoice.PLAIN)
-	assert_eq(FigureChoice.pose(_items([&"rivet_gun"]), true), FigureChoice.RANGED_2H, "no melee set: keeps the rifle")
+## A rifle-like weapon: the main grip along Y at the origin, the barrel
+## along X with a support point `reach` along it.
+func _rifle(reach: float) -> GripMarks.Grips:
+	return GripMarks.Grips.read({
+		"main": {"from": [0, -0.05, 0], "to": [0, 0.05, 0]}, "up": [0, 1, 0],
+		"support": {"from": [reach, 0, 0], "to": [reach, 0, 0]},
+	})
 
 
 func test_one_set_drawn_the_other_sheathed() -> void:
@@ -36,9 +37,9 @@ func test_one_set_drawn_the_other_sheathed() -> void:
 	assert_eq(_placed([&"spur_pistol", &"hook_blade"], both), ["RightHand", "LeftHip"] as Array[String])
 	assert_eq(_placed([&"spur_pistol", &"hook_blade"], both, true), ["LeftHand", "RightHand"] as Array[String])
 	assert_eq(_placed([&"snub_pistol", &"plank_shield"], both), ["RightHand", "LeftHand"] as Array[String])
-	# A sculpted weapon fills the right hand.
-	assert_eq(_placed([&"rivet_gun"], ["LeftHand"]), ["Back"] as Array[String])
-	assert_eq(_placed([&"great_hammer"], ["LeftHand"], true), ["LeftHand"] as Array[String], "two-handed melee in one hand")
+	assert_eq(_placed([&"great_hammer", &"plank_shield"], both, true), ["RightHand", "ShieldBack"] as Array[String], "both hands on the hammer")
+	# An unmarked right hand (a sculpted weapon there).
+	assert_eq(_placed([&"great_hammer"], ["LeftHand"], true), ["Back"] as Array[String], "two-handed needs both hands")
 	assert_eq(_placed([&"hook_blade", &"plank_shield"], ["LeftHand"], true), ["LeftHip", "LeftHand"] as Array[String], "the shield keeps the hand")
 
 
@@ -52,22 +53,6 @@ func test_shoot_charge_and_leaving_melee_switch_the_set() -> void:
 	assert_true(DrawnSet.after_melee(true, false, false), "charged, not in melee yet")
 
 
-func test_placements_fall_back_item_then_kind_then_marker() -> void:
-	var fits: FigureFits = FigureFits.new()
-	var by_kind: Transform3D = Transform3D(Basis(), Vector3(1, 0, 0))
-	var by_item: Transform3D = Transform3D(Basis(), Vector3(0, 2, 0))
-	var source: Array = [""]
-	assert_null(fits.placement("Fig", &"rivet_gun", FigureChoice.RIFLE, "RightHand", source))
-	assert_eq(source[0], FigureFits.MARKER)
-	fits.set_placement("Fig", FigureFits.KIND, FigureChoice.RIFLE, "RightHand", by_kind)
-	assert_eq(fits.placement("Fig", &"bolt_carbine", FigureChoice.RIFLE, "RightHand"), by_kind, "the kind fits every rifle")
-	fits.set_placement("Fig", FigureFits.ITEM, "rivet_gun", "RightHand", by_item)
-	assert_eq(fits.placement("Fig", &"rivet_gun", FigureChoice.RIFLE, "RightHand", source), by_item)
-	assert_eq(source[0], FigureFits.ITEM)
-	assert_null(fits.placement("Fig", &"rivet_gun", FigureChoice.RIFLE, "Back"), "other slot")
-	assert_null(fits.placement("Other", &"rivet_gun", FigureChoice.RIFLE, "RightHand"), "other figure")
-
-
 func test_a_missing_figure_falls_back() -> void:
 	var library: FigureLibrary = FigureLibrary.new({
 		"folder": "res://", "units": {"one": {"plain": "none.tscn"}},
@@ -77,25 +62,65 @@ func test_a_missing_figure_falls_back() -> void:
 	assert_eq(FigureLibrary.new().item_path(&"rivet_gun"), "")
 	var model: ModelState = ModelState.new(1, 1, Vector3.ZERO, 32)
 	assert_null(FigureView.create(model, ItemCatalog.standard(), library, null), "drawn as a cylinder")
-	assert_eq(FigureFits.new().grip(&"rivet_gun"), Transform3D.IDENTITY, "no fits file")
 
 
-func test_a_weapon_the_pose_cannot_hold_stays_sheathed() -> void:
-	var items: Array[Weapon] = _items([&"rivet_gun", &"hook_blade"])
-	var unheld: Array[int] = [0]
-	var slots: Array[String] = []
-	for placement: FigureChoice.Placement in FigureChoice.placements(items, ["RightHand", "LeftHand"], false, [], {}, unheld):
-		slots.append(placement.slot)
-	assert_eq(slots, ["Back", "RightHand"] as Array[String], "ranged drawn, but the blade is held")
-	assert_eq(FigureChoice.pose(items, false, unheld), FigureChoice.PLAIN)
-	var fits: FigureFits = FigureFits.new({"figures": {"Fig": {"unheld": ["heavy gun"]}}})
-	assert_true(fits.is_unheld("Fig", &"mortar_tube", FigureChoice.HEAVY_GUN))
-	assert_false(fits.is_unheld("Fig", &"rivet_gun", FigureChoice.RIFLE))
+func test_one_hand_lays_the_grip_along_the_hand() -> void:
+	var hand: GripMarks.Hand = GripMarks.Hand.new(Vector3(1, 2, 0), Vector3(1, 0, 0), Vector3(0, 0, 1))
+	var grips: GripMarks.Grips = GripMarks.Grips.read({"main": {"from": [0, 0, 0], "to": [0, 0.2, 0]}, "up": [1, 0, 0]})
+	var t: Transform3D = GripMarks.one_hand(hand, grips).transform
+	assert_almost_eq(t * Vector3(0, 0.1, 0), hand.at, Vector3.ONE * 0.001, "the grip's middle in the hand")
+	assert_almost_eq(t.basis * Vector3(0, 1, 0), Vector3(1, 0, 0), Vector3.ONE * 0.001, "along the hand's pole")
+	assert_almost_eq(t.basis * Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3.ONE * 0.001, "up towards the front")
 
 
-func test_a_held_weapon_can_ask_for_another_pose() -> void:
-	var fits: FigureFits = FigureFits.new({"figures": {"Fig-2h-melee": {"poses": {"polearm": "2h-ranged", "great_hammer": "plain"}}}})
-	assert_eq(fits.pose_for("Fig-2h-melee", &"long_pike", FigureChoice.POLEARM), "2h-ranged")
-	assert_eq(fits.pose_for("Fig-2h-melee", &"great_hammer", FigureChoice.TWO_HANDED_MELEE), "plain", "the item before its kind")
-	assert_eq(fits.pose_for("Fig", &"long_pike", FigureChoice.POLEARM), "")
-	assert_eq(FigureChoice.main_weapon(_items([&"hook_blade", &"rivet_gun"]), true), 0)
+func test_two_grips_reach_for_the_other_hand() -> void:
+	var right: GripMarks.Hand = GripMarks.Hand.new(Vector3(0, 1, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
+	var left: GripMarks.Hand = GripMarks.Hand.new(Vector3(0, 1.3, 0.4), Vector3.ZERO, Vector3(0, 1, 0))
+	var clip: GripMarks.Clip = GripMarks.both_hands(right, left, _rifle(0.5))
+	assert_eq(clip.main_hand, GripMarks.RIGHT_HAND, "the hand with a pole")
+	assert_almost_eq(clip.transform * Vector3(0.5, 0, 0), left.at, Vector3.ONE * 0.001, "the support grip on the other hand")
+	assert_almost_eq(clip.gap, 0.0, 0.001)
+	# Grips too far apart for these hands: the pose cannot hold it.
+	var fits: FigureFits = FigureFits.new()
+	var marks: Dictionary = {GripMarks.RIGHT_HAND: right, GripMarks.LEFT_HAND: left}
+	var items: Array[Weapon] = _items([&"rivet_gun"])
+	var held: GripFitting.Result = GripFitting.fit(fits, "Fig", marks, items, ["rifle"], [_rifle(0.6)])
+	assert_eq(held.held, 1, "0.1\" off: within the margin")
+	var far: GripFitting.Result = GripFitting.fit(fits, "Fig", marks, items, ["rifle"], [_rifle(0.9)])
+	assert_eq(far.held, 0)
+	assert_almost_eq(far.unheld[0], 0.4, 0.001, "cannot hold, with its gap")
+
+
+func test_a_staff_runs_through_both_hands() -> void:
+	var lower: GripMarks.Hand = GripMarks.Hand.new(Vector3(0, 1, 0), Vector3.ZERO, Vector3(0, 0, 1))
+	var upper: GripMarks.Hand = GripMarks.Hand.new(Vector3(0, 1.3, 0.4), Vector3.ZERO, Vector3(0, 0, 1))
+	var grips: GripMarks.Grips = GripMarks.Grips.read({"staff": {"from": [0, 0, 0], "to": [0, 2, 0]}, "hold": [0, 0.2, 0], "up": [0, 0, 1]})
+	var clip: GripMarks.Clip = GripMarks.both_hands(upper, lower, grips)
+	assert_eq(clip.main_hand, GripMarks.LEFT_HAND, "the hold point at the lower hand")
+	assert_almost_eq(clip.transform * Vector3(0, 0.2, 0), lower.at, Vector3.ONE * 0.001)
+	assert_almost_eq(clip.transform * Vector3(0, 0.7, 0), upper.at, Vector3.ONE * 0.001, "the other hand on the staff")
+	assert_almost_eq(clip.gap, 0.0, 0.001)
+
+
+func test_a_pin_wins_then_the_most_held() -> void:
+	var fits: FigureFits = FigureFits.new()
+	var right: GripMarks.Hand = GripMarks.Hand.new(Vector3(0, 1, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
+	var near: Dictionary = {GripMarks.RIGHT_HAND: right, GripMarks.LEFT_HAND: GripMarks.Hand.new(Vector3(0, 1, 0.5))}
+	var apart: Dictionary = {GripMarks.RIGHT_HAND: right, GripMarks.LEFT_HAND: GripMarks.Hand.new(Vector3(0, 1, 2))}
+	var items: Array[Weapon] = _items([&"rivet_gun"])
+	var keys: Array[String] = ["Apart", "Near"]
+	var kinds: Array[String] = ["rifle"]
+	var grips: Array[GripMarks.Grips] = [_rifle(0.5)]
+	assert_eq(GripFitting.choose(fits, keys, [apart, near], items, kinds, grips).key, "Near", "holds the rifle")
+	fits.set_listed("Apart", "pins", "rifle", true)
+	assert_eq(GripFitting.choose(fits, keys, [apart, near], items, kinds, grips).key, "Apart", "pinned")
+
+
+func test_the_old_file_still_loads() -> void:
+	var fits: FigureFits = FigureFits.new({"figures": {"Fig": {"size": 1.2, "kinds": {"rifle": {"at": {"RightHand": {
+		"position": [0, 1, 0], "rotation": [0, 0, 0], "scale": 1.0,
+	}}}}}}})
+	assert_almost_eq(fits.size("Fig"), 1.2, 0.0001)
+	assert_false(fits.has_figure("Fig"), "no marks: its placements are not read")
+	assert_false(fits.has_grips("Rifle"))
+	assert_almost_eq(fits.margin(), GripMarks.MARGIN, 0.0001)

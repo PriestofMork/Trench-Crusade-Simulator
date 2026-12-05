@@ -1,34 +1,35 @@
 class_name FigureChoice
 extends RefCounted
-## Briefs 020 and 020b: which pose a figure takes, which of its two sets is
-## drawn, the kind of each item and the slot it goes to, from the tags of the
-## items it carries. Drawing only: the rules never ask this.
+## Briefs 020, 020b and 020c: which of a figure's two sets is drawn, the
+## kind of each item and the slot it goes to, from the tags of the items it
+## carries. Which pose the figure takes is GripFitting's (brief 020c).
+## Drawing only: the rules never ask this.
 ##
 ## A figure carries a ranged set and a melee set at once (ruling 1 of 020b):
 ## one is drawn (in the hands), the other sheathed (back and hips). Shields
 ## and HELD items belong to both; PISTOL weapons and items that are both
 ## MELEE and RANGED count for whichever set is drawn; grenades are always
-## sheathed. The pose follows the drawn set.
+## sheathed.
 
+## The pose a unit has whatever it carries (models.json may name others freely).
 const PLAIN: String = "plain"
-const MELEE_2H: String = "2h-melee"
-const RANGED_2H: String = "2h-ranged"
-const POSES: Array[String] = [PLAIN, RANGED_2H, MELEE_2H]
 
 ## The slots an item can go to. The setup scenes have Marker3D nodes named
 ## RightHand, LeftHand, Back and Hip (the left hip); RightHip, when a scene
-## has no marker of that name, is Hip mirrored.
+## has no marker of that name, is Hip mirrored. A shield sheathed goes to
+## ShieldBack (brief 020c).
 const RIGHT_HAND: String = "RightHand"
 const LEFT_HAND: String = "LeftHand"
 const BACK: String = "Back"
 const LEFT_HIP: String = "LeftHip"
 const RIGHT_HIP: String = "RightHip"
-const SLOTS: Array[String] = [RIGHT_HAND, LEFT_HAND, BACK, LEFT_HIP, RIGHT_HIP]
+const SHIELD_BACK: String = "ShieldBack"
+const SLOTS: Array[String] = [RIGHT_HAND, LEFT_HAND, BACK, SHIELD_BACK, LEFT_HIP, RIGHT_HIP]
 ## The left hip's marker name in the setup scenes (brief 020).
 const HIP: String = "Hip"
 
-## The kinds of item (ruling 3 of 020b): a placement made for a kind fits
-## every item of that kind on that figure.
+## The kinds of item: a pin or "cannot hold" set for a kind counts for every
+## item of that kind.
 const PISTOL: String = "pistol"
 const RIFLE: String = "rifle"
 const HEAVY_GUN: String = "heavy gun"
@@ -38,12 +39,6 @@ const POLEARM: String = "polearm"
 const SHIELD: String = "shield"
 const CARRIED: String = "carried item"
 const KINDS: Array[String] = [PISTOL, RIFLE, HEAVY_GUN, ONE_HANDED_MELEE, TWO_HANDED_MELEE, POLEARM, SHIELD, CARRIED]
-## The kinds a pose is for (the list of placements still to make).
-const POSE_KINDS: Dictionary[String, Array] = {
-	PLAIN: [PISTOL, ONE_HANDED_MELEE, SHIELD, CARRIED],
-	RANGED_2H: [RIFLE, HEAVY_GUN],
-	MELEE_2H: [TWO_HANDED_MELEE, POLEARM],
-}
 
 const PISTOL_KEYWORD: StringName = &"pistol"
 const HEAVY_KEYWORD: StringName = &"heavy"
@@ -51,7 +46,7 @@ const HEAVY_KEYWORD: StringName = &"heavy"
 
 ## Where one item is drawn: its index in the item list, its slot, whether it
 ## is in the hands (drawn) or sheathed, and how many items were put in that
-## slot before it (the marker fallback spreads them out).
+## slot before it (later ones are spread out).
 class Placement:
 	var index: int
 	var slot: String
@@ -62,11 +57,6 @@ class Placement:
 		index = p_index
 		slot = p_slot
 		drawn = p_drawn
-
-	## Brief 020's name for it: the marker in the setup scene.
-	var marker: String:
-		get:
-			return HIP if slot == LEFT_HIP else slot
 
 
 ## The kind of `item`; `named` is a kind the mapping file gives it ("" none).
@@ -100,21 +90,11 @@ static func in_set(item: Weapon, melee: bool) -> bool:
 ## Whether the melee set is drawn, `melee` asked for: the other set when the
 ## asked one has no weapon and the other has (a rifleman in melee keeps his
 ## rifle in his hands). `unheld`: the items (by index) the figure cannot hold
-## believably (FigureFits.is_unheld()); they are always sheathed.
+## (GripFitting); they are always sheathed.
 static func drawn_melee(items: Array[Weapon], melee: bool, unheld: Array[int] = []) -> bool:
 	if _main_weapon(items, melee, unheld) == -1 and _main_weapon(items, not melee, unheld) != -1:
 		return not melee
 	return melee
-
-
-## The pose for a model carrying `items` with the melee set drawn (`melee`)
-## or the ranged one: a two-handed weapon in the hands takes its pose.
-static func pose(items: Array[Weapon], melee: bool = false, unheld: Array[int] = []) -> String:
-	var drawn: bool = drawn_melee(items, melee, unheld)
-	var main: int = _main_weapon(items, drawn, unheld)
-	if main == -1 or items[main].hands != 2:
-		return PLAIN
-	return MELEE_2H if drawn else RANGED_2H
 
 
 ## The item (by index) in the right hand with the melee set drawn (`melee`)
@@ -125,17 +105,16 @@ static func main_weapon(items: Array[Weapon], melee: bool = false, unheld: Array
 
 ## Where each of `items` goes (leave out those with no mesh first), the
 ## melee set drawn (`melee`) or the ranged one. In the hands: the drawn
-## set's main weapon in the right hand (in the left, if the right holds a
-## sculpted weapon, unless it is a two-handed gun or there is a shield), a shield, or a second one-handed
-## weapon, or else a HELD item in the left. Sheathed: the rest, on the back
-## (two-handed, shields, HELD) or the hips (left first). `hands`: the hand
-## markers the figure has; a hand that holds a sculpted weapon has none, and
-## nothing goes there. `small`: the items (by index) that go on a hip even
-## if two-handed. `chosen`: slots the owner chose, by index:
-## {"drawn": slot, "sheathed": slot}, either may be missing.
+## set's main weapon in the right hand (in the left, if the right has no
+## mark, unless it is two-handed or there is a shield), then a shield or a
+## second one-handed weapon, or else a HELD item in the left; a two-handed
+## weapon takes both hands. Sheathed: the rest, on the back (two-handed,
+## HELD; a shield on its own mark) or the hips (left first). `hands`: the
+## hands the pose has marked; nothing goes in another. `small`: the items
+## (by index) that go on a hip even if two-handed. `unheld`: items the pose
+## cannot hold; they are always sheathed.
 static func placements(
-	items: Array[Weapon], hands: Array[String], melee: bool = false, small: Array[int] = [], chosen: Dictionary = {},
-	unheld: Array[int] = []
+	items: Array[Weapon], hands: Array[String], melee: bool = false, small: Array[int] = [], unheld: Array[int] = []
 ) -> Array[Placement]:
 	var drawn: bool = drawn_melee(items, melee, unheld)
 	var result: Array[Placement] = []
@@ -150,11 +129,11 @@ static func placements(
 	var main_hand: String = ""
 	if main != -1 and hands.has(RIGHT_HAND):
 		main_hand = RIGHT_HAND
-	elif main != -1 and hands.has(LEFT_HAND) and (items[main].hands < 2 or not items[main].has_kind(Weapon.Kind.RANGED)) \
+	elif main != -1 and hands.has(LEFT_HAND) and items[main].hands < 2 \
 			and not in_hand.any(func(i: int) -> bool: return items[i].kind == Weapon.Kind.SHIELD):
-		# The right hand holds a sculpted weapon: the left takes the main
-		# weapon, a two-handed melee one in one hand; a two-handed gun stays
-		# slung. A shield is always worn, so it keeps the left hand.
+		# The right hand is not marked (it holds a sculpted weapon): the left
+		# takes the main weapon. A shield is always worn, so it keeps the
+		# left hand.
 		main_hand = LEFT_HAND
 	if main_hand != "":
 		result.append(Placement.new(main, main_hand))
@@ -169,17 +148,13 @@ static func placements(
 	var hips: int = 0
 	for i: int in left:
 		var big: bool = items[i].hands == 2 or _is_held(items[i])
-		var slot: String = BACK
+		var slot: String = SHIELD_BACK if items[i].kind == Weapon.Kind.SHIELD else BACK
 		if not big or small.has(i):
 			slot = LEFT_HIP if hips % 2 == 0 else RIGHT_HIP
 			hips += 1
 		result.append(Placement.new(i, slot, false))
 	var counts: Dictionary[String, int] = {}
 	for placement: Placement in result:
-		var picked: Dictionary = chosen.get(placement.index, {})
-		var slot: String = String(picked.get("drawn" if placement.drawn else "sheathed", ""))
-		if SLOTS.has(slot):
-			placement.slot = slot
 		placement.count = counts.get(placement.slot, 0)
 		counts[placement.slot] = placement.count + 1
 	result.sort_custom(func(a: Placement, b: Placement) -> bool: return a.index < b.index)
@@ -207,13 +182,13 @@ static func _main_weapon(items: Array[Weapon], melee: bool, unheld: Array[int] =
 
 
 ## What the left hand holds, out of `candidates`, or -1. With a two-handed
-## weapon in the right hand (`both_hands`) only a shield.
+## weapon in the hands (`both_hands`) nothing: a shield is sheathed.
 static func _left_item(items: Array[Weapon], candidates: Array[int], both_hands: bool) -> int:
+	if both_hands:
+		return -1
 	for i: int in candidates:
 		if items[i].kind == Weapon.Kind.SHIELD:
 			return i
-	if both_hands:
-		return -1
 	for i: int in candidates:
 		if not items[i].is_equipment() and items[i].hands == 1:
 			return i

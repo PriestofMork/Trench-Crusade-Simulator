@@ -10,6 +10,8 @@ extends RefCounted
 ##                          "with": {"big_armour": {"plain": "Captain-Armour.tscn"}}}},
 ##    "items": {"rifle": "Rifle.tscn", "bayonet": {"scene": "Knife.tscn", "carry": "Hip"}}}
 ##
+## A unit may have any number of poses, under free names (brief 020c); the
+## order they are listed in breaks ties when choosing one (GripFitting).
 ## "with": the poses used instead while the unit carries that item. "carry":
 ## "Hip" hangs a two-handed item there rather than on the back. "kind": the
 ## item's kind for placements (FigureChoice.KINDS) when its tags do not say
@@ -43,19 +45,48 @@ static func standard() -> FigureLibrary:
 	return _standard
 
 
-## The figure's scene for a unit in `pose` (else in the plain pose), or "".
+## The figure's scene for a unit in `pose` (else in the plain pose, else
+## its first), or "".
 func figure_path(unit_id: StringName, pose: String, item_ids: Array[StringName]) -> String:
+	var group: Dictionary = _group(unit_id, item_ids)
+	for wanted: String in [pose, FigureChoice.PLAIN]:
+		var path: String = _existing(String(group.get(wanted, "")))
+		if path != "":
+			return path
+	var all: Array[String] = pose_paths(unit_id, item_ids)
+	return all[0] if not all.is_empty() else ""
+
+
+## The scenes of every pose the unit has while carrying `item_ids` (the
+## "with" group of an item it carries, else its own), in the listed order.
+func pose_paths(unit_id: StringName, item_ids: Array[StringName]) -> Array[String]:
+	return _paths_of(_group(unit_id, item_ids))
+
+
+## The weapon's marks key (its scene's name), or "".
+func weapon_key(item_id: StringName) -> String:
+	var path: String = item_path(item_id)
+	return key_of(path) if path != "" else ""
+
+
+func _group(unit_id: StringName, item_ids: Array[StringName]) -> Dictionary:
 	var poses: Dictionary = _units.get(String(unit_id), {})
 	var with: Dictionary = poses.get("with", {})
 	for item_id: String in with:
 		if item_ids.has(StringName(item_id)):
-			poses = with[item_id]
-			break
-	for wanted: String in [pose, FigureChoice.PLAIN]:
-		var path: String = _existing(String(poses.get(wanted, "")))
+			return with[item_id]
+	return poses
+
+
+func _paths_of(group: Dictionary) -> Array[String]:
+	var result: Array[String] = []
+	for pose: String in group:
+		if pose == "with":
+			continue
+		var path: String = _existing(String(group[pose]))
 		if path != "":
-			return path
-	return ""
+			result.append(path)
+	return result
 
 
 ## The item's scene, or "".
@@ -106,8 +137,10 @@ func figures() -> Array[Dictionary]:
 		for item_id: String in with:
 			groups.append([item_id, with[item_id]])
 		for group: Array in groups:
-			for pose: String in FigureChoice.POSES:
-				var path: String = _existing(String((group[1] as Dictionary).get(pose, "")))
+			for pose: String in group[1]:
+				if pose == "with":
+					continue
+				var path: String = _existing(String((group[1] as Dictionary)[pose]))
 				if path != "":
 					result.append({"key": key_of(path), "unit": unit_id, "pose": pose, "with": group[0], "path": path})
 	return result
