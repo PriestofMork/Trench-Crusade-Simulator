@@ -22,6 +22,14 @@ extends RefCounted
 ## weapon's (FigureLibrary.key_of()): items sharing a mesh share its marks.
 ## "main": the hand that holds a two-handed weapon's grip (else the right). "pins": item ids or kinds this pose is taken for when drawn.
 ## "cannot": item ids or kinds this pose never holds.
+##
+## Brief 020d adds the "rigged" section (rigged figures, keyed by their rig
+## scene's name) and two weapon marks, the hand pose of each grip:
+##   "rigged": {"figures": {"Lieutenant": {"sockets": {"grip_R": SOCKET, ...},
+##                                         "size": 1.0, "lift": 0.0}},
+##              "stances": {"rifle": "rifle", "pistol+shield": "melee_1h_shield"},
+##              "pins": {"trench_polearm": "two_handed"}}
+##   SOCKET: HAND plus "bone"; weapon: "main_pose", "support_pose" (RigPosing.HAND_POSES).
 ## Saved to FILE; an exported build cannot write there and saves to
 ## USER_FILE, which is read first when it exists.
 
@@ -205,6 +213,75 @@ func set_weapon_mark(weapon: String, name_: String, value: Variant) -> void:
 		record.erase(name_)
 	else:
 		record[name_] = value
+
+
+# --- Rigged figures (brief 020d) -------------------------------------------------
+
+
+## The rig's saved socket record (raw; RigPosing.socket() reads it), or null.
+func socket_record(rig: String, name_: String) -> Variant:
+	return _rig(rig).get("sockets", {}).get(name_)
+
+
+## Sets a socket (RigPosing.Socket); null removes it (the standard one is used).
+func set_socket(rig: String, name_: String, value: RigPosing.Socket) -> void:
+	var sockets: Dictionary = _rig(rig, true).get_or_add("sockets", {})
+	if value == null:
+		sockets.erase(name_)
+	else:
+		sockets[name_] = value.write()
+
+
+## The rigged figure's size (a factor on its height for its base) and its
+## height on the base (inches).
+func rig_size(rig: String) -> float:
+	return float(_rig(rig).get("size", 1.0))
+
+
+func rig_lift(rig: String) -> float:
+	return float(_rig(rig).get("lift", 0.0))
+
+
+func set_rig_size(rig: String, value: float) -> void:
+	_rig(rig, true)["size"] = value
+
+
+func set_rig_lift(rig: String, value: float) -> void:
+	_rig(rig, true)["lift"] = value
+
+
+## The owner's entries of the stance table (StanceChoice.TABLE keys to stances).
+func stance_table() -> Dictionary:
+	return _rigged().get("stances", {})
+
+
+## Item ids or kinds pinned to a stance.
+func stance_pins() -> Dictionary:
+	return _rigged().get("pins", {})
+
+
+## Pins `id` (an item id or kind) to `stance`; "" removes the pin.
+func set_stance_pin(id: String, stance: String) -> void:
+	var pins: Dictionary = _rigged(true).get_or_add("pins", {})
+	if stance == "":
+		pins.erase(id)
+	else:
+		pins[id] = stance
+
+
+## The hand pose of a weapon's grip ("main_pose" or "support_pose"), or "".
+func hand_pose(weapon: String, grip: String) -> String:
+	return String(weapon_record(weapon).get(grip, ""))
+
+
+func _rigged(make: bool = false) -> Dictionary:
+	return data.get_or_add("rigged", {}) if make else data.get("rigged", {})
+
+
+func _rig(rig: String, make: bool = false) -> Dictionary:
+	if make:
+		return _rigged(true).get_or_add("figures", {}).get_or_add(rig, {})
+	return _rigged().get("figures", {}).get(rig, {})
 
 
 # --- Settings -------------------------------------------------------------------

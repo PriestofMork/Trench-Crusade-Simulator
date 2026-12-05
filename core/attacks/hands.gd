@@ -57,6 +57,12 @@ static func error(items: Array[Weapon], model: ModelState) -> String:
 	return ""
 
 
+## Whether `model` may carry the two-handed melee weapon `item` in one hand
+## (STRONG, unless the weapon always takes two).
+static func one_handed_allowed(item: Weapon, model: ModelState) -> bool:
+	return item.is_melee() and _carries_two_hander_in_one_hand(model) and not Keywords.always_two_handed(item, model)
+
+
 static func _carries_two_hander_in_one_hand(model: ModelState) -> bool:
 	for entry: KeywordEntry in model.active_keywords():
 		if entry.keyword.one_handed_two_hander():

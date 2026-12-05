@@ -1,0 +1,417 @@
+class_name RigPosing
+extends RefCounted
+## Brief 020d: posing a rigged figure on the standard humanoid skeleton
+## (Godot's SkeletonProfileHumanoid names: Hips, RightHand, LeftLowerArm ...),
+## the way action games do it:
+##   1. a stance from the stance library (a one-frame animation, retargeted
+##      by bone name: every rig is imported with the same BoneMap profile and
+##      a fixed silhouette, tools/rig/setup_rig_import.gd);
+##   2. the weapon's main grip in the main hand's grip socket (hold());
+##   3. the off hand reaching the weapon's support grip with TwoBoneIK3D
+##      (plan_reach(), bend()), run once and then baked into the bone poses;
+##   4. hand poses from the library on the finger bones, if the rig has any.
+## A socket is a point and two directions on a bone (GripMarks.Hand: the
+## pole through the fist from the little finger to the index finger, the
+## front where the knuckles face), set once per rig. Drawing only.
+
+## The sockets of a rig and the bones they sit on.
+const GRIP_R: String = "grip_R"
+const GRIP_L: String = "grip_L"
+const SHIELD: String = "shield"
+const BACK: String = "back"
+const HIP_L: String = "hip_L"
+const HIP_R: String = "hip_R"
+const THIGH: String = "thigh"
+const SOCKETS: Array[String] = [GRIP_R, GRIP_L, SHIELD, BACK, HIP_L, HIP_R, THIGH]
+const BONES: Dictionary[String, String] = {
+	GRIP_R: "RightHand", GRIP_L: "LeftHand", SHIELD: "LeftLowerArm", BACK: "UpperChest",
+	HIP_L: "Hips", HIP_R: "Hips", THIGH: "RightUpperLeg",
+}
+const RIGHT: String = "Right"
+const LEFT: String = "Left"
+
+## Hand poses (ruling 5): finger curls by grip.
+const FIST: String = "fist"
+const PISTOL_GRIP: String = "pistol_grip"
+const SUPPORT_PALM: String = "support_palm"
+const STRAP: String = "strap"
+const OPEN: String = "open"
+const HAND_POSES: Array[String] = [FIST, PISTOL_GRIP, SUPPORT_PALM, STRAP, OPEN]
+## In the library a hand pose is the animation "hand_<pose>", posing the
+## right hand's fingers; the left hand takes it mirrored by name.
+const HAND_POSE_PREFIX: String = "hand_"
+const FINGER_PROBE: String = "IndexProximal"
+
+## The two hands can not hold a staff closer together than this (rig units,
+## the figure being about 1 tall).
+const HAND_WIDTH: float = 0.07
+
+## The stance libraries loaded, by path: stance name to Animation.
+static var _libraries: Dictionary[String, Dictionary] = {}
+
+
+## A socket: its bone and its mark in the bone's space. `standard`: made
+## from the bone, not set by the owner.
+class Socket:
+	var name: String = ""
+	var bone: String = ""
+	var hand: GripMarks.Hand = GripMarks.Hand.new()
+	var standard: bool = true
+
+	func write() -> Dictionary:
+		var d: Dictionary = hand.write()
+		d["bone"] = bone
+		return d
+
+
+## The off hand's reach to its grip, worked out before bending (plan_reach()).
+class Reach:
+	var side: String = LEFT
+	## Where the wrist (the hand bone's head) must go and how the hand must
+	## turn, in the skeleton's space.
+	var wrist: Vector3 = Vector3.ZERO
+	var hand_basis: Basis = Basis.IDENTITY
+	var elbow_hint: Vector3 = Vector3.ZERO
+	## How far the socket stays from its grip (0 when it reaches).
+	var error: float = 0.0
+
+
+# --- Stance library -------------------------------------------------------------
+
+
+## The stances (and hand poses) of the library at `path`: name to Animation.
+## Read once; reload_stances() reads it again.
+static func stances(path: String) -> Dictionary:
+	if path == "":
+		return {}
+	if not _libraries.has(path):
+		_libraries[path] = _read_library(path, ResourceLoader.CACHE_MODE_REUSE)
+	return _libraries[path]
+
+
+static func reload_stances(path: String) -> void:
+	_libraries[path] = _read_library(path, ResourceLoader.CACHE_MODE_REPLACE_DEEP)
+
+
+static func _read_library(path: String, mode: ResourceLoader.CacheMode) -> Dictionary:
+	var result: Dictionary = {}
+	if not ResourceLoader.exists(path):
+		return result
+	var scene: PackedScene = ResourceLoader.load(path, "", mode) as PackedScene
+	if scene == null:
+		return result
+	var root: Node = scene.instantiate()
+	for player: Node in root.find_children("*", "AnimationPlayer", true, false):
+		for name_: StringName in (player as AnimationPlayer).get_animation_list():
+			result[String(name_)] = (player as AnimationPlayer).get_animation(name_)
+	root.free()
+	return result
+
+
+## Poses `skeleton` as `animation` at its start, bone by bone by name; bones
+## it does not name keep their pose. `filter`: only bones it returns true for.
+static func apply(skeleton: Skeleton3D, animation: Animation, filter: Callable = Callable()) -> void:
+	if animation == null:
+		return
+	for track: int in animation.get_track_count():
+		var bone_name: String = String(animation.track_get_path(track).get_concatenated_subnames())
+		var bone: int = skeleton.find_bone(bone_name)
+		if bone == -1 or (filter.is_valid() and not filter.call(bone_name)):
+			continue
+		match animation.track_get_type(track):
+			Animation.TYPE_ROTATION_3D:
+				skeleton.set_bone_pose_rotation(bone, animation.rotation_track_interpolate(track, 0.0))
+			Animation.TYPE_POSITION_3D:
+				skeleton.set_bone_pose_position(bone, animation.position_track_interpolate(track, 0.0))
+			Animation.TYPE_SCALE_3D:
+				skeleton.set_bone_pose_scale(bone, animation.scale_track_interpolate(track, 0.0))
+
+
+## Whether the rig has finger bones (hand poses apply).
+static func has_fingers(skeleton: Skeleton3D) -> bool:
+	return skeleton.find_bone(RIGHT + FINGER_PROBE) != -1
+
+
+## Curls `side`'s fingers into `pose` from the library. Nothing without
+## finger bones or without that pose in the library.
+static func apply_hand_pose(skeleton: Skeleton3D, side: String, pose: String, library: Dictionary) -> bool:
+	var animation: Animation = library.get(HAND_POSE_PREFIX + pose)
+	if animation == null or not has_fingers(skeleton):
+		return false
+	for track: int in animation.get_track_count():
+		var bone_name: String = String(animation.track_get_path(track).get_concatenated_subnames())
+		if not bone_name.begins_with(RIGHT) or not _is_finger(bone_name):
+			continue
+		var bone: int = skeleton.find_bone(side + bone_name.substr(RIGHT.length()))
+		if bone == -1 or animation.track_get_type(track) != Animation.TYPE_ROTATION_3D:
+			continue
+		var q: Quaternion = animation.rotation_track_interpolate(track, 0.0)
+		if side == LEFT:
+			q = Quaternion(q.x, -q.y, -q.z, q.w)
+		skeleton.set_bone_pose_rotation(bone, q)
+	return true
+
+
+static func _is_finger(bone_name: String) -> bool:
+	for finger: String in ["Thumb", "Index", "Middle", "Ring", "Little"]:
+		if bone_name.contains(finger):
+			return true
+	return false
+
+
+# --- Sockets ---------------------------------------------------------------------
+
+
+## The socket `name` of the rig: from `record` (FigureFits) when set, else
+## the standard one made from its bone's rest.
+static func socket(skeleton: Skeleton3D, name_: String, record: Variant = null) -> Socket:
+	if record is Dictionary and (record as Dictionary).has("at"):
+		var s: Socket = Socket.new()
+		s.name = name_
+		s.bone = String((record as Dictionary).get("bone", BONES.get(name_, "")))
+		s.hand = GripMarks.Hand.read(record)
+		s.standard = false
+		return s
+	return standard_socket(skeleton, name_)
+
+
+## A sensible socket from the bone alone: the grip in the hand's middle, the
+## pole pointing forward and the knuckles along the hand; the shield on the
+## back of the forearm; the back behind the chest; the hips at the belt's
+## sides. Directions are taken in the skeleton's space at rest (the fixed
+## silhouette, so the same for every rig).
+static func standard_socket(skeleton: Skeleton3D, name_: String) -> Socket:
+	var s: Socket = Socket.new()
+	s.name = name_
+	s.bone = BONES.get(name_, "")
+	var bone: int = skeleton.find_bone(s.bone)
+	if bone == -1:
+		return s
+	var rest: Transform3D = global_rest(skeleton, bone)
+	var along: Vector3 = rest.basis.y.normalized()
+	var length: float = _bone_length(skeleton, bone)
+	var at: Vector3 = rest.origin
+	var pole: Vector3 = Vector3(0, 0, 1)
+	var front: Vector3 = along
+	match name_:
+		GRIP_R, GRIP_L:
+			at += along * length * 0.55 + Vector3.DOWN * length * 0.15
+		SHIELD:
+			at += along * length * 0.5 + Vector3.UP * length * 0.12
+			pole = along
+			front = Vector3.UP
+		BACK:
+			at += Vector3(0, -0.1, -0.13)
+			pole = Vector3(0.6, 0.8, 0).normalized()
+			front = Vector3(0, 0, -1)
+		HIP_L, HIP_R:
+			var x: float = 1.0 if name_ == HIP_L else -1.0
+			at += Vector3(0.12 * x, 0.05, 0.0)
+			pole = Vector3(0.2 * x, -0.8, -0.55).normalized()
+			front = Vector3(-0.2 * x, -0.55, 0.8).normalized()
+		THIGH:
+			at += Vector3(-0.05, -0.08, 0.0)
+			pole = Vector3.DOWN
+			front = Vector3(0, 0, 1)
+	var to_bone: Transform3D = rest.orthonormalized().affine_inverse()
+	s.hand = GripMarks.Hand.new(to_bone * at, to_bone.basis * pole, to_bone.basis * front)
+	return s
+
+
+## How long a bone is: to its first child, else half its parent's length.
+static func _bone_length(skeleton: Skeleton3D, bone: int) -> float:
+	var children: PackedInt32Array = skeleton.get_bone_children(bone)
+	if not children.is_empty():
+		return skeleton.get_bone_rest(children[0]).origin.length()
+	var parent: int = skeleton.get_bone_parent(bone)
+	return skeleton.get_bone_rest(bone).origin.length() * 0.5 if parent != -1 else 0.1
+
+
+## The socket as posed now, in the skeleton's space (null without its bone).
+static func posed(skeleton: Skeleton3D, s: Socket) -> GripMarks.Hand:
+	var bone: int = skeleton.find_bone(s.bone)
+	if bone == -1:
+		return null
+	var pose: Transform3D = global_pose(skeleton, bone).orthonormalized()
+	return GripMarks.Hand.new(pose * s.hand.at, pose.basis * s.hand.pole, pose.basis * s.hand.front)
+
+
+## The socket on `bone` that is `mark` (in the skeleton's space) as posed now.
+static func socket_at(skeleton: Skeleton3D, name_: String, bone_name: String, mark: GripMarks.Hand) -> Socket:
+	var s: Socket = Socket.new()
+	s.name = name_
+	s.bone = bone_name
+	s.standard = false
+	var to_bone: Transform3D = global_pose(skeleton, skeleton.find_bone(bone_name)).orthonormalized().affine_inverse()
+	s.hand = GripMarks.Hand.new(to_bone * mark.at, to_bone.basis * mark.pole, to_bone.basis * mark.front)
+	return s
+
+
+# --- Holding -----------------------------------------------------------------------
+
+
+## The weapon in a socket (step 2): its main grip on the socket's point, its
+## grip line along the socket's pole and its up arrow (GripMarks "front")
+## toward the knuckles. The grip line: ONE its axis; TWO from the grip to the
+## second point; RANGED the up arrow (the hand holds it like a pistol grip),
+## the barrel then pointing where the knuckles face. `scale`: the weapon's
+## size in the skeleton's units. The weapon scene's transform in the
+## skeleton's space.
+static func hold(mark: GripMarks.Hand, grips: GripMarks.Grips, kind: String, scale: float) -> Transform3D:
+	var line: Vector3 = grips.axis
+	var up: Vector3 = grips.front
+	if kind == GripMarks.TWO:
+		line = grips.direction(GripMarks.TWO)
+	elif kind == GripMarks.RANGED:
+		line = grips.front
+		up = grips.direction(GripMarks.RANGED)
+	var basis: Basis = GripMarks._frame(mark.pole, mark.front) * GripMarks._frame(line, up).transposed() * scale
+	return Transform3D(basis, mark.at - basis * grips.grip)
+
+
+## Where the off hand holds the weapon placed at `weapon` (step 3): on the
+## part it may hold (TWO: from the grip to the second point, a hand's width
+## from the main hand at least; RANGED: the barrel), at the point nearest
+## `near` (the off hand's socket after the stance). Its pole runs along that
+## part toward the far end; TWO: knuckles as the weapon's up arrow; RANGED:
+## under the barrel, the knuckles across it. Null if there is no such part.
+static func support(weapon: Transform3D, grips: GripMarks.Grips, kind: String, near: Vector3) -> GripMarks.Hand:
+	if kind == GripMarks.ONE or not grips.has_second:
+		return null
+	var a: Vector3 = weapon * grips.held_from(kind)
+	var b: Vector3 = weapon * grips.second
+	var ab: Vector3 = b - a
+	var length: float = ab.length()
+	if length < 0.000001:
+		return null
+	var low: float = 0.0
+	if kind == GripMarks.TWO:
+		low = minf(HAND_WIDTH / length, 1.0)
+	var t: float = clampf((near - a).dot(ab) / (length * length), low, 1.0)
+	var dir: Vector3 = ab / length
+	var up: Vector3 = (weapon.basis * grips.front).normalized()
+	var front: Vector3 = up if kind == GripMarks.TWO else dir.cross(up)
+	return GripMarks.Hand.new(a + ab * t, dir, front)
+
+
+## The off hand (`side`) bending to put its socket on `target` (step 3,
+## planned): where the wrist and hand must go, the elbow hint from the
+## stance (the elbow pushed out from the shoulder-to-wrist line), and the
+## reach error (how far the arm falls short or cannot fold).
+static func plan_reach(skeleton: Skeleton3D, side: String, s: Socket, target: GripMarks.Hand) -> Reach:
+	var reach: Reach = Reach.new()
+	reach.side = side
+	var upper: int = skeleton.find_bone(side + "UpperArm")
+	var lower: int = skeleton.find_bone(side + "LowerArm")
+	var hand: int = skeleton.find_bone(side + "Hand")
+	if upper == -1 or lower == -1 or hand == -1:
+		reach.error = INF
+		return reach
+	var local: Basis = GripMarks._frame(s.hand.pole, s.hand.front)
+	reach.hand_basis = GripMarks._frame(target.pole, target.front) * local.transposed()
+	reach.wrist = target.at - reach.hand_basis * s.hand.at
+	var shoulder: Vector3 = global_pose(skeleton, upper).origin
+	var elbow: Vector3 = global_pose(skeleton, lower).origin
+	var a: float = skeleton.get_bone_rest(lower).origin.length()
+	var b: float = skeleton.get_bone_rest(hand).origin.length()
+	var d: float = shoulder.distance_to(reach.wrist)
+	reach.error = maxf(0.0, d - (a + b)) + maxf(0.0, absf(a - b) - d)
+	var line: Vector3 = (reach.wrist - shoulder).normalized() if d > 0.000001 else Vector3.DOWN
+	var out: Vector3 = (elbow - shoulder) - line * line.dot(elbow - shoulder)
+	if out.length() < 0.000001:
+		out = Vector3(1.0 if side == LEFT else -1.0, 0, -0.5)
+	reach.elbow_hint = elbow + out.normalized() * (a + b)
+	return reach
+
+
+## Bends the arm as planned with TwoBoneIK3D, once: as soon as the skeleton
+## has processed it (it must be in the tree), the arm's pose is baked into
+## its bones, the hand turned as planned, and the IK removed, so a posed
+## figure costs nothing per frame. `done` is called after.
+static func bend(skeleton: Skeleton3D, reach: Reach, done: Callable = Callable()) -> TwoBoneIK3D:
+	var ik: TwoBoneIK3D = TwoBoneIK3D.new()
+	ik.name = "ReachIK_" + reach.side
+	var target: Marker3D = Marker3D.new()
+	target.position = reach.wrist
+	var pole: Marker3D = Marker3D.new()
+	pole.position = reach.elbow_hint
+	ik.add_child(target)
+	ik.add_child(pole)
+	skeleton.add_child(ik)
+	ik.setting_count = 1
+	ik.set_root_bone_name(0, reach.side + "UpperArm")
+	ik.set_middle_bone_name(0, reach.side + "LowerArm")
+	ik.set_end_bone_name(0, reach.side + "Hand")
+	ik.set_target_node(0, ik.get_path_to(target))
+	ik.set_pole_node(0, ik.get_path_to(pole))
+	var baked: Array[bool] = [false]
+	ik.modification_processed.connect(func() -> void:
+		if baked[0]:
+			return
+		baked[0] = true
+		var poses: Dictionary[int, Quaternion] = {}
+		for bone_name: String in [reach.side + "UpperArm", reach.side + "LowerArm"]:
+			var bone: int = skeleton.find_bone(bone_name)
+			var parent: int = skeleton.get_bone_parent(bone)
+			var parent_pose: Transform3D = skeleton.get_bone_global_pose(parent) if parent != -1 else Transform3D.IDENTITY
+			poses[bone] = (parent_pose.basis.orthonormalized().inverse() * skeleton.get_bone_global_pose(bone).basis.orthonormalized()).get_rotation_quaternion()
+		var lower_basis: Basis = skeleton.get_bone_global_pose(skeleton.find_bone(reach.side + "LowerArm")).basis.orthonormalized()
+		poses[skeleton.find_bone(reach.side + "Hand")] = (lower_basis.inverse() * reach.hand_basis).get_rotation_quaternion()
+		_finish.call_deferred(skeleton, ik, poses, done))
+	return ik
+
+
+static func _finish(skeleton: Skeleton3D, ik: TwoBoneIK3D, poses: Dictionary[int, Quaternion], done: Callable) -> void:
+	if is_instance_valid(ik):
+		ik.get_parent().remove_child(ik)
+		ik.free()
+	for bone: int in poses:
+		skeleton.set_bone_pose_rotation(bone, poses[bone])
+	if done.is_valid():
+		done.call()
+
+
+## A bone's pose in the skeleton's space, from the local poses (the
+## skeleton's own is only brought up to date in the tree).
+static func global_pose(skeleton: Skeleton3D, bone: int) -> Transform3D:
+	var result: Transform3D = skeleton.get_bone_pose(bone)
+	var parent: int = skeleton.get_bone_parent(bone)
+	while parent != -1:
+		result = skeleton.get_bone_pose(parent) * result
+		parent = skeleton.get_bone_parent(parent)
+	return result
+
+
+## A bone's rest in the skeleton's space. (Skeleton3D.get_bone_global_rest()
+## is avoided: called on a skeleton outside the tree, the poses set after it
+## are never drawn, in Godot 4.7.2.)
+static func global_rest(skeleton: Skeleton3D, bone: int) -> Transform3D:
+	var result: Transform3D = skeleton.get_bone_rest(bone)
+	var parent: int = skeleton.get_bone_parent(bone)
+	while parent != -1:
+		result = skeleton.get_bone_rest(parent) * result
+		parent = skeleton.get_bone_parent(parent)
+	return result
+
+
+## The figure's rig parts: its skeleton and its skinned meshes.
+static func skeleton_of(node: Node) -> Skeleton3D:
+	var found: Array[Node] = node.find_children("*", "Skeleton3D", true, false)
+	return found[0] as Skeleton3D if not found.is_empty() else null
+
+
+## How far the skeleton's space is below the meshes' own (the rig's root
+## translation the importer left out), from the hips' bind pose: added to
+## the rig's height so its feet stand on the base.
+static func ground_offset(skeleton: Skeleton3D) -> float:
+	for mesh: Node in skeleton.find_children("*", "MeshInstance3D", true, false):
+		var skin: Skin = (mesh as MeshInstance3D).skin
+		if skin == null:
+			continue
+		for i: int in skin.get_bind_count():
+			var bone: int = skeleton.find_bone(String(skin.get_bind_name(i)))
+			if bone == -1:
+				bone = skin.get_bind_bone(i)
+			if bone >= 0 and skeleton.get_bone_parent(bone) == -1:
+				return skin.get_bind_pose(i).affine_inverse().origin.y - global_rest(skeleton, bone).origin.y
+	return 0.0

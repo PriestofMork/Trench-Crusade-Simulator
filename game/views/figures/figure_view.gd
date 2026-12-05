@@ -53,12 +53,17 @@ var parts: Array[Part] = []
 var fit: GripFitting.Result = null
 ## The marks used (from the fits, or the 020 markers if none are saved).
 var marks: Dictionary = {}
+## Brief 020d: how a rigged figure was posed, and its sockets (by name);
+## null and empty for the static figures of 020 to 020c.
+var rig: RiggedFigure.Pose = null
+var rig_sockets: Dictionary[String, RigPosing.Socket] = {}
 
 
 ## The figure of `model`, or null if its unit has none here. `rim` is the
 ## material of the base's coloured rim (the cylinder's). `melee`: the melee
 ## set is drawn (else the ranged one). `fits`: the marks (the standard ones
-## if null). `pose_path`: this pose's scene instead of the best one.
+## if null). `pose_path`: this pose's scene instead of the best one. A unit
+## with a rigged figure (brief 020d) is posed by RiggedFigure instead.
 static func create(
 	model: ModelState, catalog: ItemCatalog, library: FigureLibrary, rim: Material,
 	melee: bool = false, fits: FigureFits = null, pose_path: String = ""
@@ -66,12 +71,17 @@ static func create(
 	if model.unit == null:
 		return null
 	var ids: Array[StringName] = model.weapons + model.equipment
+	if fits == null:
+		fits = FigureFits.standard()
+	# Brief 020d: a unit with a rig is drawn rigged; the static poses below
+	# stay only for units that have none yet.
+	var rig_path: String = library.rig_path(model.unit.id, ids)
+	if rig_path != "" and pose_path == "":
+		return RiggedFigure.create(model, catalog, library, rim, melee, fits, rig_path)
 	var items: Array[Weapon] = []
 	var kinds: Array[String] = []
 	var grips: Array[GripMarks.Grips] = []
 	var small: Array[int] = []
-	if fits == null:
-		fits = FigureFits.standard()
 	for id: StringName in ids:
 		var item: Weapon = catalog.get_item(id)
 		if item == null or library.item_path(id) == "":

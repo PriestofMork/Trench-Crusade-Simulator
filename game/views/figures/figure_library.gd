@@ -16,6 +16,11 @@ extends RefCounted
 ## "Hip" hangs a two-handed item there rather than on the back. "kind": the
 ## item's kind for placements (FigureChoice.KINDS) when its tags do not say
 ## it ("polearm").
+##
+## Brief 020d: rigged figures, which replace a unit's poses (unless a "with"
+## item picks other poses):
+##   "rigged": {"folder": "res://assets/glbModels/rigged/", "stances": "stances.glb",
+##              "units": {"lieutenant": "Lieutenant.glb"}}
 
 const FILE: String = "res://data/private/models.json"
 
@@ -24,12 +29,14 @@ static var _standard: FigureLibrary = null
 var _folder: String = ""
 var _units: Dictionary = {}
 var _items: Dictionary = {}
+var _rigged: Dictionary = {}
 
 
 func _init(data: Dictionary = {}) -> void:
 	_folder = String(data.get("folder", ""))
 	_units = data.get("units", {})
 	_items = data.get("items", {})
+	_rigged = data.get("rigged", {})
 
 
 ## The library of the mapping file (read once; empty if there is none).
@@ -61,6 +68,37 @@ func figure_path(unit_id: StringName, pose: String, item_ids: Array[StringName])
 ## "with" group of an item it carries, else its own), in the listed order.
 func pose_paths(unit_id: StringName, item_ids: Array[StringName]) -> Array[String]:
 	return _paths_of(_group(unit_id, item_ids))
+
+
+## The rigged figure's scene for the unit (brief 020d), or "" if it has
+## none here or carries an item that picks other poses ("with").
+func rig_path(unit_id: StringName, item_ids: Array[StringName] = []) -> String:
+	var file: String = String(_rigged.get("units", {}).get(String(unit_id), ""))
+	if file == "":
+		return ""
+	var with: Dictionary = _units.get(String(unit_id), {}).get("with", {})
+	for item_id: String in with:
+		if item_ids.has(StringName(item_id)):
+			return ""
+	var path: String = String(_rigged.get("folder", "")).path_join(file)
+	return path if ResourceLoader.exists(path) else ""
+
+
+## The stance library's scene (brief 020d), or "".
+func stances_path() -> String:
+	var file: String = String(_rigged.get("stances", ""))
+	if file == "":
+		return ""
+	var path: String = String(_rigged.get("folder", "")).path_join(file)
+	return path if ResourceLoader.exists(path) else ""
+
+
+## The units with a rigged figure.
+func rigged_unit_ids() -> Array[StringName]:
+	var result: Array[StringName] = []
+	for id: String in _rigged.get("units", {}):
+		result.append(StringName(id))
+	return result
 
 
 ## The weapon's marks key (its scene's name), or "".
