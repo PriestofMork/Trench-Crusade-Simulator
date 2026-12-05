@@ -69,7 +69,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `022-warband-builder.md` | Done |
 | `020c-grip-fitting.md` | Done |
 | `023-new-antioch-special-rules.md` | Done |
-| `020d-rigged-figures.md` | In progress |
+| `020d-rigged-figures.md` | Done |
 
 ## Planned next (not yet written)
 
