@@ -66,6 +66,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `021b-trench-walls.md` | Done |
 | `020b-figure-fitting.md` | Done |
 | `021c-trench-lines-ramps-duckboards.md` | In progress |
+| `022-warband-builder.md` | In progress |
 
 ## Planned next (not yet written)
 
@@ -73,7 +74,6 @@ In this order:
 
 - 021d: map editor ease of use: new-map button, kit palette with pictures,
   click to place on the ground
-- 022: warband builder in the game, for New Antioch
 - 023: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
   Fire, mines (Combat Engineer), Fortify, Dug In, Field Shrine, Heavy Ballistic
   Shield, Binoculars
