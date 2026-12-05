@@ -14,6 +14,14 @@ extends Node3D
 ## the model puts the picked mark there (in the middle of a thin part such
 ## as a handle or a fist); drag a square to set a pole's end or an arrow.
 ## Ctrl+Z, Ctrl+Y: undo, redo.
+##
+## Brief 020d, the armoury check: a rigged figure is listed in the Figure
+## tab with its sockets (a grip in each hand, the shield on the left
+## forearm, the back, the hips, the thigh), each standard (made from its
+## bone) until set; the Weapon tab adds each grip's hand pose; the Try tab
+## shows the stance used and the off hand's reach error, pins an item to a
+## stance and reloads the stance library; the Missing list names every
+## warband loadout a rig cannot hold, and why.
 
 const START_SCENE: String = "res://game/screens/start_screen.tscn"
 enum Tab { FIGURE, WEAPON, TRY }
@@ -29,6 +37,10 @@ const WEAPON_MARK_NAMES: Dictionary[String, String] = {
 }
 const TYPE_NAMES: Dictionary[String, String] = {
 	"": "by the item", GripMarks.ONE: "One-handed", GripMarks.TWO: "Two-handed", GripMarks.RANGED: "Two-handed ranged",
+}
+const SOCKET_NAMES: Dictionary[String, String] = {
+	RigPosing.GRIP_R: "Right hand grip", RigPosing.GRIP_L: "Left hand grip", RigPosing.SHIELD: "Shield (left forearm)",
+	RigPosing.BACK: "Back", RigPosing.HIP_L: "Left hip", RigPosing.HIP_R: "Right hip", RigPosing.THIGH: "Thigh holster",
 }
 const NONE: String = "none"
 const MARKED: String = "marked"
@@ -117,10 +129,22 @@ var _missing_box: VBoxContainer
 var _missing_text: String = ""
 var _warband_models: Array[Warband.Entry] = []
 var _pose_paths: Array[String] = []
+var _mark_names: Dictionary[String, String] = MARK_NAMES
+var _main_row: HBoxContainer
+var _copy_row: HBoxContainer
+var _pin_row: HFlowContainer
+var _hand_pose_picks: Dictionary[String, OptionButton] = {}
+var _stance_pin_pick: OptionButton
+## A posed copy of each rig for the Missing list (rig path to its scene).
+var _check_rigs: Dictionary[String, Node3D] = {}
 
 
 func _ready() -> void:
 	_figures = library.figures()
+	for id: StringName in library.rigged_unit_ids():
+		var rig: String = library.rig_path(id)
+		if rig != "":
+			_figures.append({"key": FigureLibrary.key_of(rig), "unit": String(id), "pose": "rig", "with": "", "path": "", "rig": true})
 	for id: StringName in library.item_ids():
 		var key: String = library.weapon_key(id)
 		if key != "" and not _weapons.has(key):
@@ -128,13 +152,28 @@ func _ready() -> void:
 	_weapons.sort()
 	if not _weapons.is_empty():
 		weapon = _weapons[0]
-	var ids: Array[StringName] = library.unit_ids()
+	var ids: Array[StringName] = _unit_ids()
 	if not ids.is_empty():
 		unit_id = ids[0]
 	_build_world()
 	_build_panels()
 	_rebuild()
 	_fill_missing()
+
+
+func _exit_tree() -> void:
+	for rig: Node3D in _check_rigs.values():
+		rig.free()
+	_check_rigs.clear()
+
+
+## The units with a figure, static or rigged.
+func _unit_ids() -> Array[StringName]:
+	var ids: Array[StringName] = library.unit_ids()
+	for id: StringName in library.rigged_unit_ids():
+		if not ids.has(id):
+			ids.append(id)
+	return ids
 
 
 # --- World --------------------------------------------------------------------
@@ -278,7 +317,37 @@ func _part() -> FigureView.Part:
 func _space() -> Transform3D:
 	if tab == Tab.WEAPON:
 		return _weapon_node.global_transform if _weapon_node != null else Transform3D.IDENTITY
+	if _is_rig() and _skeleton() != null:
+		return _skeleton().global_transform
 	return view.body.global_transform if view != null else Transform3D.IDENTITY
+
+
+## Whether the Figure tab shows a rigged figure (sockets, not marks).
+func _is_rig() -> bool:
+	return tab == Tab.FIGURE and bool(_figure_entry().get("rig", false))
+
+
+## The shown figure's skeleton (rigged figures), or null.
+func _skeleton() -> Skeleton3D:
+	return RigPosing.skeleton_of(view.body) if view != null and view.rig != null else null
+
+
+## The picked socket as posed now (the skeleton's space), or null.
+func _socket_mark() -> GripMarks.Hand:
+	var skeleton: Skeleton3D = _skeleton()
+	if skeleton == null or not view.rig_sockets.has(figure_mark):
+		return null
+	return RigPosing.posed(skeleton, view.rig_sockets[figure_mark])
+
+
+## Saves the picked socket as `hand` (the skeleton's space), on its bone.
+func _set_socket(hand: GripMarks.Hand) -> void:
+	var skeleton: Skeleton3D = _skeleton()
+	if skeleton == null or not view.rig_sockets.has(figure_mark):
+		return
+	var s: RigPosing.Socket = RigPosing.socket_at(skeleton, figure_mark, view.rig_sockets[figure_mark].bone, hand)
+	view.rig_sockets[figure_mark] = s
+	fits.set_socket(_figure_key(), figure_mark, s)
 
 
 # --- The marks being edited -----------------------------------------------------
@@ -289,7 +358,7 @@ func _space() -> Transform3D:
 func _points() -> Array[Array]:
 	var result: Array[Array] = []
 	if tab == Tab.FIGURE:
-		var hand: GripMarks.Hand = fits.mark(_figure_key(), figure_mark)
+		var hand: GripMarks.Hand = _socket_mark() if _is_rig() else fits.mark(_figure_key(), figure_mark)
 		if hand != null:
 			result.append(["at", "At", hand.at, null])
 			result.append(["pole", "Vector", hand.pole, hand.at])
@@ -318,7 +387,7 @@ func _points() -> Array[Array]:
 ## normalised.
 func _set_point(id: String, value: Vector3) -> void:
 	if tab == Tab.FIGURE:
-		var hand: GripMarks.Hand = fits.mark(_figure_key(), figure_mark)
+		var hand: GripMarks.Hand = _socket_mark() if _is_rig() else fits.mark(_figure_key(), figure_mark)
 		if hand == null:
 			return
 		match id:
@@ -328,7 +397,10 @@ func _set_point(id: String, value: Vector3) -> void:
 				hand.pole = value.normalized()
 			"front":
 				hand.front = value.normalized()
-		fits.set_mark(_figure_key(), figure_mark, hand)
+		if _is_rig():
+			_set_socket(hand)
+		else:
+			fits.set_mark(_figure_key(), figure_mark, hand)
 		return
 	var direction: bool = id == GripMarks.AXIS or id == GripMarks.FRONT
 	fits.set_weapon_mark(weapon, id, GripMarks.arr(value.normalized() if direction else value))
@@ -336,6 +408,8 @@ func _set_point(id: String, value: Vector3) -> void:
 
 ## Whether the picked mark is set (NONE, MARKED), and setting it.
 func _mark_kind_now() -> String:
+	if _is_rig():
+		return NONE if fits.socket_record(_figure_key(), figure_mark) == null else MARKED
 	if tab == Tab.FIGURE:
 		return NONE if fits.mark(_figure_key(), figure_mark) == null else MARKED
 	return MARKED if fits.weapon_record(weapon).has(weapon_mark) else NONE
@@ -343,7 +417,13 @@ func _mark_kind_now() -> String:
 
 func set_mark_kind(kind: String) -> void:
 	_begin_change()
-	if tab == Tab.FIGURE:
+	if _is_rig():
+		# Not set: the standard socket from the bone is used again.
+		if kind == NONE:
+			fits.set_socket(_figure_key(), figure_mark, null)
+		elif fits.socket_record(_figure_key(), figure_mark) == null and view != null and view.rig_sockets.has(figure_mark):
+			fits.set_socket(_figure_key(), figure_mark, view.rig_sockets[figure_mark])
+	elif tab == Tab.FIGURE:
 		var hand: GripMarks.Hand = fits.mark(_figure_key(), figure_mark)
 		if kind == NONE:
 			hand = null
@@ -440,6 +520,9 @@ func redo() -> void:
 
 ## The picked figure mark from the other side, mirrored.
 func mirror_mark() -> void:
+	if _is_rig():
+		_mirror_socket()
+		return
 	var others: Dictionary[String, String] = {
 		GripMarks.RIGHT_HAND: GripMarks.LEFT_HAND, GripMarks.LEFT_HAND: GripMarks.RIGHT_HAND,
 		GripMarks.LEFT_HIP: GripMarks.RIGHT_HIP, GripMarks.RIGHT_HIP: GripMarks.LEFT_HIP,
@@ -453,10 +536,40 @@ func mirror_mark() -> void:
 	_commit("Mirrored.")
 
 
+## A rig's socket from the other side's, mirrored at rest (the rest is the
+## same T-pose for every rig, so left and right mirror across x).
+func _mirror_socket() -> void:
+	var others: Dictionary[String, String] = {
+		RigPosing.GRIP_R: RigPosing.GRIP_L, RigPosing.GRIP_L: RigPosing.GRIP_R,
+		RigPosing.HIP_L: RigPosing.HIP_R, RigPosing.HIP_R: RigPosing.HIP_L,
+	}
+	var skeleton: Skeleton3D = _skeleton()
+	if skeleton == null or not others.has(figure_mark):
+		_status.text = "This socket has no other side."
+		return
+	var source: RigPosing.Socket = view.rig_sockets[others[figure_mark]]
+	var target: RigPosing.Socket = view.rig_sockets[figure_mark]
+	var from: Transform3D = RigPosing.global_rest(skeleton, skeleton.find_bone(source.bone)).orthonormalized()
+	var to: Transform3D = RigPosing.global_rest(skeleton, skeleton.find_bone(target.bone)).orthonormalized().affine_inverse()
+	var mirrored: GripMarks.Hand = GripMarks.Hand.new(from * source.hand.at, from.basis * source.hand.pole, from.basis * source.hand.front).mirrored()
+	var s: RigPosing.Socket = RigPosing.Socket.new()
+	s.name = figure_mark
+	s.bone = target.bone
+	s.standard = false
+	s.hand = GripMarks.Hand.new(to * mirrored.at, to.basis * mirrored.pole, to.basis * mirrored.front)
+	_begin_change()
+	fits.set_socket(_figure_key(), figure_mark, s)
+	_commit("Mirrored.")
+
+
 ## Copies every mark of this pose to the pose `target`.
 func copy_marks_to(target: String) -> void:
 	if target == "" or target == _figure_key():
 		return
+	for entry: Dictionary in _figures:
+		if String(entry["key"]) == target and entry.get("rig", false):
+			_status.text = "A rigged figure has sockets, not marks: set them in its own entry."
+			return
 	_begin_change()
 	fits.copy_marks(_figure_key(), target)
 	_commit("Marks copied to %s." % target)
@@ -470,14 +583,45 @@ func set_main_hand(hand: String) -> void:
 
 func set_figure_size(value: float) -> void:
 	_begin_change()
-	fits.set_size(_figure_key(), value)
+	if _is_rig():
+		fits.set_rig_size(_figure_key(), value)
+	else:
+		fits.set_size(_figure_key(), value)
 	_commit()
 
 
 func set_figure_lift(value: float) -> void:
 	_begin_change()
-	fits.set_lift(_figure_key(), value)
+	if _is_rig():
+		fits.set_rig_lift(_figure_key(), value)
+	else:
+		fits.set_lift(_figure_key(), value)
 	_commit()
+
+
+## Sets the picked weapon's hand pose for a grip ("main_pose",
+## "support_pose"); "" goes back to the pose by kind.
+func set_hand_pose(grip: String, pose: String) -> void:
+	_begin_change()
+	fits.set_weapon_mark(weapon, grip, pose if pose != "" else null)
+	_commit()
+
+
+## Pins the picked item to a stance on rigged figures ("" unpins).
+func set_stance_pin(stance: String) -> void:
+	if picked == &"":
+		return
+	_begin_change()
+	fits.set_stance_pin(String(picked), stance)
+	_commit()
+
+
+## Reads the stance library again (after it was exported from Blender).
+func reload_stances() -> void:
+	RigPosing.reload_stances(library.stances_path())
+	_rebuild()
+	_fill_missing()
+	_status.text = "Stance library reloaded." if library.stances_path() != "" else Session.bad("No stance library.")
 
 
 func set_weapon_size(value: float) -> void:
@@ -633,7 +777,12 @@ func click(mouse: Vector2) -> void:
 		return
 	var local: Vector3 = _space().affine_inverse() * (at as Vector3)
 	_begin_change()
-	if tab == Tab.FIGURE:
+	if _is_rig():
+		var mark: GripMarks.Hand = _socket_mark()
+		if mark != null:
+			mark.at = local
+			_set_socket(mark)
+	elif tab == Tab.FIGURE:
 		var hand: GripMarks.Hand = fits.mark(_figure_key(), figure_mark)
 		if hand == null:
 			hand = GripMarks.Hand.new(local, Vector3.UP if GripMarks.HANDS.has(figure_mark) else Vector3.DOWN, Vector3(0, 0, 1))
@@ -736,7 +885,12 @@ func _draw_overlay() -> void:
 	_gizmo.clear()
 	match tab:
 		Tab.FIGURE:
-			if view != null:
+			if _is_rig() and _skeleton() != null:
+				for name_: String in view.rig_sockets:
+					var mark: GripMarks.Hand = RigPosing.posed(_skeleton(), view.rig_sockets[name_])
+					if mark != null:
+						_draw_hand(mark, name_ == figure_mark)
+			elif view != null:
 				for name_: String in GripMarks.FIGURE_MARKS:
 					var hand: GripMarks.Hand = fits.mark(_figure_key(), name_) if fits.has_figure(_figure_key()) else view.marks.get(name_)
 					if hand != null:
@@ -781,15 +935,22 @@ func _draw_try() -> void:
 	if view == null:
 		return
 	var space: Transform3D = _space()
+	var skeleton: Skeleton3D = _skeleton()
+	if skeleton != null:
+		for name_: String in [RigPosing.GRIP_R, RigPosing.GRIP_L, RigPosing.SHIELD]:
+			var mark: GripMarks.Hand = RigPosing.posed(skeleton, view.rig_sockets[name_])
+			if mark != null:
+				_draw_mark(skeleton.global_transform, mark, true)
 	for name_: String in GripMarks.FIGURE_MARKS:
 		var hand: GripMarks.Hand = view.marks.get(name_)
 		if hand != null:
 			_draw_mark(space, hand, GripMarks.HANDS.has(name_))
 	for part: FigureView.Part in view.parts:
 		var grips: GripMarks.Grips = fits.grips(part.weapon)
-		var to_world: Transform3D = space * part.frame.transform
+		var to_world: Transform3D = part.frame.global_transform
 		_draw_weapon_marks(to_world, grips, part.id == picked)
-		if part.gap < 0.0 or part.main_hand == "":
+		# A rigged figure's off hand is bent onto its grip: its error is listed.
+		if part.gap < 0.0 or part.main_hand == "" or view.rig != null:
 			continue
 		var other: GripMarks.Hand = view.marks.get(GripMarks.LEFT_HAND if part.main_hand == GripMarks.RIGHT_HAND else GripMarks.RIGHT_HAND)
 		if other == null:
@@ -890,6 +1051,7 @@ func _build_panels() -> void:
 	_picked_title = UiStyle.rich(14)
 	_picked_box.add_child(_picked_title)
 	var pins: HFlowContainer = HFlowContainer.new()
+	_pin_row = pins
 	_picked_box.add_child(pins)
 	for entry: Array in [["Pin pose to item", "pins", false], ["Pin pose to kind", "pins", true], ["Cannot hold item", "cannot", false], ["Cannot hold kind", "cannot", true]]:
 		var button: Button = UiStyle.button(entry[0], "%s%s" % [entry[1], "Kind" if entry[2] else "Item"])
@@ -899,6 +1061,14 @@ func _build_panels() -> void:
 		button.pressed.connect(func() -> void: toggle_listed(list_name, by_kind))
 		pins.add_child(button)
 		_pin_buttons.append(button)
+	var stance_row: HBoxContainer = HBoxContainer.new()
+	_picked_box.add_child(stance_row)
+	stance_row.add_child(_tag("Stance pin"))
+	_stance_pin_pick = _option(stance_row, "StancePin")
+	_stance_pin_pick.add_item("none")
+	for stance: String in StanceChoice.STANCES:
+		_stance_pin_pick.add_item(stance)
+	_stance_pin_pick.item_selected.connect(func(index: int) -> void: set_stance_pin(StanceChoice.STANCES[index - 1] if index > 0 else ""))
 	var nudge_grid: GridContainer = GridContainer.new()
 	nudge_grid.columns = 4
 	_picked_box.add_child(nudge_grid)
@@ -934,18 +1104,19 @@ func _build_figure_tab(box: VBoxContainer) -> void:
 	box.add_child(UiStyle.label("Figure pose", 14, UiStyle.DIM_COLOUR))
 	_figure_pick = _option(box, "FigurePick")
 	for entry: Dictionary in _figures:
-		_figure_pick.add_item(String(entry["key"]))
+		_figure_pick.add_item(String(entry["key"]) + (" (rigged)" if entry.get("rig", false) else ""))
 	_figure_pick.item_selected.connect(pick_figure)
 	box.add_child(UiStyle.label("Mark", 14, UiStyle.DIM_COLOUR))
 	_mark_pick = _option(box, "MarkPick")
 	for name_: String in MARK_NAMES:
 		_mark_pick.add_item(MARK_NAMES[name_])
 	_mark_pick.item_selected.connect(func(index: int) -> void:
-		figure_mark = MARK_NAMES.keys()[index]
+		figure_mark = _mark_names.keys()[index]
 		_fill_panels()
 	)
 	_mark_kind = _kind_pick(box, "MarkKind")
 	var main_row: HBoxContainer = HBoxContainer.new()
+	_main_row = main_row
 	box.add_child(main_row)
 	main_row.add_child(_tag("Main hand"))
 	_main_pick = _option(main_row, "MainPick")
@@ -959,6 +1130,7 @@ func _build_figure_tab(box: VBoxContainer) -> void:
 		button.pressed.connect(entry[2])
 		buttons.add_child(button)
 	var copy_row: HBoxContainer = HBoxContainer.new()
+	_copy_row = copy_row
 	box.add_child(copy_row)
 	var copy_button: Button = UiStyle.button("Copy marks to", "CopyButton")
 	copy_row.add_child(copy_button)
@@ -1003,6 +1175,17 @@ func _build_weapon_tab(box: VBoxContainer) -> void:
 	box.add_child(size_row)
 	size_row.add_child(_tag("True size"))
 	_weapon_size = _spin(size_row, 0.05, 5.0, 0.001, set_weapon_size, 0.01)
+	for entry: Array in [["main_pose", "Main hand pose"], ["support_pose", "Other hand pose"]]:
+		var pose_row: HBoxContainer = HBoxContainer.new()
+		box.add_child(pose_row)
+		pose_row.add_child(_tag(entry[1]))
+		var pick: OptionButton = _option(pose_row, "HandPose_%s" % entry[0])
+		pick.add_item("by kind")
+		for pose: String in RigPosing.HAND_POSES:
+			pick.add_item(pose)
+		var grip: String = entry[0]
+		pick.item_selected.connect(func(index: int) -> void: set_hand_pose(grip, RigPosing.HAND_POSES[index - 1] if index > 0 else ""))
+		_hand_pose_picks[grip] = pick
 	var buttons: HFlowContainer = HFlowContainer.new()
 	box.add_child(buttons)
 	for entry: Array in [["Undo", "WeaponUndo", undo], ["Redo", "WeaponRedo", redo]]:
@@ -1015,7 +1198,7 @@ func _build_weapon_tab(box: VBoxContainer) -> void:
 func _build_try_tab(box: VBoxContainer) -> void:
 	box.add_child(UiStyle.label("Unit", 14, UiStyle.DIM_COLOUR))
 	_unit_pick = _option(box, "UnitPick")
-	for id: StringName in library.unit_ids():
+	for id: StringName in _unit_ids():
 		var unit: Unit = units.get_unit(id)
 		_unit_pick.add_item(unit.name if unit != null else String(id))
 		_unit_pick.set_item_metadata(_unit_pick.item_count - 1, id)
@@ -1079,6 +1262,9 @@ func _build_try_tab(box: VBoxContainer) -> void:
 	box.add_child(margin_row)
 	margin_row.add_child(_tag("Margin (inches)"))
 	_margin_edit = _spin(margin_row, 0.0, 2.0, 0.01, set_margin, 0.05)
+	var reload: Button = UiStyle.button("Reload stance library", "ReloadStances")
+	reload.pressed.connect(reload_stances)
+	box.add_child(reload)
 
 
 func _kind_pick(box: VBoxContainer, node_name: String) -> OptionButton:
@@ -1153,7 +1339,7 @@ func _fill_warband_models() -> void:
 		if warband == null:
 			continue
 		for i: int in warband.size():
-			if library.unit_ids().has(warband.entries[i].unit_id):
+			if _unit_ids().has(warband.entries[i].unit_id):
 				_warband_models.append(warband.entries[i])
 				_warband_pick.add_item("%s: %s" % [warband.name, warband.entry_text(i, rules.units, rules.items)])
 
@@ -1186,11 +1372,24 @@ func _fill_panels() -> void:
 				_filling = false
 				return
 			_figure_pick.select(figure_index)
-			_mark_pick.select(MARK_NAMES.keys().find(figure_mark))
+			var rigged: bool = _is_rig()
+			var names: Dictionary[String, String] = SOCKET_NAMES if rigged else MARK_NAMES
+			if names != _mark_names:
+				_mark_names = names
+				_mark_pick.clear()
+				for name_: String in names:
+					_mark_pick.add_item(names[name_])
+			if not names.has(figure_mark):
+				figure_mark = names.keys()[0]
+			_mark_pick.select(names.keys().find(figure_mark))
+			_mark_kind.set_item_text(0, "standard (from the bone)" if rigged else "not marked")
+			_mark_kind.set_item_text(1, "set" if rigged else "marked")
 			_mark_kind.select([NONE, MARKED].find(_mark_kind_now()))
+			_main_row.visible = not rigged
+			_copy_row.visible = not rigged
 			_main_pick.select(["", GripMarks.RIGHT_HAND, GripMarks.LEFT_HAND].find(fits.main_hand(_figure_key())))
-			_size_edit.set_value_no_signal(fits.size(_figure_key()))
-			_lift_edit.set_value_no_signal(fits.lift(_figure_key()))
+			_size_edit.set_value_no_signal(fits.rig_size(_figure_key()) if rigged else fits.size(_figure_key()))
+			_lift_edit.set_value_no_signal(fits.rig_lift(_figure_key()) if rigged else fits.lift(_figure_key()))
 		Tab.WEAPON:
 			if _weapons.is_empty():
 				_filling = false
@@ -1200,6 +1399,8 @@ func _fill_panels() -> void:
 			_weapon_kind.select([NONE, MARKED].find(_mark_kind_now()))
 			_weapon_type.select(maxi(TYPE_NAMES.keys().find(fits.grips(weapon).type), 0))
 			_weapon_size.set_value_no_signal(fits.grips(weapon).size)
+			for grip: String in _hand_pose_picks:
+				_hand_pose_picks[grip].select(RigPosing.HAND_POSES.find(fits.hand_pose(weapon, grip)) + 1)
 		Tab.TRY:
 			_fill_try()
 	if tab != Tab.TRY:
@@ -1234,6 +1435,16 @@ func _fill_fields() -> void:
 		for axis: int in 3:
 			_field_edits[i * 3 + axis].set_value_no_signal(snappedf(value[axis], 0.0001))
 	match tab:
+		Tab.FIGURE when _is_rig():
+			var standard: PackedStringArray = PackedStringArray()
+			if view != null and view.rig != null:
+				for name_: String in view.rig.standard_sockets:
+					standard.append(SOCKET_NAMES[name_].to_lower())
+			var still: String = ""
+			if not standard.is_empty():
+				still = "\n[color=#%s]Still standard (from the bone): %s.[/color]" % [UiStyle.DIM_COLOUR.to_html(false), ", ".join(standard)]
+			var state: String = "set" if _mark_kind_now() == MARKED else "standard"
+			_fields_title.text = "[b]%s[/b] (rigged): %s, %s%s" % [_figure_key(), SOCKET_NAMES.get(figure_mark, figure_mark), state, still]
 		Tab.FIGURE:
 			var note: String = ""
 			if not fits.has_figure(_figure_key()):
@@ -1254,11 +1465,12 @@ func _on_fields(_value: float) -> void:
 
 
 func _fill_try() -> void:
-	var unit_ids: Array[StringName] = library.unit_ids()
+	var unit_ids: Array[StringName] = _unit_ids()
 	_unit_pick.select(unit_ids.find(unit_id))
 	_pose_pick.clear()
 	_pose_paths = [BEST_POSE]
-	_pose_pick.add_item("best fit (%s)" % view.key if view != null and pose_path == BEST_POSE else "best fit")
+	var best: String = "rigged" if view != null and view.rig != null else "best fit"
+	_pose_pick.add_item("%s (%s)" % [best, view.key] if view != null and pose_path == BEST_POSE else best)
 	for path: String in library.pose_paths(unit_id, item_ids):
 		_pose_paths.append(path)
 		_pose_pick.add_item(FigureLibrary.key_of(path))
@@ -1288,7 +1500,9 @@ func _fill_try() -> void:
 			var id: StringName = part.id
 			button.pressed.connect(func() -> void: pick_item(id))
 			_parts_box.add_child(button)
-		for index: int in view.fit.unheld:
+		if view.rig != null:
+			_fill_rig_lines()
+		for index: int in (view.fit.unheld if view.fit != null else {}):
 			var gap: float = view.fit.unheld[index]
 			var why: String = "marked cannot hold" if gap == -2.0 else ("a hand is not marked" if gap == -1.0 else "gap %.2f\"" % gap)
 			_parts_box.add_child(UiStyle.label("Not held here: %s (%s)" % [_item_name(_loadout_item(index)), why], 13, BAD))
@@ -1297,6 +1511,9 @@ func _fill_try() -> void:
 	if part != null and view != null:
 		var nudge_note: String = "\n[color=#%s]A nudge is in use.[/color]" % UiStyle.BAD_COLOUR.to_html(false) if part.nudged else ""
 		_picked_title.text = "[b]%s[/b] (%s) on %s%s" % [_item_name(part.id), part.kind, view.key, nudge_note]
+		_pin_row.visible = view.rig == null
+		_stance_pin_pick.get_parent().visible = view.rig != null
+		_stance_pin_pick.select(StanceChoice.STANCES.find(String(fits.stance_pins().get(String(part.id), ""))) + 1)
 		var states: Array[bool] = [
 			fits.listed(view.key, "pins").has(String(part.id)), fits.listed(view.key, "pins").has(part.kind),
 			fits.listed(view.key, "cannot").has(String(part.id)), fits.listed(view.key, "cannot").has(part.kind),
@@ -1308,6 +1525,38 @@ func _fill_try() -> void:
 		var values: Array = (fit["position"] as Array) + (fit["rotation"] as Array)
 		for i: int in _nudge_edits.size():
 			_nudge_edits[i].set_value_no_signal(float(values[i]))
+
+
+## A rigged figure's lines in the Try tab: its stance, the off hand's reach
+## error, the hand poses, what could not be held and why, the sockets still
+## standard, and how long posing took.
+func _fill_rig_lines() -> void:
+	var rig: RiggedFigure.Pose = view.rig
+	var lines: Array[Array] = []
+	var stance: String = "Stance: %s (%s drawn)" % [rig.stance, "melee" if rig.melee_drawn else "ranged"]
+	if not rig.stance_found:
+		stance += ", not in the library: rest pose"
+	lines.append([stance, UiStyle.GOLD_COLOUR if rig.stance_found else BAD])
+	if rig.reach_error >= 0.0:
+		lines.append(["Off hand reach error: %.3f\" (margin %.2f\")" % [rig.reach_error, fits.margin()], GOOD])
+	else:
+		lines.append(["Off hand: no reach needed", UiStyle.DIM_COLOUR])
+	lines.append(["Right hand: %s; left hand: %s" % [
+		_hand_text(rig, RigPosing.RIGHT), _hand_text(rig, RigPosing.LEFT)], UiStyle.DIM_COLOUR])
+	for index: int in rig.fallbacks:
+		lines.append(["%s: %s" % [_item_name(_loadout_item(index)), rig.fallbacks[index]], BAD])
+	if not rig.standard_sockets.is_empty():
+		lines.append(["Standard sockets: %s" % ", ".join(PackedStringArray(rig.standard_sockets)), UiStyle.DIM_COLOUR])
+	lines.append(["Posed in %.1f ms" % rig.milliseconds, UiStyle.DIM_COLOUR])
+	for line: Array in lines:
+		_parts_box.add_child(UiStyle.label(line[0], 13, line[1]))
+
+
+func _hand_text(rig: RiggedFigure.Pose, side: String) -> String:
+	var pose: String = rig.hand_poses.get(side, "")
+	if pose == "":
+		return "empty"
+	return pose if RigPosing.has_fingers(_skeleton()) else pose + " (no finger bones)"
 
 
 ## The id of the `index`-th item of the loadout that has a mesh (the
@@ -1356,6 +1605,8 @@ func _fill_missing() -> void:
 		lines.append(text)
 	heading.call("Hands not marked")
 	for i: int in _figures.size():
+		if _figures[i].get("rig", false):
+			continue
 		var key: String = String(_figures[i]["key"])
 		var missing: PackedStringArray = PackedStringArray()
 		if not fits.has_figure(key):
@@ -1378,6 +1629,12 @@ func _fill_missing() -> void:
 				weapon = weapon_key
 				pick_tab(Tab.WEAPON)
 			)
+	heading.call("Rigged figures: loadouts that cannot be held")
+	for request: Dictionary in rig_problems():
+		var ids: Array[StringName] = request["items"]
+		var unit: StringName = request["unit"]
+		var drawn_melee: bool = request["melee"]
+		add.call(request["text"], func() -> void: open_try(unit, ids, drawn_melee))
 	heading.call("Models to request: two-handed weapons no pose can hold")
 	for request: Dictionary in models_to_request():
 		var ids: Array[StringName] = request["items"]
@@ -1387,6 +1644,57 @@ func _fill_missing() -> void:
 	_missing_text = "\n".join(PackedStringArray(lines))
 
 
+## Every warband model with a rig whose loadout, in either drawn set, the
+## rig cannot hold as it is (a weapon slung or held in one hand, a stance
+## missing from the library): {"unit", "items", "melee", "text"}.
+func rig_problems() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var seen: Dictionary = {}
+	for entry: Warband.Entry in _warband_models:
+		var path: String = library.rig_path(entry.unit_id, entry.items)
+		var unit: Unit = units.get_unit(entry.unit_id)
+		if path == "" or unit == null:
+			continue
+		var skeleton: Skeleton3D = _check_skeleton(path)
+		if skeleton == null:
+			continue
+		var model: ModelState = ModelState.new(1, 0, Vector3.ZERO, unit.base_mm)
+		model.unit = unit
+		for id: StringName in entry.items:
+			var item: Weapon = catalog.get_item(id)
+			if item != null and item.is_equipment():
+				model.equipment.append(id)
+			else:
+				model.weapons.append(id)
+		for drawn_melee: bool in [false, true]:
+			var pose: RiggedFigure.Pose = RiggedFigure.check(
+				skeleton, FigureLibrary.key_of(path), model, catalog, library, fits, drawn_melee)
+			var reasons: PackedStringArray = PackedStringArray()
+			if not pose.stance_found:
+				reasons.append("stance %s not in the library" % pose.stance)
+			var gear: RiggedFigure.Loadout = RiggedFigure.loadout(model, catalog, library, fits)
+			for index: int in pose.fallbacks:
+				reasons.append("%s: %s" % [gear.items[index].name, pose.fallbacks[index]])
+			var text: String = "%s (%s drawn): %s" % [unit.name, "melee" if drawn_melee else "ranged", "; ".join(reasons)]
+			if reasons.is_empty() or seen.has(text):
+				continue
+			seen[text] = true
+			var ids: Array[StringName] = model.weapons + model.equipment
+			result.append({"unit": unit.id, "items": ids, "melee": drawn_melee, "text": text})
+	return result
+
+
+## A rig's skeleton kept off the tree for rig_problems(), or null.
+func _check_skeleton(path: String) -> Skeleton3D:
+	if not _check_rigs.has(path):
+		var scene: PackedScene = load(path) as PackedScene
+		var body: Node3D = scene.instantiate() as Node3D if scene != null else null
+		if body == null:
+			return null
+		_check_rigs[path] = body
+	return RigPosing.skeleton_of(_check_rigs[path])
+
+
 ## Per unit (and machine armour group), each two-handed weapon it can carry
 ## that none of its poses holds: {"unit", "items" (the loadout to try),
 ## "melee", "text"}.
@@ -1394,6 +1702,8 @@ func models_to_request() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var groups: Dictionary = {}
 	for entry: Dictionary in _figures:
+		if entry.get("rig", false):
+			continue
 		groups.get_or_add("%s|%s" % [entry["unit"], entry["with"]], []).append(entry)
 	for group_key: String in groups:
 		var entries: Array = groups[group_key]

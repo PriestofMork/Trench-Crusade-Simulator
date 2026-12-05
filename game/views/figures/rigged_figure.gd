@@ -60,40 +60,25 @@ static func create(
 		if body != null:
 			body.free()
 		return null
-	var ids: Array[StringName] = model.weapons + model.equipment
-	var items: Array[Weapon] = []
-	var kinds: Array[String] = []
-	var grips: Array[GripMarks.Grips] = []
-	var small: Array[int] = []
-	for id: StringName in ids:
-		var item: Weapon = catalog.get_item(id)
-		if item == null or library.item_path(id) == "":
-			continue
-		if library.carried_on_hip(id):
-			small.append(items.size())
-		items.append(item)
-		kinds.append(FigureChoice.kind_of(item, library.item_kind(id)))
-		grips.append(fits.grips(library.weapon_key(id)))
-		grips[-1].set_meta("key", library.weapon_key(id))
+	var gear: Loadout = loadout(model, catalog, library, fits)
+	var items: Array[Weapon] = gear.items
+	var kinds: Array[String] = gear.kinds
+	var grips: Array[GripMarks.Grips] = gear.grips
 	var view: FigureView = FigureView.new()
 	view.name = "Figure"
 	view.key = FigureLibrary.key_of(path)
 	view.body = body
-	var height: float = _height(model) * fits.rig_size(view.key)
-	var rig_height: float = _rig_height(skeleton)
-	var scale: float = height / rig_height
+	var scale: float = scale_for(model, fits, view.key, skeleton)
 	body.scale = Vector3.ONE * scale
 	body.position.y = FigureView.BASE_HEIGHT + fits.rig_lift(view.key) + RigPosing.ground_offset(skeleton) * scale
 	view.add_child(body)
-	var sockets: Dictionary[String, RigPosing.Socket] = {}
-	for name_: String in RigPosing.SOCKETS:
-		sockets[name_] = RigPosing.socket(skeleton, name_, fits.socket_record(view.key, name_))
+	var sockets: Dictionary[String, RigPosing.Socket] = sockets_for(skeleton, fits, view.key)
 	var library_stances: Dictionary = RigPosing.stances(library.stances_path())
 	var frames: Dictionary[int, Transform3D] = {}
 	var placements: Array[FigureChoice.Placement] = []
 	var reach: RigPosing.Reach = null
 	var pose: Pose = pose_figure(
-		skeleton, model, items, kinds, grips, small, melee, fits, sockets, library_stances, scale, frames, placements)
+		skeleton, model, items, kinds, grips, gear.small, melee, fits, sockets, library_stances, scale, frames, placements)
 	reach = pose.get_meta("reach") if pose.has_meta("reach") else null
 	view.rig = pose
 	view.rig_sockets = sockets
@@ -141,6 +126,58 @@ static func create(
 		RigPosing.bend(skeleton, reach)
 	pose.milliseconds = (Time.get_ticks_usec() - start) / 1000.0
 	return view
+
+
+## What a model carries that has a scene: the items, their kinds and grip
+## marks (meta "key": the weapon's key), and those carried on the hip.
+class Loadout:
+	var items: Array[Weapon] = []
+	var kinds: Array[String] = []
+	var grips: Array[GripMarks.Grips] = []
+	var small: Array[int] = []
+
+
+static func loadout(model: ModelState, catalog: ItemCatalog, library: FigureLibrary, fits: FigureFits) -> Loadout:
+	var gear: Loadout = Loadout.new()
+	for id: StringName in model.weapons + model.equipment:
+		var item: Weapon = catalog.get_item(id)
+		if item == null or library.item_path(id) == "":
+			continue
+		if library.carried_on_hip(id):
+			gear.small.append(gear.items.size())
+		gear.items.append(item)
+		gear.kinds.append(FigureChoice.kind_of(item, library.item_kind(id)))
+		gear.grips.append(fits.grips(library.weapon_key(id)))
+		gear.grips[-1].set_meta("key", library.weapon_key(id))
+	return gear
+
+
+## Inches per rig unit for `model` on the rig `key`.
+static func scale_for(model: ModelState, fits: FigureFits, key: String, skeleton: Skeleton3D) -> float:
+	return _height(model) * fits.rig_size(key) / _rig_height(skeleton)
+
+
+## The rig's sockets: the owner's where set, else the standard ones.
+static func sockets_for(skeleton: Skeleton3D, fits: FigureFits, key: String) -> Dictionary[String, RigPosing.Socket]:
+	var sockets: Dictionary[String, RigPosing.Socket] = {}
+	for name_: String in RigPosing.SOCKETS:
+		sockets[name_] = RigPosing.socket(skeleton, name_, fits.socket_record(key, name_))
+	return sockets
+
+
+## How `model` would be posed on the rig `key` (its `skeleton`, which is
+## left posed) with `melee` drawn, without building a figure: the fitting
+## room's list of loadouts that cannot be held.
+static func check(
+	skeleton: Skeleton3D, key: String, model: ModelState, catalog: ItemCatalog, library: FigureLibrary,
+	fits: FigureFits, melee: bool
+) -> Pose:
+	var gear: Loadout = loadout(model, catalog, library, fits)
+	var frames: Dictionary[int, Transform3D] = {}
+	var placements: Array[FigureChoice.Placement] = []
+	return pose_figure(
+		skeleton, model, gear.items, gear.kinds, gear.grips, gear.small, melee, fits, sockets_for(skeleton, fits, key),
+		RigPosing.stances(library.stances_path()), scale_for(model, fits, key, skeleton), frames, placements)
 
 
 ## Poses `skeleton` for the loadout (stance, hands, fallbacks); `frames`
