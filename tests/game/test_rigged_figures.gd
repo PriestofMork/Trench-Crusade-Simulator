@@ -1,0 +1,148 @@
+extends GutTest
+## Brief 020d: rigged figures. Stance by drawn set and pins, the weapon in
+## its socket, the off hand's IK and its fallback on a small hand-built
+## skeleton, and the old static figures for a unit with no rig. No meshes.
+
+
+func _items(ids: Array[StringName]) -> Array[Weapon]:
+	var result: Array[Weapon] = []
+	for id: StringName in ids:
+		result.append(ItemCatalog.standard().get_item(id))
+	return result
+
+
+func _kinds(items: Array[Weapon]) -> Array[String]:
+	var result: Array[String] = []
+	for item: Weapon in items:
+		result.append(FigureChoice.kind_of(item))
+	return result
+
+
+## The stance for the loadout with `melee` drawn: the hands as placed.
+func _stance(ids: Array[StringName], melee: bool, pins: Dictionary = {}) -> String:
+	var items: Array[Weapon] = _items(ids)
+	var main: int = -1
+	var off: int = -1
+	for placement: FigureChoice.Placement in FigureChoice.placements(items, ["RightHand", "LeftHand"], melee):
+		if placement.slot == "RightHand":
+			main = placement.index
+		elif placement.slot == "LeftHand":
+			off = placement.index
+	return StanceChoice.choose(items, _kinds(items), main, off, {}, pins)
+
+
+func test_stance_follows_the_drawn_set_and_a_pin_wins() -> void:
+	var loadout: Array[StringName] = [&"spur_pistol", &"hook_blade", &"plank_shield"]
+	assert_eq(_stance(loadout, true), "melee_1h_shield", "a sword and a shield")
+	assert_eq(_stance([&"great_hammer", &"spur_pistol"], true), "two_handed")
+	assert_eq(_stance([&"great_hammer", &"spur_pistol"], false), "pistol")
+	assert_eq(_stance([&"spur_pistol", &"hook_blade"], true), "pistol_melee")
+	assert_eq(_stance([], false), "unarmed")
+	assert_eq(_stance([&"great_hammer"], true, {"great_hammer": "heavy_hip"}), "heavy_hip", "the pin wins")
+
+
+func test_the_main_grip_ends_in_the_socket_with_up_along_up() -> void:
+	var mark: GripMarks.Hand = GripMarks.Hand.new(Vector3(1, 2, 3), Vector3(0, 0, 1), Vector3(1, 0, 0))
+	var sword: GripMarks.Grips = GripMarks.Grips.read({"type": "one", "grip": [0, 0.1, 0], "axis": [0, 1, 0], "front": [0, 0, 1]})
+	var t: Transform3D = RigPosing.hold(mark, sword, GripMarks.ONE, 2.0)
+	assert_almost_eq(t * Vector3(0, 0.1, 0), mark.at, Vector3.ONE * 0.001, "the grip in the socket")
+	assert_almost_eq((t.basis * Vector3(0, 1, 0)).normalized(), mark.pole, Vector3.ONE * 0.001, "the handle along the pole")
+	assert_almost_eq((t.basis * Vector3(0, 0, 1)).normalized(), mark.front, Vector3.ONE * 0.001, "up toward the socket's up")
+	# A gun: held like a pistol grip, its barrel where the knuckles face.
+	var gun: GripMarks.Grips = GripMarks.Grips.read({"type": "ranged", "grip": [0, 0, 0], "barrel": [0, 0.1, 0.3], "second": [0, 0.1, 0.6], "front": [0, 1, 0]})
+	var g: Transform3D = RigPosing.hold(mark, gun, GripMarks.RANGED, 1.0)
+	assert_almost_eq((g.basis * Vector3(0, 0, 1)).normalized(), mark.front, Vector3.ONE * 0.001)
+
+
+## Shoulder at (0, 1, 0); upper arm and forearm 0.3 each along +X; the
+## socket on the hand's own point.
+func _arm() -> Skeleton3D:
+	var skeleton: Skeleton3D = Skeleton3D.new()
+	var rests: Array[Vector3] = [Vector3(0, 1, 0), Vector3(0.3, 0, 0), Vector3(0.3, 0, 0)]
+	var names: Array[String] = ["LeftUpperArm", "LeftLowerArm", "LeftHand"]
+	for i: int in names.size():
+		skeleton.add_bone(names[i])
+		if i > 0:
+			skeleton.set_bone_parent(i, i - 1)
+		skeleton.set_bone_rest(i, Transform3D(Basis.IDENTITY, rests[i]))
+	skeleton.reset_bone_poses()
+	# A slight bend at rest gives the elbow its way.
+	skeleton.set_bone_pose_rotation(1, Quaternion(Vector3.UP, 0.3))
+	return skeleton
+
+
+func _socket() -> RigPosing.Socket:
+	var s: RigPosing.Socket = RigPosing.Socket.new()
+	s.bone = "LeftHand"
+	s.hand = GripMarks.Hand.new(Vector3.ZERO, Vector3(0, 0, 1), Vector3(1, 0, 0))
+	return s
+
+
+func test_the_off_hand_reaches_by_ik_or_reports_the_gap() -> void:
+	var skeleton: Skeleton3D = _arm()
+	add_child_autofree(skeleton)
+	var target: GripMarks.Hand = GripMarks.Hand.new(Vector3(0.3, 0.7, 0.2), Vector3(0, 0, 1), Vector3(1, 0, 0))
+	var reach: RigPosing.Reach = RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), target)
+	assert_eq(reach.error, 0.0, "in reach")
+	RigPosing.bend(skeleton, reach)
+	await wait_process_frames(3)
+	var hand: Vector3 = skeleton.get_bone_global_pose(2).origin
+	assert_almost_eq(hand, target.at, Vector3.ONE * 0.01, "the hand on its grip")
+	assert_eq(skeleton.get_child_count(), 0, "the IK is gone once baked")
+	var far: GripMarks.Hand = GripMarks.Hand.new(Vector3(1.6, 1, 0), Vector3(0, 0, 1), Vector3(1, 0, 0))
+	assert_almost_eq(RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), far).error, 1.0, 0.001, "1 beyond a 0.6 arm")
+
+
+func test_an_unreachable_two_hander_is_slung_or_held_in_one_hand() -> void:
+	var skeleton: Skeleton3D = _arm()
+	skeleton.add_bone("RightHand")
+	# The main hand three units off: the off hand cannot come near the haft.
+	skeleton.set_bone_rest(3, Transform3D(Basis.IDENTITY, Vector3(-3, 1, 0)))
+	skeleton.reset_bone_poses()
+	var sockets: Dictionary[String, RigPosing.Socket] = {}
+	for name_: String in RigPosing.SOCKETS:
+		sockets[name_] = RigPosing.standard_socket(skeleton, name_)
+	sockets[RigPosing.GRIP_L] = _socket()
+	var items: Array[Weapon] = _items([&"reaping_axe"])
+	var grips: Array[GripMarks.Grips] = [GripMarks.Grips.read({"type": "two", "grip": [0, 0, 0], "second": [0, 1, 0], "front": [0, 0, 1]})]
+	var model: ModelState = ModelState.new(1, 0, Vector3.ZERO, 32)
+	var frames: Dictionary[int, Transform3D] = {}
+	var placements: Array[FigureChoice.Placement] = []
+	var fits: FigureFits = FigureFits.new({"grips": {"margin": 0.3}})
+	var pose: RiggedFigure.Pose = RiggedFigure.pose_figure(
+		skeleton, model, items, _kinds(items), grips, [], true, fits, sockets, {}, 1.0, frames, placements)
+	assert_true(pose.fallbacks.has(0), "cannot hold it two-handed")
+	assert_eq(pose.main, -1, "slung")
+	assert_eq(placements[0].slot, FigureChoice.BACK)
+	model.keywords.append(KeywordEntry.new(KeywordRegistry.standard().get_keyword(&"strong")))
+	pose = RiggedFigure.pose_figure(skeleton, model, items, _kinds(items), grips, [], true, fits, sockets, {}, 1.0, frames, placements)
+	assert_eq(pose.main, 0, "STRONG: held in one hand")
+	assert_true(pose.one_handed)
+	assert_eq(pose.stance, StanceChoice.MELEE_1H)
+	skeleton.free()
+
+
+func test_a_unit_without_a_rig_keeps_its_static_figure() -> void:
+	var folder: String = "user://test_rigged_figures/"
+	DirAccess.make_dir_recursive_absolute(folder)
+	var root: Node3D = Node3D.new()
+	var hand: Marker3D = Marker3D.new()
+	hand.name = "RightHand"
+	root.add_child(hand)
+	hand.owner = root
+	var scene: PackedScene = PackedScene.new()
+	scene.pack(root)
+	ResourceSaver.save(scene, folder + "Static.tscn")
+	root.free()
+	var library: FigureLibrary = FigureLibrary.new({
+		"folder": folder, "units": {"yeoman": {"plain": "Static.tscn"}},
+		"rigged": {"folder": folder, "units": {"captain": "None.glb"}},
+	})
+	assert_eq(library.rig_path(&"captain"), "", "no rig file: none")
+	assert_eq(library.rig_path(&"yeoman"), "")
+	var model: ModelState = ModelState.new(1, 0, Vector3.ZERO, 25)
+	model.unit = Unit.new()
+	model.unit.id = &"yeoman"
+	var view: FigureView = autofree(FigureView.create(model, ItemCatalog.standard(), library, null, false, FigureFits.new()))
+	assert_not_null(view, "the static figure")
+	assert_null(view.rig if view != null else null, "not rigged")
