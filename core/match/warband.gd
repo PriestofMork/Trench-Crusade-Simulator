@@ -4,16 +4,19 @@ extends RefCounted
 ## models, each a unit id plus the item ids it takes (the brief 011 format of
 ## a table model, without a position or player). Public invented examples are
 ## in data/warbands/; real ones may be in data/private/warbands/ (gitignored),
-## listed when that folder exists. Files only: there is no builder yet.
+## and the builder of an exported game saves in user://warbands/ (brief 022).
 ##
-## Format: {"name": "...", "models": [{"unit": "drill_trooper", "items":
-## ["bolt_carbine", "hook_blade"]}, ...]}, with an optional "name" per model.
-## Brief 013: an optional "faction" (a Faction id, data/private/factions/)
-## checks the warband against that faction's roster and armoury (units,
-## min and max, items bought, restrictions, item limits) when it loads.
+## Format: {"name": "...", "faction": "new_antioch",
+##          "budget": {"ducats": 700, "glory": 0},
+##          "models": [{"unit": "drill_trooper", "items": ["bolt_carbine",
+##          "hook_blade"], "name": "..."}, ...]}. The model "name" is optional.
+## Brief 013: an optional "faction" (a Faction id) checks the warband against
+## that faction's roster and armoury; brief 022: the "budget" (700 ducats and 0
+## glory when not given) as well. WarbandCheck does the checking.
 
 const FOLDER: String = "res://data/warbands"
 const PRIVATE_FOLDER: String = "res://data/private/warbands"
+const USER_FOLDER: String = "user://warbands"
 
 
 ## One model of the warband.
@@ -26,19 +29,25 @@ class Entry:
 
 var id: StringName = &""
 var name: String = ""
+var description: String = ""
 var path: String = ""
-## Whether it came from data/private/.
+## Whether it came from data/private/ or user://.
 var private: bool = false
 var entries: Array[Entry] = []
 ## The faction it was checked against, or null.
 var faction: Faction = null
+var budget_ducats: int = WarbandCheck.DEFAULT_DUCATS
+var budget_glory: int = WarbandCheck.DEFAULT_GLORY
+## What WarbandCheck found wrong when it was read (only a lenient read keeps
+## a warband with problems: the builder's).
+var problems: PackedStringArray = PackedStringArray()
 
 
-## The warband files there are: public ones first, then private ones (when
-## that folder exists), each sorted by file name.
-static func files(folder: String = FOLDER, private_folder: String = PRIVATE_FOLDER) -> PackedStringArray:
+## The warband files there are: public ones first, then private ones, then
+## the ones saved in user:// (when those folders exist), each sorted by file name.
+static func files(folder: String = FOLDER, private_folder: String = PRIVATE_FOLDER, user_folder: String = USER_FOLDER) -> PackedStringArray:
 	var result: PackedStringArray = PackedStringArray()
-	for each: String in [folder, private_folder]:
+	for each: String in [folder, private_folder, user_folder]:
 		if each == "" or not DirAccess.dir_exists_absolute(each):
 			continue
 		var names: PackedStringArray = DirAccess.get_files_at(each)
@@ -49,42 +58,52 @@ static func files(folder: String = FOLDER, private_folder: String = PRIVATE_FOLD
 	return result
 
 
-## The warband in `path`, or null with the reasons in `errors`.
-static func load_file(path: String, units: UnitCatalog, items: ItemCatalog, errors: PackedStringArray) -> Warband:
+## The warband in `path`, or null with the reasons in `errors`. `strict`: see parse().
+static func load_file(path: String, units: UnitCatalog, items: ItemCatalog, errors: PackedStringArray, strict: bool = true) -> Warband:
 	if not FileAccess.file_exists(path):
 		errors.append("%s: no such warband file." % path)
 		return null
 	var parsed: Variant = DataFile.read_object(path, errors)
 	if parsed == null:
 		return null
-	var warband: Warband = parse(StringName(path.get_file().get_basename()), parsed, units, items, path, errors)
+	var warband: Warband = parse(StringName(path.get_file().get_basename()), parsed, units, items, path, errors, strict)
 	if warband != null:
 		warband.path = path
-		warband.private = path.begins_with(PRIVATE_FOLDER)
+		warband.private = path.begins_with(PRIVATE_FOLDER) or path.begins_with(USER_FOLDER)
 	return warband
 
 
-## A warband from parsed data, or null with the reasons (naming `source`) in `errors`.
+## A warband from parsed data, or null with the reasons (naming `source`) in
+## `errors`. A file that cannot be read as a warband is always refused.
+## `strict` (a match, a joiner's warband): one WarbandCheck finds anything
+## wrong with is refused too, with its reasons; otherwise (the builder) it is
+## kept, with them in `problems`.
 static func parse(
-	p_id: StringName, data: Dictionary, units: UnitCatalog, items: ItemCatalog, source: String, errors: PackedStringArray
+	p_id: StringName, data: Dictionary, units: UnitCatalog, items: ItemCatalog, source: String, errors: PackedStringArray,
+	strict: bool = true
 ) -> Warband:
 	var warband: Warband = Warband.new()
 	warband.id = p_id
 	warband.name = String(data.get("name", ""))
+	warband.description = String(data.get("description", ""))
 	if warband.name == "":
 		errors.append("%s: a warband needs a \"name\"." % source)
 		return null
 	var models: Variant = data.get("models")
-	if not models is Array or (models as Array).is_empty():
+	if not models is Array:
 		errors.append("%s: a warband needs a \"models\" list with at least one model." % source)
 		return null
-	# The faction is read once (its costs are needed for every model).
-	var found: Faction = null
-	if data.has("faction"):
-		found = Faction.find(StringName(String(data["faction"])), errors)
-		if found == null:
+	if data.has("budget"):
+		var budget: Variant = data["budget"]
+		if not budget is Dictionary or not _is_count(budget.get("ducats", 0)) or not _is_count(budget.get("glory", 0)):
+			errors.append("%s: \"budget\" must be {\"ducats\": n, \"glory\": n}, whole numbers of 0 or more." % source)
 			return null
-	var costs: Dictionary = found.costs() if found != null else {}
+		warband.budget_ducats = int(budget.get("ducats", WarbandCheck.DEFAULT_DUCATS))
+		warband.budget_glory = int(budget.get("glory", WarbandCheck.DEFAULT_GLORY))
+	if data.has("faction"):
+		warband.faction = Faction.find(StringName(String(data["faction"])), errors)
+		if warband.faction == null:
+			return null
 	var failed: bool = false
 	for i: int in (models as Array).size():
 		var raw: Variant = models[i]
@@ -116,26 +135,35 @@ static func parse(
 			continue
 		for item: Variant in raw_items:
 			entry.items.append(StringName(String(item)))
-		var unit: Unit = units.get_unit(entry.unit_id)
-		if unit == null:
+		if units.get_unit(entry.unit_id) == null:
 			errors.append("%s: unknown unit '%s'." % [where, entry.unit_id])
-			failed = true
-			continue
-		var loadout: String = unit.loadout_error(entry.items, items, costs)
-		if loadout != "":
-			errors.append("%s (%s): %s" % [where, unit.name, loadout])
 			failed = true
 			continue
 		warband.entries.append(entry)
 	if failed:
 		return null
-	if found != null:
-		warband.faction = found
-		var error: String = warband.faction.warband_error(warband.entries, units, items)
-		if error != "":
-			errors.append("%s: %s" % [source, error])
-			return null
+	var check: WarbandCheck = WarbandCheck.run(warband, units, items)
+	warband.problems = check.all_problems(warband.labels(units))
+	if strict and not warband.problems.is_empty():
+		errors.append("%s is not a legal warband: %s" % [source, " ".join(warband.problems)])
+		return null
 	return warband
+
+
+static func _is_count(value: Variant) -> bool:
+	return (value is int or value is float) and float(value) >= 0.0 and float(value) == floorf(float(value))
+
+
+## The models as WarbandCheck.all_problems() names them: "Model 3 (Yeoman)",
+## or with its own name, "Model 3 (Hale, Yeoman)".
+func labels(units: UnitCatalog) -> PackedStringArray:
+	var result: PackedStringArray = PackedStringArray()
+	for i: int in entries.size():
+		var unit: Unit = units.get_unit(entries[i].unit_id)
+		var unit_name: String = unit.name if unit != null else String(entries[i].unit_id)
+		var shown: String = "%s, %s" % [entries[i].name, unit_name] if entries[i].name != "" else unit_name
+		result.append("Model %d (%s)" % [i + 1, shown])
+	return result
 
 
 func size() -> int:
@@ -163,7 +191,27 @@ func to_data() -> Dictionary:
 		if entry.name != "":
 			model["name"] = entry.name
 		models.append(model)
-	var data: Dictionary = {"name": name, "models": models}
+	var data: Dictionary = {"name": name}
+	if description != "":
+		data["description"] = description
 	if faction != null:
 		data["faction"] = String(faction.id)
+	data["budget"] = {"ducats": budget_ducats, "glory": budget_glory}
+	data["models"] = models
 	return data
+
+
+## Writes to_data() to `p_path` (its folder is made if needed); "" or the reason.
+func save(p_path: String) -> String:
+	var folder: String = p_path.get_base_dir()
+	if not DirAccess.dir_exists_absolute(folder):
+		var made: Error = DirAccess.make_dir_recursive_absolute(folder)
+		if made != OK:
+			return "Could not make the folder %s (%s)." % [folder, error_string(made)]
+	var file: FileAccess = FileAccess.open(p_path, FileAccess.WRITE)
+	if file == null:
+		return "Could not write %s (%s)." % [p_path, error_string(FileAccess.get_open_error())]
+	file.store_string(JSON.stringify(to_data(), "\t", false) + "\n")
+	file.close()
+	path = p_path
+	return ""

@@ -230,16 +230,18 @@ func test_kit_options_one_must_be_carried() -> void:
 
 func test_a_faction_checks_its_armoury_and_limits() -> void:
 	var errors: PackedStringArray = PackedStringArray()
-	var faction: Faction = Faction.parse(&"t", {"name": "T", "units": {"drill_trooper": {"max": 2}},
+	var warband: Warband = Warband.new()
+	warband.faction = Faction.parse(&"t", {"name": "T", "units": {"drill_trooper": {"max": 2}},
 		"items": {"bolt_carbine": {"limit": 1}, "hook_blade": {}}}, "test", errors)
-	var entries: Array = []
 	for i: int in 2:
 		var entry: Warband.Entry = Warband.Entry.new()
 		entry.unit_id = &"drill_trooper"
 		entry.items = [&"bolt_carbine", &"hook_blade"] as Array[StringName]
-		entries.append(entry)
-	assert_true(faction.warband_error(entries, UnitCatalog.standard(), ItemCatalog.standard()).contains("at most 1"))
-	(entries[1] as Warband.Entry).items = [&"hook_blade"] as Array[StringName]
-	assert_eq(faction.warband_error(entries, UnitCatalog.standard(), ItemCatalog.standard()), "")
-	(entries[1] as Warband.Entry).items = [&"rivet_gun"] as Array[StringName]
-	assert_true(faction.warband_error(entries, UnitCatalog.standard(), ItemCatalog.standard()).contains("armoury"))
+		warband.entries.append(entry)
+	var problems: Callable = func() -> String:
+		return " ".join(WarbandCheck.run(warband, UnitCatalog.standard(), ItemCatalog.standard()).all_problems())
+	assert_true(problems.call().contains("at most 1"))
+	warband.entries[1].items = [&"hook_blade"] as Array[StringName]
+	assert_eq(problems.call(), "")
+	warband.entries[1].items = [&"rivet_gun"] as Array[StringName]
+	assert_true(problems.call().contains("armoury"))

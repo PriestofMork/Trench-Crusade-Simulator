@@ -85,6 +85,12 @@ func error(catalog: ItemCatalog) -> String:
 			armour_items.append(item.name)
 	if armour_items.size() > 1:
 		return "A model wears at most one armour item, not %s." % " and ".join(armour_items)
+	var shields: PackedStringArray = PackedStringArray()
+	for item: Weapon in items:
+		if item.has_kind(Weapon.Kind.SHIELD):
+			shields.append(item.name)
+	if shields.size() > 1:
+		return "A model carries at most one shield, not %s." % " and ".join(shields)
 	var counts: Dictionary[StringName, int] = {}
 	for item: Weapon in items:
 		for entry: KeywordEntry in Keywords.active(item, [model]):

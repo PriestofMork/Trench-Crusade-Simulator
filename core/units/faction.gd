@@ -7,7 +7,7 @@ extends RefCounted
 ## per-faction restrictions (a LoadoutRule list: ELITE only, needs Machine
 ## Armour, needs a BAYONET LUG weapon; a warband_limit rule or "limit").
 ## Costs here are the costs max_cost rules compare. A warband that names its faction is
-## checked against it when it loads (Warband).
+## checked against it when it loads (Warband, WarbandCheck).
 ##
 ## Data: {"name": "...", "keyword": "NEW ANTIOCH",
 ##        "units": {"yeoman": {"cost": 30, "min": 0, "max": 2, "item_costs": {...}}},
@@ -24,6 +24,9 @@ class UnitEntry:
 	var min_count: int = 0
 	## -1: no limit.
 	var max_count: int = -1
+	## What an item costs on this unit when it differs from the armoury's
+	## price (item id -> cost; the Yeoman's Bolt Action Rifle).
+	var item_costs: Dictionary = {}
 
 
 ## One item of the armoury.
@@ -41,6 +44,20 @@ var name: String = ""
 var keyword: String = ""
 var units: Dictionary[StringName, UnitEntry] = {}
 var items: Dictionary[StringName, ItemEntry] = {}
+
+
+## The faction files there are (public folder first, then private), by file name.
+static func files() -> PackedStringArray:
+	var result: PackedStringArray = PackedStringArray()
+	for folder: String in [FOLDER, PRIVATE_FOLDER]:
+		if not DirAccess.dir_exists_absolute(folder):
+			continue
+		var names: PackedStringArray = DirAccess.get_files_at(folder)
+		names.sort()
+		for file: String in names:
+			if file.get_extension() == "json":
+				result.append(folder.path_join(file))
+	return result
 
 
 ## The faction file for `p_id` (public folder first, then private), or null
@@ -77,6 +94,10 @@ static func parse(p_id: StringName, data: Dictionary, source: String, errors: Pa
 		entry.cost = raw.get("cost", null)
 		entry.min_count = int(raw.get("min", 0))
 		entry.max_count = int(raw.get("max", -1))
+		var raw_costs: Variant = raw.get("item_costs", {})
+		if raw_costs is Dictionary:
+			for item_key: Variant in raw_costs:
+				entry.item_costs[StringName(String(item_key))] = raw_costs[item_key]
 		faction.units[StringName(String(key))] = entry
 	for key: Variant in raw_items:
 		var raw: Dictionary = raw_items[key] if raw_items[key] is Dictionary else {}
@@ -101,54 +122,3 @@ func costs() -> Dictionary:
 	for item_id: StringName in items:
 		result[item_id] = items[item_id].cost
 	return result
-
-
-## Why a warband of this faction with `entries` (Warband.Entry) may not be,
-## or "": every unit on the roster and within its min and max; every item a
-## model buys (not its fixed kit) in the armoury, allowed by the armoury's
-## restriction for that unit, and within the item's warband limit.
-func warband_error(entries: Array, unit_catalog: UnitCatalog, item_catalog: ItemCatalog) -> String:
-	var unit_counts: Dictionary[StringName, int] = {}
-	var item_counts: Dictionary[StringName, int] = {}
-	for i: int in entries.size():
-		var entry: Warband.Entry = entries[i]
-		var unit: Unit = unit_catalog.get_unit(entry.unit_id)
-		if unit == null:
-			continue
-		var where: String = "model %d (%s)" % [i + 1, unit.name]
-		if not units.has(entry.unit_id):
-			return "%s: %s is not on the %s roster." % [where, unit.name, name]
-		unit_counts[entry.unit_id] = unit_counts.get(entry.unit_id, 0) + 1
-		var kit: Array[StringName] = unit.kit_items(entry.items)
-		var carried: Array[Weapon] = []
-		for item_id: StringName in unit.pre_equipped + entry.items:
-			var item: Weapon = item_catalog.get_item(item_id)
-			if item != null:
-				carried.append(item)
-		for item_id: StringName in entry.items:
-			if kit.has(item_id):
-				continue
-			var item: Weapon = item_catalog.get_item(item_id)
-			var item_name: String = item.name if item != null else String(item_id)
-			if not items.has(item_id):
-				return "%s: %s is not in the %s armoury." % [where, item_name, name]
-			var context: LoadoutRule.Context = LoadoutRule.Context.new(unit, carried, item_catalog, costs())
-			var error: String = LoadoutRule.first_error(items[item_id].restrictions, context, item)
-			if error != "":
-				return "%s: %s" % [where, error]
-			item_counts[item_id] = item_counts.get(item_id, 0) + 1
-	for unit_id: StringName in units:
-		var entry: UnitEntry = units[unit_id]
-		var count: int = unit_counts.get(unit_id, 0)
-		var unit: Unit = unit_catalog.get_unit(unit_id)
-		var unit_name: String = unit.name if unit != null else String(unit_id)
-		if count < entry.min_count:
-			return "A %s warband needs at least %d %s." % [name, entry.min_count, unit_name]
-		if entry.max_count >= 0 and count > entry.max_count:
-			return "A %s warband may have at most %d %s, not %d." % [name, entry.max_count, unit_name, count]
-	for item_id: StringName in item_counts:
-		var limit: int = items[item_id].limit
-		if limit > 0 and item_counts[item_id] > limit:
-			var item: Weapon = item_catalog.get_item(item_id)
-			return "A %s warband may take at most %d %s, not %d." % [name, limit, item.name if item != null else String(item_id), item_counts[item_id]]
-	return ""

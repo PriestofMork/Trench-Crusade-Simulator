@@ -23,7 +23,7 @@ func test_the_example_warbands_load() -> void:
 	var files: PackedStringArray = Warband.files()
 	for id: String in ["ash_wardens", "iron_vanguard", "skirmish_pair"]:
 		assert_true(files.has("res://data/warbands/%s.json" % id), id)
-	for path: String in Warband.files(Warband.FOLDER, ""):
+	for path: String in Warband.files(Warband.FOLDER, "", ""):
 		var errors: PackedStringArray = PackedStringArray()
 		var warband: Warband = Warband.load_file(path, UnitCatalog.standard(), ItemCatalog.standard(), errors)
 		assert_not_null(warband, path)

@@ -81,6 +81,14 @@ func tags() -> PackedStringArray:
 ## Fixed armour fills the one armour slot, so no other armour fits
 ## (Profile.error()).
 func loadout_error(item_ids: Array[StringName], catalog: ItemCatalog, costs: Dictionary = {}) -> String:
+	var errors: PackedStringArray = loadout_errors(item_ids, catalog, costs)
+	return errors[0] if not errors.is_empty() else ""
+
+
+## Every reason loadout_error() would give, in the same order (brief 022: the
+## warband builder lists them all); empty if the loadout is fine.
+func loadout_errors(item_ids: Array[StringName], catalog: ItemCatalog, costs: Dictionary = {}) -> PackedStringArray:
+	var result: PackedStringArray = PackedStringArray()
 	var kit: Array[StringName] = kit_items(item_ids)
 	if not kit_options.is_empty() and kit.is_empty():
 		var texts: PackedStringArray = PackedStringArray()
@@ -90,12 +98,13 @@ func loadout_error(item_ids: Array[StringName], catalog: ItemCatalog, costs: Dic
 				var item: Weapon = catalog.get_item(StringName(String(id)))
 				names.append(item.name if item != null else String(id))
 			texts.append(" + ".join(names))
-		return "%s always has exactly one of: %s." % [name, ", ".join(texts)]
+		result.append("%s always has exactly one of: %s." % [name, ", ".join(texts)])
 	var carried: Array[Weapon] = []
 	for item_id: StringName in pre_equipped + item_ids:
 		var item: Weapon = catalog.get_item(item_id)
 		if item == null:
-			return "Unknown item '%s'." % item_id
+			result.append("Unknown item '%s'." % item_id)
+			return result
 		carried.append(item)
 	var context: LoadoutRule.Context = LoadoutRule.Context.new(self, carried, catalog, costs)
 	for item_id: StringName in item_ids:
@@ -105,14 +114,17 @@ func loadout_error(item_ids: Array[StringName], catalog: ItemCatalog, costs: Dic
 		var error: String = LoadoutRule.first_error(item.restrictions, context, item)
 		if error == "":
 			error = LoadoutRule.first_error(equipment_rules, context, item)
-		if error != "":
-			return error
+		if error != "" and not result.has(error):
+			result.append(error)
 	for item: Weapon in carried:
 		for ability: Ability in item.abilities:
 			var error: String = ability.loadout_error(item, carried)
-			if error != "":
-				return error
-	return profile(item_ids, catalog).error(catalog)
+			if error != "" and not result.has(error):
+				result.append(error)
+	var profile_error: String = profile(item_ids, catalog).error(catalog)
+	if profile_error != "":
+		result.append(profile_error)
+	return result
 
 
 ## The items of `item_ids` that are this unit's chosen kit option: the
