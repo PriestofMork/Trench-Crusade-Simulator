@@ -20,8 +20,7 @@ extends RefCounted
 ##
 ## "figures" are keyed by the figure's setup scene's name, "weapons" by the
 ## weapon's (FigureLibrary.key_of()): items sharing a mesh share its marks.
-## "main": the hand that holds the main grip (else GripMarks.both_hands()
-## picks). "pins": item ids or kinds this pose is taken for when drawn.
+## "main": the hand that holds a two-handed weapon's grip (else the right). "pins": item ids or kinds this pose is taken for when drawn.
 ## "cannot": item ids or kinds this pose never holds.
 ## Saved to FILE; an exported build cannot write there and saves to
 ## USER_FILE, which is read first when it exists.
@@ -198,8 +197,8 @@ func weapon_record(weapon: String, make: bool = false) -> Dictionary:
 	return weapons.get_or_add(weapon, {}) if make else weapons.get(weapon, {})
 
 
-## Sets one of the weapon's marks: a pole {"from", "to"}, a point [x, y, z],
-## a number; null removes it.
+## Sets one of the weapon's marks: a point or vector [x, y, z], a type, a
+## number; null removes it.
 func set_weapon_mark(weapon: String, name_: String, value: Variant) -> void:
 	var record: Dictionary = weapon_record(weapon, true)
 	if value == null:
@@ -211,7 +210,7 @@ func set_weapon_mark(weapon: String, name_: String, value: Variant) -> void:
 # --- Settings -------------------------------------------------------------------
 
 
-## How far a support grip may end from its hand.
+## How far the other hand may be beyond a two-handed weapon's reach.
 func margin() -> float:
 	return float(_grips().get("margin", GripMarks.MARGIN))
 

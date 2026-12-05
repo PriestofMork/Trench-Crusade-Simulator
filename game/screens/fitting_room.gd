@@ -1,8 +1,9 @@
 class_name FittingRoom
 extends Node3D
 ## Briefs 020b and 020c: the fitting room, opened from the start screen.
-## Figure tab: put hand and sheath marks on a figure pose. Weapon tab: put
-## grip marks on a weapon and set its true size. Try tab: a unit, pose and
+## Figure tab: put hand and sheath marks on a figure pose. Weapon tab: set
+## a weapon's type (one-handed, two-handed, two-handed ranged), put its grip
+## marks on it and set its true size. Try tab: a unit, pose and
 ## loadout with the weapons clipped live, each second hand's gap shown,
 ## pins, "cannot hold" and nudges. The Missing list names unmarked hands
 ## and weapons and, per unit, the two-handed weapons no pose can hold (the
@@ -23,12 +24,14 @@ const MARK_NAMES: Dictionary[String, String] = {
 	GripMarks.SHIELD_BACK: "Back (shield)", GripMarks.LEFT_HIP: "Left hip", GripMarks.RIGHT_HIP: "Right hip",
 }
 const WEAPON_MARK_NAMES: Dictionary[String, String] = {
-	GripMarks.MAIN: "Main grip", GripMarks.SUPPORT: "Support grip", GripMarks.STAFF: "Staff",
-	GripMarks.HOLD: "Hold point (staff)", GripMarks.SLING: "Sling point",
+	GripMarks.GRIP: "Grip (main hand; pistol grip)", GripMarks.SECOND: "Second point (other hand; barrel front)",
+	GripMarks.BARREL: "Barrel back (ranged)", GripMarks.SLING: "Sling point",
+}
+const TYPE_NAMES: Dictionary[String, String] = {
+	"": "by the item", GripMarks.ONE: "One-handed", GripMarks.TWO: "Two-handed", GripMarks.RANGED: "Two-handed ranged",
 }
 const NONE: String = "none"
-const POINT: String = "point"
-const POLE: String = "pole"
+const MARKED: String = "marked"
 ## Shown lengths of directions, in the marks' own units.
 const POLE_LENGTH: float = 0.25
 const FRONT_LENGTH: float = 0.15
@@ -53,7 +56,7 @@ var figure_index: int = 0
 var figure_mark: String = GripMarks.RIGHT_HAND
 ## Weapon tab: the weapon (its marks key) and the mark picked.
 var weapon: String = ""
-var weapon_mark: String = GripMarks.MAIN
+var weapon_mark: String = GripMarks.GRIP
 ## Try tab.
 var unit_id: StringName = &""
 var pose_path: String = BEST_POSE
@@ -91,6 +94,7 @@ var _lift_edit: SpinBox
 var _weapon_pick: OptionButton
 var _weapon_mark_pick: OptionButton
 var _weapon_kind: OptionButton
+var _weapon_type: OptionButton
 var _weapon_size: SpinBox
 var _unit_pick: OptionButton
 var _pose_pick: OptionButton
@@ -288,34 +292,25 @@ func _points() -> Array[Array]:
 		var hand: GripMarks.Hand = fits.mark(_figure_key(), figure_mark)
 		if hand != null:
 			result.append(["at", "At", hand.at, null])
-			if not hand.is_point():
-				result.append(["pole", "Pole", hand.pole, hand.at])
+			result.append(["pole", "Vector", hand.pole, hand.at])
 			result.append(["front", "Front", hand.front, hand.at])
 	elif tab == Tab.WEAPON:
 		var record: Dictionary = fits.weapon_record(weapon)
 		var grips: GripMarks.Grips = fits.grips(weapon)
+		if not record.has(weapon_mark):
+			return result
 		match weapon_mark:
-			GripMarks.MAIN:
-				if record.has(GripMarks.MAIN):
-					result.append(["main.from", "From (pommel, butt)", grips.main_from, null])
-					result.append(["main.to", "To (blade, barrel)", grips.main_to, null])
-					result.append(["up", "Up (sights, edge)", grips.up, grips.main_middle()])
-			GripMarks.SUPPORT:
-				if grips.has_support:
-					result.append(["support.from", "At" if grips.support_from == grips.support_to else "From", grips.support_from, null])
-					if grips.support_from != grips.support_to:
-						result.append(["support.to", "To", grips.support_to, null])
-			GripMarks.STAFF:
-				if grips.has_staff:
-					result.append(["staff.from", "From (butt)", grips.staff_from, null])
-					result.append(["staff.to", "To (head)", grips.staff_to, null])
-					result.append(["up", "Up (blade edge)", grips.up, grips.hold])
-			GripMarks.HOLD:
-				if grips.has_staff:
-					result.append(["hold", "At", grips.hold, null])
+			GripMarks.GRIP:
+				result.append([GripMarks.GRIP, "At", grips.grip, null])
+				if grips.guessed_type() == GripMarks.ONE or not grips.has_second:
+					result.append([GripMarks.AXIS, "Axis", grips.axis, grips.grip])
+				result.append([GripMarks.FRONT, "Front", grips.front, grips.grip])
+			GripMarks.SECOND:
+				result.append([GripMarks.SECOND, "At", grips.second, null])
+			GripMarks.BARREL:
+				result.append([GripMarks.BARREL, "At", grips.barrel, null])
 			GripMarks.SLING:
-				if record.has(GripMarks.SLING):
-					result.append(["sling", "At", grips.sling, null])
+				result.append([GripMarks.SLING, "At", grips.sling, null])
 	return result
 
 
@@ -335,37 +330,15 @@ func _set_point(id: String, value: Vector3) -> void:
 				hand.front = value.normalized()
 		fits.set_mark(_figure_key(), figure_mark, hand)
 		return
-	var record: Dictionary = fits.weapon_record(weapon, true)
-	var parts: PackedStringArray = id.split(".")
-	if parts.size() == 2:
-		var pole: Dictionary = record.get_or_add(parts[0], {})
-		var was_point: bool = parts[0] == GripMarks.SUPPORT and pole.get("from") == pole.get("to")
-		pole[parts[1]] = GripMarks.arr(value)
-		if was_point:
-			pole["to"] = pole["from"]
-	elif id == "up":
-		record["up"] = GripMarks.arr(value.normalized())
-	else:
-		record[id] = GripMarks.arr(value)
+	var direction: bool = id == GripMarks.AXIS or id == GripMarks.FRONT
+	fits.set_weapon_mark(weapon, id, GripMarks.arr(value.normalized() if direction else value))
 
 
-## The picked mark's kind (NONE, POINT, POLE) and setting it.
+## Whether the picked mark is set (NONE, MARKED), and setting it.
 func _mark_kind_now() -> String:
 	if tab == Tab.FIGURE:
-		var hand: GripMarks.Hand = fits.mark(_figure_key(), figure_mark)
-		return NONE if hand == null else (POINT if hand.is_point() else POLE)
-	var grips: GripMarks.Grips = fits.grips(weapon)
-	var record: Dictionary = fits.weapon_record(weapon)
-	match weapon_mark:
-		GripMarks.SUPPORT:
-			return NONE if not grips.has_support else (POINT if grips.support_from == grips.support_to else POLE)
-		GripMarks.STAFF:
-			return POLE if grips.has_staff else NONE
-		GripMarks.HOLD:
-			return POINT if record.has(GripMarks.HOLD) else NONE
-		GripMarks.SLING:
-			return POINT if record.has(GripMarks.SLING) else NONE
-	return POLE if record.has(GripMarks.MAIN) else NONE
+		return NONE if fits.mark(_figure_key(), figure_mark) == null else MARKED
+	return MARKED if fits.weapon_record(weapon).has(weapon_mark) else NONE
 
 
 func set_mark_kind(kind: String) -> void:
@@ -374,20 +347,24 @@ func set_mark_kind(kind: String) -> void:
 		var hand: GripMarks.Hand = fits.mark(_figure_key(), figure_mark)
 		if kind == NONE:
 			hand = null
-		else:
-			if hand == null:
-				hand = GripMarks.Hand.new(_default_at(), Vector3.ZERO, Vector3(0, 0, 1))
-			hand.pole = Vector3.ZERO if kind == POINT else (hand.pole if not hand.is_point() else Vector3.UP)
+		elif hand == null:
+			hand = GripMarks.Hand.new(_default_at(), Vector3.UP if GripMarks.HANDS.has(figure_mark) else Vector3.DOWN, Vector3(0, 0, 1))
 		fits.set_mark(_figure_key(), figure_mark, hand)
 	else:
 		var record: Dictionary = fits.weapon_record(weapon, true)
-		var grips: GripMarks.Grips = fits.grips(weapon)
 		if kind == NONE:
 			record.erase(weapon_mark)
-			if weapon_mark == GripMarks.STAFF:
-				record.erase(GripMarks.HOLD)
-		else:
-			_place_weapon_mark(record, grips, _default_weapon_point(grips), kind)
+			if weapon_mark == GripMarks.GRIP:
+				record.erase(GripMarks.AXIS)
+				record.erase(GripMarks.FRONT)
+		elif not record.has(weapon_mark):
+			_place_weapon_mark(record, _default_weapon_point())
+	_commit()
+
+
+func set_weapon_type(type: String) -> void:
+	_begin_change()
+	fits.set_weapon_mark(weapon, "type", type if type != "" else null)
 	_commit()
 
 
@@ -401,53 +378,32 @@ func _default_at() -> Vector3:
 	return defaults.get(figure_mark, Vector3(0, 1, 0))
 
 
-func _default_weapon_point(grips: GripMarks.Grips) -> Vector3:
-	return grips.main_middle() if grips.marked else Vector3.ZERO
+## Where a new weapon mark goes before it is clicked into place: the grip
+## at the weapon's middle, the others a way along its longest side.
+func _default_weapon_point() -> Vector3:
+	var grips: GripMarks.Grips = fits.grips(weapon)
+	var box: AABB = _weapon_box()
+	var start: Vector3 = grips.grip if grips.marked else box.get_center()
+	var steps: Dictionary[String, float] = {GripMarks.SECOND: 0.3, GripMarks.BARREL: 0.1}
+	return start + box.get_longest_axis().normalized() * box.get_longest_axis_size() * steps.get(weapon_mark, 0.0)
 
 
-## Puts the picked weapon mark at `at` (its own space): a pole keeps its
-## length and direction, a new one lies along the weapon's longest side (a
-## staff spans the weapon); `kind` POINT or POLE for a support grip.
-func _place_weapon_mark(record: Dictionary, grips: GripMarks.Grips, at: Vector3, kind: String = "") -> void:
-	var box: AABB = FigureView.bounds(_weapon_node.get_child(0) as Node3D) if _weapon_node != null else AABB(Vector3(-0.5, -0.05, -0.05), Vector3(1, 0.1, 0.1))
-	var longest: Vector3 = box.get_longest_axis()
-	match weapon_mark:
-		GripMarks.MAIN:
-			var half: Vector3 = (grips.main_to - grips.main_from) / 2.0 if record.has(GripMarks.MAIN) else Vector3(0, 0.04, 0)
-			record[GripMarks.MAIN] = {"from": GripMarks.arr(at - half), "to": GripMarks.arr(at + half)}
-			if not record.has("up"):
-				record["up"] = GripMarks.arr(Vector3.UP if absf(longest.y) < 0.9 else Vector3.BACK)
-		GripMarks.SUPPORT:
-			var point: bool = kind == POINT or (kind == "" and grips.has_support and grips.support_from == grips.support_to)
-			var half: Vector3 = Vector3.ZERO
-			if not point:
-				half = (grips.support_to - grips.support_from) / 2.0 if grips.has_support and grips.support_from != grips.support_to else longest * 0.04
-			record[GripMarks.SUPPORT] = {"from": GripMarks.arr(at - half), "to": GripMarks.arr(at + half)}
-		GripMarks.STAFF:
-			var from: Vector3
-			var to: Vector3
-			if grips.has_staff:
-				var middle: Vector3 = (grips.staff_from + grips.staff_to) / 2.0
-				from = grips.staff_from + at - middle
-				to = grips.staff_to + at - middle
-			else:
-				var reach: float = box.get_longest_axis_size() / 2.0
-				var centre: Vector3 = box.get_center()
-				var through: Vector3 = at + longest * longest.dot(centre - at)
-				from = through - longest * reach
-				to = through + longest * reach
-			record[GripMarks.STAFF] = {"from": GripMarks.arr(from), "to": GripMarks.arr(to)}
-			if not record.has(GripMarks.HOLD):
-				record[GripMarks.HOLD] = GripMarks.arr(from.lerp(to, 0.2))
-			if not record.has("up"):
-				record["up"] = GripMarks.arr(Vector3.UP if absf(longest.y) < 0.9 else Vector3.BACK)
-		GripMarks.HOLD:
-			if grips.has_staff:
-				var d: Vector3 = grips.staff_to - grips.staff_from
-				var t: float = clampf((at - grips.staff_from).dot(d) / d.length_squared(), 0.0, 1.0)
-				record[GripMarks.HOLD] = GripMarks.arr(grips.staff_from + d * t)
-		GripMarks.SLING:
-			record[GripMarks.SLING] = GripMarks.arr(at)
+func _weapon_box() -> AABB:
+	if _weapon_node != null and _weapon_node.get_child_count() > 0:
+		return FigureView.bounds(_weapon_node.get_child(0) as Node3D)
+	return AABB(Vector3(-0.5, -0.05, -0.05), Vector3(1, 0.1, 0.1))
+
+
+## Puts the picked weapon mark at `at` (its own space). A new grip gets its
+## axis along the weapon's longest side and its front square to it.
+func _place_weapon_mark(record: Dictionary, at: Vector3) -> void:
+	record[weapon_mark] = GripMarks.arr(at)
+	if weapon_mark == GripMarks.GRIP:
+		var longest: Vector3 = _weapon_box().get_longest_axis().normalized()
+		if not record.has(GripMarks.AXIS):
+			record[GripMarks.AXIS] = GripMarks.arr(longest)
+		if not record.has(GripMarks.FRONT):
+			record[GripMarks.FRONT] = GripMarks.arr(Vector3.UP if absf(longest.y) < 0.9 else Vector3.BACK)
 
 
 # --- Changes ------------------------------------------------------------------
@@ -684,7 +640,7 @@ func click(mouse: Vector2) -> void:
 		hand.at = local
 		fits.set_mark(_figure_key(), figure_mark, hand)
 	else:
-		_place_weapon_mark(fits.weapon_record(weapon, true), fits.grips(weapon), local)
+		_place_weapon_mark(fits.weapon_record(weapon, true), local)
 	_commit("Placed.")
 
 
@@ -797,29 +753,15 @@ func _draw_hand(hand: GripMarks.Hand, active: bool) -> void:
 	var space: Transform3D = _space()
 	var at: Vector3 = space * hand.at
 	_gizmo.cross(at, POINT_COLOUR if active else DIM, _camera)
-	if not hand.is_point():
-		_gizmo.line(space * (hand.at - hand.pole * POLE_LENGTH), space * (hand.at + hand.pole * POLE_LENGTH), POLE_COLOUR if active else DIM)
+	_gizmo.line(space * (hand.at - hand.pole * POLE_LENGTH), space * (hand.at + hand.pole * POLE_LENGTH), POLE_COLOUR if active else DIM)
 	_gizmo.arrow(at, space * (hand.at + hand.front * FRONT_LENGTH), FRONT_COLOUR if active else DIM, _camera)
 	if active:
 		_add_handles()
 
 
 func _draw_grips() -> void:
-	var space: Transform3D = _space()
-	var grips: GripMarks.Grips = fits.grips(weapon)
 	var record: Dictionary = fits.weapon_record(weapon)
-	var colour: Callable = func(name_: String, on: Color) -> Color: return on if name_ == weapon_mark else DIM
-	if record.has(GripMarks.MAIN):
-		_gizmo.arrow(space * grips.main_from, space * grips.main_to, colour.call(GripMarks.MAIN, POLE_COLOUR), _camera)
-		_gizmo.arrow(space * grips.main_middle(), space * (grips.main_middle() + grips.up * WEAPON_ARROW), colour.call(GripMarks.MAIN, FRONT_COLOUR), _camera)
-	if grips.has_support:
-		_gizmo.line(space * grips.support_from, space * grips.support_to, colour.call(GripMarks.SUPPORT, GOOD))
-		_gizmo.cross(space * grips.support_from.lerp(grips.support_to, 0.5), colour.call(GripMarks.SUPPORT, GOOD), _camera)
-	if grips.has_staff:
-		_gizmo.arrow(space * grips.staff_from, space * grips.staff_to, colour.call(GripMarks.STAFF, POLE_COLOUR), _camera)
-		_gizmo.cross(space * grips.hold, colour.call(GripMarks.HOLD, POINT_COLOUR), _camera)
-		_gizmo.arrow(space * grips.hold, space * (grips.hold + grips.up * WEAPON_ARROW), colour.call(GripMarks.STAFF, FRONT_COLOUR), _camera)
-	_gizmo.cross(space * grips.sling_point(), colour.call(GripMarks.SLING, Color(0.9, 0.5, 1.0)), _camera)
+	_draw_weapon_marks(_space(), fits.grips(weapon), true, func(name_: String) -> bool: return name_ == weapon_mark and record.has(name_))
 	_add_handles()
 
 
@@ -852,8 +794,9 @@ func _draw_try() -> void:
 		var other: GripMarks.Hand = view.marks.get(GripMarks.LEFT_HAND if part.main_hand == GripMarks.RIGHT_HAND else GripMarks.RIGHT_HAND)
 		if other == null:
 			continue
-		var from: Vector3 = grips.staff_from if grips.has_staff else grips.support_from
-		var to: Vector3 = grips.staff_to if grips.has_staff else grips.support_to
+		var kind: String = grips.guessed_type()
+		var from: Vector3 = grips.held_from(kind)
+		var to: Vector3 = grips.second if grips.has_second else from + grips.direction(kind) * 2.0
 		var hand_world: Vector3 = space * other.at
 		var spot: Vector3 = Geometry3D.get_closest_point_to_segment(hand_world, to_world * from, to_world * to)
 		_gizmo.line(hand_world, spot, GOOD if part.gap <= fits.margin() else BAD)
@@ -865,28 +808,36 @@ func _draw_mark(space: Transform3D, hand: GripMarks.Hand, is_hand: bool) -> void
 	var fade: float = 1.0 if is_hand else 0.6
 	var at: Vector3 = space * hand.at
 	_gizmo.cross(at, POINT_COLOUR * fade, _camera)
-	if not hand.is_point():
-		_gizmo.line(space * (hand.at - hand.pole * POLE_LENGTH), space * (hand.at + hand.pole * POLE_LENGTH), POLE_COLOUR * fade)
+	_gizmo.line(space * (hand.at - hand.pole * POLE_LENGTH), space * (hand.at + hand.pole * POLE_LENGTH), POLE_COLOUR * fade)
 	_gizmo.arrow(at, space * (hand.at + hand.front * FRONT_LENGTH), FRONT_COLOUR * fade, _camera)
 
 
-## A clipped weapon's grip marks: `to_world` is its scene's transform in the world.
-func _draw_weapon_marks(to_world: Transform3D, grips: GripMarks.Grips, bright: bool) -> void:
+## A weapon's grip marks: `to_world` is its scene's transform in the world;
+## `active` (mark name to bool) picks the ones drawn full, the rest dim.
+## The grip (white), its axis (blue) and front (orange) arrows, the part the
+## other hand holds (green, from the grip or barrel back to the second
+## point) and the sling point (violet).
+func _draw_weapon_marks(to_world: Transform3D, grips: GripMarks.Grips, bright: bool, active: Callable = Callable()) -> void:
 	if not grips.marked:
 		return
 	var fade: float = 1.0 if bright else 0.5
-	var up_at: Vector3 = grips.hold if grips.has_staff else grips.main_middle()
-	var up_length: float = WEAPON_ARROW
-	if grips.has_staff:
-		_gizmo.arrow(to_world * grips.staff_from, to_world * grips.staff_to, Color(0.3, 0.95, 0.95) * fade, _camera)
-		_gizmo.cross(to_world * grips.hold, Color(0.3, 0.95, 0.95) * fade, _camera)
-	else:
-		_gizmo.arrow(to_world * grips.main_from, to_world * grips.main_to, Color(0.3, 0.95, 0.95) * fade, _camera)
-	_gizmo.arrow(to_world * up_at, to_world * (up_at + grips.up * up_length), Color(1.0, 0.8, 0.2) * fade, _camera)
-	if grips.has_support:
-		_gizmo.line(to_world * grips.support_from, to_world * grips.support_to, GOOD * fade)
-		_gizmo.cross(to_world * grips.support_from.lerp(grips.support_to, 0.5), GOOD * fade, _camera)
-	_gizmo.cross(to_world * grips.sling_point(), Color(0.9, 0.5, 1.0) * fade, _camera)
+	var tint: Callable = func(name_: String, colour: Color) -> Color:
+		if active.is_valid() and not active.call(name_):
+			return DIM * fade
+		return colour * fade
+	var kind: String = grips.guessed_type()
+	_gizmo.cross(to_world * grips.grip, tint.call(GripMarks.GRIP, POINT_COLOUR), _camera)
+	if kind == GripMarks.ONE or not grips.has_second:
+		_gizmo.arrow(to_world * grips.grip, to_world * (grips.grip + grips.axis * WEAPON_ARROW), tint.call(GripMarks.GRIP, POLE_COLOUR), _camera)
+	_gizmo.arrow(to_world * grips.grip, to_world * (grips.grip + grips.front * WEAPON_ARROW), tint.call(GripMarks.GRIP, FRONT_COLOUR), _camera)
+	if grips.has_second:
+		var from: Vector3 = grips.held_from(kind)
+		_gizmo.line(to_world * from, to_world * grips.second, tint.call(GripMarks.SECOND, GOOD))
+		_gizmo.cross(to_world * grips.second, tint.call(GripMarks.SECOND, GOOD), _camera)
+	if grips.has_barrel:
+		_gizmo.cross(to_world * grips.barrel, tint.call(GripMarks.BARREL, GOOD), _camera)
+	if grips.has_sling:
+		_gizmo.cross(to_world * grips.sling, tint.call(GripMarks.SLING, Color(0.9, 0.5, 1.0)), _camera)
 
 
 # --- Panels -------------------------------------------------------------------
@@ -998,7 +949,7 @@ func _build_figure_tab(box: VBoxContainer) -> void:
 	box.add_child(main_row)
 	main_row.add_child(_tag("Main hand"))
 	_main_pick = _option(main_row, "MainPick")
-	for text: String in ["picked by the grips", "Right hand", "Left hand"]:
+	for text: String in ["right (default)", "Right hand", "Left hand"]:
 		_main_pick.add_item(text)
 	_main_pick.item_selected.connect(func(index: int) -> void: set_main_hand(["", GripMarks.RIGHT_HAND, GripMarks.LEFT_HAND][index]))
 	var buttons: HFlowContainer = HFlowContainer.new()
@@ -1041,6 +992,13 @@ func _build_weapon_tab(box: VBoxContainer) -> void:
 		_fill_panels()
 	)
 	_weapon_kind = _kind_pick(box, "WeaponKind")
+	var type_row: HBoxContainer = HBoxContainer.new()
+	box.add_child(type_row)
+	type_row.add_child(_tag("Type"))
+	_weapon_type = _option(type_row, "WeaponType")
+	for type: String in TYPE_NAMES:
+		_weapon_type.add_item(TYPE_NAMES[type])
+	_weapon_type.item_selected.connect(func(index: int) -> void: set_weapon_type(TYPE_NAMES.keys()[index]))
 	var size_row: HBoxContainer = HBoxContainer.new()
 	box.add_child(size_row)
 	size_row.add_child(_tag("True size"))
@@ -1051,7 +1009,7 @@ func _build_weapon_tab(box: VBoxContainer) -> void:
 		var button: Button = UiStyle.button(entry[0], entry[1])
 		button.pressed.connect(entry[2])
 		buttons.add_child(button)
-	box.add_child(UiStyle.label("Main grip: from the pommel or butt end to the blade or barrel end; up: the side that faces the hand's front. A staff replaces both grips.", 12, UiStyle.DIM_COLOUR))
+	box.add_child(UiStyle.label("One-handed: the grip sits in the hand, its axis along the hand's vector, its front towards the hand's front. Two-handed: from the grip in one hand through the second point in the other. Two-handed ranged: the pistol grip in one hand, the barrel (back to front) through the other.", 12, UiStyle.DIM_COLOUR))
 
 
 func _build_try_tab(box: VBoxContainer) -> void:
@@ -1125,9 +1083,9 @@ func _build_try_tab(box: VBoxContainer) -> void:
 
 func _kind_pick(box: VBoxContainer, node_name: String) -> OptionButton:
 	var option: OptionButton = _option(box, node_name)
-	for kind: String in [NONE, POINT, POLE]:
-		option.add_item({NONE: "not marked", POINT: "a point", POLE: "a pole"}[kind])
-	option.item_selected.connect(func(index: int) -> void: set_mark_kind([NONE, POINT, POLE][index]))
+	option.add_item("not marked")
+	option.add_item("marked")
+	option.item_selected.connect(func(index: int) -> void: set_mark_kind([NONE, MARKED][index]))
 	return option
 
 
@@ -1229,7 +1187,7 @@ func _fill_panels() -> void:
 				return
 			_figure_pick.select(figure_index)
 			_mark_pick.select(MARK_NAMES.keys().find(figure_mark))
-			_mark_kind.select([NONE, POINT, POLE].find(_mark_kind_now()))
+			_mark_kind.select([NONE, MARKED].find(_mark_kind_now()))
 			_main_pick.select(["", GripMarks.RIGHT_HAND, GripMarks.LEFT_HAND].find(fits.main_hand(_figure_key())))
 			_size_edit.set_value_no_signal(fits.size(_figure_key()))
 			_lift_edit.set_value_no_signal(fits.lift(_figure_key()))
@@ -1239,10 +1197,14 @@ func _fill_panels() -> void:
 				return
 			_weapon_pick.select(_weapons.find(weapon))
 			_weapon_mark_pick.select(WEAPON_MARK_NAMES.keys().find(weapon_mark))
-			_weapon_kind.select([NONE, POINT, POLE].find(_mark_kind_now()))
+			_weapon_kind.select([NONE, MARKED].find(_mark_kind_now()))
+			_weapon_type.select(maxi(TYPE_NAMES.keys().find(fits.grips(weapon).type), 0))
 			_weapon_size.set_value_no_signal(fits.grips(weapon).size)
 		Tab.TRY:
 			_fill_try()
+	if tab != Tab.TRY:
+		_parts_box.visible = false
+		_picked_box.visible = false
 	_fill_fields()
 	_filling = false
 

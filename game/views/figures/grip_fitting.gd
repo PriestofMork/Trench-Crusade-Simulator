@@ -6,8 +6,8 @@ extends RefCounted
 ## figure's view builds the nodes. Drawing only.
 ##
 ## Ruling 4: a two-handed weapon is held only if the pose has both hands
-## marked and its second grip ends within the margin of the other hand; a
-## one-handed one needs a free marked hand. Ruling 5: of a unit's poses the
+## marked and the other hand is within the margin of its reach (and of its
+## barrel, if ranged); a one-handed one needs a free marked hand. Ruling 5: of a unit's poses the
 ## one the owner pinned to a drawn item or kind wins, then the one holding
 ## the most weapons of the drawn set (then of the other set), then the
 ## smallest grip error, then the first.
@@ -96,7 +96,7 @@ static func fit(
 			if right == null or left == null:
 				result.unheld[i] = -1.0
 			else:
-				var clip: GripMarks.Clip = _two_handed(right, left, grips[i], fits.main_hand(key), grips[i].size / figure_size)
+				var clip: GripMarks.Clip = _two_handed(right, left, grips[i], item, fits.main_hand(key), grips[i].size / figure_size)
 				if clip.gap > fits.margin():
 					result.unheld[i] = clip.gap
 				else:
@@ -137,11 +137,12 @@ static func fit(
 	return result
 
 
-## Both hands on a two-handed weapon; one without a second grip marked is
-## held by the main hand alone.
-static func _two_handed(right: GripMarks.Hand, left: GripMarks.Hand, grips: GripMarks.Grips, named: String, scale: float) -> GripMarks.Clip:
-	if grips.two_grips():
-		return GripMarks.both_hands(right, left, grips, named, scale)
+## Both hands on a two-handed weapon (types TWO and RANGED); one the owner
+## typed ONE is held by the main hand alone.
+static func _two_handed(right: GripMarks.Hand, left: GripMarks.Hand, grips: GripMarks.Grips, item: Weapon, named: String, scale: float) -> GripMarks.Clip:
+	var kind: String = grips.type_for(item.hands, item.is_ranged())
+	if kind != GripMarks.ONE:
+		return GripMarks.both_hands(right, left, grips, kind, named, scale)
 	var main: String = named if named != "" else GripMarks.RIGHT_HAND
 	var clip: GripMarks.Clip = GripMarks.one_hand(left if main == GripMarks.LEFT_HAND else right, grips, scale)
 	clip.main_hand = main
