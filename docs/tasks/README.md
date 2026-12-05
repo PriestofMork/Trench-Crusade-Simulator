@@ -68,6 +68,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `021c-trench-lines-ramps-duckboards.md` | Done |
 | `022-warband-builder.md` | Done |
 | `020c-grip-fitting.md` | Done |
+| `023-new-antioch-special-rules.md` | In progress |
 
 ## Planned next (not yet written)
 
@@ -75,9 +76,6 @@ In this order:
 
 - 021d: map editor ease of use: new-map button, kit palette with pictures,
   click to place on the ground
-- 023: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
-  Fire, mines (Combat Engineer), Fortify, Dug In, Field Shrine, Heavy Ballistic
-  Shield, Binoculars
 - 024 and on: the two-player scenarios, easiest first; each group of special rules
   in its own brief
 - then: the campaign (Trauma, Promotions, Experience, Reinforcements, Exploration,

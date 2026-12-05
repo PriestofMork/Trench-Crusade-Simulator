@@ -28,3 +28,5 @@ rulebook, these files win. Do not paste official rules text here: the repository
 | `morale.md` | morale tests | Open questions |
 | `line-of-sight.md` | cylinders, visibility | Confirmed |
 | `terrain.md` | tags, slopes, walls, low obstacles, where a model can stand | Mostly confirmed |
+| `warband-building.md` | budget, costs, roster and item limits | Proposed |
+| `new-antioch.md` | Fireteams, New Antioch abilities, MINED | Proposed (rulings open to the owner) |
