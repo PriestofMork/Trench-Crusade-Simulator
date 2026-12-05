@@ -21,6 +21,8 @@ static func map_data(root: MapRoot, problems: PackedStringArray) -> Dictionary:
 	if not shape.is_empty():
 		data["shape"] = shape
 		data["trench"] = {"seed": root.trench_seed, "duckboards": root.duckboards}
+		if root.sheet != null and not root.sheet.runs.is_empty():
+			data["trench"]["runs"] = GroundSheet.runs_to_data(root.sheet.runs)
 	if root.notes.strip_edges() != "":
 		data["notes"] = root.notes.strip_edges()
 	return data

@@ -5,6 +5,10 @@ extends RefCounted
 ## data, worked out from the ground and the map's seed alone, so every player
 ## and every load gets the same. Drawing only: the rules use the outline itself.
 ##
+## Wide floors (craters, pits) get a deck of duckboard panels instead of the
+## middle line, and hand-placed duckboard runs (brief 021c) are laid where
+## they were drawn; the automatic boards make room for them.
+##
 ## The table is split into squares (GroundMesh.CHUNK cells). A run never goes
 ## past its square and only looks at the squares next to it, so after a brush
 ## stroke only the squares near it need to be worked out again.
@@ -23,6 +27,19 @@ const PLANK_STEP: float = 0.333
 const PLANK_GAP: float = 0.04
 ## The planks end this far short of the walls, both sides together.
 const PLANK_SHORT: float = 0.27
+## Hand-placed runs: how long their planks are, inches.
+const RUN_WIDTH: float = 2.2
+## Floors wider than this get a deck, inches.
+const DECK_WIDTH: float = 4.0
+## A deck's boards keep this far from the walls.
+const DECK_GAP: float = 0.4
+## A deck panel: this many planks, each this long (a run's in a 2.7" trench).
+const PANEL_PLANKS: int = 6
+const PANEL_WIDTH: float = 2.4
+## The space between panels.
+const PANEL_SPACE: float = 0.12
+## How far round the squares asked for the deck shapes are worked out, cells.
+const DECK_MARGIN: int = 20
 
 ## What a run's end meets: nothing, a ramp, or another run.
 enum Join { OPEN, RAMP, BOARD, MUD }
@@ -75,10 +92,13 @@ var _edges: Array[Array] = []
 var _past: Dictionary[Vector2, float] = {}
 ## The edges near each square inch.
 var _edge_bins: Dictionary[Vector2i, PackedInt32Array] = {}
+## The cells under a deck.
+var _deck: Dictionary[Vector2i, bool] = {}
 
 
 ## The layout of the squares in `squares` (all by default).
-static func make(p_ground: Ground, p_seed: int, duckboards: bool = true, squares: Rect2i = Rect2i(0, 0, 10000, 10000)) -> TrenchLayout:
+## `runs`: the hand-placed duckboard runs, laid with or without `duckboards`.
+static func make(p_ground: Ground, p_seed: int, duckboards: bool = true, squares: Rect2i = Rect2i(0, 0, 10000, 10000), runs: Array[PackedVector2Array] = []) -> TrenchLayout:
 	var layout: TrenchLayout = TrenchLayout.new()
 	layout.ground = p_ground
 	layout.seed_number = p_seed
@@ -92,6 +112,7 @@ static func make(p_ground: Ground, p_seed: int, duckboards: bool = true, squares
 	if duckboards:
 		layout._add_duckboards(cells)
 		layout._add_ramp_planks(cells)
+	layout._add_hand_runs(runs)
 	return layout
 
 
@@ -376,11 +397,12 @@ func _is_floor(ix: int, iz: int) -> bool:
 
 
 func _add_duckboards(cells: Rect2i) -> void:
-	# The floor, thinned to a line down its middle.
+	_add_decks(cells)
+	# The rest of the floor, thinned to a line down its middle.
 	var on: Dictionary[Vector2i, bool] = {}
 	for iz: int in range(cells.position.y, cells.end.y):
 		for ix: int in range(cells.position.x, cells.end.x):
-			if ground.marks[iz * ground.cells_x + ix] != 0 and _is_floor(ix, iz):
+			if ground.marks[iz * ground.cells_x + ix] != 0 and not _deck.has(Vector2i(ix, iz)) and _is_floor(ix, iz):
 				on[Vector2i(ix, iz)] = true
 	if on.is_empty():
 		return
@@ -652,7 +674,7 @@ func _style(p: Vector2) -> int:
 
 func _on_boards(p: Vector2) -> bool:
 	var cell: Vector2i = Vector2i((p / Ground.CELL).floor())
-	return _is_floor(cell.x, cell.y) and ground.marks[cell.y * ground.cells_x + cell.x] & Ground.NO_DUCKBOARD == 0
+	return not _deck.has(cell) and _is_floor(cell.x, cell.y) and ground.marks[cell.y * ground.cells_x + cell.x] & Ground.NO_DUCKBOARD == 0
 
 
 static func _at(line: PackedVector2Array, s: float) -> Vector2:
@@ -662,6 +684,209 @@ static func _at(line: PackedVector2Array, s: float) -> Vector2:
 			return line[k].lerp(line[k + 1], s / l if l > 0.0 else 0.0)
 		s -= l
 	return line[line.size() - 1]
+
+
+# --- Decks (brief 021c) --------------------------------------------------------
+
+
+## Where the floor is wider than DECK_WIDTH: duckboard panels side by side,
+## turned to the hole's longest way, DECK_GAP short of the walls.
+func _add_decks(cells: Rect2i) -> void:
+	var area: Rect2i = cells.grow(DECK_MARGIN).intersection(Rect2i(0, 0, ground.cells_x, ground.cells_z))
+	var w: int = area.size.x
+	var h: int = area.size.y
+	# How far each floor cell is from the nearest cell that is not floor, cells
+	# (a chamfer distance; past the area counts as not floor).
+	var far: PackedFloat32Array = PackedFloat32Array()
+	far.resize(w * h)
+	var any: bool = false
+	for z: int in h:
+		for x: int in w:
+			var ix: int = area.position.x + x
+			var iz: int = area.position.y + z
+			if ground.marks[iz * ground.cells_x + ix] & Ground.STYLE_MASK != 0 and _is_floor(ix, iz):
+				far[z * w + x] = 1000.0
+				any = true
+	if not any:
+		return
+	for back: int in 2:
+		var dz: int = -1 if back == 0 else 1
+		var z_range: Array = range(h) if back == 0 else range(h - 1, -1, -1)
+		var x_range: Array = range(w) if back == 0 else range(w - 1, -1, -1)
+		for z: int in z_range:
+			for x: int in x_range:
+				var i: int = z * w + x
+				if far[i] == 0.0:
+					continue
+				var best: float = far[i]
+				for step: Vector3 in [Vector3(dz, 0, 1.0), Vector3(-1, dz, 1.414), Vector3(0, dz, 1.0), Vector3(1, dz, 1.414)]:
+					var x2: int = x + int(step.x)
+					var z2: int = z + int(step.y)
+					var there: float = far[z2 * w + x2] if x2 >= 0 and z2 >= 0 and x2 < w and z2 < h else 0.0
+					best = minf(best, there + step.z)
+				far[i] = best
+	# The middles of the wide places, grown back out by half the width.
+	var core: float = (DECK_WIDTH * 0.5 + Ground.CELL * 0.5) / Ground.CELL
+	var reach: int = roundi(DECK_WIDTH * 0.5 / Ground.CELL)
+	var deck: Dictionary[Vector2i, bool] = {}
+	for z: int in h:
+		for x: int in w:
+			if far[z * w + x] < core:
+				continue
+			var edge: bool = false
+			for k: int in [0, 2, 4, 6]:
+				var x2: int = x + _RING[k].x
+				var z2: int = z + _RING[k].y
+				if x2 < 0 or z2 < 0 or x2 >= w or z2 >= h or far[z2 * w + x2] < core:
+					edge = true
+			if not edge:
+				deck[Vector2i(x, z)] = true
+				continue
+			for oz: int in range(-reach, reach + 1):
+				for ox: int in range(-reach, reach + 1):
+					var x2: int = x + ox
+					var z2: int = z + oz
+					if ox * ox + oz * oz <= reach * reach and x2 >= 0 and z2 >= 0 and x2 < w and z2 < h and far[z2 * w + x2] > 0.0:
+						deck[Vector2i(x2, z2)] = true
+	if deck.is_empty():
+		return
+	# The floor left round a deck is too thin for a run of its own.
+	for cell: Vector2i in deck.keys():
+		for oz: int in range(-3, 4):
+			for ox: int in range(-3, 4):
+				var x2: int = cell.x + ox
+				var z2: int = cell.y + oz
+				if x2 >= 0 and z2 >= 0 and x2 < w and z2 < h and far[z2 * w + x2] > 0.0:
+					deck[Vector2i(x2, z2)] = true
+	for cell: Vector2i in deck:
+		_deck[cell + area.position] = true
+	# Each hole on its own.
+	var seen: Dictionary[Vector2i, bool] = {}
+	for start: Vector2i in deck:
+		if seen.has(start):
+			continue
+		var hole: Array[Vector2i] = [start]
+		seen[start] = true
+		var k: int = 0
+		while k < hole.size():
+			for j: int in [0, 2, 4, 6]:
+				var next: Vector2i = hole[k] + _RING[j]
+				if deck.has(next) and not seen.has(next):
+					seen[next] = true
+					hole.append(next)
+			k += 1
+		if Rect2i(cells.position - area.position, cells.size).has_point(start) or hole.any(func(c: Vector2i) -> bool: return Rect2i(cells.position - area.position, cells.size).has_point(c)):
+			_lay_deck(hole, area, far, w, h)
+
+
+func _lay_deck(hole: Array[Vector2i], area: Rect2i, far: PackedFloat32Array, w: int, h: int) -> void:
+	var sum: Vector2 = Vector2.ZERO
+	for cell: Vector2i in hole:
+		sum += (Vector2(cell + area.position) + Vector2(0.5, 0.5)) * Ground.CELL
+	var mean: Vector2 = sum / hole.size()
+	var xx: float = 0.0
+	var xz: float = 0.0
+	var zz: float = 0.0
+	for cell: Vector2i in hole:
+		var d: Vector2 = (Vector2(cell + area.position) + Vector2(0.5, 0.5)) * Ground.CELL - mean
+		xx += d.x * d.x
+		xz += d.x * d.y
+		zz += d.y * d.y
+	var u: Vector2 = Vector2.from_angle(0.5 * atan2(2.0 * xz, xx - zz))
+	var v: Vector2 = u.orthogonal()
+	var low: Vector2 = Vector2(INF, INF)
+	var high: Vector2 = -low
+	for cell: Vector2i in hole:
+		var d: Vector2 = (Vector2(cell + area.position) + Vector2(0.5, 0.5)) * Ground.CELL - mean
+		low = low.min(Vector2(d.dot(u), d.dot(v)))
+		high = high.max(Vector2(d.dot(u), d.dot(v)))
+	var long: float = PANEL_PLANKS * PLANK_STEP
+	var pitch: Vector2 = Vector2(long + PANEL_SPACE, PANEL_WIDTH + PANEL_SPACE)
+	var middle: Vector2 = (low + high) * 0.5
+	# As many panels as fit, about; those at the sides are cut to fit.
+	var count: Vector2i = Vector2i(maxi(roundi((high.x - low.x) / pitch.x - 0.25), 1), maxi(roundi((high.y - low.y) / pitch.y - 0.25), 1))
+	for i: int in count.x:
+		for j: int in count.y:
+			var plain: Vector2 = mean + u * (middle.x + (i - (count.x - 1) * 0.5) * pitch.x) + v * (middle.y + (j - (count.y - 1) * 0.5) * pitch.y)
+			var centre: Vector2 = plain + u * (chance(plain, 60) - 0.5) * 0.16 + v * (chance(plain, 61) - 0.5) * 0.16
+			var turn: float = deg_to_rad((chance(plain, 62) - 0.5) * 5.0)
+			var pu: Vector2 = u.rotated(turn)
+			var pv: Vector2 = v.rotated(turn)
+			# Each plank as long as the panel, or cut short where it would reach a wall.
+			var fits: Array[Vector3] = []
+			for k: int in PANEL_PLANKS:
+				var p: Vector2 = centre + pu * (k - (PANEL_PLANKS - 1) * 0.5) * PLANK_STEP
+				if not _deck_clear(p, area, far, w, h):
+					continue
+				var reach: Vector2 = Vector2.ZERO
+				for side: int in 2:
+					var t: float = 0.0
+					while t < PANEL_WIDTH * 0.5 and _deck_clear(p + pv * (t + 0.05) * (1.0 if side == 0 else -1.0), area, far, w, h):
+						t += 0.05
+					reach[side] = minf(t, PANEL_WIDTH * 0.5)
+				if reach.x + reach.y >= PANEL_WIDTH * 0.45:
+					fits.append(Vector3(p.x, p.y, 0.0) + Vector3(pv.x, pv.y, 0.0) * (reach.x - reach.y) * 0.5 + Vector3(0.0, 0.0, reach.x + reach.y))
+			if fits.size() < 3:
+				continue
+			for f: Vector3 in fits:
+				var p: Vector2 = Vector2(f.x, f.y)
+				_add_plank(p, pv, f.z - chance(p, 63) * 0.06, PLANK_STEP - PLANK_GAP, 1.5)
+
+
+## Whether a deck board may reach p: on the deck, clear of the walls.
+func _deck_clear(p: Vector2, area: Rect2i, far: PackedFloat32Array, w: int, h: int) -> bool:
+	var cell: Vector2i = Vector2i((p / Ground.CELL).floor())
+	if not _deck.has(cell) or ground.marks[cell.y * ground.cells_x + cell.x] & Ground.NO_DUCKBOARD != 0:
+		return false
+	var at: Vector2i = cell - area.position
+	if at.x < 0 or at.y < 0 or at.x >= w or at.y >= h:
+		return false
+	return far[at.y * w + at.x] * Ground.CELL - Ground.CELL * 0.5 >= DECK_GAP
+
+
+# --- Hand-placed runs (brief 021c) ---------------------------------------------
+
+
+## Planks across each run, spaced from its start; in a trench no longer than
+## it is wide. The automatic boards under a run are taken away.
+func _add_hand_runs(runs: Array[PackedVector2Array]) -> void:
+	if runs.is_empty():
+		return
+	var automatic: int = planks.size()
+	for line: PackedVector2Array in runs:
+		if line.size() < 2:
+			continue
+		var total: float = 0.0
+		for k: int in line.size() - 1:
+			total += line[k].distance_to(line[k + 1])
+		for k: int in floori(total / PLANK_STEP):
+			var s: float = (k + 0.5) * PLANK_STEP
+			var p: Vector2 = _at(line, s)
+			if p.x < 0.0 or p.y < 0.0 or p.x > ground.cells_x * Ground.CELL or p.y > ground.cells_z * Ground.CELL:
+				continue
+			var way: Vector2 = (_at(line, minf(s + 0.2, total)) - _at(line, maxf(s - 0.2, 0.0))).normalized()
+			var long: float = RUN_WIDTH
+			var cell: Vector2i = Vector2i((p / Ground.CELL).floor())
+			if _is_floor(cell.x, cell.y) and ground.marks[cell.y * ground.cells_x + cell.x] & Ground.STYLE_MASK != 0:
+				long = minf(long, _clearance(p) * 2.0 - PLANK_SHORT)
+			if long > 0.3:
+				_add_plank(p, way.orthogonal(), long, PLANK_STEP - PLANK_GAP, 1.0)
+	var kept: Array[Plank] = []
+	for k: int in planks.size():
+		if k >= automatic or not _under_runs(planks[k], runs):
+			kept.append(planks[k])
+	planks = kept
+
+
+func _under_runs(plank: Plank, runs: Array[PackedVector2Array]) -> bool:
+	var middle: Vector2 = Vector2(plank.at.x, plank.at.z)
+	var along: Vector2 = Vector2(plank.along.x, plank.along.z) * plank.length * 0.45
+	for line: PackedVector2Array in runs:
+		for p: Vector2 in [middle, middle - along, middle + along]:
+			for k: int in line.size() - 1:
+				if p.distance_to(Geometry2D.get_closest_point_to_segment(p, line[k], line[k + 1])) < RUN_WIDTH * 0.5 + 0.1:
+					return true
+	return false
 
 
 # --- Ramps -------------------------------------------------------------------

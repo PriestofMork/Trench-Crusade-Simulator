@@ -23,7 +23,8 @@ const SHADOW_MAX_TRIANGLES: int = 2000
 static func build_table(root: Node3D, state: GameState, map: GameMap = null) -> void:
 	var trenches: TrenchLayout = null
 	if state.ground != null:
-		trenches = TrenchLayout.make(state.ground, map.trench_seed if map != null else 1, map == null or map.duckboards)
+		var runs: Array[PackedVector2Array] = map.duckboard_runs if map != null else []
+		trenches = TrenchLayout.make(state.ground, map.trench_seed if map != null else 1, map == null or map.duckboards, Rect2i(0, 0, 10000, 10000), runs)
 	root.add_child(GroundView.build(state.table_width, state.table_depth, map.ground if map != null else GameMap.PLAIN_GROUND, state.ground, trenches))
 	if map == null:
 		return

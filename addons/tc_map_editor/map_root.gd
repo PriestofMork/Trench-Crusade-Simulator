@@ -247,6 +247,7 @@ func shape_data(problems: PackedStringArray) -> Dictionary:
 		problems.append("The scene's painted ground cannot be read.")
 	var data: Dictionary = ground_shape.duplicate()
 	data.erase("base")
+	data.erase("runs")
 	return data
 
 
@@ -282,6 +283,13 @@ func draw_cells(cells: Rect2i) -> void:
 func _has_trench(cells: Rect2i) -> bool:
 	var ground_now: Ground = sheet.ground
 	cells = cells.intersection(Rect2i(0, 0, ground_now.cells_x, ground_now.cells_z))
+	var near: Rect2 = Rect2(Vector2(cells.position) * Ground.CELL, Vector2(cells.size) * Ground.CELL).grow(TrenchLayout.RUN_WIDTH)
+	for line: PackedVector2Array in sheet.runs:
+		for k: int in line.size():
+			var q: Vector2 = line[mini(k + 1, line.size() - 1)]
+			for t: int in ceili(line[k].distance_to(q)) + 1:
+				if near.has_point(line[k].move_toward(q, t)):
+					return true
 	for iz: int in range(cells.position.y, cells.end.y):
 		for ix: int in range(cells.position.x, cells.end.x):
 			if ground_now.marks[iz * ground_now.cells_x + ix] != 0:
@@ -307,7 +315,7 @@ func _draw_squares(squares: Array) -> void:
 		var box: Rect2i = Rect2i(squares[0], Vector2i.ONE)
 		for at: Vector2i in squares:
 			box = box.merge(Rect2i(at, Vector2i.ONE))
-		layout = TrenchLayout.make(sheet.ground, trench_seed, duckboards, box)
+		layout = TrenchLayout.make(sheet.ground, trench_seed, duckboards, box, sheet.runs)
 	for at: Vector2i in squares:
 		if _trenches.has(at):
 			_drawn.erase(_trenches[at])

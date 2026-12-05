@@ -20,7 +20,8 @@ extends RefCounted
 ##  "shape": optional, the heights of the ground (Ground.to_data(); brief
 ##   021). With it pieces and blocks may reach below 0 and are not cut,
 ##  "trench": optional, how its trenches are drawn (brief 021b): {"seed",
-##   "duckboards"}; the rules never read it,
+##   "duckboards", "runs": optional hand-placed duckboard runs, each a list of
+##   [x, z] points (brief 021c)}; the rules never read it,
 ##  "notes": optional text}
 ##
 ## The rules terrain (terrain_entries()) is every placed piece's collision
@@ -77,6 +78,8 @@ var shape: Ground = null
 ## whether they have duckboards.
 var trench_seed: int = 1
 var duckboards: bool = true
+## Hand-placed duckboard runs, each a line of points on the table (drawing only).
+var duckboard_runs: Array[PackedVector2Array] = []
 ## The kit pieces it places, by id (read when the map is loaded).
 var kits: Dictionary[StringName, KitPiece] = {}
 ## Whether it places a private kit piece (then it belongs in data/private/maps/).
@@ -162,9 +165,13 @@ static func parse(p_id: StringName, data: Variant, source: String, errors: Packe
 			return null
 
 	var trench: Variant = raw.get("trench", {})
-	if not trench is Dictionary or not MapBlock._is_number((trench as Dictionary).get("seed", 1)) or not (trench as Dictionary).get("duckboards", true) is bool:
-		errors.append("%s: \"trench\" must be {\"seed\", \"duckboards\"}." % source)
+	var runs: Variant = null
+	if trench is Dictionary:
+		runs = _parse_runs((trench as Dictionary).get("runs", []))
+	if not trench is Dictionary or not MapBlock._is_number((trench as Dictionary).get("seed", 1)) or not (trench as Dictionary).get("duckboards", true) is bool or runs == null:
+		errors.append("%s: \"trench\" must be {\"seed\", \"duckboards\", \"runs\": [[[x, z], ...], ...]}." % source)
 		return null
+	made.duckboard_runs = runs
 	made.trench_seed = int(clampf(float(trench.get("seed", 1)), 0.0, MAX_SEED))
 	made.duckboards = trench.get("duckboards", true)
 
@@ -280,6 +287,14 @@ func to_data() -> Dictionary:
 		out["trench"] = {"seed": trench_seed}
 		if not duckboards:
 			out["trench"]["duckboards"] = false
+		if not duckboard_runs.is_empty():
+			var runs: Array = []
+			for line: PackedVector2Array in duckboard_runs:
+				var points: Array = []
+				for p: Vector2 in line:
+					points.append([MapBlock._round(p.x), MapBlock._round(p.y)])
+				runs.append(points)
+			out["trench"]["runs"] = runs
 	if notes != "":
 		out["notes"] = notes
 	return out
@@ -368,3 +383,25 @@ static func footprint_bounds(entry: Dictionary) -> Rect2:
 		absf(x_axis.x) * half.x + absf(z_axis.x) * half.y, absf(x_axis.y) * half.x + absf(z_axis.y) * half.y
 	)
 	return Rect2(piece.footprint_center - reach, reach * 2.0)
+
+
+const MAX_RUNS: int = 1000
+const MAX_RUN_POINTS: int = 4000
+
+
+## Hand-placed duckboard runs from JSON, or null if they are not lists of
+## at least two [x, z] points.
+static func _parse_runs(data: Variant) -> Variant:
+	if not data is Array or (data as Array).size() > MAX_RUNS:
+		return null
+	var lines: Array[PackedVector2Array] = []
+	for entry: Variant in data:
+		if not entry is Array or (entry as Array).size() < 2 or (entry as Array).size() > MAX_RUN_POINTS:
+			return null
+		var line: PackedVector2Array = PackedVector2Array()
+		for point: Variant in entry:
+			if not point is Array or (point as Array).size() != 2 or not MapBlock._is_number(point[0]) or not MapBlock._is_number(point[1]):
+				return null
+			line.append(Vector2(float(point[0]), float(point[1])))
+		lines.append(line)
+	return lines

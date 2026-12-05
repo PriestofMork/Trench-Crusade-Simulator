@@ -76,3 +76,41 @@ func test_planks_can_be_taken_off() -> void:
 	assert_not_null(sheet.end())
 	assert_lt(TrenchLayout.make(sheet.ground, 1).planks.size(), before)
 	assert_eq(TrenchLayout.make(sheet.ground, 1, false).planks.size(), 0)
+
+
+func test_a_wide_floor_gets_a_deck_and_hand_runs_are_laid() -> void:
+	var sheet: GroundSheet = _sheet()
+	sheet.brush = GroundSheet.Brush.TRENCH
+	sheet.trench_width = 6.0
+	sheet.begin(Vector2(12, 19))
+	sheet.end()
+	var layout: TrenchLayout = TrenchLayout.make(sheet.ground, 1)
+	var deck: int = 0
+	for plank: TrenchLayout.Plank in layout.planks:
+		if Vector2(plank.at.x, plank.at.z).distance_to(Vector2(12, 19)) < 2.6:
+			deck += 1
+			assert_lt(plank.length, TrenchLayout.PANEL_WIDTH + 0.01)
+	assert_gt(deck, 12, "the crater is decked")
+	assert_true(TrenchLayout.make(_ground(), 1)._deck.is_empty(), "narrow trenches keep the middle line")
+	# A hand run on open ground, and one across the trench: the automatic boards make room.
+	var before: int = layout.planks.size()
+	var runs: Array[PackedVector2Array] = [PackedVector2Array([Vector2(2, 2), Vector2(8, 2)]), PackedVector2Array([Vector2(7, 8), Vector2(7, 14)])]
+	var with_runs: TrenchLayout = TrenchLayout.make(sheet.ground, 1, true, Rect2i(0, 0, 10000, 10000), runs)
+	assert_lt(with_runs.planks.size() - before, 18 + 18, "the boards under the second run made room")
+	assert_gt(with_runs.planks.size() - before, 18)
+
+
+func test_hand_runs_go_through_the_map_file() -> void:
+	var sheet: GroundSheet = _sheet()
+	var shape: Dictionary = sheet.to_data()
+	shape.erase("base")
+	var data: Dictionary = {"format": GameMap.FORMAT, "name": "x", "table": {"width": 24, "depth": 24}, "ground": "plain", "pieces": [], "blocks": [], "shape": shape, "trench": {"seed": 3}}
+	var errors: PackedStringArray = PackedStringArray()
+	assert_eq(GameMap.parse(&"x", data, "x", errors).duckboard_runs.size(), 0, "a map without runs loads as before")
+	data["trench"]["runs"] = [[[1.0, 2.0], [3.5, 4.25], [6.0, 4.0]]]
+	var map: GameMap = GameMap.parse(&"x", JSON.parse_string(JSON.stringify(data)), "x", errors)
+	assert_eq(errors.size(), 0)
+	assert_eq(map.duckboard_runs, [PackedVector2Array([Vector2(1, 2), Vector2(3.5, 4.25), Vector2(6, 4)])])
+	assert_eq(map.to_data()["trench"]["runs"], data["trench"]["runs"])
+	data["trench"]["runs"] = [[[1, 2]]]
+	assert_null(GameMap.parse(&"x", data, "x", errors), "a run needs two points")
