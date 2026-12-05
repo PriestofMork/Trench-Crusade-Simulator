@@ -39,6 +39,8 @@ func _build() -> void:
 		IgnoreLongRangeKeyword.new(), DiceKeyword.new(), InjuryDiceKeyword.new(), InjuryModifierKeyword.new(),
 		IgnoreCoverKeyword.new(), GrenadeKeyword.new(), ShieldComboKeyword.new(), BayonetLugKeyword.new(),
 		ConsumableKeyword.new(), BlastKeyword.new(), ScatterKeyword.new(), FumbleKeyword.new(),
+		# Brief 023.
+		DeployableKeyword.new(), MinedKeyword.new(),
 	]:
 		add(keyword)
 	# Model keywords.

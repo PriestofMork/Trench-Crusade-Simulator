@@ -19,7 +19,8 @@ static func data(state: GameState) -> Dictionary:
 			"id": model.id, "player": model.player, "position": DataReader.vec3(model.position), "base_mm": model.base_mm,
 			"movement": model.movement, "down": model.down, "out_of_action": model.out_of_action,
 			"markers": _keyed(model.markers), "spent": DataReader.names(model.spent_keywords), "uses": _keyed(model.item_uses),
-			"weapons": DataReader.names(model.weapons),
+			"weapons": DataReader.names(model.weapons), "equipment": DataReader.names(model.equipment),
+			"cover_until_moved": String(model.cover_until_moved), "deployable": String(model.deployable),
 		})
 	var t: TurnState = state.turn
 	var activated: Array = t.activated.keys()
@@ -30,7 +31,10 @@ static func data(state: GameState) -> Dictionary:
 			"turn": t.turn, "first": t.first_player, "to_act": t.player_to_act, "active": t.active_model_id,
 			"activated": activated, "actions": DataReader.names(t.actions_used), "moved": t.move_action_used,
 			"stood_up": t.stood_up, "charged": t.charged.duplicate(), "shots": t.shots.duplicate(), "effects": DataReader.names(t.effects),
+			"team": t.team_ids.duplicate(), "parked": _keyed(t.parked), "team_hits": _keyed(t.team_hits), "forced": t.forced_model_id,
 		},
+		"mines": _keyed(state.mines),
+		"fireteams": state.fireteams.map(func(pair: Vector2i) -> Array: return [pair.x, pair.y]),
 		"flags": [_keyed(state.warbands[0].flags), _keyed(state.warbands[1].flags)],
 		"dice": str(state.dice.get_state()),
 		"history": state.history.size(),

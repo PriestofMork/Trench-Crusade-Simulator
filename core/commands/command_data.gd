@@ -28,6 +28,7 @@ static func types() -> Dictionary[String, Callable]:
 		"move": MoveCommand.from_data,
 		"place_model": PlaceModelCommand.from_data,
 		"place_terrain": PlaceTerrainCommand.from_data,
+		"place_deployable": PlaceDeployableCommand.from_data,
 		"roll_choice": RollChoiceCommand.from_data,
 		"roll_off": RollOffCommand.from_data,
 		"scatter": ScatterCommand.from_data,

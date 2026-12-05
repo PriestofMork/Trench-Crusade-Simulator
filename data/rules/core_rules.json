@@ -9,7 +9,8 @@
 	],
 	"marker_spending": [
 		{"id": "blood", "markers": ["blood", "infection"], "decider": "opponent", "success_dice": -1, "injury_dice": 1,
-			"bloodbath": {"label": "Bloodbath", "standing": 6, "down": 3, "kept_dice": 1, "context": "attack_kind"}},
+			"bloodbath": {"label": "Bloodbath", "standing": 6, "down": 3, "kept_dice": 1, "context": "attack_kind",
+				"concentrated": 3, "concentrated_context": "concentrated_attack", "concentrated_label": "Concentrated Attack"}},
 		{"id": "blessing", "markers": ["blessing"], "decider": "owner", "success_dice": 1, "injury_dice": -1}
 	],
 	"warband_flags": [

@@ -16,7 +16,7 @@ extends RefCounted
 ##    landing from a drop or a jump down of 3" or more. Its pre-roll choices
 ##    (marker spending) are ordinary pending decisions, answered by
 ##    RollChoiceCommand.
-## 3. When the roll is resolved, its on_resolved callback (_on_roll) reads the
+## 3. When the roll is resolved, its on_resolved callback (on_roll) reads the
 ##    move back from GameState.resolution (a StagedMove) and goes on:
 ##    - success / still standing: on along the path to the next roll point,
 ##      or to the end;
@@ -67,6 +67,9 @@ static func start(state: GameState, path: MovePath, decision: PendingDecision, e
 ## model's position.
 static func run(state: GameState, staged: StagedMove, events: Array[GameEvent]) -> void:
 	state.resolution = staged
+	# Mines it touches already are not moved into (brief 023).
+	var model: ModelState = state.get_model(staged.model_id)
+	staged.mine_ignore = Mines.touching(state, model, model.position)
 	_advance(state, events)
 
 
@@ -79,16 +82,36 @@ static func _advance(state: GameState, events: Array[GameEvent]) -> void:
 	var leg_cost: float = 0.0
 	while staged.next < staged.segments.size():
 		var segment: MoveSegment = staged.segments[staged.next]
-		if segment.roll_before() and staged.waiting != StagedMove.CLEARED:
+		if segment.roll_before() and staged.waiting != StagedMove.CLEARED and staged.partial == 0.0:
 			_move_leg(state, staged, leg, kinds, leg_cost, events)
 			staged.waiting = StagedMove.BEFORE
 			_start_risky_roll(state, staged, segment, events)
 			return
 		staged.waiting = StagedMove.NOT_WAITING
+		# Mines (brief 023): the move stops where it first touches one.
+		var from: Vector3 = segment.from.lerp(segment.to, staged.partial)
+		var hit: Dictionary = Mines.first_contact(state, model, from, segment.to, staged.mine_ignore)
+		if not hit.is_empty():
+			var done: float = staged.partial + (1.0 - staged.partial) * float(hit["t"])
+			var cost: float = segment.cost * (done - staged.partial)
+			leg.append(hit["point"])
+			kinds.append(segment.kind)
+			leg_cost += cost
+			staged.spent += cost
+			staged.partial = done
+			_move_leg(state, staged, leg, kinds, leg_cost, events)
+			leg = [model.position] as Array[Vector3]
+			kinds.clear()
+			leg_cost = 0.0
+			if Mines.on_contact(state, staged, int(hit["piece_id"]), events):
+				return
+			continue
+		var rest: float = segment.cost * (1.0 - staged.partial)
+		staged.partial = 0.0
 		leg.append(segment.to)
 		kinds.append(segment.kind)
-		leg_cost += segment.cost
-		staged.spent += segment.cost
+		leg_cost += rest
+		staged.spent += rest
 		staged.next += 1
 		var fall: float = segment.injury_drop()
 		if fall > 0.0:
@@ -105,7 +128,7 @@ static func _advance(state: GameState, events: Array[GameEvent]) -> void:
 
 
 ## The roll's result: on along the path, or stop as the rules say.
-static func _on_roll(state: GameState, result: RollResult, events: Array[GameEvent]) -> void:
+static func on_roll(state: GameState, result: RollResult, events: Array[GameEvent]) -> void:
 	var staged: StagedMove = state.resolution as StagedMove
 	if staged == null:
 		return
@@ -125,6 +148,37 @@ static func _on_roll(state: GameState, result: RollResult, events: Array[GameEve
 				_advance(state, events)
 		StagedMove.FALL_INJURY:
 			_stop(state, staged, events, "the model fell")
+		StagedMove.DEFUSE_ROLL:
+			Mines.on_defuse_roll(state, result, events)
+		StagedMove.MINE_INJURY:
+			staged.waiting = StagedMove.NOT_WAITING
+			Mines.after_injury(state, result, events)
+			if staged.end_reason != "" or not model.on_table() or model.down:
+				_stop(state, staged, events, "a mine went off")
+			elif staged.on_end.is_valid():
+				# A charge (or a move inside something else) goes on along its route.
+				_advance(state, events)
+			else:
+				# An ordinary move stops; it stays open with what is left.
+				_finish_here(state, staged, events)
+
+
+## A mine was passed or defused: the move goes on along its path.
+static func go_on(state: GameState, events: Array[GameEvent]) -> void:
+	var staged: StagedMove = state.resolution as StagedMove
+	if staged == null:
+		return
+	if staged.end_reason != "":
+		_stop(state, staged, events, staged.end_reason)
+		return
+	_advance(state, events)
+
+
+## An ordinary move step ends where the model is (a mine stopped it): the
+## move stays open with the movement left.
+static func _finish_here(state: GameState, staged: StagedMove, events: Array[GameEvent]) -> void:
+	state.resolution = null
+	TurnFlow.continue_move(state, state.get_model(staged.model_id), staged.action_id, staged.left(), events, staged.zones)
 
 
 ## A failed climb or jump.
@@ -195,6 +249,8 @@ static func _move_leg(
 		end.y = legality.field.surface_height(surfaces[0], Vector2(end.x, end.z))
 		leg[leg.size() - 1] = end
 	model.position = end
+	# COVER until it moves (Fortify, Dug In; brief 023) ends.
+	CoverUntilMoved.clear(model, events)
 	var data: Dictionary = {"path": leg.duplicate(), "kinds": kinds.duplicate(), "cost": cost, "left": staged.left()}
 	data.merge(staged.event_data)
 	events.append(GameEvent.new(GameEvent.Kind.MODEL_MOVED, staged.player, staged.model_id, data))
@@ -208,7 +264,7 @@ static func _start_risky_roll(state: GameState, staged: StagedMove, segment: Mov
 	}))
 	var request: RollRequest = RollRequest.success(staged.player, staged.model_id, staged.action_id, true, label)
 	request.context = {MOVE_ROLL: roll["kind"]}
-	request.on_resolved = _on_roll
+	request.on_resolved = on_roll
 	RollPipeline.start(state, request, events)
 
 
@@ -220,5 +276,5 @@ static func _start_injury_roll(
 		"roll": "Injury roll: %s" % what, "at": model.position,
 	}))
 	var request: RollRequest = Falling.injury_request(model, fall, what)
-	request.on_resolved = _on_roll
+	request.on_resolved = on_roll
 	RollPipeline.start(state, request, events)

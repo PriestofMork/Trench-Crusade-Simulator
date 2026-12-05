@@ -30,12 +30,18 @@ static func reason(state: GameState, player: int) -> String:
 	var total: int = 0
 	var out: int = 0
 	for model: ModelState in state.models:
-		if model.player != player:
+		if model.player != player or model.is_deployable():
 			continue
 		total += 1
 		if model.down or not model.on_table():
 			out += 1
+	# Site of Worship (brief 023): each Field Shrine on the table counts as
+	# extra standing models (Deployables.morale_bonus()).
+	var bonus: int = Deployables.morale_bonus(state, player)
+	total += bonus
 	if total > 0 and out * 2 >= total:
+		if bonus > 0:
+			return "%d of %d Down or Out of Action (%d of them Field Shrine bonus)" % [out, total, bonus]
 		return "%d of %d Down or Out of Action" % [out, total]
 	if is_shaken(state, player):
 		return "Shaken: it must check again"

@@ -204,6 +204,9 @@ static func no_charge_bonus_entry(state: GameState, model: ModelState) -> Keywor
 static func always_in_cover(model: ModelState) -> bool:
 	if model == null:
 		return false
+	# COVER until it moves (Fortify, Dug In; brief 023).
+	if model.cover_until_moved != &"":
+		return true
 	for entry: KeywordEntry in model.active_keywords():
 		if entry.keyword.always_in_cover():
 			return true
@@ -237,6 +240,10 @@ static func on_game_start(state: GameState, events: Array[GameEvent]) -> void:
 	for model: ModelState in state.models_on_table():
 		for entry: KeywordEntry in model.active_keywords():
 			entry.keyword.on_game_start(state, model, entry.value, events)
+	# And of every ability (brief 023: Dug In).
+	for model: ModelState in state.models_on_table():
+		for ability: Ability in model.abilities:
+			ability.on_game_start(state, model, events)
 
 
 ## The result an injury roll against `model` comes to after its model

@@ -25,16 +25,21 @@ func begin(state: GameState, model: ModelState, action: ActionDef, events: Array
 	events.append(GameEvent.new(GameEvent.Kind.RETREAT_STARTED, model.player, model.id, {
 		"enemies": retreat.enemies.duplicate(),
 	}))
-	if retreat.enemies.size() > 1:
+	# A deployed piece (Field Shrine) has a zone but makes no free attack (brief 023).
+	var attackers: Array[int] = []
+	for id: int in retreat.enemies:
+		if not state.get_model(id).is_deployable():
+			attackers.append(id)
+	if attackers.size() > 1:
 		var decision: PendingDecision = PendingDecision.new(
 			PendingDecision.Kind.FREE_ATTACK_ORDER, 1 - model.player,
 			"Model %d retreats: choose the order of the free attacks against it." % model.id
 		)
 		decision.model_id = model.id
-		decision.model_ids = retreat.enemies.duplicate()
+		decision.model_ids = attackers
 		TurnFlow.ask(state, decision, events)
 		return
-	retreat.order = retreat.enemies.duplicate()
+	retreat.order = attackers
 	_next_attack(state, events)
 
 

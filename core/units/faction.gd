@@ -42,6 +42,8 @@ class ItemEntry:
 var id: StringName
 var name: String = ""
 var keyword: String = ""
+## How many Fireteams its warbands may form (brief 023; "fireteams" in data, 0 when not given).
+var fireteams: int = 0
 var units: Dictionary[StringName, UnitEntry] = {}
 var items: Dictionary[StringName, ItemEntry] = {}
 
@@ -83,6 +85,7 @@ static func parse(p_id: StringName, data: Dictionary, source: String, errors: Pa
 	faction.id = p_id
 	faction.name = String(data.get("name", p_id))
 	faction.keyword = String(data.get("keyword", ""))
+	faction.fireteams = int(data.get("fireteams", 0))
 	var raw_units: Variant = data.get("units", {})
 	var raw_items: Variant = data.get("items", {})
 	if not raw_units is Dictionary or not raw_items is Dictionary:

@@ -84,6 +84,12 @@ func add_reaction(rules: Ruleset) -> void:
 	rules.add_reaction(KeywordReaction.new(self))
 
 
+## Whether an item with this keyword is set up on the table as a piece of
+## its own (DEPLOYABLE; brief 023).
+func deploys_as_piece() -> bool:
+	return false
+
+
 # --- Rolls ---------------------------------------------------------------------
 
 

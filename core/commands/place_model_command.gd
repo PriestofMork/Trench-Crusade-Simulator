@@ -28,6 +28,8 @@ var markers: Dictionary = {}
 ## ones (ItemCatalog), or &"" for a model given its profile directly.
 var unit_id: StringName = &""
 var item_ids: Array[StringName] = []
+## Upgrades of the unit it takes (brief 023: "trench_mole").
+var upgrade_ids: Array[StringName] = []
 ## Id of the placed model, set by apply().
 var placed_model_id: int = -1
 
@@ -63,7 +65,10 @@ func validate(state: GameState) -> String:
 		# Everything about the model comes from its unit and items.
 		base_mm = unit.base_for(item_ids, state.rules.items)
 		movement = unit.movement
-		profile = unit.profile(item_ids, state.rules.items)
+		var upgrade_error: String = unit.upgrades_error(upgrade_ids)
+		if upgrade_error != "":
+			return "%s: %s" % [unit.name, upgrade_error]
+		profile = unit.profile(item_ids, state.rules.items, upgrade_ids)
 	if player != 0 and player != 1:
 		return "Player must be 0 or 1, got %d." % player
 	if not BaseSizes.is_known(base_mm):
@@ -137,6 +142,7 @@ func to_data() -> Dictionary:
 	return {
 		"type": "place_model", "player": player, "position": DataReader.vec3(position), "base_mm": base_mm,
 		"movement": movement, "markers": marker_data, "unit_id": String(unit_id), "item_ids": DataReader.names(item_ids),
+		"upgrade_ids": DataReader.names(upgrade_ids),
 	}
 
 
@@ -144,6 +150,8 @@ static func from_data(r: DataReader) -> Command:
 	var command: PlaceModelCommand = PlaceModelCommand.new(r.int_of("player", 0, 1), r.vector3_of("position"), r.int_of("base_mm", 0, 1000), r.float_of("movement"))
 	command.unit_id = StringName(r.string_of("unit_id"))
 	command.item_ids = r.strings_of("item_ids")
+	if r.data.has("upgrade_ids"):
+		command.upgrade_ids = r.strings_of("upgrade_ids")
 	var raw: Dictionary = r.dict_of("markers")
 	for kind: Variant in raw:
 		if not kind is String or not Markers.KINDS.has(StringName(kind as String)) or not DataReader._is_whole(raw[kind]):

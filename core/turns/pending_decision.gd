@@ -47,6 +47,10 @@ enum Kind {
 	## moves its point from `scatter_from` exactly `budget` inches across the
 	## table, to a spot in sight of it (ScatterCommand). `model_id` is the attacker.
 	SCATTER,
+	## Brief 023: after model `model_id` was deployed, `player` sets up its
+	## deployable item `action_id` (the Field Shrine) or skips it
+	## (PlaceDeployableCommand).
+	PLACE_DEPLOYABLE,
 }
 
 ## Means either player may answer.

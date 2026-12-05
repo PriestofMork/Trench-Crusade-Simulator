@@ -66,6 +66,9 @@ func error(catalog: ItemCatalog) -> String:
 	model.set_profile(self)
 	var items: Array[Weapon] = []
 	for id: StringName in weapons:
+		if ItemCatalog.is_rules_item(id):
+			# Used instead of its other weapons (the Shovel; brief 023): no hand, no limit.
+			continue
 		var weapon: Weapon = catalog.get_item(id)
 		if weapon == null:
 			return "Unknown item '%s'." % id

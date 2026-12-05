@@ -81,3 +81,16 @@ static func negates(state: GameState, model: ModelState, id: StringName) -> bool
 			if ability.aura_negates(state, holder, model).has(id):
 				return true
 	return false
+
+
+## Why `player` may not deploy a late model (INFILTRATOR) at `position`
+## with a base of `base_mm` because of an enemy's ability (Survey the Land), or "".
+static func late_placement_error(state: GameState, player: int, position: Vector3, base_mm: int) -> String:
+	for holder: ModelState in state.models_on_table():
+		if holder.player == player:
+			continue
+		for ability: Ability in holder.abilities:
+			var error: String = ability.late_placement_error(state, holder, player, position, base_mm)
+			if error != "":
+				return error
+	return ""

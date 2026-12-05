@@ -23,7 +23,7 @@ static func begin(state: GameState, events: Array[GameEvent]) -> void:
 		var warband: Warband = m.warbands[player]
 		for index: int in warband.size():
 			var unit: Unit = state.rules.units.get_unit(warband.entries[index].unit_id)
-			if m.scenario.infiltrators_last and late_entry(unit) != null:
+			if m.scenario.infiltrators_last and late_entry(unit, warband.entries[index].upgrades) != null:
 				m.late[player].append(index)
 			else:
 				m.to_place[player].append(index)
@@ -114,11 +114,12 @@ static func _ask_deploy(state: GameState, player: int, events: Array[GameEvent])
 	), events)
 
 
-## The keyword of `unit` that makes it deploy last (INFILTRATOR), or null.
-static func late_entry(unit: Unit) -> KeywordEntry:
+## The keyword of `unit` (with `upgrades`: a Trench Mole) that makes it
+## deploy last (INFILTRATOR), or null.
+static func late_entry(unit: Unit, upgrades: Array[StringName] = []) -> KeywordEntry:
 	if unit == null:
 		return null
-	for entry: KeywordEntry in unit.keywords:
+	for entry: KeywordEntry in unit.keywords + unit.upgrade_keywords(upgrades):
 		if entry.keyword.deploys_last(entry.value):
 			return entry
 	return null
@@ -128,7 +129,9 @@ static func late_entry(unit: Unit) -> KeywordEntry:
 ## `position` (its unit and items; not yet validated).
 static func place_command(state: GameState, player: int, entry: int, position: Vector3) -> PlaceModelCommand:
 	var model: Warband.Entry = state.match_state.warbands[player].entries[entry]
-	return PlaceModelCommand.for_unit(player, position, model.unit_id, model.items)
+	var command: PlaceModelCommand = PlaceModelCommand.for_unit(player, position, model.unit_id, model.items)
+	command.upgrade_ids = model.upgrades.duplicate()
+	return command
 
 
 ## Why `player` may not place entry `entry` at `position` now, or "".
@@ -152,11 +155,14 @@ static func deploy_error(state: GameState, player: int, entry: int, position: Ve
 	if error != "":
 		return error
 	if m.late_stage:
-		var late: KeywordEntry = late_entry(unit)
+		var late: KeywordEntry = late_entry(unit, m.warbands[player].entries[entry].upgrades)
 		if late != null:
-			return late.keyword.late_placement_error(
-				state, player, position, unit.base_for(m.warbands[player].entries[entry].items, state.rules.items), late.value
-			)
+			var base: int = unit.base_for(m.warbands[player].entries[entry].items, state.rules.items)
+			error = late.keyword.late_placement_error(state, player, position, base, late.value)
+			if error != "":
+				return error
+			# Survey the Land (brief 023): enemy abilities may refuse the spot.
+			return Abilities.late_placement_error(state, player, position, base)
 	return ""
 
 
@@ -172,8 +178,16 @@ static func deploy(state: GameState, player: int, entry: int, position: Vector3,
 	m.placed[model_id] = [player, entry]
 	m.last_placer = player
 	events.append(GameEvent.new(GameEvent.Kind.MODEL_DEPLOYED, player, model_id, {"entry": entry, "at": position, "late": m.late_stage}))
-	_next(state, player, events)
+	Fireteams.on_deployed(state, player, entry, model_id)
+	# DEPLOYABLE (brief 023): its carrier's player may set the piece up first.
+	if not Deployables.offer(state, state.get_model(model_id), events):
+		_next(state, player, events)
 	return model_id
+
+
+## After a deployable piece was set up or skipped: deployment goes on.
+static func after_placing(state: GameState, player: int, events: Array[GameEvent]) -> void:
+	_next(state, player, events)
 
 
 static func _next(state: GameState, player: int, events: Array[GameEvent]) -> void:

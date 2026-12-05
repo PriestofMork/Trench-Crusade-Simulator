@@ -33,6 +33,8 @@ const KEYWORDS: Dictionary[String, String] = {
 	"kw_blessed": "blessed", "kw_demonic": "demonic", "kw_fear": "fear", "kw_golem": "golem",
 	"kw_infiltrator": "infiltrator", "kw_leader": "leader", "kw_regenerate": "regenerate",
 	"kw_skirmisher": "skirmisher", "kw_strong": "strong", "kw_tough": "tough",
+	# Brief 023.
+	"kw_mined": "mined", "kw_deployable": "deployable",
 }
 ## Snapshot keyword id -> rank keyword (the unit's "rank").
 const RANKS: Dictionary[String, String] = {"kw_elite": "ELITE"}
@@ -44,7 +46,15 @@ const ABILITIES: Dictionary[String, String] = {
 	"ab_mountaineer": "ropes_and_pitons", "ab_fanfare": "fanfare", "ab_inuredtopain": "inured_to_pain",
 	"ab_bullseye": "bulls_eye", "ab_liquidfire": "liquid_fire", "ab_tungstenorichalcumalloyshot": "alloy_shot",
 	"ab_focusedfire": "focused_fire", "ab_quickbursts": "quick_bursts", "ab_steadfast": "steadfast", "ab_bulky": "bulky",
+	# Brief 023.
+	"ab_shovel": "dug_in", "ab_binoculars": "survey_the_land", "ab_shrine": "site_of_worship", "ab_tearitdown": "tear_it_down",
+	"ab_holdyourfire": "hold_your_fire", "ab_trenchmole": "trench_mole", "ab_battlefielddemolition": "battlefield_demolition",
+	"ab_fortifyeng": "fortify", "ab_demineengineer": "defuse_mine", "ab_setmineengineer": "set_mine",
+	"ab_ballisticboxarmour": "ballistic_box_armour", "ab_despatch": "despatch",
 }
+## Snapshot upgrade id -> our ability that implements it in the warband
+## builder (brief 023: the Yeoman's INFILTRATOR upgrade is the Trench Mole).
+const UPGRADES: Dictionary[String, String] = {"up_infiltrator": "trench_mole"}
 ## Snapshot ability id -> an item property it stands for (brief 014): the
 ## Satchel Charge's Heavy Explosive is USES PER GAME(1).
 const ABILITY_PROPERTIES: Dictionary[String, Dictionary] = {"ab_heavyexplosive": {"uses_per_game": 1}}
@@ -153,6 +163,12 @@ func run(snapshot_dir: String, faction_id: String, out_dir: String) -> Report:
 	var faction_keyword: String = String((faction.get("contextdata", {}) as Dictionary).get("faction_keyword", {}).get("name", ""))
 	if faction_keyword != "":
 		faction_file["keyword"] = _keyword_name(faction_keyword)
+	# Brief 023: the Fireteams a faction rule allows.
+	var rules: Dictionary = _by_id("faction/rule.json")
+	for rule_id: Variant in faction.get("rules", []):
+		var fireteams: Variant = (rules.get(String(rule_id), {}).get("contextdata", {}) as Dictionary).get("add_fireteam_warband", null)
+		if fireteams is Dictionary:
+			faction_file["fireteams"] = int((fireteams as Dictionary).get("count", 0))
 
 	# The armoury first: units refer to its items.
 	for relation: Dictionary in _list("relationships/factionequipmentrelationship.json"):
@@ -442,6 +458,8 @@ func _import_unit(
 		if not (upgrade.get("model_id_set", []) as Array).has(md_id):
 			continue
 		var up: Dictionary = _upgrades.get(String(upgrade.get("upgrade_id", "")), {})
+		if UPGRADES.has(String(upgrade.get("upgrade_id", ""))) and abilities.has(UPGRADES[String(upgrade["upgrade_id"])]):
+			continue
 		if not (up.get("contextdata", {}) as Dictionary).has("change_model_equipment"):
 			_report.not_implemented_abilities.append("%s: upgrade %s (warband building)" % [name, up.get("name", upgrade.get("upgrade_id"))])
 	if not not_implemented.is_empty():

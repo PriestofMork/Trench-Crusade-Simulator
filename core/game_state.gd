@@ -41,6 +41,12 @@ var last_events: Array[GameEvent] = []
 ## The match being played (brief 012: scenario, deployment, VP, result), or
 ## null for a table without one (the test table).
 var match_state: MatchState = null
+## Brief 023: the MINED terrain pieces: piece id -> id of the model that set
+## the mine (-1 if none did). Changed by Set Mine, detonation and defusing.
+var mines: Dictionary[int, int] = {}
+## Brief 023: the Fireteams on the table, each a pair of model ids (lower
+## first). Set as their models are deployed (Fireteams).
+var fireteams: Array[Vector2i] = []
 
 ## Undo (not a rule command; it sits beside the command log): the state
 ## before each command applied since the game started, and the commands

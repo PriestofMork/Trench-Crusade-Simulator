@@ -27,7 +27,7 @@ func validate(state: GameState) -> String:
 
 func apply(state: GameState) -> Array[GameEvent]:
 	var events: Array[GameEvent] = []
-	if state.turn.active_model_id != model_id:
+	if not state.turn.in_activation(model_id):
 		# Started and ended at once (the activation-start rules still run).
 		TurnFlow.begin_activation(state, state.get_model(model_id), events)
 	TurnFlow.end_activation(state, events, "ended by the player")

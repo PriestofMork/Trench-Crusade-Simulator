@@ -15,6 +15,12 @@ extends RollChoiceProvider
 ## against a standing target, `down` against a Down one. Taken, that many of
 ## the markers spent (the first kinds first) go to the Bloodbath instead of a
 ## die each, and the roll keeps `kept_dice` more dice.
+##
+## Concentrated Attack (brief 023, Fireteams), when configured
+## (`bloodbath.concentrated`): on an injury roll whose context has
+## `bloodbath.concentrated_context` (Attacks.CONCENTRATED: the attacker's
+## Fireteam partner hit this target earlier in the joint activation), the
+## Bloodbath takes only that many markers, standing target or not.
 
 enum Decider { OWNER, OPPONENT }
 
@@ -61,10 +67,15 @@ func offer(state: GameState, request: RollRequest) -> RollChoice:
 	var player: int = marked.player if decider == Decider.OWNER else 1 - marked.player
 	var label: String = "Spend %s markers of model %d (%+d die each)" % [" and ".join(names), marked.id, per_marker]
 	var needed: int = bloodbath_cost(request, marked)
+	var bath_label: String = String(bloodbath.get("label", "Bloodbath"))
+	if needed > 0 and needed < _bloodbath_needed(marked):
+		bath_label = "%s (%s)" % [String(bloodbath.get("concentrated_label", "Concentrated Attack")), bath_label]
 	if needed > 0 and _marker_total(marked) >= needed:
-		options.append(RollChoice.Option.new(BLOODBATH, String(bloodbath.get("label", "Bloodbath")), 1, 0))
-		label += ", or %d of them for a Bloodbath (+%d die kept)" % [needed, int(bloodbath.get("kept_dice", 1))]
-	return RollChoice.new(id, player, marked.id, label, options)
+		options.append(RollChoice.Option.new(BLOODBATH, bath_label, 1, 0))
+		label += ", or %d of them for a %s (+%d die kept)" % [needed, bath_label, int(bloodbath.get("kept_dice", 1))]
+	var choice: RollChoice = RollChoice.new(id, player, marked.id, label, options)
+	choice.bloodbath_cost = needed
+	return choice
 
 
 func spend_error(state: GameState, choice: RollChoice, amounts: Array[int]) -> String:
@@ -80,7 +91,7 @@ func spend_error(state: GameState, choice: RollChoice, amounts: Array[int]) -> S
 			return "The model does not have %d %s markers." % [amounts[i], String(kind)]
 	var bath: int = _bloodbath_index(choice)
 	if bath != -1 and amounts[bath] > 0:
-		var needed: int = _bloodbath_needed(marked)
+		var needed: int = choice.bloodbath_cost
 		if _spent(choice, amounts) < needed:
 			return "A Bloodbath takes %d markers; %d chosen." % [needed, _spent(choice, amounts)]
 	return ""
@@ -91,10 +102,10 @@ func spend(state: GameState, _request: RollRequest, choice: RollChoice, amounts:
 	var marked: ModelState = state.get_model(choice.model_id)
 	var bath: int = _bloodbath_index(choice)
 	# Markers that go to a Bloodbath rather than a die each, first kinds first.
-	var to_bath: int = _bloodbath_needed(marked) if bath != -1 and amounts[bath] > 0 else 0
+	var to_bath: int = choice.bloodbath_cost if bath != -1 and amounts[bath] > 0 else 0
 	if to_bath > 0:
 		result.append(RollModifier.kept_dice(
-			"%s: %d markers on model %d" % [String(bloodbath.get("label", "Bloodbath")), to_bath, marked.id],
+			"%s: %d markers on model %d" % [choice.options[bath].label, to_bath, marked.id],
 			int(bloodbath.get("kept_dice", 1)), BLOODBATH
 		))
 	for i: int in choice.options.size():
@@ -121,7 +132,11 @@ func bloodbath_cost(request: RollRequest, marked: ModelState) -> int:
 		return 0
 	if not request.context.has(StringName(String(bloodbath.get("context", "")))):
 		return 0
-	return _bloodbath_needed(marked)
+	var needed: int = _bloodbath_needed(marked)
+	var concentrated: int = int(bloodbath.get("concentrated", 0))
+	if concentrated > 0 and request.context.get(StringName(String(bloodbath.get("concentrated_context", ""))), false):
+		needed = mini(needed, concentrated)
+	return needed
 
 
 func _bloodbath_needed(marked: ModelState) -> int:

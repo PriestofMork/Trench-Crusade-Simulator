@@ -49,6 +49,14 @@ var down: bool = false
 var out_of_action: bool = false
 ## Marker counts by kind (see Markers); kinds not present count as 0.
 var markers: Dictionary[StringName, int] = {}
+## Brief 023: COVER until it moves (Fortify, Dug In): the id of the ability
+## that gave it, or &"" for none. Any move of its own clears it.
+var cover_until_moved: StringName = &""
+## Brief 023: a deployed piece of battlekit standing on the table as a model
+## (the Field Shrine: impassable, blocks sight, a target for enemies), by its
+## item id; &"" for a model. It never activates and counts for nothing a
+## model counts for (Deployables).
+var deployable: StringName = &""
 
 
 func _init(
@@ -64,6 +72,17 @@ func _init(
 ## Whether the model is still on the table (not Out of Action).
 func on_table() -> bool:
 	return not out_of_action
+
+
+## Whether it is a deployed piece (a Field Shrine) rather than a model.
+func is_deployable() -> bool:
+	return deployable != &""
+
+
+## Whether it is a model on the table that acts and counts as one (not Out
+## of Action, not a deployed piece).
+func is_fighter() -> bool:
+	return on_table() and not is_deployable()
 
 
 ## Copies the characteristics and weapons of `profile` (set-up only).

@@ -20,6 +20,8 @@ var _interrupts: Array[Interrupt] = []
 var _dice_state: int
 var _history_size: int
 var _match: MatchState = null
+var _mines: Dictionary[int, int] = {}
+var _fireteams: Array[Vector2i] = []
 
 
 static func take(state: GameState) -> GameSnapshot:
@@ -31,6 +33,7 @@ static func take(state: GameState) -> GameSnapshot:
 			"profile": model.to_profile(), "down": model.down, "out_of_action": model.out_of_action, "markers": model.markers.duplicate(),
 			"spent_keywords": model.spent_keywords.duplicate(),
 			"item_uses": model.item_uses.duplicate(),
+			"cover_until_moved": model.cover_until_moved, "deployable": model.deployable,
 		})
 	snapshot._next_model_id = state._next_model_id
 	snapshot._turn = _copy_turn(state.turn)
@@ -44,6 +47,8 @@ static func take(state: GameState) -> GameSnapshot:
 	snapshot._dice_state = state.dice.get_state()
 	snapshot._history_size = state.history.size()
 	snapshot._match = state.match_state.copy() if state.match_state != null else null
+	snapshot._mines = state.mines.duplicate()
+	snapshot._fireteams = state.fireteams.duplicate()
 	return snapshot
 
 
@@ -55,12 +60,15 @@ func restore(state: GameState) -> void:
 		if model == null:
 			model = ModelState.new(data["id"], data["player"], data["position"], data["base_mm"], data["movement"])
 			model.set_profile(data["profile"])
+			model.deployable = data["deployable"]
 		model.position = data["position"]
 		model.down = data["down"]
 		model.out_of_action = data["out_of_action"]
 		var markers: Dictionary = data["markers"]
 		model.spent_keywords.assign(data["spent_keywords"])
 		model.item_uses.assign(data["item_uses"])
+		model.cover_until_moved = data["cover_until_moved"]
+		model.set_profile(data["profile"])
 		model.markers.clear()
 		for kind: StringName in markers:
 			model.markers[kind] = markers[kind]
@@ -80,22 +88,12 @@ func restore(state: GameState) -> void:
 	state.dice.set_state(_dice_state)
 	state.history.resize(_history_size)
 	state.match_state = _match.copy() if _match != null else null
+	state.mines = _mines.duplicate()
+	state.fireteams = _fireteams.duplicate()
 
 
 static func _copy_turn(source: TurnState) -> TurnState:
-	var copy: TurnState = TurnState.new()
-	copy.turn = source.turn
-	copy.first_player = source.first_player
-	copy.player_to_act = source.player_to_act
-	copy.active_model_id = source.active_model_id
-	copy.activated = source.activated.duplicate()
-	copy.actions_used = source.actions_used.duplicate()
-	copy.move_action_used = source.move_action_used
-	copy.stood_up = source.stood_up
-	copy.charged = source.charged.duplicate()
-	copy.shots = source.shots.duplicate()
-	copy.effects = source.effects.duplicate()
-	return copy
+	return source.copy()
 
 
 static func _copy_interrupts(source: Array[Interrupt]) -> Array[Interrupt]:

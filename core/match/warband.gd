@@ -13,6 +13,9 @@ extends RefCounted
 ## Brief 013: an optional "faction" (a Faction id) checks the warband against
 ## that faction's roster and armoury; brief 022: the "budget" (700 ducats and 0
 ## glory when not given) as well. WarbandCheck does the checking.
+## Brief 023: an optional "fireteams": [[i, j], ...] (model indices, from 0;
+## Fireteams) and, per model, optional "upgrades": ["trench_mole"] (an
+## ability of its unit offers each; Ability.upgrade_id()).
 
 const FOLDER: String = "res://data/warbands"
 const PRIVATE_FOLDER: String = "res://data/private/warbands"
@@ -25,6 +28,8 @@ class Entry:
 	var unit_id: StringName
 	var items: Array[StringName] = []
 	var name: String = ""
+	## Upgrades bought for it (brief 023: "trench_mole").
+	var upgrades: Array[StringName] = []
 
 
 var id: StringName = &""
@@ -34,6 +39,8 @@ var path: String = ""
 ## Whether it came from data/private/ or user://.
 var private: bool = false
 var entries: Array[Entry] = []
+## Fireteams (brief 023): pairs of model indices.
+var fireteams: Array[Vector2i] = []
 ## The faction it was checked against, or null.
 var faction: Faction = null
 var budget_ducats: int = WarbandCheck.DEFAULT_DUCATS
@@ -135,6 +142,13 @@ static func parse(
 			continue
 		for item: Variant in raw_items:
 			entry.items.append(StringName(String(item)))
+		var raw_upgrades: Variant = model.get("upgrades", [])
+		if not raw_upgrades is Array:
+			errors.append("%s: \"upgrades\" must be a list of upgrade ids." % where)
+			failed = true
+			continue
+		for upgrade: Variant in raw_upgrades:
+			entry.upgrades.append(StringName(String(upgrade)))
 		if units.get_unit(entry.unit_id) == null:
 			errors.append("%s: unknown unit '%s'." % [where, entry.unit_id])
 			failed = true
@@ -142,6 +156,15 @@ static func parse(
 		warband.entries.append(entry)
 	if failed:
 		return null
+	var raw_teams: Variant = data.get("fireteams", [])
+	if not raw_teams is Array:
+		errors.append("%s: \"fireteams\" must be a list of [i, j] model index pairs." % source)
+		return null
+	for raw_pair: Variant in raw_teams:
+		if not raw_pair is Array or (raw_pair as Array).size() != 2 or not _is_count(raw_pair[0]) or not _is_count(raw_pair[1]):
+			errors.append("%s: a Fireteam must be [i, j], two model indices from 0." % source)
+			return null
+		warband.fireteams.append(Vector2i(int(raw_pair[0]), int(raw_pair[1])))
 	var check: WarbandCheck = WarbandCheck.run(warband, units, items)
 	warband.problems = check.all_problems(warband.labels(units))
 	if strict and not warband.problems.is_empty():
@@ -190,6 +213,8 @@ func to_data() -> Dictionary:
 		var model: Dictionary = {"unit": String(entry.unit_id), "items": DataReader.names(entry.items)}
 		if entry.name != "":
 			model["name"] = entry.name
+		if not entry.upgrades.is_empty():
+			model["upgrades"] = DataReader.names(entry.upgrades)
 		models.append(model)
 	var data: Dictionary = {"name": name}
 	if description != "":
@@ -198,6 +223,8 @@ func to_data() -> Dictionary:
 		data["faction"] = String(faction.id)
 	data["budget"] = {"ducats": budget_ducats, "glory": budget_glory}
 	data["models"] = models
+	if not fireteams.is_empty():
+		data["fireteams"] = fireteams.map(func(pair: Vector2i) -> Array: return [pair.x, pair.y])
 	return data
 
 

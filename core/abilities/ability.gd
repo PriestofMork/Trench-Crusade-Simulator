@@ -122,3 +122,62 @@ func on_markers_removed(
 	_state: GameState, _model: ModelState, _marker: StringName, _count: int, _source: StringName, _events: Array[GameEvent]
 ) -> void:
 	pass
+
+
+# --- Brief 023 -------------------------------------------------------------------
+
+
+## The upgrade a unit with this ability may buy for a model in the warband
+## builder (Trench Mole), or &"" for none.
+func upgrade_id() -> StringName:
+	return &""
+
+
+## The upgrade's label, cost (ducats) and the model keywords it gives.
+func upgrade_label() -> String:
+	return label
+
+
+func upgrade_cost() -> int:
+	return 0
+
+
+func upgrade_keywords() -> Array[KeywordEntry]:
+	return []
+
+
+## How many models of a warband may take the upgrade, when everything else
+## in it (the models without the upgrade, with their items) costs
+## `others_ducats`; -1 for no limit.
+func upgrade_limit(_others_ducats: int) -> int:
+	return -1
+
+
+## A deployed piece of an item with this ability counts as this many extra
+## standing models for morale (Site of Worship), all such pieces together at
+## most morale_bonus_cap() (-1: no cap).
+func morale_bonus() -> int:
+	return 0
+
+
+func morale_bonus_cap() -> int:
+	return -1
+
+
+## Why an enemy of `holder` (which has this ability) may not deploy a late
+## model (INFILTRATOR) of `player` at `position` with a base of `base_mm`, or
+## "" (Survey the Land).
+func late_placement_error(_state: GameState, _holder: ModelState, _player: int, _position: Vector3, _base_mm: int) -> String:
+	return ""
+
+
+## Melee weapons a model with this ability carries to use instead of all its
+## other melee weapons (Dug In: the Shovel as a two-handed melee weapon), by
+## built-in item id (ItemCatalog.add_rules_item()). Empty for none.
+func alternative_melee_weapons() -> Array[StringName]:
+	return []
+
+
+## At the start of the game (when the first turn begins), for `model`.
+func on_game_start(_state: GameState, _model: ModelState, _events: Array[GameEvent]) -> void:
+	pass

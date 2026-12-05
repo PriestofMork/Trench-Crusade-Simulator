@@ -40,6 +40,8 @@ static func count(state: GameState, piece_ids: PackedInt32Array) -> Dictionary:
 		if piece_ids.has(piece.id):
 			pieces.append(piece)
 	for model: ModelState in state.models_on_table():
+		if model.is_deployable():
+			continue
 		if is_on(state, model, piece_ids):
 			on[model.player] += 1
 			near[model.player] += 1

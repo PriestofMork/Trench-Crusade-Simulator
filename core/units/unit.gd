@@ -163,7 +163,7 @@ func base_for(item_ids: Array[StringName], catalog: ItemCatalog) -> int:
 ## pre-equipped items): its characteristics from the unit, its weapons and
 ## its other items split by category. Unknown items are left out (see
 ## loadout_error()).
-func profile(item_ids: Array[StringName], catalog: ItemCatalog) -> Profile:
+func profile(item_ids: Array[StringName], catalog: ItemCatalog, upgrades: Array[StringName] = []) -> Profile:
 	var weapons: Array[StringName] = []
 	var equipment: Array[StringName] = []
 	for item_id: StringName in pre_equipped + item_ids:
@@ -176,6 +176,7 @@ func profile(item_ids: Array[StringName], catalog: ItemCatalog) -> Profile:
 			weapons.append(item_id)
 	# The model keywords and abilities its items give it (brief 013).
 	var model_keywords: Array[KeywordEntry] = keywords.duplicate()
+	model_keywords.append_array(upgrade_keywords(upgrades))
 	var model_abilities: Array[Ability] = abilities.duplicate()
 	for item_id: StringName in pre_equipped + item_ids:
 		var item: Weapon = catalog.get_item(item_id)
@@ -191,10 +192,55 @@ func profile(item_ids: Array[StringName], catalog: ItemCatalog) -> Profile:
 		for ability: Ability in item.abilities:
 			if not model_abilities.has(ability):
 				model_abilities.append(ability)
+	# Weapons an ability gives it to use instead of its others (the Shovel; brief 023).
+	for ability: Ability in model_abilities:
+		for id: StringName in ability.alternative_melee_weapons():
+			if not weapons.has(id):
+				weapons.append(id)
 	var result: Profile = Profile.new(movement, ranged, melee, armour, weapons, equipment, model_keywords, melee_hands, ranged_hands)
 	result.unit = self
 	result.abilities = model_abilities
 	return result
+
+
+## The ability of this unit that offers upgrade `upgrade_id` (brief 023:
+## Trench Mole), or null.
+func upgrade_ability(upgrade_id: StringName) -> Ability:
+	for ability: Ability in abilities:
+		if ability.upgrade_id() != &"" and ability.upgrade_id() == upgrade_id:
+			return ability
+	return null
+
+
+## The upgrades this unit offers (Ability.upgrade_id()).
+func upgrade_abilities() -> Array[Ability]:
+	var result: Array[Ability] = []
+	for ability: Ability in abilities:
+		if ability.upgrade_id() != &"":
+			result.append(ability)
+	return result
+
+
+## The model keywords `upgrades` give a model of this unit (a Trench Mole: INFILTRATOR).
+func upgrade_keywords(upgrades: Array[StringName]) -> Array[KeywordEntry]:
+	var result: Array[KeywordEntry] = []
+	for upgrade: StringName in upgrades:
+		var ability: Ability = upgrade_ability(upgrade)
+		if ability != null:
+			result.append_array(ability.upgrade_keywords())
+	return result
+
+
+## Why a model of this unit may not take `upgrades`, or "".
+func upgrades_error(upgrades: Array[StringName]) -> String:
+	var seen: Array[StringName] = []
+	for upgrade: StringName in upgrades:
+		if upgrade_ability(upgrade) == null:
+			return "%s has no upgrade '%s'." % [name, upgrade]
+		if seen.has(upgrade):
+			return "Upgrade '%s' is listed twice." % upgrade
+		seen.append(upgrade)
+	return ""
 
 
 ## From its data, or null with the reasons naming `source` added to `errors`.

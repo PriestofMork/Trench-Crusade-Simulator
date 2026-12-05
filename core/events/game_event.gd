@@ -115,6 +115,24 @@ enum Kind {
 	SCATTERED,
 	## An attack roll of 2 with a FUMBLE item: it hits the attacker ("weapon").
 	FUMBLED,
+	## Brief 023. A Fireteam partner (`model_id`) joined the activation of "with_id".
+	FIRETEAM_JOINED,
+	## The player switched to the Fireteam partner `model_id` ("from_id").
+	FIRETEAM_SWITCHED,
+	## Hold Your Fire!: the opponent's next activation must be "target_id".
+	ACTIVATION_FORCED,
+	## A terrain piece became MINED ("piece_id").
+	MINE_SET,
+	## A mine went off against `model_id` ("piece_id").
+	MINE_DETONATED,
+	## A mine was defused by `model_id` ("piece_id", "automatic").
+	MINE_DEFUSED,
+	## `model_id` gained COVER until it moves ("ability"), or lost it ("lost": true).
+	COVER_CHANGED,
+	## A deployed piece (Field Shrine) was set up (`model_id`, "item").
+	DEPLOYABLE_PLACED,
+	## A deployed piece was removed by a hit or a blast (`model_id`, "item").
+	DEPLOYABLE_REMOVED,
 }
 
 var kind: Kind

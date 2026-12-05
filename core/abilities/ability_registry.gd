@@ -27,6 +27,10 @@ func _build() -> void:
 		TreatAbility.new(), RopesAndPitonsAbility.new(), FanfareAbility.new(), InuredToPainAbility.new(),
 		BullsEyeAbility.new(), LiquidFireAbility.new(), AlloyShotAbility.new(), FocusedFireAbility.new(),
 		QuickBurstsAbility.new(), SteadfastAbility.new(), BulkyAbility.new(),
+		# Brief 023 (New Antioch special rules).
+		HoldYourFireAbility.new(), TrenchMoleAbility.new(), BattlefieldDemolitionAbility.new(), FortifyAbility.new(),
+		SetMineAbility.new(), DefuseMineAbility.new(), BallisticBoxArmourAbility.new(), DespatchAbility.new(),
+		SurveyTheLandAbility.new(), SiteOfWorshipAbility.new(), TearItDownAbility.new(), DugInAbility.new(),
 	]:
 		add(ability)
 

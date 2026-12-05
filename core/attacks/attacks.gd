@@ -53,6 +53,9 @@ const TARGET_POINT: StringName = &"target_point"
 const SCATTER_FROM: int = 7
 ## FUMBLE: an attack roll of this total hits the attacker.
 const FUMBLE_TOTAL: int = 2
+## Context id on an injury roll (brief 023): the attacker's Fireteam partner
+## hit this target earlier in the joint activation (Concentrated Attack).
+const CONCENTRATED: StringName = &"concentrated_attack"
 
 
 ## Edge to edge between the two models' cylinders, in 3D, ignoring terrain.
@@ -280,6 +283,12 @@ static func start_free_attack(
 	_choose_or_begin(state, attacker, options, "Free attack by model %d against model %d: choose its weapon." % [attacker.id, target.id], events)
 
 
+## Whether the weapon in `slot` is one `model` uses instead of all its other
+## melee weapons (the Shovel of Dug In; brief 023).
+static func is_alternative(model: ModelState, slot: int) -> bool:
+	return slot >= 0 and slot < model.weapons.size() and ItemCatalog.is_rules_item(model.weapons[slot])
+
+
 static func model_melee_slots(state: GameState, model: ModelState) -> Array[int]:
 	return model.weapon_slots(state.rules.items, Weapon.Kind.MELEE)
 
@@ -337,11 +346,15 @@ static func fight_options(state: GameState, attack: AttackResolution) -> Array[V
 		slots = [attack.slot] as Array[int]
 	elif attack.main_slot == -1:
 		var two_handed: Array[int] = []
+		var alternatives: Array[int] = []
 		for slot: int in slots:
-			if Keywords.two_handed_melee(attacker.weapon_in(state.rules.items, slot), attacker):
+			if is_alternative(attacker, slot):
+				# Used instead of every other melee weapon (the Shovel; brief 023).
+				alternatives.append(slot)
+			elif Keywords.two_handed_melee(attacker.weapon_in(state.rules.items, slot), attacker):
 				two_handed.append(slot)
 		if not two_handed.is_empty():
-			slots = two_handed
+			slots = two_handed + alternatives
 	for slot: int in _distinct_slots(attacker, slots, attack.main_slot):
 		for enemy: int in enemies:
 			options.append(Vector2i(slot, enemy))
@@ -430,6 +443,11 @@ static func _begin_attack(state: GameState, slot: int, target_id: int, events: A
 			# The further attacks of the one weapon used (AUTOMATIC, CLEAVE).
 			for i: int in Keywords.attack_count(weapon, attacker, attack.attack_kind) - 1:
 				attack.slots_left.append(slot)
+	if attack.attack_kind == MELEE and not attack.free and attack.attacks_made == 0:
+		# A weapon used instead of the others (the Shovel) is used alone, or not at all.
+		for other: int in attack.slots_left.duplicate():
+			if is_alternative(attacker, slot) != is_alternative(attacker, other) or (is_alternative(attacker, other) and other != slot):
+				attack.slots_left.erase(other)
 	attack.off_hand = attack.attack_kind == MELEE and slot != attack.main_slot
 	attack.attacks_made += 1
 	var started: Dictionary = {
@@ -459,7 +477,7 @@ static func _on_into_melee(state: GameState, result: RollResult, events: Array[G
 	var own: Array[ModelState] = []
 	if result.total <= INTO_MELEE_OWN_MAX:
 		for model: ModelState in MeleeZone.enemies_within(state, declared):
-			if model.player == attacker.player:
+			if model.player == attacker.player and not model.is_deployable():
 				own.append(model)
 	if not own.is_empty():
 		var picked: ModelState = own[0] if own.size() == 1 else own[state.dice.pick(own.size())]
@@ -631,6 +649,15 @@ static func _injury_roll(state: GameState, critical: bool, events: Array[GameEve
 	var attack: AttackResolution = state.resolution as AttackResolution
 	var target: ModelState = state.get_model(attack.target_id)
 	var weapon: Weapon = state.get_model(attack.attacker_id).weapon_in(state.rules.items, attack.slot)
+	var on_done: Callable = done if done.is_valid() else _on_injury
+	if target.is_deployable():
+		# Tear it Down! (brief 023): any hit removes a deployed piece, no injury roll.
+		Deployables.remove(state, target, events, "hit by %s" % weapon.name)
+		on_done.call(state, null, events)
+		return
+	var concentrated: bool = false
+	if target.player != attack.player:
+		concentrated = Fireteams.record_hit(state, attack.attacker_id, target.id)
 	var request: RollRequest = RollRequest.injury(attack.player, attack.attacker_id, target.id)
 	request.action_id = attack.action_id
 	request.weapon_id = weapon.id
@@ -639,7 +666,9 @@ static func _injury_roll(state: GameState, critical: bool, events: Array[GameEve
 		ATTACK_KIND: attack.attack_kind, CRITICAL: critical, SLOT: attack.slot, FREE_ATTACK: attack.free,
 		ATTACK_MODIFIERS: attack.attack_modifiers.duplicate(),
 	}
-	request.on_resolved = done if done.is_valid() else _on_injury
+	if concentrated:
+		request.context[CONCENTRATED] = true
+	request.on_resolved = on_done
 	RollPipeline.start(state, request, events)
 
 

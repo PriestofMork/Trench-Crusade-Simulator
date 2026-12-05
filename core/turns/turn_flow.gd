@@ -18,6 +18,7 @@ static func start_turn(state: GameState, events: Array[GameEvent]) -> void:
 	t.activated.clear()
 	t.first_player = -1
 	t.player_to_act = -1
+	t.forced_model_id = -1
 	_clear_activation(t)
 	events.append(GameEvent.new(GameEvent.Kind.TURN_STARTED, -1, -1, {"turn": t.turn}))
 	var standing: Array[int] = [count_standing(state, 0), count_standing(state, 1)]
@@ -73,10 +74,27 @@ static func choose_first(state: GameState, first: int, events: Array[GameEvent])
 
 ## Starts `model`'s activation; a Down model stands up first, then the
 ## activation-start rules run in order (infection markers, REGENERATE; none
-## of them asks anything: ruling 10 of brief 011).
+## of them asks anything: ruling 10 of brief 011). Brief 023: a Fireteam
+## partner that can join starts its activation too (it is parked: the
+## player switches to it with its first action; TurnState.switch_to()).
 static func begin_activation(state: GameState, model: ModelState, events: Array[GameEvent]) -> void:
 	var t: TurnState = state.turn
 	_clear_activation(t)
+	t.forced_model_id = -1
+	var partner: ModelState = Fireteams.joining_partner(state, model)
+	_start_one(state, model, events)
+	if partner == null:
+		return
+	t.team_ids = [model.id, partner.id] as Array[int]
+	t.parked[model.id] = t.fields()
+	t.clear_fields()
+	_start_one(state, partner, events)
+	t.switch_to(model.id)
+	events.append(GameEvent.new(GameEvent.Kind.FIRETEAM_JOINED, model.player, partner.id, {"with_id": model.id}))
+
+
+static func _start_one(state: GameState, model: ModelState, events: Array[GameEvent]) -> void:
+	var t: TurnState = state.turn
 	t.active_model_id = model.id
 	t.activated[model.id] = true
 	events.append(GameEvent.new(GameEvent.Kind.ACTIVATION_STARTED, model.player, model.id))
@@ -88,6 +106,15 @@ static func begin_activation(state: GameState, model: ModelState, events: Array[
 		rule.on_activation_start(state, model, events)
 
 
+## Fireteams: the parked partner `model` acts next (an open move of the
+## other is finished first).
+static func switch_fireteam(state: GameState, model: ModelState, events: Array[GameEvent]) -> void:
+	finish_open_move(state, events, "switched to the Fireteam partner")
+	var from: int = state.turn.active_model_id
+	state.turn.switch_to(model.id)
+	events.append(GameEvent.new(GameEvent.Kind.FIRETEAM_SWITCHED, model.player, model.id, {"from_id": from}))
+
+
 ## Ends the active model's activation (an unanswered move is dropped) and
 ## hands over: to the other player if they have a model left to activate,
 ## else to the same player, else the turn ends and the next one starts.
@@ -95,8 +122,13 @@ static func end_activation(state: GameState, events: Array[GameEvent], reason: S
 	var t: TurnState = state.turn
 	var model: ModelState = state.get_model(t.active_model_id)
 	finish_open_move(state, events, "the activation ended")
+	var ids: Array[int] = [model.id]
+	for id: int in t.team_ids:
+		if id != model.id:
+			ids.append(id)
 	_clear_activation(t)
-	events.append(GameEvent.new(GameEvent.Kind.ACTIVATION_ENDED, model.player, model.id, {"reason": reason}))
+	for id: int in ids:
+		events.append(GameEvent.new(GameEvent.Kind.ACTIVATION_ENDED, model.player, id, {"reason": reason}))
 	_hand_over(state, 1 - model.player, events)
 
 
@@ -120,7 +152,7 @@ static func end_activation_when_done(state: GameState, events: Array[GameEvent],
 static func knock_down(state: GameState, model: ModelState, events: Array[GameEvent]) -> void:
 	model.down = true
 	events.append(GameEvent.new(GameEvent.Kind.MODEL_WENT_DOWN, model.player, model.id))
-	if state.turn.active_model_id == model.id:
+	if state.turn.in_activation(model.id):
 		end_activation_when_done(state, events, "went Down")
 
 
@@ -131,7 +163,7 @@ static func take_out_of_action(state: GameState, model: ModelState, events: Arra
 	model.out_of_action = true
 	model.down = false
 	events.append(GameEvent.new(GameEvent.Kind.MODEL_OUT_OF_ACTION, model.player, model.id, cause.duplicate()))
-	if state.turn.active_model_id == model.id:
+	if state.turn.in_activation(model.id):
 		end_activation_when_done(state, events, "taken Out of Action")
 
 
@@ -145,6 +177,8 @@ static func movement_budget(state: GameState, model: ModelState, inches: float =
 		inches = model.movement
 	var t: TurnState = state.turn
 	var halved: bool = t.stood_up if t.active_model_id == model.id else model.down
+	if t.parked.has(model.id):
+		halved = bool(t.parked[model.id].get("stood_up", false))
 	return inches * (0.5 if halved else 1.0)
 
 
@@ -213,18 +247,19 @@ static func _open_move(
 	ask(state, decision, events)
 
 
-## Models of `player` on the table that are not Down.
+## Models of `player` on the table that are not Down (deployed pieces such
+## as a Field Shrine are no models).
 static func count_standing(state: GameState, player: int) -> int:
 	var count: int = 0
 	for model: ModelState in state.models:
-		if model.player == player and model.on_table() and not model.down:
+		if model.player == player and model.is_fighter() and not model.down:
 			count += 1
 	return count
 
 
 static func has_unactivated(state: GameState, player: int) -> bool:
 	for model: ModelState in state.models:
-		if model.player == player and model.on_table() and not state.turn.has_activated(model.id):
+		if model.player == player and model.is_fighter() and not state.turn.has_activated(model.id):
 			return true
 	return false
 
@@ -249,14 +284,20 @@ static func activation_error(state: GameState, player: int, model: ModelState) -
 		return "A move is under way."
 	if not model.on_table():
 		return "Model %d is Out of Action." % model.id
+	if model.is_deployable():
+		return "A deployed piece does not activate."
 	if player != t.player_to_act:
 		return "It is player %d's turn to act, not player %d's." % [t.player_to_act + 1, player + 1]
 	if model.player != player:
 		return "Model %d belongs to the other player." % model.id
-	if t.active_model_id != -1 and t.active_model_id != model.id:
+	if t.active_model_id != -1 and not t.in_activation(model.id):
 		return "Model %d is activating; end its activation first." % t.active_model_id
 	if t.active_model_id == -1 and t.has_activated(model.id):
 		return "Model %d has already activated this turn." % model.id
+	if t.active_model_id == -1 and t.forced_model_id != -1 and t.forced_model_id != model.id:
+		var forced: ModelState = state.get_model(t.forced_model_id)
+		if forced != null and forced.player == player and forced.is_fighter() and not t.has_activated(forced.id):
+			return "Hold Your Fire!: the next activation must be model %d." % forced.id
 	return ""
 
 
@@ -282,3 +323,6 @@ static func _clear_activation(t: TurnState) -> void:
 	t.charged.clear()
 	t.shots.clear()
 	t.effects.clear()
+	t.team_ids.clear()
+	t.parked.clear()
+	t.team_hits.clear()

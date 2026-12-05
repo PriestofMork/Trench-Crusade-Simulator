@@ -69,6 +69,9 @@ static func run(warband: Warband, units: UnitCatalog, items: ItemCatalog) -> War
 		check.unit_counts[entry.unit_id] = check.unit_counts.get(entry.unit_id, 0) + 1
 	if warband.entries.is_empty():
 		check.problems.append("A warband needs at least one model.")
+	# Brief 023: Fireteams, and upgrades with a warband limit (Trench Mole).
+	_add(check.problems, Fireteams.pairs_error(warband.fireteams, warband.entries.size(), faction.fireteams if faction != null else Fireteams.MAX_TEAMS))
+	_check_upgrades(warband, check, units)
 	if faction == null:
 		return check
 	for unit_id: StringName in faction.units:
@@ -189,7 +192,37 @@ static func _check_model(
 		_add(model.problems, LoadoutRule.first_error(faction.items[item_id].restrictions, context, item))
 	for problem: String in unit.loadout_errors(entry.items, items, costs):
 		_add(model.problems, problem)
+	_add(model.problems, unit.upgrades_error(entry.upgrades))
+	for upgrade: StringName in entry.upgrades:
+		var ability: Ability = unit.upgrade_ability(upgrade)
+		if ability != null:
+			model.ducats += ability.upgrade_cost()
 	return model
+
+
+## Each upgrade's warband limit (Trench Mole: 2, or 3 when the warband's
+## other models cost 1,000 ducats or more).
+static func _check_upgrades(warband: Warband, check: WarbandCheck, units: UnitCatalog) -> void:
+	var counts: Dictionary[StringName, int] = {}
+	var abilities: Dictionary[StringName, Ability] = {}
+	for entry: Warband.Entry in warband.entries:
+		var unit: Unit = units.get_unit(entry.unit_id)
+		for upgrade: StringName in entry.upgrades:
+			var ability: Ability = unit.upgrade_ability(upgrade) if unit != null else null
+			if ability == null:
+				continue
+			counts[upgrade] = counts.get(upgrade, 0) + 1
+			abilities[upgrade] = ability
+	for upgrade: StringName in counts:
+		var others: int = 0
+		for i: int in warband.entries.size():
+			if not warband.entries[i].upgrades.has(upgrade):
+				others += check.models[i].ducats
+		var limit: int = abilities[upgrade].upgrade_limit(others)
+		if limit >= 0 and counts[upgrade] > limit:
+			check.problems.append("%s: at most %d per warband (the others cost %d ducats), you have %d." % [
+				abilities[upgrade].upgrade_label(), limit, others, counts[upgrade]
+			])
 
 
 static func _add(list: PackedStringArray, problem: String) -> void:

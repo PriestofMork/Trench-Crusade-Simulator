@@ -25,7 +25,7 @@ func late_placement_error(state: GameState, player: int, position: Vector3, base
 	var enemies: Array[ModelState] = []
 	# Cheap first: the distance to every enemy, then sight only if all are far enough.
 	for model: ModelState in state.models_on_table():
-		if model.player == player:
+		if model.player == player or model.is_deployable():
 			continue
 		var gap: float = MeleeZone.cylinder_gap(position, radius, height, model.position, model.base_radius_inches(), model.height_inches())
 		if not Within.at_least(gap, MIN_DISTANCE):

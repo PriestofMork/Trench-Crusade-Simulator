@@ -15,6 +15,10 @@ const CLEARED: StringName = &"cleared"
 const LANDING_INJURY: StringName = &"landing_injury"
 ## The injury roll of a fall after a failed jump; the move stops after it.
 const FALL_INJURY: StringName = &"fall_injury"
+## Brief 023, mines: the defuse question, the defuse roll, the mine's injury roll.
+const MINE_CHOICE: StringName = &"mine_choice"
+const DEFUSE_ROLL: StringName = &"defuse_roll"
+const MINE_INJURY: StringName = &"mine_injury"
 
 var player: int
 ## The action whose move this is (an open move stays open with what is left).
@@ -45,6 +49,14 @@ var on_end: Callable = Callable()
 ## Added to every MODEL_MOVED of the move, so the view can tell what it is
 ## ({"charge": true}, {"slide": true}).
 var event_data: Dictionary = {}
+## How much of segment `next` is already done (0..1; a mine stopped the
+## model part-way along it).
+var partial: float = 0.0
+## Mined pieces this move does not set off again: touched when it started,
+## or already dealt with (Mines).
+var mine_ignore: Array[int] = []
+## The mined piece being dealt with.
+var mine_piece: int = -1
 
 
 func copy() -> Resolution:
@@ -62,6 +74,9 @@ func copy() -> Resolution:
 	result.parent = parent.copy() if parent != null else null
 	result.on_end = on_end
 	result.event_data = event_data
+	result.partial = partial
+	result.mine_ignore = mine_ignore.duplicate()
+	result.mine_piece = mine_piece
 	return result
 
 

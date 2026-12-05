@@ -50,7 +50,8 @@ static func _wiped_out(state: GameState, events: Array[GameEvent]) -> bool:
 		return false
 	var gone: Array[bool] = [true, true]
 	for model: ModelState in state.models_on_table():
-		gone[model.player] = false
+		if model.is_fighter():
+			gone[model.player] = false
 	if not gone[0] and not gone[1]:
 		return false
 	if gone[0] and gone[1]:

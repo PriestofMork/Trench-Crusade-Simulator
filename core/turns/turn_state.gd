@@ -29,6 +29,18 @@ var shots: Array[int] = []
 ## Rules in effect for the active model for the rest of this activation, by
 ## id (Aim after a successful Aim roll; ruling 7 of brief 011).
 var effects: Array[StringName] = []
+## Brief 023, Fireteams: the models of the joint activation under way (the
+## active one first when it began), empty for a model activating alone.
+var team_ids: Array[int] = []
+## The activation fields (fields()) of the team member that is not acting
+## right now, by model id. switch_to() swaps them with the active ones.
+var parked: Dictionary[int, Dictionary] = {}
+## Per team member, the ids of the enemies its attacks hit in this joint
+## activation (Concentrated Attack).
+var team_hits: Dictionary[int, Array] = {}
+## Hold Your Fire! (brief 023): the model the player to act must activate
+## next, or -1. Cleared when an activation begins or the turn ends.
+var forced_model_id: int = -1
 
 
 func has_activated(model_id: int) -> bool:
@@ -41,3 +53,68 @@ func has_effect(effect_id: StringName) -> bool:
 
 func action_used(action_id: StringName) -> bool:
 	return actions_used.has(action_id)
+
+
+## The per-model fields of the activation under way (everything but the
+## active model's id), as copies.
+func fields() -> Dictionary:
+	return {
+		"actions_used": actions_used.duplicate(), "move_action_used": move_action_used, "stood_up": stood_up,
+		"charged": charged.duplicate(), "shots": shots.duplicate(), "effects": effects.duplicate(),
+	}
+
+
+func load_fields(data: Dictionary) -> void:
+	actions_used.assign(data.get("actions_used", []))
+	move_action_used = data.get("move_action_used", false)
+	stood_up = data.get("stood_up", false)
+	charged.assign(data.get("charged", []))
+	shots.assign(data.get("shots", []))
+	effects.assign(data.get("effects", []))
+
+
+func clear_fields() -> void:
+	actions_used.clear()
+	move_action_used = false
+	stood_up = false
+	charged.clear()
+	shots.clear()
+	effects.clear()
+
+
+## Makes parked team member `model_id` the active one, parking the one that
+## was (Fireteams). Doing it again the other way puts things back.
+func switch_to(model_id: int) -> void:
+	if not parked.has(model_id):
+		return
+	var data: Dictionary = parked[model_id]
+	parked.erase(model_id)
+	parked[active_model_id] = fields()
+	load_fields(data)
+	active_model_id = model_id
+
+
+## Whether `model_id` is in the activation under way (active, or its parked partner).
+func in_activation(model_id: int) -> bool:
+	return model_id != -1 and (active_model_id == model_id or parked.has(model_id))
+
+
+## The copy undo snapshots keep.
+func copy() -> TurnState:
+	var c: TurnState = TurnState.new()
+	c.turn = turn
+	c.first_player = first_player
+	c.player_to_act = player_to_act
+	c.active_model_id = active_model_id
+	c.activated = activated.duplicate()
+	c.actions_used = actions_used.duplicate()
+	c.move_action_used = move_action_used
+	c.stood_up = stood_up
+	c.charged = charged.duplicate()
+	c.shots = shots.duplicate()
+	c.effects = effects.duplicate()
+	c.team_ids = team_ids.duplicate()
+	c.parked = parked.duplicate(true)
+	c.team_hits = team_hits.duplicate(true)
+	c.forced_model_id = forced_model_id
+	return c

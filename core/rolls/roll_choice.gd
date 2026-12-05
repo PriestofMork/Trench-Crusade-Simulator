@@ -35,6 +35,9 @@ var maximum: int = 0
 var dice_per_unit: int = 0
 ## What the prompt offers ("Spend blood markers on model 3").
 var label: String
+## Markers spending: how many markers its Bloodbath option takes (brief 023:
+## fewer for a Concentrated Attack), 0 if it has none.
+var bloodbath_cost: int = 0
 
 
 func _init(

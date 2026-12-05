@@ -20,13 +20,30 @@ var errors: PackedStringArray = PackedStringArray()
 var overrides: TagOverrides = null
 
 
+## Items the rules make themselves, not data (brief 023: the Shovel used as
+## a two-handed melee weapon, DugInAbility), by id.
+static var _built_in: Dictionary[StringName, Weapon] = {}
+
+
 ## The item with this id, or null.
 func get_item(id: StringName) -> Weapon:
-	return _items.get(id)
+	var item: Weapon = _items.get(id)
+	return item if item != null else _built_in.get(id)
 
 
 func has(id: StringName) -> bool:
-	return _items.has(id)
+	return _items.has(id) or _built_in.has(id)
+
+
+## Adds an item the rules make themselves (shared by every catalog).
+static func add_rules_item(item: Weapon) -> void:
+	_built_in[item.id] = item
+
+
+## Whether item `id` is one the rules made (it takes no hand: it is used
+## instead of the model's other weapons).
+static func is_rules_item(id: StringName) -> bool:
+	return _built_in.has(id)
 
 
 ## Whether item `id` came from private data.

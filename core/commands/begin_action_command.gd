@@ -45,6 +45,18 @@ func plan() -> ActionPlan:
 
 
 func validate(state: GameState) -> String:
+	# Brief 023: a parked Fireteam partner is checked as the active model.
+	var t: TurnState = state.turn
+	if t.parked.has(model_id):
+		var back: int = t.active_model_id
+		t.switch_to(model_id)
+		var error: String = _validate(state)
+		t.switch_to(back)
+		return error
+	return _validate(state)
+
+
+func _validate(state: GameState) -> String:
 	_plan = null
 	var model: ModelState = state.get_model(model_id)
 	if model == null:
@@ -78,7 +90,10 @@ func apply(state: GameState) -> Array[GameEvent]:
 	_plan = null
 	# Doing anything else finishes an open move (ruling 1 of brief 005).
 	TurnFlow.finish_open_move(state, events, "another action")
-	if state.turn.active_model_id != model_id:
+	if state.turn.parked.has(model_id):
+		# Brief 023: the Fireteam partner acts now.
+		TurnFlow.switch_fireteam(state, model, events)
+	elif state.turn.active_model_id != model_id:
 		# The first action starts the activation.
 		TurnFlow.begin_activation(state, model, events)
 	carry_out(state, player, model, action_id, target_id, allow_rolls, descent_mode, weapon_slot, plan_used, events)
@@ -111,6 +126,17 @@ static func carry_out(
 ## Why `model` cannot take `p_action_id` in its current or next activation
 ## (the action rules only, not whose turn it is), or "".
 static func unavailable_reason(state: GameState, model: ModelState, p_action_id: StringName) -> String:
+	var t: TurnState = state.turn
+	if t.parked.has(model.id):
+		var back: int = t.active_model_id
+		t.switch_to(model.id)
+		var reason: String = _unavailable_reason(state, model, p_action_id)
+		t.switch_to(back)
+		return reason
+	return _unavailable_reason(state, model, p_action_id)
+
+
+static func _unavailable_reason(state: GameState, model: ModelState, p_action_id: StringName) -> String:
 	var action: ActionDef = state.rules.action(p_action_id)
 	if action == null:
 		return "No action '%s'." % p_action_id
