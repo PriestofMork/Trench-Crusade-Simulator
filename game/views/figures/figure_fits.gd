@@ -21,6 +21,8 @@ extends RefCounted
 ## "unheld": kinds or item ids the figure pose cannot hold believably: they
 ## stay sheathed even when their set is drawn (the figure keeps the other
 ## set's weapon in hand if it has one).
+## "poses": item id or kind to another pose of the same figure ("2h-ranged"),
+## taken when that item is in the hands (a polearm held like a rifle).
 ## "figures" are keyed by the setup scene's file name without extension.
 ## Saved to FILE; an exported build cannot write there and saves to
 ## USER_FILE, which is read first when it exists.
@@ -139,6 +141,13 @@ func hidden(figure: String, item_id: StringName) -> bool:
 func is_unheld(figure: String, item_id: StringName, kind: String) -> bool:
 	var list: Array = _figure(figure).get("unheld", [])
 	return list.has(String(item_id)) or list.has(kind)
+
+
+## The pose the figure takes instead of `figure` when the item (by id, then
+## kind) is in its hands, or "".
+func pose_for(figure: String, item_id: StringName, kind: String) -> String:
+	var poses: Dictionary = _figure(figure).get("poses", {})
+	return String(poses.get(String(item_id), poses.get(kind, "")))
 
 
 func set_unheld(figure: String, id: String, on: bool) -> void:

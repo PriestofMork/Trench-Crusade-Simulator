@@ -117,10 +117,16 @@ static func pose(items: Array[Weapon], melee: bool = false, unheld: Array[int] =
 	return MELEE_2H if drawn else RANGED_2H
 
 
+## The item (by index) in the right hand with the melee set drawn (`melee`)
+## or the ranged one, or -1.
+static func main_weapon(items: Array[Weapon], melee: bool = false, unheld: Array[int] = []) -> int:
+	return _main_weapon(items, drawn_melee(items, melee, unheld), unheld)
+
+
 ## Where each of `items` goes (leave out those with no mesh first), the
 ## melee set drawn (`melee`) or the ranged one. In the hands: the drawn
 ## set's main weapon in the right hand (in the left, if the right holds a
-## sculpted weapon, unless it is a two-handed gun), a shield, or a second one-handed
+## sculpted weapon, unless it is a two-handed gun or there is a shield), a shield, or a second one-handed
 ## weapon, or else a HELD item in the left. Sheathed: the rest, on the back
 ## (two-handed, shields, HELD) or the hips (left first). `hands`: the hand
 ## markers the figure has; a hand that holds a sculpted weapon has none, and
@@ -144,9 +150,11 @@ static func placements(
 	var main_hand: String = ""
 	if main != -1 and hands.has(RIGHT_HAND):
 		main_hand = RIGHT_HAND
-	elif main != -1 and hands.has(LEFT_HAND) and (items[main].hands < 2 or not items[main].has_kind(Weapon.Kind.RANGED)):
+	elif main != -1 and hands.has(LEFT_HAND) and (items[main].hands < 2 or not items[main].has_kind(Weapon.Kind.RANGED)) \
+			and not in_hand.any(func(i: int) -> bool: return items[i].kind == Weapon.Kind.SHIELD):
 		# The right hand holds a sculpted weapon: the left takes the main
-		# weapon, a two-handed melee one in one hand; a two-handed gun stays slung.
+		# weapon, a two-handed melee one in one hand; a two-handed gun stays
+		# slung. A shield is always worn, so it keeps the left hand.
 		main_hand = LEFT_HAND
 	if main_hand != "":
 		result.append(Placement.new(main, main_hand))

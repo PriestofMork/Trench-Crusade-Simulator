@@ -39,6 +39,7 @@ func test_one_set_drawn_the_other_sheathed() -> void:
 	# A sculpted weapon fills the right hand.
 	assert_eq(_placed([&"rivet_gun"], ["LeftHand"]), ["Back"] as Array[String])
 	assert_eq(_placed([&"great_hammer"], ["LeftHand"], true), ["LeftHand"] as Array[String], "two-handed melee in one hand")
+	assert_eq(_placed([&"hook_blade", &"plank_shield"], ["LeftHand"], true), ["LeftHip", "LeftHand"] as Array[String], "the shield keeps the hand")
 
 
 func test_shoot_charge_and_leaving_melee_switch_the_set() -> void:
@@ -90,3 +91,11 @@ func test_a_weapon_the_pose_cannot_hold_stays_sheathed() -> void:
 	var fits: FigureFits = FigureFits.new({"figures": {"Fig": {"unheld": ["heavy gun"]}}})
 	assert_true(fits.is_unheld("Fig", &"mortar_tube", FigureChoice.HEAVY_GUN))
 	assert_false(fits.is_unheld("Fig", &"rivet_gun", FigureChoice.RIFLE))
+
+
+func test_a_held_weapon_can_ask_for_another_pose() -> void:
+	var fits: FigureFits = FigureFits.new({"figures": {"Fig-2h-melee": {"poses": {"polearm": "2h-ranged", "great_hammer": "plain"}}}})
+	assert_eq(fits.pose_for("Fig-2h-melee", &"long_pike", FigureChoice.POLEARM), "2h-ranged")
+	assert_eq(fits.pose_for("Fig-2h-melee", &"great_hammer", FigureChoice.TWO_HANDED_MELEE), "plain", "the item before its kind")
+	assert_eq(fits.pose_for("Fig", &"long_pike", FigureChoice.POLEARM), "")
+	assert_eq(FigureChoice.main_weapon(_items([&"hook_blade", &"rivet_gun"]), true), 0)

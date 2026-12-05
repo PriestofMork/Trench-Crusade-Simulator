@@ -74,6 +74,13 @@ static func create(
 		var again: String = FigureChoice.pose(items, melee, unheld)
 		if again != wanted and library.figure_path(model.unit.id, again, ids) != "":
 			path = library.figure_path(model.unit.id, again, ids)
+		# The weapon in the hands may look better in another pose of the figure.
+		var held: int = FigureChoice.main_weapon(items, melee, unheld)
+		if held != -1:
+			var kind: String = FigureChoice.kind_of(items[held], library.item_kind(items[held].id))
+			var other: String = fits.pose_for(FigureLibrary.key_of(path), items[held].id, kind)
+			if other != "" and library.figure_path(model.unit.id, other, ids) != "":
+				path = library.figure_path(model.unit.id, other, ids)
 	var scene: PackedScene = load(path) as PackedScene if path != "" else null
 	var figure: Node3D = scene.instantiate() as Node3D if scene != null else null
 	if figure == null:
