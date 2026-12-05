@@ -68,7 +68,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `021c-trench-lines-ramps-duckboards.md` | Done |
 | `022-warband-builder.md` | Done |
 | `020c-grip-fitting.md` | Done |
-| `023-new-antioch-special-rules.md` | In progress |
+| `023-new-antioch-special-rules.md` | Done |
 
 ## Planned next (not yet written)
 
