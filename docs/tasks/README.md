@@ -65,12 +65,13 @@ catch rule mistakes cheaply, not to prove every case.
 | `021-ground-shaping.md` | Done |
 | `021b-trench-walls.md` | Done |
 | `020b-figure-fitting.md` | Done |
+| `021c-trench-lines-ramps-duckboards.md` | In progress |
 
 ## Planned next (not yet written)
 
 In this order:
 
-- 021c: map editor ease of use: new-map button, kit palette with pictures,
+- 021d: map editor ease of use: new-map button, kit palette with pictures,
   click to place on the ground
 - 022: warband builder in the game, for New Antioch
 - 023: New Antioch special systems: Fireteams and Concentrated Attack, Hold Your
