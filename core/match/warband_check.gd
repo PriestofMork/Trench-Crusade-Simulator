@@ -132,15 +132,15 @@ static func item_cost(faction: Faction, unit_id: StringName, item_id: StringName
 	if cost == null and faction == null:
 		var item: Weapon = items.get_item(item_id)
 		cost = item.cost if item != null else null
-	return [_amount(cost), kind]
+	return [amount(cost), kind]
 
 
 ## What a model of `unit_id` costs before its items (ducats).
 static func unit_cost(faction: Faction, unit_id: StringName, units: UnitCatalog) -> int:
 	if faction != null and faction.units.has(unit_id):
-		return _amount(faction.units[unit_id].cost)
+		return amount(faction.units[unit_id].cost)
 	var unit: Unit = units.get_unit(unit_id)
-	return _amount(unit.cost) if unit != null and faction == null else 0
+	return amount(unit.cost) if unit != null and faction == null else 0
 
 
 static func _check_model(
@@ -162,7 +162,7 @@ static func _check_model(
 			if not kit.has(StringName(String(id))):
 				same = false
 		if same and not kit.is_empty():
-			model.ducats += _amount(option.get("cost", 0))
+			model.ducats += amount(option.get("cost", 0))
 	var carried: Array[Weapon] = []
 	for item_id: StringName in unit.pre_equipped + entry.items:
 		var item: Weapon = items.get_item(item_id)
@@ -197,7 +197,8 @@ static func _add(list: PackedStringArray, problem: String) -> void:
 		list.append(problem)
 
 
-static func _amount(cost: Variant) -> int:
+## A cost from data as a whole number (null or text: 0).
+static func amount(cost: Variant) -> int:
 	if cost is int or cost is float:
 		return roundi(float(cost))
 	return 0

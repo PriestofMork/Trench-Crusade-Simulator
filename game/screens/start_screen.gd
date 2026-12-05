@@ -4,13 +4,16 @@ extends Control
 ## redo it): Local game (hot seat) → pick a scenario, a map (brief 016: the
 ## files of data/maps/ and data/private/maps/) and a warband for each player →
 ## Start; Test table opens the development sandbox (data/tables/
-## height_test_table.json); Fitting room (brief 020b); Quit. Warbands are
-## the files in data/warbands/ and, when present, data/private/warbands/. Starting swaps this screen
+## height_test_table.json); Fitting room (brief 020b); Warbands (brief 022, the
+## builder); Quit. Warbands are the files in data/warbands/ and, when present,
+## data/private/warbands/ and user://warbands/; one WarbandCheck finds a
+## problem with is listed but cannot be picked. Starting swaps this screen
 ## for the table scene (main.tscn) with the picks.
 
 const MAIN_SCENE: String = "res://game/main.tscn"
 const START_SCENE: String = "res://game/screens/start_screen.tscn"
 const FITTING_SCENE: String = "res://game/screens/fitting_room.tscn"
+const BUILDER_SCENE: String = "res://game/screens/warband_builder.tscn"
 
 var scenario_paths: PackedStringArray = PackedStringArray()
 var map_paths: PackedStringArray = PackedStringArray()
@@ -33,6 +36,8 @@ var _seed: LineEdit
 var _error: RichTextLabel
 var _scenario_names: PackedStringArray = PackedStringArray()
 var _warband_names: PackedStringArray = PackedStringArray()
+## Why a listed warband cannot be picked (brief 022: it is not legal), by index.
+var _warband_refused: Dictionary[int, String] = {}
 ## Online lobby (brief 015).
 var net: NetMatch = null
 var _host_panel: PanelContainer
@@ -83,17 +88,31 @@ func _load_choices() -> void:
 			_map_sizes.append(Vector2(map.table_width, map.table_depth))
 	var rules: Ruleset = Ruleset.standard()
 	for path: String in Warband.files():
-		var warband: Warband = Warband.load_file(path, rules.units, rules.items, errors)
+		var warband: Warband = Warband.load_file(path, rules.units, rules.items, errors, false)
 		if warband != null:
+			var cost: String = ""
+			if warband.faction != null:
+				cost = ", %d/%d ducats" % [WarbandCheck.run(warband, rules.units, rules.items).ducats, warband.budget_ducats]
+			if not warband.problems.is_empty():
+				_warband_refused[warband_paths.size()] = "Not legal (fix it under Warbands):
+%s" % "
+".join(warband.problems)
 			warband_paths.append(path)
-			_warband_names.append("%s (%d models)%s" % [warband.name, warband.size(), " — private" if warband.private else ""])
+			_warband_names.append("%s (%d models%s)%s%s" % [warband.name, warband.size(), cost, " — private" if warband.private else "",
+				" — NOT LEGAL" if not warband.problems.is_empty() else ""])
 	for error: String in errors:
 		push_warning("StartScreen: %s" % error)
 	# Claim No Man's Land first: it is the one players use.
 	var claim: int = scenario_paths.find("res://data/scenarios/claim_no_mans_land.json")
 	scenario_pick = maxi(claim, 0)
 	map_pick = maxi(map_paths.find("res://data/maps/no_mans_land.json"), 0)
-	warband_picks = [0, mini(1, warband_paths.size() - 1)]
+	var legal: Array[int] = []
+	for i: int in warband_paths.size():
+		if not _warband_refused.has(i):
+			legal.append(i)
+	warband_picks = [legal[0] if not legal.is_empty() else 0, legal[mini(1, legal.size() - 1)] if not legal.is_empty() else 0]
+	host_warband = warband_picks[0]
+	join_warband = warband_picks[0]
 
 
 func _build_menu() -> void:
@@ -109,7 +128,7 @@ func _build_menu() -> void:
 	build.name = "BuildLabel"
 	build.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_menu.add_child(build)
-	for entry: Array in [["Local game", "NewGameButton", show_setup], ["Host online game", "HostButton", show_host], ["Join online game", "JoinButton", show_join], ["Load saved game", "LoadButton", show_load], ["Test table", "TestTableButton", open_test_table], ["Fitting room", "FittingRoomButton", open_fitting_room], ["Quit", "QuitButton", quit]]:
+	for entry: Array in [["Local game", "NewGameButton", show_setup], ["Host online game", "HostButton", show_host], ["Join online game", "JoinButton", show_join], ["Load saved game", "LoadButton", show_load], ["Test table", "TestTableButton", open_test_table], ["Fitting room", "FittingRoomButton", open_fitting_room], ["Warbands", "WarbandsButton", open_builder], ["Quit", "QuitButton", quit]]:
 		var button: Button = UiStyle.button(entry[0], entry[1])
 		button.custom_minimum_size = Vector2(360, 48)
 		button.add_theme_font_size_override("font_size", 22)
@@ -198,11 +217,12 @@ func _refresh_picks() -> void:
 		_fill(_warband_boxes[player], _warband_names, "Warband%d_" % player, warband_picks[player], func(i: int) -> void:
 			warband_picks[owner] = i
 			_refresh_picks()
-		)
+		, _warband_refused)
 
 
-## Toggle buttons for `names` under the column's heading, `picked` pressed.
-func _fill(column: VBoxContainer, names: PackedStringArray, prefix: String, picked: int, on_pick: Callable) -> void:
+## Toggle buttons for `names` under the column's heading, `picked` pressed;
+## those in `refused` are greyed out, with the reason on hover.
+func _fill(column: VBoxContainer, names: PackedStringArray, prefix: String, picked: int, on_pick: Callable, refused: Dictionary[int, String] = {}) -> void:
 	for i: int in range(column.get_child_count() - 1, 0, -1):
 		var child: Node = column.get_child(i)
 		column.remove_child(child)
@@ -212,6 +232,9 @@ func _fill(column: VBoxContainer, names: PackedStringArray, prefix: String, pick
 		button.toggle_mode = true
 		button.set_pressed_no_signal(i == picked)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		if refused.has(i):
+			button.disabled = true
+			button.tooltip_text = refused[i]
 		var index: int = i
 		button.pressed.connect(func() -> void: on_pick.call(index))
 		column.add_child(button)
@@ -236,6 +259,10 @@ func start_game() -> void:
 	if scenario_paths.is_empty() or map_paths.is_empty() or warband_paths.is_empty():
 		_error.text = Session.bad("No scenario, map or warband files were found.")
 		return
+	for pick: int in warband_picks:
+		if _warband_refused.has(pick):
+			_error.text = Session.bad("%s is not legal: fix it under Warbands." % _warband_names[pick])
+			return
 	var mismatch: String = _size_mismatch()
 	if mismatch != "":
 		_error.text = Session.bad(mismatch)
@@ -256,6 +283,11 @@ func _size_mismatch() -> String:
 
 func open_test_table() -> void:
 	_swap_to(load(MAIN_SCENE).instantiate())
+
+
+## Brief 022: the warband builder.
+func open_builder() -> void:
+	_swap_to(load(BUILDER_SCENE).instantiate())
 
 
 ## Brief 020b: placing weapons on the figures by hand.
@@ -376,11 +408,11 @@ func _refresh_online() -> void:
 	_fill(_host_warband_box, _warband_names, "HostWarband", host_warband, func(i: int) -> void:
 		host_warband = i
 		_refresh_online()
-	)
+	, _warband_refused)
 	_fill(_join_warband_box, _warband_names, "JoinWarband", join_warband, func(i: int) -> void:
 		join_warband = i
 		_refresh_online()
-	)
+	, _warband_refused)
 	var names: PackedStringArray = PackedStringArray()
 	for path: String in save_paths:
 		names.append(path.get_file().get_basename())
