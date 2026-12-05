@@ -81,7 +81,9 @@ static func create(
 		items.append(item)
 		kinds.append(FigureChoice.kind_of(item, library.item_kind(id)))
 		grips.append(fits.grips(library.weapon_key(id)))
-	var paths: Array[String] = [pose_path] if pose_path != "" else library.pose_paths(model.unit.id, ids)
+	var paths: Array[String] = library.pose_paths(model.unit.id, ids)
+	if pose_path != "":
+		paths = [pose_path]
 	if paths.is_empty():
 		return null
 	var keys: Array[String] = []

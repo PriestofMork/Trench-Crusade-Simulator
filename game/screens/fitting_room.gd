@@ -1412,7 +1412,7 @@ func models_to_request() -> Array[Dictionary]:
 			all_marks.append(FigureView.marks_of(fits, keys[-1], String(entry["path"])))
 		for id: StringName in library.item_ids():
 			var item: Weapon = catalog.get_item(id)
-			if item == null or item.hands != 2 or item.is_equipment() or not _can_carry(unit, item, with_ids):
+			if item == null or item.hands != 2 or item.is_equipment() or library.carried_on_hip(id) or not _can_carry(unit, item, with_ids):
 				continue
 			var kind: String = FigureChoice.kind_of(item, library.item_kind(id))
 			var items: Array[Weapon] = [item]

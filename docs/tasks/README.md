@@ -67,7 +67,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `020b-figure-fitting.md` | Done |
 | `021c-trench-lines-ramps-duckboards.md` | Done |
 | `022-warband-builder.md` | Done |
-| `020c-grip-fitting.md` | In progress |
+| `020c-grip-fitting.md` | Done |
 
 ## Planned next (not yet written)
 
