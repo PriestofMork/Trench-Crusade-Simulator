@@ -69,6 +69,7 @@ var _chunks: Dictionary[Vector2i, MeshInstance3D] = {}
 ## The drawn trenches of each square, and the squares to draw again.
 var _trenches: Dictionary[Vector2i, Node3D] = {}
 var _to_draw: Dictionary[Vector2i, bool] = {}
+var _changed_at: int = 0
 var _ground_material: StandardMaterial3D = null
 ## For the rules view's colours: the ground with the rules' lookups.
 var _indexed: Ground = null
@@ -91,6 +92,9 @@ const SIDE_DEPTH: float = 5.0
 const STAND_RADIUS: float = 0.63
 ## How far from a change its drawn trenches may change too, cells.
 const TRENCH_REACH: int = 5
+## Squares with trenches are drawn again only once the ground has not changed
+## for this long, so drawing a line stays smooth (brief 021c), milliseconds.
+const SETTLE_MS: int = 150
 
 
 func _validate_property(property: Dictionary) -> void:
@@ -266,6 +270,7 @@ func draw_cells(cells: Rect2i) -> void:
 	if not cells.has_area():
 		return
 	_stale = true
+	_changed_at = Time.get_ticks_msec()
 	var grown: Rect2i = cells
 	var trench: bool = not TcMapSettings.rules_view and _has_trench(cells.grow(TRENCH_REACH))
 	if trench:
@@ -275,6 +280,9 @@ func draw_cells(cells: Rect2i) -> void:
 	for cz: int in range(low.y, high.y + 1):
 		for cx: int in range(low.x, high.x + 1):
 			if trench or _trenches.has(Vector2i(cx, cz)):
+				# The bare ground at once; its walls and boards once it settles.
+				if cells.intersects(Rect2i(Vector2i(cx, cz) * GroundMesh.CHUNK, Vector2i.ONE * GroundMesh.CHUNK)):
+					_draw_chunk(Vector2i(cx, cz), null)
 				_to_draw[Vector2i(cx, cz)] = true
 			else:
 				_draw_chunk(Vector2i(cx, cz), null)
@@ -298,7 +306,7 @@ func _has_trench(cells: Rect2i) -> bool:
 
 
 func _process(_delta: float) -> void:
-	if _to_draw.is_empty() or sheet == null:
+	if _to_draw.is_empty() or sheet == null or Time.get_ticks_msec() - _changed_at < SETTLE_MS:
 		return
 	# One square a frame, so painting stays quick.
 	var next: Vector2i = _to_draw.keys()[0]

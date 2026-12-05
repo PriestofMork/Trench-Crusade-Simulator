@@ -811,7 +811,7 @@ func ramp_plan(foot: Vector2, top: Vector2, mode: int, moving_foot: bool = false
 		var edge: int = 0
 		while edge < heights.size() and heights[edge] < level - 0.1:
 			edge += 1
-		if level - low > CUT_MIN and absf(edge * 0.05 - length) <= EDGE_SNAP:
+		if level - low > CUT_MIN and absf(edge * 0.05 - length) <= EDGE_SNAP and edge * 0.05 + Ground.CELL >= 0.5:
 			length = edge * 0.05 + Ground.CELL
 			top = foot + way * length
 			high = level

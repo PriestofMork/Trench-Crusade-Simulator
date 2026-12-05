@@ -65,7 +65,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `021-ground-shaping.md` | Done |
 | `021b-trench-walls.md` | Done |
 | `020b-figure-fitting.md` | Done |
-| `021c-trench-lines-ramps-duckboards.md` | In progress |
+| `021c-trench-lines-ramps-duckboards.md` | Done |
 | `022-warband-builder.md` | Done |
 
 ## Planned next (not yet written)
