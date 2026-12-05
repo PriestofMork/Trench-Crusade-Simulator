@@ -25,6 +25,7 @@ func _samples() -> Array[Command]:
 		MoraleChoiceCommand.new(1, true),
 		MoveCommand.new(0, 2, [Vector3(1, 0, 1), Vector3(2.0 / 7.0, 1.5, 3)] as Array[Vector3], Transitions.DescentMode.CLIMB_DOWN),
 		place,
+		PlaceDeployableCommand.new(1, Vector3(3, 0, 4.5)),
 		terrain,
 		RollChoiceCommand.new(1, 0, [1, 0, 2] as Array[int]),
 		RollOffCommand.new(0),
