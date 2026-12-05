@@ -564,8 +564,8 @@ func pick_tab(index: int) -> void:
 		_focus = Vector3(0, 1.0, 0)
 		_distance = 2.0
 	else:
-		_focus = Vector3(0, 1.0, 0)
-		_distance = 4.5
+		_focus = Vector3(0, 0.95, 0)
+		_distance = 3.2
 	_place_camera()
 	_rebuild()
 
@@ -831,30 +831,62 @@ func _add_handles() -> void:
 		_gizmo.handle(point[0], at, POINT_COLOUR)
 
 
-## The hands' marks and, for each item held two-handed, a line from the
-## second hand to its grip (green within the margin, else red).
+## Every hand and sheath mark of the pose, each item's grip marks where it
+## was clipped to (the picked item bright, the others dim) and, for each
+## item held two-handed, a line from the second hand to its grip (green
+## within the margin, else red).
 func _draw_try() -> void:
 	if view == null:
 		return
 	var space: Transform3D = _space()
-	for name_: String in GripMarks.HANDS:
+	for name_: String in GripMarks.FIGURE_MARKS:
 		var hand: GripMarks.Hand = view.marks.get(name_)
 		if hand != null:
-			_gizmo.cross(space * hand.at, DIM, _camera)
+			_draw_mark(space, hand, GripMarks.HANDS.has(name_))
 	for part: FigureView.Part in view.parts:
+		var grips: GripMarks.Grips = fits.grips(part.weapon)
+		var to_world: Transform3D = space * part.frame.transform
+		_draw_weapon_marks(to_world, grips, part.id == picked)
 		if part.gap < 0.0 or part.main_hand == "":
 			continue
 		var other: GripMarks.Hand = view.marks.get(GripMarks.LEFT_HAND if part.main_hand == GripMarks.RIGHT_HAND else GripMarks.RIGHT_HAND)
 		if other == null:
 			continue
-		var grips: GripMarks.Grips = fits.grips(part.weapon)
-		var to_world: Transform3D = space * part.frame.transform
 		var from: Vector3 = grips.staff_from if grips.has_staff else grips.support_from
 		var to: Vector3 = grips.staff_to if grips.has_staff else grips.support_to
 		var hand_world: Vector3 = space * other.at
 		var spot: Vector3 = Geometry3D.get_closest_point_to_segment(hand_world, to_world * from, to_world * to)
 		_gizmo.line(hand_world, spot, GOOD if part.gap <= fits.margin() else BAD)
 		_gizmo.cross(spot, GOOD if part.gap <= fits.margin() else BAD, _camera)
+
+
+## A figure mark in the Try tab: its point, pole and front (a sheath mark dimmer).
+func _draw_mark(space: Transform3D, hand: GripMarks.Hand, is_hand: bool) -> void:
+	var fade: float = 1.0 if is_hand else 0.6
+	var at: Vector3 = space * hand.at
+	_gizmo.cross(at, POINT_COLOUR * fade, _camera)
+	if not hand.is_point():
+		_gizmo.line(space * (hand.at - hand.pole * POLE_LENGTH), space * (hand.at + hand.pole * POLE_LENGTH), POLE_COLOUR * fade)
+	_gizmo.arrow(at, space * (hand.at + hand.front * FRONT_LENGTH), FRONT_COLOUR * fade, _camera)
+
+
+## A clipped weapon's grip marks: `to_world` is its scene's transform in the world.
+func _draw_weapon_marks(to_world: Transform3D, grips: GripMarks.Grips, bright: bool) -> void:
+	if not grips.marked:
+		return
+	var fade: float = 1.0 if bright else 0.5
+	var up_at: Vector3 = grips.hold if grips.has_staff else grips.main_middle()
+	var up_length: float = WEAPON_ARROW
+	if grips.has_staff:
+		_gizmo.arrow(to_world * grips.staff_from, to_world * grips.staff_to, Color(0.3, 0.95, 0.95) * fade, _camera)
+		_gizmo.cross(to_world * grips.hold, Color(0.3, 0.95, 0.95) * fade, _camera)
+	else:
+		_gizmo.arrow(to_world * grips.main_from, to_world * grips.main_to, Color(0.3, 0.95, 0.95) * fade, _camera)
+	_gizmo.arrow(to_world * up_at, to_world * (up_at + grips.up * up_length), Color(1.0, 0.8, 0.2) * fade, _camera)
+	if grips.has_support:
+		_gizmo.line(to_world * grips.support_from, to_world * grips.support_to, GOOD * fade)
+		_gizmo.cross(to_world * grips.support_from.lerp(grips.support_to, 0.5), GOOD * fade, _camera)
+	_gizmo.cross(to_world * grips.sling_point(), Color(0.9, 0.5, 1.0) * fade, _camera)
 
 
 # --- Panels -------------------------------------------------------------------
@@ -1219,7 +1251,9 @@ func _fill_panels() -> void:
 func _fill_fields() -> void:
 	var was_filling: bool = _filling
 	_filling = true
-	var points: Array[Array] = _points() if tab != Tab.TRY else []
+	var points: Array[Array] = []
+	if tab != Tab.TRY:
+		points = _points()
 	var ids: Array[String] = []
 	for point: Array in points:
 		ids.append(point[0])

@@ -112,6 +112,10 @@ func test_a_pin_wins_then_the_most_held() -> void:
 	var kinds: Array[String] = ["rifle"]
 	var grips: Array[GripMarks.Grips] = [_rifle(0.5)]
 	assert_eq(GripFitting.choose(fits, keys, [apart, near], items, kinds, grips).key, "Near", "holds the rifle")
+	# A blade held from the other set does not beat the drawn set's rifle.
+	var blade: Array[Weapon] = _items([&"rivet_gun", &"hook_blade"])
+	var blade_grips: Array[GripMarks.Grips] = [_rifle(0.5), GripMarks.Grips.new()]
+	assert_eq(GripFitting.choose(fits, keys, [apart, near], blade, ["rifle", "one-handed melee"], blade_grips).key, "Near")
 	fits.set_listed("Apart", "pins", "rifle", true)
 	assert_eq(GripFitting.choose(fits, keys, [apart, near], items, kinds, grips).key, "Apart", "pinned")
 

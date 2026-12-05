@@ -9,7 +9,8 @@ extends RefCounted
 ## marked and its second grip ends within the margin of the other hand; a
 ## one-handed one needs a free marked hand. Ruling 5: of a unit's poses the
 ## one the owner pinned to a drawn item or kind wins, then the one holding
-## the most drawn weapons, then the smallest grip error, then the first.
+## the most weapons of the drawn set (then of the other set), then the
+## smallest grip error, then the first.
 
 ## Later items at one sheath mark move out by this each.
 const CARRY_STEP: float = 0.08
@@ -21,8 +22,11 @@ class Result:
 	var key: String = ""
 	var index: int = 0
 	var pinned: bool = false
-	## Drawn weapons in the hands (shields and other items not counted).
+	## Weapons of the asked set in the hands (shields and other items not
+	## counted), and weapons of the other set (when the asked one has none it
+	## can hold).
 	var held: int = 0
+	var held_other: int = 0
 	## The gaps of the held items' second hands, summed.
 	var error: float = 0.0
 	var placements: Array[FigureChoice.Placement] = []
@@ -43,6 +47,8 @@ class Result:
 			return pinned
 		if held != other.held:
 			return held > other.held
+		if held_other != other.held_other:
+			return held_other > other.held_other
 		if not is_equal_approx(error, other.error):
 			return error < other.error
 		return index < other.index
@@ -110,7 +116,10 @@ static func fit(
 			else:
 				clip = GripMarks.one_hand(marks[placement.slot], grips[i], scale)
 			if not items[i].is_equipment() and items[i].kind != Weapon.Kind.SHIELD:
-				result.held += 1
+				if FigureChoice.in_set(items[i], melee):
+					result.held += 1
+				else:
+					result.held_other += 1
 		else:
 			var mark: GripMarks.Hand = sheath_mark(marks, placement.slot, placement.count)
 			if mark != null:
