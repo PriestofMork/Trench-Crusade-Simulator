@@ -7,8 +7,9 @@ extends RefCounted
 ##      by bone name: every rig is imported with the same BoneMap profile and
 ##      a fixed silhouette, tools/rig/setup_rig_import.gd);
 ##   2. the weapon's main grip in the main hand's grip socket (hold());
-##   3. the off hand reaching the weapon's support grip with TwoBoneIK3D
-##      (plan_reach(), bend()), run once and then baked into the bone poses;
+##   3. the off hand reaching the weapon's support grip (plan_reach(),
+##      solve(): the clavicle helping, then a two-bone solve set straight
+##      into the bone poses);
 ##   4. hand poses from the library on the finger bones, if the rig has any.
 ## A socket is a point and two directions on a bone (GripMarks.Hand: the
 ## pole through the fist from the little finger to the index finger, the
@@ -56,6 +57,9 @@ const SHOULDER_FORWARD: float = 22.0
 const SHOULDER_UP: float = 10.0
 const SOFT_START: float = 0.9
 const SOFT_MAX: float = 0.97
+## Below this bend (degrees) a stance's arm is taken as straight: its elbow
+## gives no hint.
+const STANCE_BEND: float = 25.0
 
 ## A standard grip on a hand with fingers: how far toward the knuckles and
 ## how far below them, in wrist-to-knuckle lengths.
@@ -401,11 +405,15 @@ static func plan_reach(skeleton: Skeleton3D, side: String, s: Socket, target: Gr
 		var span: float = full * (SOFT_MAX - SOFT_START)
 		reach.wrist = shoulder + (wanted - shoulder).normalized() * (start + span * (1.0 - exp(-(d - start) / span)))
 	reach.error = wanted.distance_to(reach.wrist) + maxf(0.0, absf(a - b) - d)
+	# The elbow goes the way the stance bends it; an arm the stance leaves
+	# nearly straight says nothing, and the elbow then goes the natural way.
 	var line: Vector3 = (reach.wrist - shoulder).normalized() if d > 0.000001 else Vector3.DOWN
 	var out: Vector3 = (elbow - shoulder) - line * line.dot(elbow - shoulder)
-	if out.length() < 0.000001:
-		out = Vector3(1.0 if side == LEFT else -1.0, 0, -0.5)
-	reach.elbow_hint = elbow + out.normalized() * (a + b)
+	var hand_at: Vector3 = global_pose(skeleton, hand).origin
+	var bent: float = (elbow - shoulder).angle_to(hand_at - elbow)
+	if out.length() < 0.000001 or bent < deg_to_rad(STANCE_BEND):
+		out = _natural_elbow(side) - line * line.dot(_natural_elbow(side))
+	reach.elbow_hint = shoulder + line * a + out.normalized() * (a + b)
 	return reach
 
 
@@ -456,51 +464,52 @@ static func _turn_shoulder(skeleton: Skeleton3D, clavicle: int, upper: int, wris
 	return angles.call(turned.call(allowed))
 
 
-## Bends the arm as planned with TwoBoneIK3D, once: as soon as the skeleton
-## has processed it (it must be in the tree), the arm's pose is baked into
-## its bones, the hand turned as planned, and the IK removed, so a posed
-## figure costs nothing per frame. `done` is called after.
-static func bend(skeleton: Skeleton3D, reach: Reach, done: Callable = Callable()) -> TwoBoneIK3D:
-	var ik: TwoBoneIK3D = TwoBoneIK3D.new()
-	ik.name = "ReachIK_" + reach.side
-	var target: Marker3D = Marker3D.new()
-	target.position = reach.wrist
-	var pole: Marker3D = Marker3D.new()
-	pole.position = reach.elbow_hint
-	ik.add_child(target)
-	ik.add_child(pole)
-	skeleton.add_child(ik)
-	ik.setting_count = 1
-	ik.set_root_bone_name(0, reach.side + "UpperArm")
-	ik.set_middle_bone_name(0, reach.side + "LowerArm")
-	ik.set_end_bone_name(0, reach.side + "Hand")
-	ik.set_target_node(0, ik.get_path_to(target))
-	ik.set_pole_node(0, ik.get_path_to(pole))
-	var baked: Array[bool] = [false]
-	ik.modification_processed.connect(func() -> void:
-		if baked[0]:
-			return
-		baked[0] = true
-		var poses: Dictionary[int, Quaternion] = {}
-		for bone_name: String in [reach.side + "UpperArm", reach.side + "LowerArm"]:
-			var bone: int = skeleton.find_bone(bone_name)
-			var parent: int = skeleton.get_bone_parent(bone)
-			var parent_pose: Transform3D = skeleton.get_bone_global_pose(parent) if parent != -1 else Transform3D.IDENTITY
-			poses[bone] = (parent_pose.basis.orthonormalized().inverse() * skeleton.get_bone_global_pose(bone).basis.orthonormalized()).get_rotation_quaternion()
-		var lower_basis: Basis = skeleton.get_bone_global_pose(skeleton.find_bone(reach.side + "LowerArm")).basis.orthonormalized()
-		poses[skeleton.find_bone(reach.side + "Hand")] = (lower_basis.inverse() * reach.hand_basis).get_rotation_quaternion()
-		_finish.call_deferred(skeleton, ik, poses, done))
-	return ik
+## Bends the arm as planned (an analytic two-bone solve, set straight into
+## the bone poses: no IK node, no tree, nothing per frame): the elbow in the
+## plane of the shoulder, the wrist and the elbow hint, the upper arm and
+## forearm turned the least way onto it, the hand turned as planned.
+## (TwoBoneIK3D was dropped: its pole needs each rig's bone axes, and without
+## them it bent elbows any way, up included.)
+static func solve(skeleton: Skeleton3D, reach: Reach) -> void:
+	var upper: int = skeleton.find_bone(reach.side + "UpperArm")
+	var lower: int = skeleton.find_bone(reach.side + "LowerArm")
+	var hand: int = skeleton.find_bone(reach.side + "Hand")
+	if upper == -1 or lower == -1 or hand == -1:
+		return
+	var a: float = skeleton.get_bone_rest(lower).origin.length()
+	var b: float = skeleton.get_bone_rest(hand).origin.length()
+	var shoulder: Vector3 = global_pose(skeleton, upper).origin
+	var to: Vector3 = reach.wrist - shoulder
+	var d: float = clampf(to.length(), absf(a - b) + 0.000001, (a + b) * 0.9999)
+	var u: Vector3 = to.normalized()
+	var side: Vector3 = (reach.elbow_hint - shoulder) - u * u.dot(reach.elbow_hint - shoulder)
+	if side.length() < 0.000001:
+		side = _natural_elbow(reach.side) - u * u.dot(_natural_elbow(reach.side))
+	side = side.normalized()
+	var cos_a: float = clampf((a * a + d * d - b * b) / (2.0 * a * d), -1.0, 1.0)
+	var elbow: Vector3 = shoulder + (u * cos_a + side * sqrt(1.0 - cos_a * cos_a)) * a
+	_aim(skeleton, upper, lower, elbow)
+	_aim(skeleton, lower, hand, shoulder + u * d)
+	var lower_basis: Basis = global_pose(skeleton, lower).basis.orthonormalized()
+	skeleton.set_bone_pose_rotation(hand, (lower_basis.inverse() * reach.hand_basis).get_rotation_quaternion())
 
 
-static func _finish(skeleton: Skeleton3D, ik: TwoBoneIK3D, poses: Dictionary[int, Quaternion], done: Callable) -> void:
-	if is_instance_valid(ik):
-		ik.get_parent().remove_child(ik)
-		ik.free()
-	for bone: int in poses:
-		skeleton.set_bone_pose_rotation(bone, poses[bone])
-	if done.is_valid():
-		done.call()
+## Turns `bone` the least way so its child `child` comes to lie toward `at`.
+static func _aim(skeleton: Skeleton3D, bone: int, child: int, at: Vector3) -> void:
+	var pose: Transform3D = global_pose(skeleton, bone)
+	var now: Vector3 = global_pose(skeleton, child).origin - pose.origin
+	var want: Vector3 = at - pose.origin
+	if now.length() < 0.000001 or want.length() < 0.000001:
+		return
+	var turn: Quaternion = Quaternion(now.normalized(), want.normalized())
+	var parent: int = skeleton.get_bone_parent(bone)
+	var parent_basis: Basis = global_pose(skeleton, parent).basis.orthonormalized() if parent != -1 else Basis.IDENTITY
+	skeleton.set_bone_pose_rotation(bone, (parent_basis.inverse() * Basis(turn) * pose.basis.orthonormalized()).get_rotation_quaternion())
+
+
+## Where an elbow goes when the stance does not say: down, a little out and back.
+static func _natural_elbow(side: String) -> Vector3:
+	return Vector3(0.35 if side == LEFT else -0.35, -1.0, -0.15).normalized()
 
 
 ## A bone's pose in the skeleton's space, from the local poses (the

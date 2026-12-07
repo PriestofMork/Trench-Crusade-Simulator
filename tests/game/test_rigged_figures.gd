@@ -66,7 +66,7 @@ func _arm() -> Skeleton3D:
 			skeleton.set_bone_parent(i, i - 1)
 		skeleton.set_bone_rest(i, Transform3D(Basis.IDENTITY, rests[i]))
 	skeleton.reset_bone_poses()
-	# A slight bend at rest gives the elbow its way.
+	# A slight bend at rest: too little to say where the elbow goes.
 	skeleton.set_bone_pose_rotation(1, Quaternion(Vector3.UP, 0.3))
 	return skeleton
 
@@ -79,16 +79,16 @@ func _socket() -> RigPosing.Socket:
 
 
 func test_the_off_hand_reaches_by_ik_or_reports_the_gap() -> void:
-	var skeleton: Skeleton3D = _arm()
-	add_child_autofree(skeleton)
+	var skeleton: Skeleton3D = autofree(_arm())
 	var target: GripMarks.Hand = GripMarks.Hand.new(Vector3(0.3, 0.7, 0.2), Vector3(0, 0, 1), Vector3(1, 0, 0))
 	var reach: RigPosing.Reach = RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), target)
 	assert_eq(reach.error, 0.0, "in reach")
-	RigPosing.bend(skeleton, reach)
-	await wait_process_frames(3)
-	var hand: Vector3 = skeleton.get_bone_global_pose(2).origin
-	assert_almost_eq(hand, target.at, Vector3.ONE * 0.01, "the hand on its grip")
-	assert_eq(skeleton.get_child_count(), 0, "the IK is gone once baked")
+	RigPosing.solve(skeleton, reach)
+	assert_almost_eq(RigPosing.global_pose(skeleton, 2).origin, target.at, Vector3.ONE * 0.01, "the hand on its grip")
+	var shoulder: Vector3 = Vector3(0, 1, 0)
+	var line: Vector3 = (target.at - shoulder).normalized()
+	var elbow: Vector3 = RigPosing.global_pose(skeleton, 1).origin - shoulder
+	assert_lt((elbow - line * line.dot(elbow)).y, 0.0, "the elbow bends down, not up")
 	var far: GripMarks.Hand = GripMarks.Hand.new(Vector3(1.6, 1, 0), Vector3(0, 0, 1), Vector3(1, 0, 0))
 	# Soft IK: the arm stops at 97% of its 0.6 length.
 	assert_almost_eq(RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), far).error, 1.6 - 0.6 * RigPosing.SOFT_MAX, 0.001, "the gap to a far target")
@@ -105,7 +105,7 @@ func test_past_a_comfortable_reach_the_clavicle_helps_within_its_limits() -> voi
 		skeleton.set_bone_rest(i, Transform3D(Basis.IDENTITY, rests[i]))
 	skeleton.reset_bone_poses()
 	skeleton.set_bone_pose_rotation(2, Quaternion(Vector3.UP, 0.3))
-	add_child_autofree(skeleton)
+	autofree(skeleton)
 	# 0.54 from the shoulder: about 90% of the arm, forward.
 	var target: GripMarks.Hand = GripMarks.Hand.new(Vector3(0.4, 1.0, 0.45), Vector3(0, 0, 1), Vector3(1, 0, 0))
 	var reach: RigPosing.Reach = RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), target, {"comfort": 0.85, "forward": 20.0, "up": 10.0})
@@ -113,8 +113,7 @@ func test_past_a_comfortable_reach_the_clavicle_helps_within_its_limits() -> voi
 	assert_gt(reach.shoulder_turn.x, 0.0, "the clavicle turned forward")
 	assert_lte(reach.shoulder_turn.x, 20.0 + 0.01, "within its limit")
 	assert_lt(reach.fraction, reach.fraction_before, "nearer after")
-	RigPosing.bend(skeleton, reach)
-	await wait_process_frames(3)
+	RigPosing.solve(skeleton, reach)
 	assert_almost_eq(RigPosing.global_pose(skeleton, 3).origin, target.at, Vector3.ONE * 0.01, "the hand on its grip")
 
 

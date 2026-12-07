@@ -81,10 +81,8 @@ static func create(
 	var library_stances: Dictionary = library.pose_library()
 	var frames: Dictionary[int, Transform3D] = {}
 	var placements: Array[FigureChoice.Placement] = []
-	var reach: RigPosing.Reach = null
 	var pose: Pose = pose_figure(
 		skeleton, model, items, kinds, grips, gear.small, melee, fits, sockets, library_stances, scale, frames, placements, view.key)
-	reach = pose.get_meta("reach") if pose.has_meta("reach") else null
 	view.rig = pose
 	view.rig_sockets = sockets
 	view._collect(body)
@@ -127,8 +125,6 @@ static func create(
 	for mesh_instance: MeshInstance3D in body_meshes:
 		_add_skinned_shadow(mesh_instance)
 	view._add_base(model.base_radius_inches(), rim)
-	if reach != null:
-		RigPosing.bend(skeleton, reach)
 	pose.milliseconds = (Time.get_ticks_usec() - start) / 1000.0
 	return view
 
@@ -188,7 +184,7 @@ static func check(
 ## Poses `skeleton` for the loadout (stance, hands, fallbacks); `frames`
 ## gets each placed item's transform in the skeleton's space, `placements`
 ## where each item goes. Plain enough to run without the tree: the IK it
-## plans (meta "reach" on the result) is bent later (RigPosing.bend()).
+## plans for the off hand is solved here too (RigPosing.solve()).
 static func pose_figure(
 	skeleton: Skeleton3D, model: ModelState, items: Array[Weapon], kinds: Array[String], grips: Array[GripMarks.Grips],
 	small: Array[int], melee: bool, fits: FigureFits, sockets: Dictionary[String, RigPosing.Socket],
@@ -270,6 +266,7 @@ static func pose_figure(
 		RigPosing.apply_hand_pose(skeleton, side, pose.hand_poses[side], library)
 	_sheathe(skeleton, items, grips, sockets, scale, frames, placements)
 	if reach != null:
+		RigPosing.solve(skeleton, reach)
 		pose.set_meta("reach", reach)
 	return pose
 
