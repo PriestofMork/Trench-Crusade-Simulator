@@ -250,6 +250,20 @@ func set_rig_lift(rig: String, value: float) -> void:
 	_rig(rig, true)["lift"] = value
 
 
+## The clavicle's reach limits for `stance` on the rig `rig`: "comfort"
+## (arm lengths), "forward" and "up" (degrees). The defaults (RigPosing),
+## then "rigged" "shoulder" (its own keys, then its "stances" entry), then
+## the rig's own "shoulder" (heavy armour may allow less).
+func shoulder_limits(rig: String, stance: String) -> Dictionary:
+	var result: Dictionary = {"comfort": RigPosing.COMFORT, "forward": RigPosing.SHOULDER_FORWARD, "up": RigPosing.SHOULDER_UP}
+	var shared: Dictionary = _rigged().get("shoulder", {})
+	for layer: Dictionary in [shared, shared.get("stances", {}).get(stance, {}), _rig(rig).get("shoulder", {})]:
+		for key: String in ["comfort", "forward", "up"]:
+			if layer.has(key):
+				result[key] = float(layer[key])
+	return result
+
+
 ## The owner's entries of the stance table (StanceChoice.TABLE keys to stances).
 func stance_table() -> Dictionary:
 	return _rigged().get("stances", {})

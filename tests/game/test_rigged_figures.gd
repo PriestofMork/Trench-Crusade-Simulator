@@ -90,7 +90,32 @@ func test_the_off_hand_reaches_by_ik_or_reports_the_gap() -> void:
 	assert_almost_eq(hand, target.at, Vector3.ONE * 0.01, "the hand on its grip")
 	assert_eq(skeleton.get_child_count(), 0, "the IK is gone once baked")
 	var far: GripMarks.Hand = GripMarks.Hand.new(Vector3(1.6, 1, 0), Vector3(0, 0, 1), Vector3(1, 0, 0))
-	assert_almost_eq(RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), far).error, 1.0, 0.001, "1 beyond a 0.6 arm")
+	# Soft IK: the arm stops at 97% of its 0.6 length.
+	assert_almost_eq(RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), far).error, 1.6 - 0.6 * RigPosing.SOFT_MAX, 0.001, "the gap to a far target")
+
+
+func test_past_a_comfortable_reach_the_clavicle_helps_within_its_limits() -> void:
+	var skeleton: Skeleton3D = Skeleton3D.new()
+	var names: Array[String] = ["LeftShoulder", "LeftUpperArm", "LeftLowerArm", "LeftHand"]
+	var rests: Array[Vector3] = [Vector3(0, 1, 0), Vector3(0.1, 0, 0), Vector3(0.3, 0, 0), Vector3(0.3, 0, 0)]
+	for i: int in names.size():
+		skeleton.add_bone(names[i])
+		if i > 0:
+			skeleton.set_bone_parent(i, i - 1)
+		skeleton.set_bone_rest(i, Transform3D(Basis.IDENTITY, rests[i]))
+	skeleton.reset_bone_poses()
+	skeleton.set_bone_pose_rotation(2, Quaternion(Vector3.UP, 0.3))
+	add_child_autofree(skeleton)
+	# 0.54 from the shoulder: about 90% of the arm, forward.
+	var target: GripMarks.Hand = GripMarks.Hand.new(Vector3(0.4, 1.0, 0.45), Vector3(0, 0, 1), Vector3(1, 0, 0))
+	var reach: RigPosing.Reach = RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), target, {"comfort": 0.85, "forward": 20.0, "up": 10.0})
+	assert_almost_eq(reach.fraction_before, sqrt(0.3 * 0.3 + 0.45 * 0.45) / 0.6, 0.001)
+	assert_gt(reach.shoulder_turn.x, 0.0, "the clavicle turned forward")
+	assert_lte(reach.shoulder_turn.x, 20.0 + 0.01, "within its limit")
+	assert_lt(reach.fraction, reach.fraction_before, "nearer after")
+	RigPosing.bend(skeleton, reach)
+	await wait_process_frames(3)
+	assert_almost_eq(RigPosing.global_pose(skeleton, 3).origin, target.at, Vector3.ONE * 0.01, "the hand on its grip")
 
 
 func test_an_unreachable_two_hander_is_slung_or_held_in_one_hand() -> void:

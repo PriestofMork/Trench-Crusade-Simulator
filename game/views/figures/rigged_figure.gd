@@ -34,6 +34,11 @@ class Pose:
 	## The off hand's reach error to its grip (-1: no reach needed), and per
 	## hand the hand pose ("" none).
 	var reach_error: float = -1.0
+	## The off hand's reach in arm lengths before and after its clavicle
+	## turned, and the turn (degrees forward, up).
+	var reach_fraction_before: float = 0.0
+	var reach_fraction: float = 0.0
+	var shoulder_turn: Vector2 = Vector2.ZERO
 	var hand_poses: Dictionary[String, String] = {}
 	## Items in the hands to the socket holding them.
 	var held_by: Dictionary[int, String] = {}
@@ -78,7 +83,7 @@ static func create(
 	var placements: Array[FigureChoice.Placement] = []
 	var reach: RigPosing.Reach = null
 	var pose: Pose = pose_figure(
-		skeleton, model, items, kinds, grips, gear.small, melee, fits, sockets, library_stances, scale, frames, placements)
+		skeleton, model, items, kinds, grips, gear.small, melee, fits, sockets, library_stances, scale, frames, placements, view.key)
 	reach = pose.get_meta("reach") if pose.has_meta("reach") else null
 	view.rig = pose
 	view.rig_sockets = sockets
@@ -177,7 +182,7 @@ static func check(
 	var placements: Array[FigureChoice.Placement] = []
 	return pose_figure(
 		skeleton, model, gear.items, gear.kinds, gear.grips, gear.small, melee, fits, sockets_for(skeleton, fits, key),
-		library.pose_library(), scale_for(model, fits, key, skeleton), frames, placements)
+		library.pose_library(), scale_for(model, fits, key, skeleton), frames, placements, key)
 
 
 ## Poses `skeleton` for the loadout (stance, hands, fallbacks); `frames`
@@ -187,7 +192,8 @@ static func check(
 static func pose_figure(
 	skeleton: Skeleton3D, model: ModelState, items: Array[Weapon], kinds: Array[String], grips: Array[GripMarks.Grips],
 	small: Array[int], melee: bool, fits: FigureFits, sockets: Dictionary[String, RigPosing.Socket],
-	library: Dictionary, scale: float, frames: Dictionary[int, Transform3D], placements: Array[FigureChoice.Placement]
+	library: Dictionary, scale: float, frames: Dictionary[int, Transform3D], placements: Array[FigureChoice.Placement],
+	rig: String = ""
 ) -> Pose:
 	var pose: Pose = Pose.new()
 	for name_: String in sockets:
@@ -230,10 +236,15 @@ static func pose_figure(
 		if items[i].hands < 2 or items[i].is_equipment() or kind == GripMarks.ONE or pose.one_handed:
 			break
 		var near: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_L])
-		var target: GripMarks.Hand = RigPosing.support(frames[i], grips[i], kind, near.at if near != null else frames[i].origin)
+		var limits: Dictionary = fits.shoulder_limits(rig, pose.stance)
+		var target: GripMarks.Hand = RigPosing.comfortable_support(
+			skeleton, RigPosing.LEFT, frames[i], grips[i], kind, near.at if near != null else frames[i].origin, float(limits["comfort"]))
 		if target == null:
 			break
-		reach = RigPosing.plan_reach(skeleton, RigPosing.LEFT, sockets[RigPosing.GRIP_L], target)
+		reach = RigPosing.plan_reach(skeleton, RigPosing.LEFT, sockets[RigPosing.GRIP_L], target, limits)
+		pose.reach_fraction_before = reach.fraction_before
+		pose.reach_fraction = reach.fraction
+		pose.shoulder_turn = reach.shoulder_turn
 		# The margin is in inches on the table; the rig is `scale` inches a unit.
 		if reach.error * scale <= fits.margin():
 			pose.reach_error = reach.error * scale

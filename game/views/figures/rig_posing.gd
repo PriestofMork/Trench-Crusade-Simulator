@@ -45,6 +45,18 @@ const FINGER_PROBE: String = "IndexProximal"
 ## The two hands can not hold a staff closer together than this (rig units,
 ## the figure being about 1 tall).
 const HAND_WIDTH: float = 0.07
+## Reaching (owner feedback, as games do it): past a comfortable reach
+## (a fraction of the arm's length) the clavicle turns toward the target,
+## within limits (degrees forward and up; FigureFits.shoulder_limits()), as
+## far as brings the reach back to comfortable; then the two-bone IK runs
+## from the new shoulder. Soft IK: past SOFT_START the arm eases toward
+## SOFT_MAX of its length and is never quite straight.
+const COMFORT: float = 0.85
+const SHOULDER_FORWARD: float = 22.0
+const SHOULDER_UP: float = 10.0
+const SOFT_START: float = 0.9
+const SOFT_MAX: float = 0.97
+
 ## A standard grip on a hand with fingers: how far toward the knuckles and
 ## how far below them, in wrist-to-knuckle lengths.
 const GRIP_ALONG: float = 0.85
@@ -78,6 +90,11 @@ class Reach:
 	var elbow_hint: Vector3 = Vector3.ZERO
 	## How far the socket stays from its grip (0 when it reaches).
 	var error: float = 0.0
+	## The wrist's distance from the shoulder in arm lengths, before and
+	## after the clavicle turned, and how far it turned (degrees forward, up).
+	var fraction_before: float = 0.0
+	var fraction: float = 0.0
+	var shoulder_turn: Vector2 = Vector2.ZERO
 
 
 # --- Stance library -------------------------------------------------------------
@@ -313,11 +330,46 @@ static func support(weapon: Transform3D, grips: GripMarks.Grips, kind: String, n
 	return GripMarks.Hand.new(a + ab * t, dir, front)
 
 
+## The support grip as support() finds it near `near`, slid along the held
+## part toward `side`'s shoulder only as far as brings it within a
+## comfortable reach (`comfort` arm lengths), when it is beyond: a stance
+## made for one figure's proportions still lets a shorter arm take hold.
+static func comfortable_support(
+	skeleton: Skeleton3D, side: String, weapon: Transform3D, grips: GripMarks.Grips, kind: String, near: Vector3, comfort: float
+) -> GripMarks.Hand:
+	var target: GripMarks.Hand = support(weapon, grips, kind, near)
+	var upper: int = skeleton.find_bone(side + "UpperArm")
+	var lower: int = skeleton.find_bone(side + "LowerArm")
+	var hand: int = skeleton.find_bone(side + "Hand")
+	if target == null or upper == -1 or lower == -1 or hand == -1:
+		return target
+	var want: float = (skeleton.get_bone_rest(lower).origin.length() + skeleton.get_bone_rest(hand).origin.length()) * comfort
+	var shoulder: Vector3 = global_pose(skeleton, upper).origin
+	if shoulder.distance_to(target.at) <= want:
+		return target
+	var nearest: GripMarks.Hand = support(weapon, grips, kind, shoulder)
+	if shoulder.distance_to(nearest.at) >= shoulder.distance_to(target.at):
+		return target
+	var low: float = 0.0
+	var high: float = 1.0
+	if shoulder.distance_to(nearest.at) > want:
+		return nearest
+	for i: int in 20:
+		var mid: float = (low + high) / 2.0
+		if shoulder.distance_to(target.at.lerp(nearest.at, mid)) <= want:
+			high = mid
+		else:
+			low = mid
+	return support(weapon, grips, kind, target.at.lerp(nearest.at, high))
+
+
 ## The off hand (`side`) bending to put its socket on `target` (step 3,
 ## planned): where the wrist and hand must go, the elbow hint from the
 ## stance (the elbow pushed out from the shoulder-to-wrist line), and the
 ## reach error (how far the arm falls short or cannot fold).
-static func plan_reach(skeleton: Skeleton3D, side: String, s: Socket, target: GripMarks.Hand) -> Reach:
+## `limits`: "comfort", "forward", "up" (FigureFits.shoulder_limits());
+## the clavicle's turn is set on the skeleton here (the IK leaves it alone).
+static func plan_reach(skeleton: Skeleton3D, side: String, s: Socket, target: GripMarks.Hand, limits: Dictionary = {}) -> Reach:
 	var reach: Reach = Reach.new()
 	reach.side = side
 	var upper: int = skeleton.find_bone(side + "UpperArm")
@@ -329,18 +381,79 @@ static func plan_reach(skeleton: Skeleton3D, side: String, s: Socket, target: Gr
 	var local: Basis = GripMarks._frame(s.hand.pole, s.hand.front)
 	reach.hand_basis = GripMarks._frame(target.pole, target.front) * local.transposed()
 	reach.wrist = target.at - reach.hand_basis * s.hand.at
-	var shoulder: Vector3 = global_pose(skeleton, upper).origin
-	var elbow: Vector3 = global_pose(skeleton, lower).origin
 	var a: float = skeleton.get_bone_rest(lower).origin.length()
 	var b: float = skeleton.get_bone_rest(hand).origin.length()
+	var full: float = a + b
+	var shoulder: Vector3 = global_pose(skeleton, upper).origin
+	reach.fraction_before = shoulder.distance_to(reach.wrist) / full
+	var clavicle: int = skeleton.find_bone(side + "Shoulder")
+	var comfort: float = float(limits.get("comfort", COMFORT))
+	if clavicle != -1 and reach.fraction_before > comfort:
+		reach.shoulder_turn = _turn_shoulder(skeleton, clavicle, upper, reach.wrist, full * comfort,
+			float(limits.get("forward", SHOULDER_FORWARD)), float(limits.get("up", SHOULDER_UP)))
+		shoulder = global_pose(skeleton, upper).origin
+	var elbow: Vector3 = global_pose(skeleton, lower).origin
 	var d: float = shoulder.distance_to(reach.wrist)
-	reach.error = maxf(0.0, d - (a + b)) + maxf(0.0, absf(a - b) - d)
+	reach.fraction = d / full
+	var wanted: Vector3 = reach.wrist
+	if d > full * SOFT_START:
+		var start: float = full * SOFT_START
+		var span: float = full * (SOFT_MAX - SOFT_START)
+		reach.wrist = shoulder + (wanted - shoulder).normalized() * (start + span * (1.0 - exp(-(d - start) / span)))
+	reach.error = wanted.distance_to(reach.wrist) + maxf(0.0, absf(a - b) - d)
 	var line: Vector3 = (reach.wrist - shoulder).normalized() if d > 0.000001 else Vector3.DOWN
 	var out: Vector3 = (elbow - shoulder) - line * line.dot(elbow - shoulder)
 	if out.length() < 0.000001:
 		out = Vector3(1.0 if side == LEFT else -1.0, 0, -0.5)
 	reach.elbow_hint = elbow + out.normalized() * (a + b)
 	return reach
+
+
+## Turns the clavicle about its head toward `wrist` (in the plane of the
+## shoulder and the wrist), as little as brings the shoulder within `want`
+## of it, at most `forward` degrees round and `up` degrees up. Returns the
+## turn (degrees forward, up).
+static func _turn_shoulder(skeleton: Skeleton3D, clavicle: int, upper: int, wrist: Vector3, want: float, forward: float, up: float) -> Vector2:
+	var head: Vector3 = global_pose(skeleton, clavicle).origin
+	var arm: Vector3 = global_pose(skeleton, upper).origin - head
+	var to: Vector3 = wrist - head
+	var axis: Vector3 = arm.cross(to)
+	if axis.length() < 0.000001:
+		return Vector2.ZERO
+	axis = axis.normalized()
+	var most: float = arm.angle_to(to)
+	var turned: Callable = func(t: float) -> Vector3: return arm.rotated(axis, t)
+	var angles: Callable = func(v: Vector3) -> Vector2:
+		var round_: float = absf(Vector2(arm.x, arm.z).angle_to(Vector2(v.x, v.z)))
+		var lift: float = absf(asin(clampf(v.normalized().y, -1.0, 1.0)) - asin(clampf(arm.normalized().y, -1.0, 1.0)))
+		return Vector2(rad_to_deg(round_), rad_to_deg(lift))
+	# Least turn that is enough, and most the limits allow (both monotonic).
+	var need: float = most
+	var low: float = 0.0
+	for i: int in 24:
+		var mid: float = (low + need) / 2.0
+		if (head + turned.call(mid)).distance_to(wrist) <= want:
+			need = mid
+		else:
+			low = mid
+	var allowed: float = 0.0
+	var high: float = need
+	var limit: Vector2 = angles.call(turned.call(need))
+	if limit.x <= forward and limit.y <= up:
+		allowed = need
+	else:
+		for i: int in 24:
+			var mid: float = (allowed + high) / 2.0
+			var at: Vector2 = angles.call(turned.call(mid))
+			if at.x <= forward and at.y <= up:
+				allowed = mid
+			else:
+				high = mid
+	var parent: int = skeleton.get_bone_parent(clavicle)
+	var parent_basis: Basis = global_pose(skeleton, parent).basis.orthonormalized() if parent != -1 else Basis.IDENTITY
+	var now: Basis = global_pose(skeleton, clavicle).basis.orthonormalized()
+	skeleton.set_bone_pose_rotation(clavicle, (parent_basis.inverse() * Basis(axis, allowed) * now).get_rotation_quaternion())
+	return angles.call(turned.call(allowed))
 
 
 ## Bends the arm as planned with TwoBoneIK3D, once: as soon as the skeleton

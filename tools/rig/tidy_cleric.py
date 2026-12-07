@@ -5,12 +5,13 @@ standard (UE5 Mannequin) bone names, in a copy.
 
 Never writes the input. In the loaded copy it
 - deletes the stray Icosphere;
-- renames the bones it keeps to the standard names (RENAME), moves the
-  weights of the helper bones into their neighbours and deletes them (MERGE:
-  the extra shoulder segments, the hip offsets, the cross on the back, which
-  then rides rigidly on the chest);
-- re-parents into the standard hierarchy and points every bone at its child
-  (hands along the fist, a fixed length);
+- renames the bones that map onto the standard skeleton (RENAME); every
+  other delivered bone (the extra shoulder segments, the hip offsets that
+  carry the legs and tabard, the cross on the back) is kept as it is, under
+  its own name: the retargeting leaves unmapped bones at rest;
+- changes only the parents the standard hierarchy needs (PARENTS: the spine
+  under the pelvis, the clavicles under the chest, so the arms follow it);
+  heads, tails and rolls stay as delivered (glTF carries no tails);
 - attaches the parts weighted only to `neutral_bone` (belt, pouches, holster,
   pauldron, chains): each loose island goes wholly to the bone most of its
   vertices are nearest to, a leg, forearm or hand counting as the pelvis
@@ -23,7 +24,6 @@ from collections import Counter
 
 import bmesh
 import bpy
-from mathutils import Vector
 from mathutils.kdtree import KDTree
 
 RENAME = {
@@ -32,21 +32,10 @@ RENAME = {
     "Bone.005": "clavicle_l", "Bone.006": "upperarm_l", "Bone.007": "lowerarm_l", "Bone.008": "hand_l",
     "Bone.019": "thigh_l", "Bone.021": "thigh_r",
 }
-MERGE = {
-    "Bone.014": "clavicle_r", "Bone.015": "clavicle_r", "Bone.016": "upperarm_r",
-    "Bone.018": "pelvis", "Bone.020": "pelvis",
-    "Bone.009": "spine_05", "Bone.010": "spine_05", "Bone.011": "spine_05", "Bone.012": "spine_05", "Bone.013": "spine_05",
-}
-PARENTS = {
-    "pelvis": None, "spine_01": "pelvis", "spine_05": "spine_01",
-    "clavicle_r": "spine_05", "upperarm_r": "clavicle_r", "lowerarm_r": "upperarm_r", "hand_r": "lowerarm_r",
-    "clavicle_l": "spine_05", "upperarm_l": "clavicle_l", "lowerarm_l": "upperarm_l", "hand_l": "lowerarm_l",
-    "thigh_l": "pelvis", "thigh_r": "pelvis",
-}
+PARENTS = {"spine_01": "pelvis", "clavicle_r": "spine_05", "clavicle_l": "spine_05"}
 LOOSE = "neutral_bone"
 ## Loose kit near these rides the pelvis instead.
 TO_PELVIS = {"thigh_l", "thigh_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r"}
-HAND_LENGTH = 0.08
 
 
 def args() -> list[str]:
@@ -63,51 +52,23 @@ def main() -> None:
     armature = next(o for o in bpy.data.objects if o.type == "ARMATURE")
     meshes = [o for o in bpy.data.objects if o.type == "MESH" and any(m.type == "ARMATURE" for m in o.modifiers)]
 
-    # Weights first: merge, then rename the groups with their bones.
+    # Weights: the groups follow their bones' new names.
     for mesh in meshes:
         groups = mesh.vertex_groups
         for old, new in RENAME.items():
             if old in groups:
                 groups[old].name = new
-        for old, new in MERGE.items():
-            if old not in groups:
-                continue
-            target = groups.get(new) or groups.new(name=new)
-            index = groups[old].index
-            for v in mesh.data.vertices:
-                for g in v.groups:
-                    if g.group == index and g.weight > 0.0:
-                        target.add([v.index], g.weight, "ADD")
-            groups.remove(groups[old])
 
-    # Bones: rename, delete merged ones and the loose one, re-parent, aim.
+    # Bones: rename, delete the loose one, re-parent where needed.
     bpy.context.view_layer.objects.active = armature
     bpy.ops.object.mode_set(mode="EDIT")
     bones = armature.data.edit_bones
     for old, new in RENAME.items():
         bones[old].name = new
-    for name in list(MERGE) + [LOOSE]:
-        if name in bones:
-            bones.remove(bones[name])
+    bones.remove(bones[LOOSE])
     for name, parent in PARENTS.items():
         bones[name].use_connect = False
-        bones[name].parent = bones[parent] if parent else None
-    to_local = armature.matrix_world.inverted()
-    world = armature.matrix_world
-    head = {b.name: world @ b.head for b in bones}
-    aims = {
-        "pelvis": head["pelvis"] + Vector((0, 0, 0.07)), "spine_01": head["spine_05"],
-        "spine_05": Vector((head["spine_05"].x, head["spine_05"].y, 0.95)),
-        "clavicle_r": head["upperarm_r"], "upperarm_r": head["lowerarm_r"], "lowerarm_r": head["hand_r"],
-        "clavicle_l": head["upperarm_l"], "upperarm_l": head["lowerarm_l"], "lowerarm_l": head["hand_l"],
-    }
-    for name, tail in aims.items():
-        bones[name].tail = to_local @ tail
-    for side in ("l", "r"):
-        hand = "hand_" + side
-        centre = fist_centre(meshes, hand)
-        direction = (centre - head[hand]).normalized()
-        bones[hand].tail = to_local @ (head[hand] + direction * HAND_LENGTH)
+        bones[name].parent = bones[parent]
     bpy.ops.object.mode_set(mode="OBJECT")
 
     for mesh in meshes:
@@ -115,19 +76,6 @@ def main() -> None:
 
     bpy.ops.wm.save_as_mainfile(filepath=out, copy=True)
     print("tidy_cleric: wrote %s (%d bones)" % (out, len(armature.data.bones)))
-
-
-def fist_centre(meshes: list, group: str) -> Vector:
-    total, count = Vector(), 0
-    for mesh in meshes:
-        if group not in mesh.vertex_groups:
-            continue
-        index = mesh.vertex_groups[group].index
-        for v in mesh.data.vertices:
-            if any(g.group == index and g.weight > 0.5 for g in v.groups):
-                total += mesh.matrix_world @ v.co
-                count += 1
-    return total / max(count, 1)
 
 
 def attach_loose(mesh) -> None:

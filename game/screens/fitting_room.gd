@@ -1540,6 +1540,8 @@ func _fill_rig_lines() -> void:
 	lines.append([stance, UiStyle.GOLD_COLOUR if rig.stance_found else BAD])
 	if rig.reach_error >= 0.0:
 		lines.append(["Off hand reach error: %.3f\" (margin %.2f\")" % [rig.reach_error, fits.margin()], GOOD])
+		lines.append(["Reach %.0f%% of the arm, %.0f%% after the shoulder turned %.0f° forward, %.0f° up" % [
+			rig.reach_fraction_before * 100.0, rig.reach_fraction * 100.0, rig.shoulder_turn.x, rig.shoulder_turn.y], UiStyle.DIM_COLOUR])
 	else:
 		lines.append(["Off hand: no reach needed", UiStyle.DIM_COLOUR])
 	lines.append(["Right hand: %s; left hand: %s" % [
