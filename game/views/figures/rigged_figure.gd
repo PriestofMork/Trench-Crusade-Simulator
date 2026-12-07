@@ -73,7 +73,7 @@ static func create(
 	body.position.y = FigureView.BASE_HEIGHT + fits.rig_lift(view.key) + RigPosing.ground_offset(skeleton) * scale
 	view.add_child(body)
 	var sockets: Dictionary[String, RigPosing.Socket] = sockets_for(skeleton, fits, view.key)
-	var library_stances: Dictionary = RigPosing.stances(library.stances_path())
+	var library_stances: Dictionary = library.pose_library()
 	var frames: Dictionary[int, Transform3D] = {}
 	var placements: Array[FigureChoice.Placement] = []
 	var reach: RigPosing.Reach = null
@@ -177,7 +177,7 @@ static func check(
 	var placements: Array[FigureChoice.Placement] = []
 	return pose_figure(
 		skeleton, model, gear.items, gear.kinds, gear.grips, gear.small, melee, fits, sockets_for(skeleton, fits, key),
-		RigPosing.stances(library.stances_path()), scale_for(model, fits, key, skeleton), frames, placements)
+		library.pose_library(), scale_for(model, fits, key, skeleton), frames, placements)
 
 
 ## Poses `skeleton` for the loadout (stance, hands, fallbacks); `frames`

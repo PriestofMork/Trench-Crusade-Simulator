@@ -93,6 +93,22 @@ func stances_path() -> String:
 	return path if ResourceLoader.exists(path) else ""
 
 
+## The hand-pose library's scene ("hand_<pose>" animations), or "".
+func hand_poses_path() -> String:
+	var file: String = String(_rigged.get("hands", ""))
+	if file == "":
+		return ""
+	var path: String = String(_rigged.get("folder", "")).path_join(file)
+	return path if ResourceLoader.exists(path) else ""
+
+
+## The stance and hand-pose libraries together (RigPosing.stances()).
+func pose_library() -> Dictionary:
+	var result: Dictionary = RigPosing.stances(stances_path()).duplicate()
+	result.merge(RigPosing.stances(hand_poses_path()))
+	return result
+
+
 ## The units with a rigged figure.
 func rigged_unit_ids() -> Array[StringName]:
 	var result: Array[StringName] = []

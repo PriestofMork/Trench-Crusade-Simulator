@@ -1,6 +1,9 @@
 """Brief 020d: export a rigged figure from Blender to GLB in its rest pose.
 
     blender -b <rig.blend> --python tools/rig/export_rig.py -- <out.glb> [armature name]
+    blender -b --python tools/rig/export_rig.py -- <out.glb> --from=<delivered.glb>
+
+(--from: a GLB as delivered, imported into an empty scene first.)
 
 Never saves the .blend: it is only read. In the loaded copy it
 - keeps the armature (the named one, else the one with the most skinned
@@ -29,6 +32,11 @@ def skinned_vertices(armature: bpy.types.Object) -> int:
 
 def main() -> None:
     a = args()
+    sources = [x for x in a if x.startswith("--from=")]
+    a = [x for x in a if not x.startswith("--from=")]
+    if sources:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        bpy.ops.import_scene.gltf(filepath=sources[0][len("--from="):])
     out = a[0]
     armatures = [o for o in bpy.data.objects if o.type == "ARMATURE"]
     if len(a) > 1:
@@ -39,6 +47,13 @@ def main() -> None:
     for obj in bpy.data.objects:
         if obj.type == "MESH" and any(m.type == "ARMATURE" and m.object == armature for m in obj.modifiers):
             keep.add(obj)
+    # Kept objects leave parents that are not kept (a delivered GLB's root
+    # nodes) without moving: their turn and scale are kept in their own.
+    for obj in keep:
+        if obj.parent is not None and obj.parent not in keep:
+            world = obj.matrix_world.copy()
+            obj.parent = None
+            obj.matrix_world = world
     for obj in list(bpy.data.objects):
         if obj not in keep:
             bpy.data.objects.remove(obj, do_unlink=True)

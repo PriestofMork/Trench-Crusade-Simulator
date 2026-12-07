@@ -619,6 +619,7 @@ func set_stance_pin(stance: String) -> void:
 ## Reads the stance library again (after it was exported from Blender).
 func reload_stances() -> void:
 	RigPosing.reload_stances(library.stances_path())
+	RigPosing.reload_stances(library.hand_poses_path())
 	_rebuild()
 	_fill_missing()
 	_status.text = "Stance library reloaded." if library.stances_path() != "" else Session.bad("No stance library.")

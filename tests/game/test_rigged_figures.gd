@@ -146,3 +146,41 @@ func test_a_unit_without_a_rig_keeps_its_static_figure() -> void:
 	var view: FigureView = autofree(FigureView.create(model, ItemCatalog.standard(), library, null, false, FigureFits.new()))
 	assert_not_null(view, "the static figure")
 	assert_null(view.rig if view != null else null, "not rigged")
+
+
+## A hand with an index and a middle finger on each side (profile names).
+func _fingers() -> Skeleton3D:
+	var skeleton: Skeleton3D = Skeleton3D.new()
+	for side: String in ["Right", "Left"]:
+		var hand: int = skeleton.get_bone_count()
+		skeleton.add_bone(side + "Hand")
+		skeleton.set_bone_rest(hand, Transform3D(Basis(Vector3.FORWARD, PI / 2 if side == "Left" else -PI / 2), Vector3(0.5 if side == "Left" else -0.5, 1, 0)))
+		for finger: int in 2:
+			skeleton.add_bone(side + ["IndexProximal", "MiddleProximal"][finger])
+			skeleton.set_bone_parent(hand + 1 + finger, hand)
+			skeleton.set_bone_rest(hand + 1 + finger, Transform3D(Basis.IDENTITY, Vector3(0, 0.1, 0)))
+	skeleton.reset_bone_poses()
+	return skeleton
+
+
+func test_hand_poses_use_each_side_or_mirror_the_right() -> void:
+	var skeleton: Skeleton3D = _fingers()
+	var curl: Quaternion = Quaternion(Vector3.RIGHT, 1.0)
+	var animation: Animation = Animation.new()
+	var track: int = animation.add_track(Animation.TYPE_ROTATION_3D)
+	animation.track_set_path(track, NodePath("%GeneralSkeleton:RightIndexProximal"))
+	animation.rotation_track_insert_key(track, 0.0, curl)
+	var library: Dictionary = {"hand_fist": animation}
+	assert_true(RigPosing.apply_hand_pose(skeleton, RigPosing.LEFT, RigPosing.FIST, library))
+	assert_eq(skeleton.get_bone_pose_rotation(4), Quaternion(curl.x, -curl.y, -curl.z, curl.w), "the right hand mirrored")
+	var own: Quaternion = Quaternion(Vector3.RIGHT, 0.4)
+	var left: int = animation.add_track(Animation.TYPE_ROTATION_3D)
+	animation.track_set_path(left, NodePath("%GeneralSkeleton:LeftIndexProximal"))
+	animation.rotation_track_insert_key(left, 0.0, own)
+	RigPosing.apply_hand_pose(skeleton, RigPosing.LEFT, RigPosing.FIST, library)
+	assert_eq(skeleton.get_bone_pose_rotation(4), own, "the left hand's own track")
+	# The standard grip of a hand with fingers lies short of the knuckle and below it.
+	var grip: RigPosing.Socket = RigPosing.standard_socket(skeleton, RigPosing.GRIP_L)
+	var at: Vector3 = RigPosing.global_rest(skeleton, 3) * grip.hand.at
+	assert_almost_eq(at, Vector3(0.5 + 0.1 * RigPosing.GRIP_ALONG, 1.0 - 0.1 * RigPosing.GRIP_DOWN, 0), Vector3.ONE * 0.001)
+	skeleton.free()

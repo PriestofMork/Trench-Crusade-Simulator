@@ -11,26 +11,37 @@ extends SceneTree
 ## The stance library is imported the same way (a fixed silhouette, so the
 ## stances fit every rig whatever its rest pose).
 ##
-## Bones are matched by name: the profile's own names (Hips, LeftUpperArm, ...)
-## or the Blender names of the rig spec (hips, upper_arm.L, ...). Bones that
-## match neither are kept and left alone.
+## Bones are matched by name. The standard skeleton is the UE5 Mannequin's
+## (what the modeller delivers): STANDARD maps its names to the profile's.
+## The first rig's own names (LEGACY, the Lieutenant) are read as their
+## standard names first, and the profile's own names are taken as they are.
+## Bones that match nothing (spine_02, neck_02, metacarpals, twist bones)
+## are kept and left alone.
 
-## The rig spec's Blender names to the profile's.
-const NAMES: Dictionary[String, String] = {
-	"hips": "Hips", "spine_lower": "Spine", "spine_mid": "Chest", "chest": "UpperChest",
-	"neck": "Neck", "head": "Head",
-	"shoulder.L": "LeftShoulder", "upper_arm.L": "LeftUpperArm", "forearm.L": "LeftLowerArm", "hand.L": "LeftHand",
-	"shoulder.R": "RightShoulder", "upper_arm.R": "RightUpperArm", "forearm.R": "RightLowerArm", "hand.R": "RightHand",
-	"thigh.L": "LeftUpperLeg", "shin.L": "LeftLowerLeg", "foot.L": "LeftFoot", "toe.L": "LeftToes",
-	"thigh.R": "RightUpperLeg", "shin.R": "RightLowerLeg", "foot.R": "RightFoot", "toe.R": "RightToes",
+## The standard (UE5 Mannequin) names to the profile's.
+const STANDARD: Dictionary[String, String] = {
+	"root": "Root", "pelvis": "Hips", "spine_01": "Spine", "spine_03": "Chest", "spine_05": "UpperChest",
+	"neck_01": "Neck", "head": "Head",
+	"clavicle_l": "LeftShoulder", "upperarm_l": "LeftUpperArm", "lowerarm_l": "LeftLowerArm", "hand_l": "LeftHand",
+	"clavicle_r": "RightShoulder", "upperarm_r": "RightUpperArm", "lowerarm_r": "RightLowerArm", "hand_r": "RightHand",
+	"thigh_l": "LeftUpperLeg", "calf_l": "LeftLowerLeg", "foot_l": "LeftFoot", "ball_l": "LeftToes",
+	"thigh_r": "RightUpperLeg", "calf_r": "RightLowerLeg", "foot_r": "RightFoot", "ball_r": "RightToes",
 }
-## Finger bones of the rig spec: <finger>_<1..3>.<side>, finger one of
-## thumb, index, middle, ring, little.
+## Finger bones: <finger>_<01..03>_<side>; the thumb's 01 is its metacarpal.
 const FINGERS: Dictionary[String, String] = {
-	"thumb": "Thumb", "index": "IndexFinger", "middle": "MiddleFinger", "ring": "RingFinger", "little": "LittleFinger",
+	"thumb": "Thumb", "index": "Index", "middle": "Middle", "ring": "Ring", "pinky": "Little",
 }
 const THUMB_PARTS: Array[String] = ["Metacarpal", "Proximal", "Distal"]
 const FINGER_PARTS: Array[String] = ["Proximal", "Intermediate", "Distal"]
+## The Lieutenant's names to the standard ones.
+const LEGACY: Dictionary[String, String] = {
+	"hips": "pelvis", "spine_lower": "spine_01", "spine_mid": "spine_03", "chest": "spine_05",
+	"neck": "neck_01", "head": "head",
+	"shoulder.L": "clavicle_l", "upper_arm.L": "upperarm_l", "forearm.L": "lowerarm_l", "hand.L": "hand_l",
+	"shoulder.R": "clavicle_r", "upper_arm.R": "upperarm_r", "forearm.R": "lowerarm_r", "hand.R": "hand_r",
+	"thigh.L": "thigh_l", "shin.L": "calf_l", "foot.L": "foot_l", "toe.L": "ball_l",
+	"thigh.R": "thigh_r", "shin.R": "calf_r", "foot.R": "foot_r", "toe.R": "ball_r",
+}
 
 
 func _init() -> void:
@@ -97,14 +108,17 @@ func _setup(path: String) -> void:
 	print("setup_rig_import: %s: %d bones mapped (%s)." % [path, mapped, map_path])
 
 
+## Every name read (standard and legacy) to the profile's.
 func _names() -> Dictionary[String, String]:
-	var result: Dictionary[String, String] = NAMES.duplicate()
+	var result: Dictionary[String, String] = STANDARD.duplicate()
 	for finger: String in FINGERS:
 		var parts: Array[String] = THUMB_PARTS if finger == "thumb" else FINGER_PARTS
 		for i: int in 3:
-			for side: String in ["L", "R"]:
-				var prefix: String = "Left" if side == "L" else "Right"
-				result["%s_%d.%s" % [finger, i + 1, side]] = prefix + FINGERS[finger] + parts[i]
+			for side: String in ["l", "r"]:
+				var prefix: String = "Left" if side == "l" else "Right"
+				result["%s_%02d_%s" % [finger, i + 1, side]] = prefix + FINGERS[finger] + parts[i]
+	for legacy: String in LEGACY:
+		result[legacy] = result[LEGACY[legacy]]
 	return result
 
 

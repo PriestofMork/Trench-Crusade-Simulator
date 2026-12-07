@@ -45,6 +45,10 @@ const FINGER_PROBE: String = "IndexProximal"
 ## The two hands can not hold a staff closer together than this (rig units,
 ## the figure being about 1 tall).
 const HAND_WIDTH: float = 0.07
+## A standard grip on a hand with fingers: how far toward the knuckles and
+## how far below them, in wrist-to-knuckle lengths.
+const GRIP_ALONG: float = 0.85
+const GRIP_DOWN: float = 0.35
 
 ## The stance libraries loaded, by path: stance name to Animation.
 static var _libraries: Dictionary[String, Dictionary] = {}
@@ -132,21 +136,29 @@ static func has_fingers(skeleton: Skeleton3D) -> bool:
 	return skeleton.find_bone(RIGHT + FINGER_PROBE) != -1
 
 
-## Curls `side`'s fingers into `pose` from the library. Nothing without
-## finger bones or without that pose in the library.
+## Curls `side`'s fingers into `pose` from the library: that side's own
+## finger tracks, else the right hand's mirrored. Nothing without finger
+## bones or without that pose in the library.
 static func apply_hand_pose(skeleton: Skeleton3D, side: String, pose: String, library: Dictionary) -> bool:
 	var animation: Animation = library.get(HAND_POSE_PREFIX + pose)
 	if animation == null or not has_fingers(skeleton):
 		return false
+	var own: bool = false
 	for track: int in animation.get_track_count():
 		var bone_name: String = String(animation.track_get_path(track).get_concatenated_subnames())
-		if not bone_name.begins_with(RIGHT) or not _is_finger(bone_name):
+		if bone_name.begins_with(side) and _is_finger(bone_name):
+			own = true
+			break
+	var source: String = side if own else RIGHT
+	for track: int in animation.get_track_count():
+		var bone_name: String = String(animation.track_get_path(track).get_concatenated_subnames())
+		if not bone_name.begins_with(source) or not _is_finger(bone_name):
 			continue
-		var bone: int = skeleton.find_bone(side + bone_name.substr(RIGHT.length()))
+		var bone: int = skeleton.find_bone(side + bone_name.substr(source.length()))
 		if bone == -1 or animation.track_get_type(track) != Animation.TYPE_ROTATION_3D:
 			continue
 		var q: Quaternion = animation.rotation_track_interpolate(track, 0.0)
-		if side == LEFT:
+		if source != side:
 			q = Quaternion(q.x, -q.y, -q.z, q.w)
 		skeleton.set_bone_pose_rotation(bone, q)
 	return true
@@ -195,7 +207,14 @@ static func standard_socket(skeleton: Skeleton3D, name_: String) -> Socket:
 	var front: Vector3 = along
 	match name_:
 		GRIP_R, GRIP_L:
-			at += along * length * 0.55 + Vector3.DOWN * length * 0.15
+			var knuckle: int = skeleton.find_bone(s.bone.trim_suffix("Hand") + "MiddleProximal")
+			if knuckle != -1:
+				# A hand with fingers: the haft lies under the knuckles, in
+				# the ring the curled fingers make (the palm faces down at rest).
+				var reach: float = global_rest(skeleton, knuckle).origin.distance_to(rest.origin)
+				at += along * reach * GRIP_ALONG + Vector3.DOWN * reach * GRIP_DOWN
+			else:
+				at += along * length * 0.55 + Vector3.DOWN * length * 0.15
 		SHIELD:
 			at += along * length * 0.5 + Vector3.UP * length * 0.12
 			pole = along
