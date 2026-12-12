@@ -1,7 +1,8 @@
 extends GutTest
-## Brief 020d: rigged figures. Stance by drawn set and pins, the weapon in
-## its socket, the off hand's IK and its fallback on a small hand-built
-## skeleton, and the old static figures for a unit with no rig. No meshes.
+## Briefs 020d and 020e: rigged figures. The weapon in its socket, the
+## fitting room's arm IK, the category frame through the hand markers, a
+## stored pose taken for the drawn set (STRONG: the one-handed pose), and the
+## old static figures for a unit with no rig. No meshes.
 
 
 func _items(ids: Array[StringName]) -> Array[Weapon]:
@@ -9,36 +10,6 @@ func _items(ids: Array[StringName]) -> Array[Weapon]:
 	for id: StringName in ids:
 		result.append(ItemCatalog.standard().get_item(id))
 	return result
-
-
-func _kinds(items: Array[Weapon]) -> Array[String]:
-	var result: Array[String] = []
-	for item: Weapon in items:
-		result.append(FigureChoice.kind_of(item))
-	return result
-
-
-## The stance for the loadout with `melee` drawn: the hands as placed.
-func _stance(ids: Array[StringName], melee: bool, pins: Dictionary = {}) -> String:
-	var items: Array[Weapon] = _items(ids)
-	var main: int = -1
-	var off: int = -1
-	for placement: FigureChoice.Placement in FigureChoice.placements(items, ["RightHand", "LeftHand"], melee):
-		if placement.slot == "RightHand":
-			main = placement.index
-		elif placement.slot == "LeftHand":
-			off = placement.index
-	return StanceChoice.choose(items, _kinds(items), main, off, {}, pins)
-
-
-func test_stance_follows_the_drawn_set_and_a_pin_wins() -> void:
-	var loadout: Array[StringName] = [&"spur_pistol", &"hook_blade", &"plank_shield"]
-	assert_eq(_stance(loadout, true), "melee_1h_shield", "a sword and a shield")
-	assert_eq(_stance([&"great_hammer", &"spur_pistol"], true), "two_handed")
-	assert_eq(_stance([&"great_hammer", &"spur_pistol"], false), "pistol")
-	assert_eq(_stance([&"spur_pistol", &"hook_blade"], true), "pistol_melee")
-	assert_eq(_stance([], false), "unarmed")
-	assert_eq(_stance([&"great_hammer"], true, {"great_hammer": "heavy_hip"}), "heavy_hip", "the pin wins")
 
 
 func test_the_main_grip_ends_in_the_socket_with_up_along_up() -> void:
@@ -78,71 +49,69 @@ func _socket() -> RigPosing.Socket:
 	return s
 
 
-func test_the_off_hand_reaches_by_ik_or_reports_the_gap() -> void:
+func test_arm_ik_puts_the_hand_on_its_target_the_elbow_toward_the_pole() -> void:
 	var skeleton: Skeleton3D = autofree(_arm())
-	var target: GripMarks.Hand = GripMarks.Hand.new(Vector3(0.3, 0.7, 0.2), Vector3(0, 0, 1), Vector3(1, 0, 0))
-	var reach: RigPosing.Reach = RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), target)
-	assert_eq(reach.error, 0.0, "in reach")
-	RigPosing.solve(skeleton, reach)
-	assert_almost_eq(RigPosing.global_pose(skeleton, 2).origin, target.at, Vector3.ONE * 0.01, "the hand on its grip")
-	var shoulder: Vector3 = Vector3(0, 1, 0)
-	var line: Vector3 = (target.at - shoulder).normalized()
-	var elbow: Vector3 = RigPosing.global_pose(skeleton, 1).origin - shoulder
-	assert_lt((elbow - line * line.dot(elbow)).y, 0.0, "the elbow bends down, not up")
-	var far: GripMarks.Hand = GripMarks.Hand.new(Vector3(1.6, 1, 0), Vector3(0, 0, 1), Vector3(1, 0, 0))
-	# Soft IK: the arm stops at 97% of its 0.6 length.
-	assert_almost_eq(RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), far).error, 1.6 - 0.6 * RigPosing.SOFT_MAX, 0.001, "the gap to a far target")
+	var target: Transform3D = Transform3D(Basis(Vector3.UP, 0.5), Vector3(0.3, 0.7, 0.2))
+	ArmIK.solve(skeleton, RigPosing.LEFT, target, Vector3(0.2, 0.5, -1.0))
+	assert_almost_eq(RigPosing.global_pose(skeleton, 2).origin, target.origin, Vector3.ONE * 0.001, "the hand on its target")
+	assert_almost_eq(RigPosing.global_pose(skeleton, 2).basis.get_rotation_quaternion().angle_to(target.basis.get_rotation_quaternion()), 0.0, 0.001, "turned as asked")
+	assert_lt(ArmIK.elbow_of(skeleton, RigPosing.LEFT).z, 0.0, "the elbow toward the pole (behind)")
+	ArmIK.solve(skeleton, RigPosing.LEFT, target, Vector3(0.2, 0.5, 1.0))
+	assert_gt(ArmIK.elbow_of(skeleton, RigPosing.LEFT).z, 0.0, "and in front")
 
 
-func test_past_a_comfortable_reach_the_clavicle_helps_within_its_limits() -> void:
-	var skeleton: Skeleton3D = Skeleton3D.new()
-	var names: Array[String] = ["LeftShoulder", "LeftUpperArm", "LeftLowerArm", "LeftHand"]
-	var rests: Array[Vector3] = [Vector3(0, 1, 0), Vector3(0.1, 0, 0), Vector3(0.3, 0, 0), Vector3(0.3, 0, 0)]
-	for i: int in names.size():
-		skeleton.add_bone(names[i])
-		if i > 0:
-			skeleton.set_bone_parent(i, i - 1)
-		skeleton.set_bone_rest(i, Transform3D(Basis.IDENTITY, rests[i]))
-	skeleton.reset_bone_poses()
-	skeleton.set_bone_pose_rotation(2, Quaternion(Vector3.UP, 0.3))
-	autofree(skeleton)
-	# 0.54 from the shoulder: about 90% of the arm, forward.
-	var target: GripMarks.Hand = GripMarks.Hand.new(Vector3(0.4, 1.0, 0.45), Vector3(0, 0, 1), Vector3(1, 0, 0))
-	var reach: RigPosing.Reach = RigPosing.plan_reach(skeleton, RigPosing.LEFT, _socket(), target, {"comfort": 0.85, "forward": 20.0, "up": 10.0})
-	assert_almost_eq(reach.fraction_before, sqrt(0.3 * 0.3 + 0.45 * 0.45) / 0.6, 0.001)
-	assert_gt(reach.shoulder_turn.x, 0.0, "the clavicle turned forward")
-	assert_lte(reach.shoulder_turn.x, 20.0 + 0.01, "within its limit")
-	assert_lt(reach.fraction, reach.fraction_before, "nearer after")
-	RigPosing.solve(skeleton, reach)
-	assert_almost_eq(RigPosing.global_pose(skeleton, 3).origin, target.at, Vector3.ONE * 0.01, "the hand on its grip")
+func test_the_category_frame_puts_the_markers_in_the_hands() -> void:
+	var right: GripMarks.Hand = GripMarks.Hand.new(Vector3(0, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
+	var left: GripMarks.Hand = GripMarks.Hand.new(Vector3(0, 0, 5), Vector3(0, 0, 1), Vector3(1, 0, 0))
+	var right_hand: GripMarks.Hand = GripMarks.Hand.new(Vector3(1, 1, 1), Vector3(0, 1, 0), Vector3(1, 0, 0))
+	var left_hand: GripMarks.Hand = GripMarks.Hand.new(Vector3(1, 1, 1) + Vector3(0, 0.3, 0.4), Vector3(0, 0, 1), Vector3(1, 0, 0))
+	# 0.1 skeleton units per inch: the 5" between the markers is 0.5, as between the hands.
+	var frame: Transform3D = PoseCategory.place(right_hand, left_hand, right, left, 0.1)
+	assert_almost_eq(frame * right.at, right_hand.at, Vector3.ONE * 0.0001, "the right marker in the right hand")
+	assert_almost_eq(PoseCategory.gap(frame, left_hand, left), 0.0, 0.0001, "the left marker in the left hand")
+	var one: Transform3D = PoseCategory.place(right_hand, null, right, null, 0.1)
+	assert_almost_eq((one.basis * Vector3(0, 0, 1)).normalized(), right_hand.front, Vector3.ONE * 0.0001, "one-handed: turned by the hand alone")
+	assert_eq(PoseCategory.of_kind(FigureChoice.RIFLE), PoseCategory.RANGED)
+	assert_eq(PoseCategory.of_kind(FigureChoice.POLEARM), PoseCategory.POLE)
+	assert_eq(PoseCategory.of_kind(FigureChoice.HEAVY_GUN), PoseCategory.HEAVY)
+	assert_eq(PoseCategory.of_kind(FigureChoice.PISTOL), PoseCategory.ONE_HANDED)
+	var fit: Transform3D = Transform3D(Basis(Vector3.UP, 0.4).scaled(Vector3.ONE * 1.3), Vector3(1, 2, 3))
+	var back: Transform3D = FigureFits.from_matrix(FigureFits.to_matrix(fit))
+	assert_almost_eq(back.basis.get_scale(), Vector3.ONE * 1.3, Vector3.ONE * 0.001, "a fit keeps its scale")
 
 
-func test_an_unreachable_two_hander_is_slung_or_held_in_one_hand() -> void:
+func test_the_drawn_set_takes_its_category_pose_strong_the_one_handed() -> void:
 	var skeleton: Skeleton3D = _arm()
 	skeleton.add_bone("RightHand")
-	# The main hand three units off: the off hand cannot come near the haft.
-	skeleton.set_bone_rest(3, Transform3D(Basis.IDENTITY, Vector3(-3, 1, 0)))
+	skeleton.set_bone_rest(3, Transform3D(Basis.IDENTITY, Vector3(-0.6, 1, 0)))
 	skeleton.reset_bone_poses()
 	var sockets: Dictionary[String, RigPosing.Socket] = {}
 	for name_: String in RigPosing.SOCKETS:
 		sockets[name_] = RigPosing.standard_socket(skeleton, name_)
 	sockets[RigPosing.GRIP_L] = _socket()
-	var items: Array[Weapon] = _items([&"reaping_axe"])
-	var grips: Array[GripMarks.Grips] = [GripMarks.Grips.read({"type": "two", "grip": [0, 0, 0], "second": [0, 1, 0], "front": [0, 0, 1]})]
+	var gear: RiggedFigure.Loadout = RiggedFigure.Loadout.new()
+	gear.items = _items([&"reaping_axe"])
+	gear.kinds.assign([FigureChoice.TWO_HANDED_MELEE])
+	gear.grips.assign([GripMarks.Grips.read({"type": "two", "grip": [0, 0, 0], "second": [0, 1, 0], "front": [0, 0, 1]})])
+	gear.keys.assign(["Axe"])
+	gear.categories.assign([PoseCategory.BLADE])
+	var turn: Quaternion = Quaternion(Vector3.FORWARD, 0.7)
+	var fits: FigureFits = FigureFits.new({"rigged": {"figures": {"Rig": {"poses": {
+		PoseCategory.BLADE: {"bones": {"LeftUpperArm": [turn.x, turn.y, turn.z, turn.w]}}}}}}})
 	var model: ModelState = ModelState.new(1, 0, Vector3.ZERO, 32)
 	var frames: Dictionary[int, Transform3D] = {}
 	var placements: Array[FigureChoice.Placement] = []
-	var fits: FigureFits = FigureFits.new({"grips": {"margin": 0.3}})
-	var pose: RiggedFigure.Pose = RiggedFigure.pose_figure(
-		skeleton, model, items, _kinds(items), grips, [], true, fits, sockets, {}, 1.0, frames, placements)
-	assert_true(pose.fallbacks.has(0), "cannot hold it two-handed")
-	assert_eq(pose.main, -1, "slung")
-	assert_eq(placements[0].slot, FigureChoice.BACK)
+	var pose: RiggedFigure.Pose = RiggedFigure.pose_figure(skeleton, model, gear, true, fits, sockets, 1.0, frames, placements, "Rig")
+	assert_eq(pose.category, PoseCategory.BLADE)
+	assert_true(pose.posed, "the rig has that pose")
+	assert_true(skeleton.get_bone_pose_rotation(0).is_equal_approx(turn), "its bones set")
+	assert_true(frames.has(0), "the axe placed")
+	assert_gte(pose.reach_error, 0.0, "the left hand's gap measured")
 	model.keywords.append(KeywordEntry.new(KeywordRegistry.standard().get_keyword(&"strong")))
-	pose = RiggedFigure.pose_figure(skeleton, model, items, _kinds(items), grips, [], true, fits, sockets, {}, 1.0, frames, placements)
-	assert_eq(pose.main, 0, "STRONG: held in one hand")
+	pose = RiggedFigure.pose_figure(skeleton, model, gear, true, fits, sockets, 1.0, frames, placements, "Rig")
+	assert_eq(pose.category, PoseCategory.ONE_HANDED, "STRONG: the one-handed pose")
 	assert_true(pose.one_handed)
-	assert_eq(pose.stance, StanceChoice.MELEE_1H)
+	assert_false(pose.posed, "not posed yet: as sculpted")
 	skeleton.free()
 
 
