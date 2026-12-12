@@ -107,6 +107,9 @@ var weapon_key: String = ""
 var picked: String = ""
 ## The tool's axes: the handle's own (true) or the world's.
 var local_axes: bool = false
+## Moving the weapon (or left weapon) moves it alone: the hands stay where
+## they are and the pose keeps the weapon's own offset from them.
+var move_alone: bool = false
 ## The tool's mode: "G" move, "R" rotate, "S" scale.
 var tool_mode: String = "G"
 var _tool_buttons: Dictionary[String, Button] = {}
@@ -131,6 +134,7 @@ var _shield_node: Node3D = null
 ## The held shield's frame (skeleton space) and the bayonet's node (Pose mode).
 var _shield_frame: Transform3D = Transform3D.IDENTITY
 var _rider_node: Node3D = null
+var _alone_box: CheckBox = null
 ## Clickable boxes (world AABBs): handle or weapon key to boxes.
 var _boxes: Dictionary[String, Array] = {}
 
@@ -337,6 +341,21 @@ func _apply_pose() -> void:
 	_shield_frame = PoseCategory.shield_frame(_skeleton, _sockets[RigPosing.SHIELD], fits, record, _plain_k())
 
 
+## The held weapon's own offset from the hands in this pose (`off`: the left one's).
+func _nudge(off: bool) -> Transform3D:
+	var id: StringName = left_id if off else item_id
+	if id == &"":
+		return Transform3D.IDENTITY
+	return PoseCategory.nudge(_record(), PoseCategory.OFF_KEY if off else PoseCategory.WEAPON_KEY, library.weapon_key(id))
+
+
+func _set_nudge(off: bool, t: Transform3D) -> void:
+	var id: StringName = left_id if off else item_id
+	var record: Dictionary = _record().duplicate(true)
+	PoseCategory.set_nudge(record, PoseCategory.OFF_KEY if off else PoseCategory.WEAPON_KEY, library.weapon_key(id), t)
+	fits.set_pose(_rig_key, category, record)
+
+
 ## Skeleton units per inch, without the pose's own size (shields).
 func _plain_k() -> float:
 	return fits.item_scale(_rig_key) / _scale
@@ -401,15 +420,15 @@ func _build_held() -> void:
 ## The items in the hands where the frames are now.
 func _place_held() -> void:
 	if _main_node != null:
-		_main_node.transform = _main_frame * PoseCategory.weapon_fit(fits, library.weapon_key(item_id), category)
+		_main_node.transform = _main_frame * _nudge(false) * PoseCategory.weapon_fit(fits, library.weapon_key(item_id), category)
 	if _off_node != null:
 		var own: String = PoseCategory.of_item(catalog.get_item(left_id), library)
-		_off_node.transform = _off_frame * PoseCategory.weapon_fit(fits, library.weapon_key(left_id), own)
+		_off_node.transform = _off_frame * _nudge(true) * PoseCategory.weapon_fit(fits, library.weapon_key(left_id), own)
 	if _shield_node != null:
 		_shield_node.transform = _shield_frame * PoseCategory.weapon_fit(fits, library.weapon_key(left_id), PoseCategory.SHIELD)
 	if _rider_node != null:
 		var id: String = _rider_node.get_meta("id")
-		_rider_node.transform = _main_frame * PoseCategory.attach_fit(fits, category, id, library.weapon_key(StringName(id)))
+		_rider_node.transform = _main_frame * _nudge(false) * PoseCategory.attach_fit(fits, category, id, library.weapon_key(StringName(id)))
 
 
 ## Every weapon of the category on the bench (Markers mode).
@@ -546,9 +565,9 @@ func _handle_basis(handle: String) -> Basis:
 	var to_world: Basis = _skeleton.global_transform.basis
 	match handle:
 		WEAPON:
-			return (to_world * _main_frame.basis).orthonormalized()
+			return (to_world * _main_frame.basis * _nudge(false).basis).orthonormalized()
 		OFF:
-			return (to_world * _off_frame.basis).orthonormalized()
+			return (to_world * _off_frame.basis * _nudge(true).basis).orthonormalized()
 		UPPER_R, UPPER_L:
 			# Y along the bone, shoulder to elbow.
 			var side: String = RigPosing.RIGHT if handle == UPPER_R else RigPosing.LEFT
@@ -833,7 +852,7 @@ func _start(handle: String, how: String, mouse: Vector2, drag: bool) -> void:
 		how = "R"
 	if MOVE_ONLY.has(handle):
 		how = "G"
-	if how == "S" and handle != WEAPON:
+	if how == "S" and handle != WEAPON and not (handle == OFF and move_alone):
 		return
 	var twist: bool = TWIST.has(handle)
 	_tf = {
@@ -915,10 +934,19 @@ func _update(mouse: Vector2) -> void:
 	RigPosing.restore(_skeleton, _tf["bones"])
 	_main_frame = _tf["main"]
 	_off_frame = _tf["off"]
+	var s: Transform3D = _in_space(change, _skeleton.global_transform)
+	if move_alone and (handle == WEAPON or handle == OFF):
+		# The weapon alone: its offset from the hands, the hands kept.
+		var off: bool = handle == OFF
+		var frame: Transform3D = _off_frame if off else _main_frame
+		_set_nudge(off, frame.affine_inverse() * s * frame * _nudge(off))
+		_attach_hands()
+		_keep_pose()
+		_place_held()
+		return
 	if String(_tf["how"]) == "S":
 		_size_pose(float(_tf["pose_scale"]) * float(_tf["factor"]))
 		return
-	var s: Transform3D = _in_space(change, _skeleton.global_transform)
 	var moving: bool = String(_tf["how"]) == "G"
 	var attach: Dictionary[String, Vector3] = _attachments()
 	match handle:
@@ -1124,6 +1152,15 @@ func mirror_right() -> void:
 
 
 ## Back to the figure as sculpted for this category.
+## The held weapons back where the hands hold them (no offset of their own).
+func reset_nudge() -> void:
+	_change(func() -> void:
+		if item_id != &"":
+			_set_nudge(false, Transform3D.IDENTITY)
+		if _off_item():
+			_set_nudge(true, Transform3D.IDENTITY))
+
+
 func reset_pose() -> void:
 	_change(func() -> void: fits.set_pose(_rig_key, category, {}))
 
@@ -1304,6 +1341,7 @@ func _build_panels() -> void:
 	var pose_row: HBoxContainer = HBoxContainer.new()
 	_pose_box.add_child(pose_row)
 	_small_button(pose_row, "Reset pose", reset_pose)
+	_small_button(pose_row, "Weapon back in hands", reset_nudge)
 
 	_marker_box = VBoxContainer.new()
 	left.add_child(_marker_box)
@@ -1336,6 +1374,13 @@ func _build_panels() -> void:
 	axes.focus_mode = Control.FOCUS_NONE
 	axes.toggled.connect(func(on: bool) -> void: local_axes = on)
 	left.add_child(axes)
+	_alone_box = CheckBox.new()
+	_alone_box.text = "Move the weapon alone (hands stay)"
+	_alone_box.focus_mode = Control.FOCUS_NONE
+	_alone_box.toggled.connect(func(on: bool) -> void:
+		move_alone = on
+		_fill_status())
+	left.add_child(_alone_box)
 	var group_row: HFlowContainer = HFlowContainer.new()
 	left.add_child(group_row)
 	for group: String in GROUPS:

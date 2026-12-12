@@ -148,6 +148,22 @@ static func shield_frame(skeleton: Skeleton3D, socket: RigPosing.Socket, fits: F
 	return default_frame(fits, SHIELD, mark, null, k) if mark != null else forearm
 
 
+## A weapon moved in a pose without the hands ("nudge": slot WEAPON_KEY or
+## OFF_KEY, then the weapon's key), in its category's frame; else none.
+static func nudge(record: Dictionary, slot: String, key: String) -> Transform3D:
+	var raw: Variant = record.get("nudge", {}).get(slot, {}).get(key)
+	return FigureFits.from_matrix(raw) if raw is Dictionary else Transform3D.IDENTITY
+
+
+## Keeps `t` as the nudge in `record` (none: identity).
+static func set_nudge(record: Dictionary, slot: String, key: String, t: Transform3D) -> void:
+	var of_slot: Dictionary = record.get_or_add("nudge", {}).get_or_add(slot, {})
+	if t.is_equal_approx(Transform3D.IDENTITY):
+		of_slot.erase(key)
+	else:
+		of_slot[key] = FigureFits.to_matrix(t)
+
+
 ## What a pose keeps of a shield frame (skeleton space) on its forearm.
 static func shield_anchor(skeleton: Skeleton3D, socket: RigPosing.Socket, fits: FigureFits, frame: Transform3D) -> Transform3D:
 	var bone: int = skeleton.find_bone(socket.bone)
