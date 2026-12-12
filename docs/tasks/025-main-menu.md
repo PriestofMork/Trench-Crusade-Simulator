@@ -3,7 +3,7 @@
 ## Goal
 
 The start screen's main menu looks like the owner's mockup,
-`assets/private/ui/menu/mockup.webp`. It has:
+`assets/ui/menu/mockup.webp`. It has:
 - the painted background, filling the window;
 - the title card at the top centre;
 - five picture buttons stacked in the middle: PLAY, WARBAND BUILDER,
@@ -12,10 +12,9 @@ The start screen's main menu looks like the owner's mockup,
 Read `CLAUDE.md`, `docs/design.md` and "Keep testing lean" in
 `docs/tasks/README.md` first.
 
-## The art (private)
+## The art
 
-All the art is in `assets/private/ui/menu/`, which is gitignored. Never move it
-into a tracked folder.
+All the art is the owner's own and is tracked in `assets/ui/menu/`.
 
 | File | Use |
 |---|---|
@@ -27,10 +26,6 @@ into a tracked folder.
 
 **Hover images:** they are wider than the normal ones because of the ornaments
 on either side. Centre both on the same point, so the word itself doesn't move.
-
-**Missing art:** without the private folder (a fresh clone, or the tests), the
-menu still works. Show the same buttons as text in the temporary style below, on
-a plain dark background.
 
 ## Rulings
 
@@ -65,14 +60,14 @@ a plain dark background.
 
 ## Tests (lean)
 
-One short test: with the art missing, the start screen builds, and each of the
-five buttons opens the right page. Use the existing start-screen test if there
+One short test: the start screen builds, and each of the five buttons opens the
+right page. Use the existing start-screen test if there
 is one.
 
 ## Done when
 
 - The test command in `CLAUDE.md` passes.
-- With the private art, the menu matches the mockup at 1920×1080 and still looks
+- The menu matches the mockup at 1920×1080 and still looks
   right at 1280×720.
 - The report (under about 30 lines) has the list of art still needed and ends
   with a "How to test by hand" list.
