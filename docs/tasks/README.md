@@ -70,7 +70,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `020c-grip-fitting.md` | Done |
 | `023-new-antioch-special-rules.md` | Done |
 | `020d-rigged-figures.md` | Done |
-| `024-heretic-legion.md` | In progress |
+| `024-heretic-legion.md` | Done |
 
 ## Planned next (not yet written)
 
