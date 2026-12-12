@@ -163,6 +163,12 @@ func item_kind(item_id: StringName) -> String:
 	return String((entry as Dictionary).get("kind", "")) if entry is Dictionary else ""
 
 
+## The PoseCategory the mapping file names for the item ("pose"), or "" (brief 020e).
+func item_pose(item_id: StringName) -> String:
+	var entry: Variant = _items.get(String(item_id), "")
+	return String((entry as Dictionary).get("pose", "")) if entry is Dictionary else ""
+
+
 ## The units with a figure.
 func unit_ids() -> Array[StringName]:
 	var result: Array[StringName] = []

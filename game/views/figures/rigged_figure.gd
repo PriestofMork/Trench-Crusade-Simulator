@@ -1,12 +1,13 @@
 class_name RiggedFigure
 extends RefCounted
 ## Brief 020d: a rigged figure posed to hold what it carries (ruling 4).
-## For the drawn set: the stance (StanceChoice), the main weapon in the main
-## hand's socket, the off hand reaching its support grip by IK (RigPosing),
-## hand poses, the rest sheathed at the back, hip and thigh sockets. When the
-## off hand cannot reach within the margin, a two-handed melee weapon is held
-## in one hand if the model may (STRONG, Hands) and is otherwise slung, and
-## a two-handed gun is slung (the figure then takes its other set's stance).
+## Brief 020e: for the drawn set, the rig's hand-made pose for the main
+## item's PoseCategory (FigureFits), the main weapon placed through the
+## category's hand markers (PoseCategory.place()), a shield on the left
+## forearm, a one-handed off item in the left hand, the rest sheathed at the
+## back, hip and thigh sockets. A two-handed melee weapon the model may hold
+## in one hand (STRONG, Hands) always is, in the one-handed pose. A
+## category the rig has no pose for shows the figure as sculpted.
 ## Built once per drawn set; the bones are then left alone (no cost per
 ## frame). Drawing only.
 
@@ -20,34 +21,25 @@ const SHEATHS: Dictionary[String, String] = {
 }
 
 
-## How the figure was posed: what the fitting room shows.
+## How the figure was posed.
 class Pose:
-	var stance: String = StanceChoice.UNARMED
-	## Whether the stance library had it (else the rig's rest pose is shown).
-	var stance_found: bool = false
+	## The PoseCategory posed ("" unarmed) and whether the rig has that pose.
+	var category: String = ""
+	var posed: bool = false
 	var melee_drawn: bool = false
 	## The items in the main and off hand (indexes, -1: none).
 	var main: int = -1
 	var off: int = -1
 	## The main item held in one hand though two-handed (STRONG).
 	var one_handed: bool = false
-	## The off hand's reach error to its grip (-1: no reach needed), and per
-	## hand the hand pose ("" none).
+	## How far the left hand is from a two-handed weapon's left marker
+	## (inches, -1: none held).
 	var reach_error: float = -1.0
-	## The off hand's reach in arm lengths before and after its clavicle
-	## turned, and the turn (degrees forward, up).
-	var reach_fraction_before: float = 0.0
-	var reach_fraction: float = 0.0
-	var shoulder_turn: Vector2 = Vector2.ZERO
-	var hand_poses: Dictionary[String, String] = {}
 	## Items in the hands to the socket holding them.
 	var held_by: Dictionary[int, String] = {}
-	## Items that could not be held: index to a reason.
-	var fallbacks: Dictionary[int, String] = {}
 	## Sockets that are still the standard ones made from the bones.
 	var standard_sockets: Array[String] = []
-	## The time it took to pose (milliseconds, IK not included: it runs once
-	## on the first frame).
+	## The time it took to pose (milliseconds).
 	var milliseconds: float = 0.0
 
 
@@ -68,21 +60,18 @@ static func create(
 	var gear: Loadout = loadout(model, catalog, library, fits)
 	var items: Array[Weapon] = gear.items
 	var kinds: Array[String] = gear.kinds
-	var grips: Array[GripMarks.Grips] = gear.grips
 	var view: FigureView = FigureView.new()
 	view.name = "Figure"
 	view.key = FigureLibrary.key_of(path)
 	view.body = body
 	var scale: float = scale_for(model, fits, view.key, skeleton)
 	body.scale = Vector3.ONE * scale
-	body.position.y = FigureView.BASE_HEIGHT + fits.rig_lift(view.key) + RigPosing.ground_offset(skeleton) * scale
+	body.position.y = FigureView.BASE_HEIGHT + fits.rig_lift(view.key) - _sole(skeleton) * scale
 	view.add_child(body)
 	var sockets: Dictionary[String, RigPosing.Socket] = sockets_for(skeleton, fits, view.key)
-	var library_stances: Dictionary = library.pose_library()
 	var frames: Dictionary[int, Transform3D] = {}
 	var placements: Array[FigureChoice.Placement] = []
-	var pose: Pose = pose_figure(
-		skeleton, model, items, kinds, grips, gear.small, melee, fits, sockets, library_stances, scale, frames, placements, view.key)
+	var pose: Pose = pose_figure(skeleton, model, gear, melee, fits, sockets, scale, frames, placements, view.key, library.pose_library())
 	view.rig = pose
 	view.rig_sockets = sockets
 	view._collect(body)
@@ -136,6 +125,9 @@ class Loadout:
 	var kinds: Array[String] = []
 	var grips: Array[GripMarks.Grips] = []
 	var small: Array[int] = []
+	## Each item's weapon key (FigureLibrary.weapon_key()) and PoseCategory.
+	var keys: Array[String] = []
+	var categories: Array[String] = []
 
 
 static func loadout(model: ModelState, catalog: ItemCatalog, library: FigureLibrary, fits: FigureFits) -> Loadout:
@@ -149,126 +141,149 @@ static func loadout(model: ModelState, catalog: ItemCatalog, library: FigureLibr
 		gear.items.append(item)
 		gear.kinds.append(FigureChoice.kind_of(item, library.item_kind(id)))
 		gear.grips.append(fits.grips(library.weapon_key(id)))
-		gear.grips[-1].set_meta("key", library.weapon_key(id))
+		gear.keys.append(library.weapon_key(id))
+		gear.categories.append(PoseCategory.of_item(item, library))
 	return gear
+
+
+static var _extents: Dictionary[String, AABB] = {}
+
+
+## The box round an item scene's meshes, in the scene's space (read once).
+static func extent_of(path: String) -> AABB:
+	if _extents.has(path):
+		return _extents[path]
+	var box: AABB = AABB()
+	var scene: PackedScene = load(path) as PackedScene if path != "" else null
+	if scene != null:
+		var root: Node = scene.instantiate()
+		var first: bool = true
+		for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+			var mesh: MeshInstance3D = node
+			if mesh.mesh == null:
+				continue
+			var to_root: Transform3D = Transform3D.IDENTITY
+			var at: Node = mesh
+			while at != root and at is Node3D:
+				to_root = (at as Node3D).transform * to_root
+				at = at.get_parent()
+			var part: AABB = to_root * mesh.get_aabb()
+			box = part if first else box.merge(part)
+			first = false
+		root.free()
+	_extents[path] = box
+	return box
 
 
 ## Inches per rig unit for `model` on the rig `key`.
 static func scale_for(model: ModelState, fits: FigureFits, key: String, skeleton: Skeleton3D) -> float:
-	return _height(model) * fits.rig_size(key) / _rig_height(skeleton)
+	return scale_for_base(model.base_mm, fits, key, skeleton)
 
 
-## The rig's sockets: the owner's where set, else the standard ones.
+## The same for a figure on a base of `mm`.
+static func scale_for_base(mm: int, fits: FigureFits, key: String, skeleton: Skeleton3D) -> float:
+	return height_for(mm) * fits.rig_size(key) / _rig_height(skeleton)
+
+
+## The rig's sockets: the owner's where set, else the standard ones (made
+## on its base pose, where it is left).
 static func sockets_for(skeleton: Skeleton3D, fits: FigureFits, key: String) -> Dictionary[String, RigPosing.Socket]:
 	var sockets: Dictionary[String, RigPosing.Socket] = {}
+	RigPosing.base_pose(skeleton)
 	for name_: String in RigPosing.SOCKETS:
 		sockets[name_] = RigPosing.socket(skeleton, name_, fits.socket_record(key, name_))
 	return sockets
 
 
-## How `model` would be posed on the rig `key` (its `skeleton`, which is
-## left posed) with `melee` drawn, without building a figure: the fitting
-## room's list of loadouts that cannot be held.
-static func check(
-	skeleton: Skeleton3D, key: String, model: ModelState, catalog: ItemCatalog, library: FigureLibrary,
-	fits: FigureFits, melee: bool
-) -> Pose:
-	var gear: Loadout = loadout(model, catalog, library, fits)
-	var frames: Dictionary[int, Transform3D] = {}
-	var placements: Array[FigureChoice.Placement] = []
-	return pose_figure(
-		skeleton, model, gear.items, gear.kinds, gear.grips, gear.small, melee, fits, sockets_for(skeleton, fits, key),
-		library.pose_library(), scale_for(model, fits, key, skeleton), frames, placements, key)
-
-
-## Poses `skeleton` for the loadout (stance, hands, fallbacks); `frames`
-## gets each placed item's transform in the skeleton's space, `placements`
-## where each item goes. Plain enough to run without the tree: the IK it
-## plans for the off hand is solved here too (RigPosing.solve()).
+## Poses `skeleton` for the loadout: its own base pose (RigPosing.base_pose():
+## legs, body and head as sculpted), then the rig's pose for the drawn main
+## item's category and the items placed. `frames` gets each placed item's
+## transform in the skeleton's space, `placements` where each item goes.
+## `hand_library`: the finger poses (FigureLibrary.pose_library()). Plain
+## enough to run without the tree.
 static func pose_figure(
-	skeleton: Skeleton3D, model: ModelState, items: Array[Weapon], kinds: Array[String], grips: Array[GripMarks.Grips],
-	small: Array[int], melee: bool, fits: FigureFits, sockets: Dictionary[String, RigPosing.Socket],
-	library: Dictionary, scale: float, frames: Dictionary[int, Transform3D], placements: Array[FigureChoice.Placement],
-	rig: String = ""
+	skeleton: Skeleton3D, model: ModelState, gear: Loadout, melee: bool, fits: FigureFits,
+	sockets: Dictionary[String, RigPosing.Socket], scale: float, frames: Dictionary[int, Transform3D],
+	placements: Array[FigureChoice.Placement], rig: String = "", hand_library: Dictionary = {}
 ) -> Pose:
 	var pose: Pose = Pose.new()
+	var items: Array[Weapon] = gear.items
 	for name_: String in sockets:
 		if sockets[name_].standard:
 			pose.standard_sockets.append(name_)
-	var unheld: Array[int] = []
+	RigPosing.base_pose(skeleton)
+	# A model that may wield a two-handed melee weapon in one hand (STRONG)
+	# does (owner feedback).
 	var one_handed: int = -1
-	var hands: Array[String] = [FigureChoice.RIGHT_HAND, FigureChoice.LEFT_HAND]
-	var reach: RigPosing.Reach = null
-	for attempt: int in items.size() + 1:
-		frames.clear()
-		placements.assign(FigureChoice.placements(items, hands, melee, small, unheld))
-		pose.melee_drawn = FigureChoice.drawn_melee(items, melee, unheld)
-		pose.main = -1
-		pose.off = -1
-		for placement: FigureChoice.Placement in placements:
-			if placement.slot == FigureChoice.RIGHT_HAND:
-				pose.main = placement.index
-			elif placement.slot == FigureChoice.LEFT_HAND:
-				pose.off = placement.index
-		pose.one_handed = pose.main != -1 and pose.main == one_handed
-		pose.stance = StanceChoice.choose(items, kinds, pose.main, pose.off, fits.stance_table(), fits.stance_pins(), pose.one_handed)
-		skeleton.reset_bone_poses()
-		pose.stance_found = library.has(pose.stance)
-		RigPosing.apply(skeleton, library.get(pose.stance))
-		reach = null
-		pose.reach_error = -1.0
-		pose.hand_poses.clear()
-		pose.held_by.clear()
-		if pose.main == -1:
+	for k: int in items.size():
+		if items[k].hands >= 2 and not items[k].is_ranged() and not items[k].is_equipment() and Hands.one_handed_allowed(items[k], model):
+			one_handed = k
 			break
+	frames.clear()
+	placements.assign(FigureChoice.placements(items, [FigureChoice.RIGHT_HAND, FigureChoice.LEFT_HAND], melee, gear.small, []))
+	pose.melee_drawn = FigureChoice.drawn_melee(items, melee, [])
+	for placement: FigureChoice.Placement in placements:
+		if placement.slot == FigureChoice.RIGHT_HAND:
+			pose.main = placement.index
+		elif placement.slot == FigureChoice.LEFT_HAND:
+			pose.off = placement.index
+	pose.one_handed = pose.main != -1 and pose.main == one_handed
+	if pose.main != -1:
+		var two: bool = items[pose.main].hands >= 2 and not items[pose.main].is_equipment() and not pose.one_handed
+		pose.category = gear.categories[pose.main] if two else PoseCategory.ONE_HANDED
+	elif pose.off != -1:
+		pose.category = PoseCategory.ONE_HANDED
+	var record: Dictionary = fits.pose_record(rig, pose.category) if pose.category != "" else {}
+	pose.posed = not record.is_empty()
+	apply_pose(skeleton, record, hand_library)
+	var k: float = fits.item_scale(rig) / scale
+	var right_hand: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_R])
+	var left_hand: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_L])
+	if pose.main != -1 and right_hand != null:
 		var i: int = pose.main
-		var kind: String = _kind(items[i], grips[i])
-		var mark: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_R])
-		if mark == null:
-			break
-		frames[i] = RigPosing.hold(mark, grips[i], kind, grips[i].size / scale)
+		var markers: Array[GripMarks.Hand] = PoseCategory.markers(fits, gear.categories[i])
+		var both: bool = pose.category != PoseCategory.ONE_HANDED and markers[1] != null and left_hand != null
+		var frame: Transform3D = PoseCategory.place(right_hand, left_hand if both else null, markers[0], markers[1] if both else null, k)
+		frames[i] = frame * PoseCategory.weapon_fit(fits, gear.keys[i], gear.categories[i])
 		pose.held_by[i] = RigPosing.GRIP_R
-		pose.hand_poses[RigPosing.RIGHT] = _hand_pose(fits, grips, i, kinds[i], kind, "main_pose")
-		if items[i].hands < 2 or items[i].is_equipment() or kind == GripMarks.ONE or pose.one_handed:
-			break
-		var near: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_L])
-		var limits: Dictionary = fits.shoulder_limits(rig, pose.stance)
-		var target: GripMarks.Hand = RigPosing.comfortable_support(
-			skeleton, RigPosing.LEFT, frames[i], grips[i], kind, near.at if near != null else frames[i].origin, float(limits["comfort"]))
-		if target == null:
-			break
-		reach = RigPosing.plan_reach(skeleton, RigPosing.LEFT, sockets[RigPosing.GRIP_L], target, limits)
-		pose.reach_fraction_before = reach.fraction_before
-		pose.reach_fraction = reach.fraction
-		pose.shoulder_turn = reach.shoulder_turn
-		# The margin is in inches on the table; the rig is `scale` inches a unit.
-		if reach.error * scale <= fits.margin():
-			pose.reach_error = reach.error * scale
-			pose.hand_poses[RigPosing.LEFT] = _hand_pose(fits, grips, i, kinds[i], kind, "support_pose")
-			break
-		var why: String = "the off hand is %.2f\" short of its grip" % (reach.error * scale)
-		reach = null
-		if not items[i].is_ranged() and Hands.one_handed_allowed(items[i], model):
-			pose.fallbacks[i] = why + "; held in one hand"
-			one_handed = i
-		else:
-			pose.fallbacks[i] = why + "; slung"
-			unheld.append(i)
+		if both:
+			pose.reach_error = PoseCategory.gap(frame, left_hand, markers[1]) * scale
 	if pose.off != -1:
 		var i: int = pose.off
-		var shield: bool = items[i].kind == Weapon.Kind.SHIELD
-		var mark: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.SHIELD if shield else RigPosing.GRIP_L])
-		if mark != null:
-			frames[i] = RigPosing.hold(mark, grips[i], GripMarks.ONE, grips[i].size / scale)
-			pose.held_by[i] = RigPosing.SHIELD if shield else RigPosing.GRIP_L
-			pose.hand_poses[RigPosing.LEFT] = RigPosing.STRAP if shield else _hand_pose(fits, grips, i, kinds[i], GripMarks.ONE, "main_pose")
-	for side: String in pose.hand_poses:
-		RigPosing.apply_hand_pose(skeleton, side, pose.hand_poses[side], library)
-	_sheathe(skeleton, items, grips, sockets, scale, frames, placements)
-	if reach != null:
-		RigPosing.solve(skeleton, reach)
-		pose.set_meta("reach", reach)
+		if items[i].kind == Weapon.Kind.SHIELD:
+			frames[i] = shield_frame(skeleton, sockets, gear.grips[i], gear.grips[i].size * k, record)
+			pose.held_by[i] = RigPosing.SHIELD
+		elif left_hand != null:
+			var markers: Array[GripMarks.Hand] = PoseCategory.markers(fits, gear.categories[i])
+			var frame: Transform3D = PoseCategory.place(left_hand, null, markers[0], null, k)
+			frames[i] = frame * PoseCategory.weapon_fit(fits, gear.keys[i], gear.categories[i])
+			pose.held_by[i] = RigPosing.GRIP_L
+	_sheathe(skeleton, items, gear.grips, sockets, scale, frames, placements, fits.item_scale(rig))
 	return pose
+
+
+## Sets a saved pose (FigureFits.pose_record()) on `skeleton`, from its base
+## pose: the bones, then the finger poses. {}: the base pose alone.
+static func apply_pose(skeleton: Skeleton3D, record: Dictionary, hand_library: Dictionary) -> void:
+	RigPosing.base_pose(skeleton)
+	ArmIK.write_bones(skeleton, record.get("bones", {}))
+	var hands: Dictionary = record.get("hands", {})
+	for side: String in hands:
+		if String(hands[side]) != "" and not hand_library.is_empty():
+			RigPosing.apply_hand_pose(skeleton, side, String(hands[side]), hand_library)
+
+
+## A held shield's transform: on the shield socket (RigPosing.hold()), then
+## the pose's own nudge ("shield", in the socket's space).
+static func shield_frame(
+	skeleton: Skeleton3D, sockets: Dictionary[String, RigPosing.Socket], grips: GripMarks.Grips, size: float, record: Dictionary
+) -> Transform3D:
+	var mark: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.SHIELD])
+	if mark == null:
+		return Transform3D.IDENTITY
+	var at: Transform3D = Transform3D(GripMarks._frame(mark.pole, mark.front), mark.at)
+	var nudge: Transform3D = FigureFits.from_matrix(record["shield"]) if record.get("shield") is Dictionary else Transform3D.IDENTITY
+	return at * nudge * at.affine_inverse() * RigPosing.hold(mark, grips, GripMarks.ONE, size)
 
 
 ## The sheathed items at their sockets (the second on the back crossing the
@@ -276,7 +291,7 @@ static func pose_figure(
 ## thigh holster when the rig has one set.
 static func _sheathe(
 	skeleton: Skeleton3D, items: Array[Weapon], grips: Array[GripMarks.Grips], sockets: Dictionary[String, RigPosing.Socket],
-	scale: float, frames: Dictionary[int, Transform3D], placements: Array[FigureChoice.Placement]
+	scale: float, frames: Dictionary[int, Transform3D], placements: Array[FigureChoice.Placement], item_scale: float = 1.0
 ) -> void:
 	var marks: Dictionary = {}
 	for slot: String in SHEATHS:
@@ -293,7 +308,7 @@ static func _sheathe(
 		if mark == null:
 			mark = GripFitting.sheath_mark(marks, placement.slot, placement.count)
 		if mark != null:
-			frames[i] = GripMarks.sheathed(mark, grips[i], grips[i].size / scale).transform
+			frames[i] = GripMarks.sheathed(mark, grips[i], grips[i].size * item_scale / scale).transform
 
 
 ## The bone an item's attachment follows.
@@ -305,29 +320,26 @@ static func _bone_of(placement: FigureChoice.Placement, i: int, pose: Pose, sock
 	return sockets[SHEATHS.get(placement.slot, RigPosing.BACK)].bone
 
 
-static func _kind(item: Weapon, grips: GripMarks.Grips) -> String:
-	return grips.type_for(item.hands, item.is_ranged())
-
-
-## A grip's hand pose: the weapon's own, else by kind (a pistol grip for
-## pistols and guns, a palm under a barrel, a fist for the rest).
-static func _hand_pose(fits: FigureFits, grips: Array[GripMarks.Grips], i: int, kind_name: String, kind: String, grip: String) -> String:
-	var own: String = fits.hand_pose(grips[i].get_meta("key", ""), grip) if grips[i].has_meta("key") else ""
-	if RigPosing.HAND_POSES.has(own):
-		return own
-	if grip == "support_pose":
-		return RigPosing.SUPPORT_PALM if kind == GripMarks.RANGED else RigPosing.FIST
-	if kind_name == FigureChoice.SHIELD:
-		return RigPosing.STRAP
-	return RigPosing.PISTOL_GRIP if kind == GripMarks.RANGED or kind_name == FigureChoice.PISTOL else RigPosing.FIST
-
-
 ## The figure's height for its base (inches).
 static func _height(model: ModelState) -> float:
-	var mm: int = model.base_mm
+	return height_for(model.base_mm)
+
+
+## The height of a figure on a base of `mm` (inches).
+static func height_for(mm: int) -> float:
 	if HEIGHTS.has(mm):
 		return HEIGHTS[mm]
 	return clampf(1.5 + (mm - 25) * 0.2 / 7.0, 1.2, 3.0)
+
+
+## How high the soles are in the skeleton's space at the base pose: the
+## lowest point of the skinned meshes as sculpted (the base pose puts them
+## where they were made).
+static func _sole(skeleton: Skeleton3D) -> float:
+	var low: float = INF
+	for mesh: Node in skeleton.find_children("*", "MeshInstance3D", true, false):
+		low = minf(low, (mesh as MeshInstance3D).get_aabb().position.y)
+	return low if low < INF else 0.0
 
 
 ## The rig's height in its own units (its skinned meshes' bounds at bind).

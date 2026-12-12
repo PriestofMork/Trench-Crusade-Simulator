@@ -3,14 +3,11 @@ extends RefCounted
 ## Brief 020d: posing a rigged figure on the standard humanoid skeleton
 ## (Godot's SkeletonProfileHumanoid names: Hips, RightHand, LeftLowerArm ...),
 ## the way action games do it:
-##   1. a stance from the stance library (a one-frame animation, retargeted
-##      by bone name: every rig is imported with the same BoneMap profile and
-##      a fixed silhouette, tools/rig/setup_rig_import.gd);
+##   1. the figure as sculpted (base_pose()), then the pose the owner set
+##      by hand in the fitting room (brief 020e: RiggedFigure.apply_pose(),
+##      ArmIK);
 ##   2. the weapon's main grip in the main hand's grip socket (hold());
-##   3. the off hand reaching the weapon's support grip (plan_reach(),
-##      solve(): the clavicle helping, then a two-bone solve set straight
-##      into the bone poses);
-##   4. hand poses from the library on the finger bones, if the rig has any.
+##   3. hand poses from the library on the finger bones, if the rig has any.
 ## A socket is a point and two directions on a bone (GripMarks.Hand: the
 ## pole through the fist from the little finger to the index finger, the
 ## front where the knuckles face), set once per rig. Drawing only.
@@ -42,25 +39,6 @@ const HAND_POSES: Array[String] = [FIST, PISTOL_GRIP, SUPPORT_PALM, STRAP, OPEN]
 ## right hand's fingers; the left hand takes it mirrored by name.
 const HAND_POSE_PREFIX: String = "hand_"
 const FINGER_PROBE: String = "IndexProximal"
-
-## The two hands can not hold a staff closer together than this (rig units,
-## the figure being about 1 tall).
-const HAND_WIDTH: float = 0.07
-## Reaching (owner feedback, as games do it): past a comfortable reach
-## (a fraction of the arm's length) the clavicle turns toward the target,
-## within limits (degrees forward and up; FigureFits.shoulder_limits()), as
-## far as brings the reach back to comfortable; then the two-bone IK runs
-## from the new shoulder. Soft IK: past SOFT_START the arm eases toward
-## SOFT_MAX of its length and is never quite straight.
-const COMFORT: float = 0.85
-const SHOULDER_FORWARD: float = 22.0
-const SHOULDER_UP: float = 10.0
-const SOFT_START: float = 0.9
-const SOFT_MAX: float = 0.97
-## Below this bend (degrees) a stance's arm is taken as straight: its elbow
-## gives no hint.
-const STANCE_BEND: float = 25.0
-
 ## A standard grip on a hand with fingers: how far toward the knuckles and
 ## how far below them, in wrist-to-knuckle lengths.
 const GRIP_ALONG: float = 0.85
@@ -82,23 +60,6 @@ class Socket:
 		var d: Dictionary = hand.write()
 		d["bone"] = bone
 		return d
-
-
-## The off hand's reach to its grip, worked out before bending (plan_reach()).
-class Reach:
-	var side: String = LEFT
-	## Where the wrist (the hand bone's head) must go and how the hand must
-	## turn, in the skeleton's space.
-	var wrist: Vector3 = Vector3.ZERO
-	var hand_basis: Basis = Basis.IDENTITY
-	var elbow_hint: Vector3 = Vector3.ZERO
-	## How far the socket stays from its grip (0 when it reaches).
-	var error: float = 0.0
-	## The wrist's distance from the shoulder in arm lengths, before and
-	## after the clavicle turned, and how far it turned (degrees forward, up).
-	var fraction_before: float = 0.0
-	var fraction: float = 0.0
-	var shoulder_turn: Vector2 = Vector2.ZERO
 
 
 # --- Stance library -------------------------------------------------------------
@@ -208,11 +169,11 @@ static func socket(skeleton: Skeleton3D, name_: String, record: Variant = null) 
 	return standard_socket(skeleton, name_)
 
 
-## A sensible socket from the bone alone: the grip in the hand's middle, the
-## pole pointing forward and the knuckles along the hand; the shield on the
-## back of the forearm; the back behind the chest; the hips at the belt's
-## sides. Directions are taken in the skeleton's space at rest (the fixed
-## silhouette, so the same for every rig).
+## A sensible socket from the bone alone, on the rig as it stands now (its
+## base pose, RiggedFigure.sockets_for(), facing +Z): the grip in the hollow
+## of the fist, the pole from the little finger's knuckle to the index's
+## (else forward) and the knuckles along the hand; the shield on the outside
+## of the forearm; the back behind the chest; the hips at the belt's sides.
 static func standard_socket(skeleton: Skeleton3D, name_: String) -> Socket:
 	var s: Socket = Socket.new()
 	s.name = name_
@@ -220,26 +181,38 @@ static func standard_socket(skeleton: Skeleton3D, name_: String) -> Socket:
 	var bone: int = skeleton.find_bone(s.bone)
 	if bone == -1:
 		return s
-	var rest: Transform3D = global_rest(skeleton, bone)
-	var along: Vector3 = rest.basis.y.normalized()
+	var now: Transform3D = global_pose(skeleton, bone).orthonormalized()
+	var along: Vector3 = now.basis.y.normalized()
 	var length: float = _bone_length(skeleton, bone)
-	var at: Vector3 = rest.origin
+	var at: Vector3 = now.origin
 	var pole: Vector3 = Vector3(0, 0, 1)
 	var front: Vector3 = along
 	match name_:
 		GRIP_R, GRIP_L:
-			var knuckle: int = skeleton.find_bone(s.bone.trim_suffix("Hand") + "MiddleProximal")
+			var side: String = s.bone.trim_suffix("Hand")
+			var palm: Vector3 = palm_side(skeleton, side)
+			var index: int = skeleton.find_bone(side + "IndexProximal")
+			var little: int = skeleton.find_bone(side + "LittleProximal")
+			var knuckle: int = skeleton.find_bone(side + "MiddleProximal")
 			if knuckle != -1:
-				# A hand with fingers: the haft lies under the knuckles, in
-				# the ring the curled fingers make (the palm faces down at rest).
-				var reach: float = global_rest(skeleton, knuckle).origin.distance_to(rest.origin)
-				at += along * reach * GRIP_ALONG + Vector3.DOWN * reach * GRIP_DOWN
+				var knuckles: Vector3 = global_pose(skeleton, knuckle).origin
+				along = (knuckles - at).normalized()
+				front = along
+				var reach: float = knuckles.distance_to(at)
+				at += along * reach * GRIP_ALONG + palm * reach * GRIP_DOWN
 			else:
-				at += along * length * 0.55 + Vector3.DOWN * length * 0.15
+				at += along * length * 0.55 + palm * length * 0.15
+			if index != -1 and little != -1:
+				pole = global_pose(skeleton, index).origin - global_pose(skeleton, little).origin
+			else:
+				# Index above little with the thumb up: for a right hand the
+				# knuckle line crossed with the palm, mirrored on the left.
+				pole = along.cross(palm) if side == RIGHT else palm.cross(along)
 		SHIELD:
-			at += along * length * 0.5 + Vector3.UP * length * 0.12
+			var outside: Vector3 = -palm_side(skeleton, LEFT)
+			at += along * length * 0.5 + outside * length * 0.12
 			pole = along
-			front = Vector3.UP
+			front = outside
 		BACK:
 			at += Vector3(0, -0.1, -0.13)
 			pole = Vector3(0.6, 0.8, 0).normalized()
@@ -253,9 +226,32 @@ static func standard_socket(skeleton: Skeleton3D, name_: String) -> Socket:
 			at += Vector3(-0.05, -0.08, 0.0)
 			pole = Vector3.DOWN
 			front = Vector3(0, 0, 1)
-	var to_bone: Transform3D = rest.orthonormalized().affine_inverse()
+	var to_bone: Transform3D = now.affine_inverse()
 	s.hand = GripMarks.Hand.new(to_bone * at, to_bone.basis * pole, to_bone.basis * front)
 	return s
+
+
+## Out of `side`'s palm as the hand is now: where the curled middle finger's
+## tip lies, square to the hand; with straight or no fingers, toward the
+## body's middle if the arm hangs, else down.
+static func palm_side(skeleton: Skeleton3D, side: String) -> Vector3:
+	var hand: int = skeleton.find_bone(side + "Hand")
+	if hand == -1:
+		return Vector3.DOWN
+	var wrist: Transform3D = global_pose(skeleton, hand)
+	var along: Vector3 = wrist.basis.y.normalized()
+	var knuckle: int = skeleton.find_bone(side + "MiddleProximal")
+	var tip: int = skeleton.find_bone(side + "MiddleDistal")
+	if knuckle != -1 and tip != -1:
+		along = (global_pose(skeleton, knuckle).origin - wrist.origin).normalized()
+		var v: Vector3 = global_pose(skeleton, tip).origin - global_pose(skeleton, knuckle).origin
+		var n: Vector3 = v - along * v.dot(along)
+		if n.length() > 0.2 * v.length():
+			return n.normalized()
+	var to_middle: Vector3 = Vector3(-wrist.origin.x, 0, 0)
+	var guess: Vector3 = to_middle if absf(along.dot(Vector3.DOWN)) > 0.6 else Vector3.DOWN
+	var n2: Vector3 = guess - along * guess.dot(along)
+	return n2.normalized() if n2.length() > 0.000001 else Vector3.DOWN
 
 
 ## How long a bone is: to its first child, else half its parent's length.
@@ -309,189 +305,26 @@ static func hold(mark: GripMarks.Hand, grips: GripMarks.Grips, kind: String, sca
 	return Transform3D(basis, mark.at - basis * grips.grip)
 
 
-## Where the off hand holds the weapon placed at `weapon` (step 3): on the
-## part it may hold (TWO: from the grip to the second point, a hand's width
-## from the main hand at least; RANGED: the barrel), at the point nearest
-## `near` (the off hand's socket after the stance). Its pole runs along that
-## part toward the far end; TWO: knuckles as the weapon's up arrow; RANGED:
-## under the barrel, the knuckles across it. Null if there is no such part.
-static func support(weapon: Transform3D, grips: GripMarks.Grips, kind: String, near: Vector3) -> GripMarks.Hand:
-	if kind == GripMarks.ONE or not grips.has_second:
-		return null
-	var a: Vector3 = weapon * grips.held_from(kind)
-	var b: Vector3 = weapon * grips.second
-	var ab: Vector3 = b - a
-	var length: float = ab.length()
-	if length < 0.000001:
-		return null
-	var low: float = 0.0
-	if kind == GripMarks.TWO:
-		low = minf(HAND_WIDTH / length, 1.0)
-	var t: float = clampf((near - a).dot(ab) / (length * length), low, 1.0)
-	var dir: Vector3 = ab / length
-	var up: Vector3 = (weapon.basis * grips.front).normalized()
-	var front: Vector3 = up if kind == GripMarks.TWO else dir.cross(up)
-	return GripMarks.Hand.new(a + ab * t, dir, front)
-
-
-## The support grip as support() finds it near `near`, slid along the held
-## part toward `side`'s shoulder only as far as brings it within a
-## comfortable reach (`comfort` arm lengths), when it is beyond: a stance
-## made for one figure's proportions still lets a shorter arm take hold.
-static func comfortable_support(
-	skeleton: Skeleton3D, side: String, weapon: Transform3D, grips: GripMarks.Grips, kind: String, near: Vector3, comfort: float
-) -> GripMarks.Hand:
-	var target: GripMarks.Hand = support(weapon, grips, kind, near)
-	var upper: int = skeleton.find_bone(side + "UpperArm")
-	var lower: int = skeleton.find_bone(side + "LowerArm")
-	var hand: int = skeleton.find_bone(side + "Hand")
-	if target == null or upper == -1 or lower == -1 or hand == -1:
-		return target
-	var want: float = (skeleton.get_bone_rest(lower).origin.length() + skeleton.get_bone_rest(hand).origin.length()) * comfort
-	var shoulder: Vector3 = global_pose(skeleton, upper).origin
-	if shoulder.distance_to(target.at) <= want:
-		return target
-	var nearest: GripMarks.Hand = support(weapon, grips, kind, shoulder)
-	if shoulder.distance_to(nearest.at) >= shoulder.distance_to(target.at):
-		return target
-	var low: float = 0.0
-	var high: float = 1.0
-	if shoulder.distance_to(nearest.at) > want:
-		return nearest
-	for i: int in 20:
-		var mid: float = (low + high) / 2.0
-		if shoulder.distance_to(target.at.lerp(nearest.at, mid)) <= want:
-			high = mid
-		else:
-			low = mid
-	return support(weapon, grips, kind, target.at.lerp(nearest.at, high))
-
-
-## The off hand (`side`) bending to put its socket on `target` (step 3,
-## planned): where the wrist and hand must go, the elbow hint from the
-## stance (the elbow pushed out from the shoulder-to-wrist line), and the
-## reach error (how far the arm falls short or cannot fold).
-## `limits`: "comfort", "forward", "up" (FigureFits.shoulder_limits());
-## the clavicle's turn is set on the skeleton here (the IK leaves it alone).
-static func plan_reach(skeleton: Skeleton3D, side: String, s: Socket, target: GripMarks.Hand, limits: Dictionary = {}) -> Reach:
-	var reach: Reach = Reach.new()
-	reach.side = side
-	var upper: int = skeleton.find_bone(side + "UpperArm")
-	var lower: int = skeleton.find_bone(side + "LowerArm")
-	var hand: int = skeleton.find_bone(side + "Hand")
-	if upper == -1 or lower == -1 or hand == -1:
-		reach.error = INF
-		return reach
-	var local: Basis = GripMarks._frame(s.hand.pole, s.hand.front)
-	reach.hand_basis = GripMarks._frame(target.pole, target.front) * local.transposed()
-	reach.wrist = target.at - reach.hand_basis * s.hand.at
-	var a: float = skeleton.get_bone_rest(lower).origin.length()
-	var b: float = skeleton.get_bone_rest(hand).origin.length()
-	var full: float = a + b
-	var shoulder: Vector3 = global_pose(skeleton, upper).origin
-	reach.fraction_before = shoulder.distance_to(reach.wrist) / full
-	var clavicle: int = skeleton.find_bone(side + "Shoulder")
-	var comfort: float = float(limits.get("comfort", COMFORT))
-	if clavicle != -1 and reach.fraction_before > comfort:
-		reach.shoulder_turn = _turn_shoulder(skeleton, clavicle, upper, reach.wrist, full * comfort,
-			float(limits.get("forward", SHOULDER_FORWARD)), float(limits.get("up", SHOULDER_UP)))
-		shoulder = global_pose(skeleton, upper).origin
-	var elbow: Vector3 = global_pose(skeleton, lower).origin
-	var d: float = shoulder.distance_to(reach.wrist)
-	reach.fraction = d / full
-	var wanted: Vector3 = reach.wrist
-	if d > full * SOFT_START:
-		var start: float = full * SOFT_START
-		var span: float = full * (SOFT_MAX - SOFT_START)
-		reach.wrist = shoulder + (wanted - shoulder).normalized() * (start + span * (1.0 - exp(-(d - start) / span)))
-	reach.error = wanted.distance_to(reach.wrist) + maxf(0.0, absf(a - b) - d)
-	# The elbow goes the way the stance bends it; an arm the stance leaves
-	# nearly straight says nothing, and the elbow then goes the natural way.
-	var line: Vector3 = (reach.wrist - shoulder).normalized() if d > 0.000001 else Vector3.DOWN
-	var out: Vector3 = (elbow - shoulder) - line * line.dot(elbow - shoulder)
-	var hand_at: Vector3 = global_pose(skeleton, hand).origin
-	var bent: float = (elbow - shoulder).angle_to(hand_at - elbow)
-	if out.length() < 0.000001 or bent < deg_to_rad(STANCE_BEND):
-		out = _natural_elbow(side) - line * line.dot(_natural_elbow(side))
-	reach.elbow_hint = shoulder + line * a + out.normalized() * (a + b)
-	return reach
-
-
-## Turns the clavicle about its head toward `wrist` (in the plane of the
-## shoulder and the wrist), as little as brings the shoulder within `want`
-## of it, at most `forward` degrees round and `up` degrees up. Returns the
-## turn (degrees forward, up).
-static func _turn_shoulder(skeleton: Skeleton3D, clavicle: int, upper: int, wrist: Vector3, want: float, forward: float, up: float) -> Vector2:
-	var head: Vector3 = global_pose(skeleton, clavicle).origin
-	var arm: Vector3 = global_pose(skeleton, upper).origin - head
-	var to: Vector3 = wrist - head
-	var axis: Vector3 = arm.cross(to)
+## Rolls the forearm bone `lower` about its own length by the turn the hand
+## (`hand`, to end at `hand_basis`) would make there: the forearm turns the
+## hand (pronation, supination) and the wrist only bends (owner feedback: a
+## hand comes straight out of the forearm, turned by the forearm's twist).
+static func _turn_forearm(skeleton: Skeleton3D, lower: int, hand: int, hand_basis: Basis) -> void:
+	var axis: Vector3 = skeleton.get_bone_rest(hand).origin
 	if axis.length() < 0.000001:
-		return Vector2.ZERO
-	axis = axis.normalized()
-	var most: float = arm.angle_to(to)
-	var turned: Callable = func(t: float) -> Vector3: return arm.rotated(axis, t)
-	var angles: Callable = func(v: Vector3) -> Vector2:
-		var round_: float = absf(Vector2(arm.x, arm.z).angle_to(Vector2(v.x, v.z)))
-		var lift: float = absf(asin(clampf(v.normalized().y, -1.0, 1.0)) - asin(clampf(arm.normalized().y, -1.0, 1.0)))
-		return Vector2(rad_to_deg(round_), rad_to_deg(lift))
-	# Least turn that is enough, and most the limits allow (both monotonic).
-	var need: float = most
-	var low: float = 0.0
-	for i: int in 24:
-		var mid: float = (low + need) / 2.0
-		if (head + turned.call(mid)).distance_to(wrist) <= want:
-			need = mid
-		else:
-			low = mid
-	var allowed: float = 0.0
-	var high: float = need
-	var limit: Vector2 = angles.call(turned.call(need))
-	if limit.x <= forward and limit.y <= up:
-		allowed = need
-	else:
-		for i: int in 24:
-			var mid: float = (allowed + high) / 2.0
-			var at: Vector2 = angles.call(turned.call(mid))
-			if at.x <= forward and at.y <= up:
-				allowed = mid
-			else:
-				high = mid
-	var parent: int = skeleton.get_bone_parent(clavicle)
-	var parent_basis: Basis = global_pose(skeleton, parent).basis.orthonormalized() if parent != -1 else Basis.IDENTITY
-	var now: Basis = global_pose(skeleton, clavicle).basis.orthonormalized()
-	skeleton.set_bone_pose_rotation(clavicle, (parent_basis.inverse() * Basis(axis, allowed) * now).get_rotation_quaternion())
-	return angles.call(turned.call(allowed))
-
-
-## Bends the arm as planned (an analytic two-bone solve, set straight into
-## the bone poses: no IK node, no tree, nothing per frame): the elbow in the
-## plane of the shoulder, the wrist and the elbow hint, the upper arm and
-## forearm turned the least way onto it, the hand turned as planned.
-## (TwoBoneIK3D was dropped: its pole needs each rig's bone axes, and without
-## them it bent elbows any way, up included.)
-static func solve(skeleton: Skeleton3D, reach: Reach) -> void:
-	var upper: int = skeleton.find_bone(reach.side + "UpperArm")
-	var lower: int = skeleton.find_bone(reach.side + "LowerArm")
-	var hand: int = skeleton.find_bone(reach.side + "Hand")
-	if upper == -1 or lower == -1 or hand == -1:
 		return
-	var a: float = skeleton.get_bone_rest(lower).origin.length()
-	var b: float = skeleton.get_bone_rest(hand).origin.length()
-	var shoulder: Vector3 = global_pose(skeleton, upper).origin
-	var to: Vector3 = reach.wrist - shoulder
-	var d: float = clampf(to.length(), absf(a - b) + 0.000001, (a + b) * 0.9999)
-	var u: Vector3 = to.normalized()
-	var side: Vector3 = (reach.elbow_hint - shoulder) - u * u.dot(reach.elbow_hint - shoulder)
-	if side.length() < 0.000001:
-		side = _natural_elbow(reach.side) - u * u.dot(_natural_elbow(reach.side))
-	side = side.normalized()
-	var cos_a: float = clampf((a * a + d * d - b * b) / (2.0 * a * d), -1.0, 1.0)
-	var elbow: Vector3 = shoulder + (u * cos_a + side * sqrt(1.0 - cos_a * cos_a)) * a
-	_aim(skeleton, upper, lower, elbow)
-	_aim(skeleton, lower, hand, shoulder + u * d)
+	axis = axis.normalized()
 	var lower_basis: Basis = global_pose(skeleton, lower).basis.orthonormalized()
-	skeleton.set_bone_pose_rotation(hand, (lower_basis.inverse() * reach.hand_basis).get_rotation_quaternion())
+	var rel: Quaternion = (lower_basis.inverse() * hand_basis.orthonormalized()).get_rotation_quaternion()
+	var rest: Quaternion = skeleton.get_bone_rest(hand).basis.get_rotation_quaternion()
+	var off: Quaternion = rel * rest.inverse()
+	var along: float = Vector3(off.x, off.y, off.z).dot(axis)
+	var twist: Quaternion = Quaternion(axis.x * along, axis.y * along, axis.z * along, off.w)
+	if twist.length() < 0.000001:
+		return
+	twist = twist.normalized()
+	var now: Quaternion = skeleton.get_bone_pose_rotation(lower)
+	skeleton.set_bone_pose_rotation(lower, (now * twist).normalized())
 
 
 ## Turns `bone` the least way so its child `child` comes to lie toward `at`.
@@ -507,9 +340,72 @@ static func _aim(skeleton: Skeleton3D, bone: int, child: int, at: Vector3) -> vo
 	skeleton.set_bone_pose_rotation(bone, (parent_basis.inverse() * Basis(turn) * pose.basis.orthonormalized()).get_rotation_quaternion())
 
 
-## Where an elbow goes when the stance does not say: down, a little out and back.
-static func _natural_elbow(side: String) -> Vector3:
-	return Vector3(0.35 if side == LEFT else -0.35, -1.0, -0.15).normalized()
+## Poses `skeleton` as the rig was sculpted (owner feedback: every figure is
+## posed from its own base pose, nothing carried over from another rig): the
+## pose its skin was bound in, which is the delivered file's, turned about
+## the vertical to face the front (+Z) as its rest does (the import's rest
+## fixer may turn it). Bones without a bind keep their rest under their parent.
+static func base_pose(skeleton: Skeleton3D) -> void:
+	skeleton.reset_bone_poses()
+	var bind: Dictionary[int, Transform3D] = {}
+	for mesh: Node in skeleton.find_children("*", "MeshInstance3D", true, false):
+		var skin: Skin = (mesh as MeshInstance3D).skin
+		if skin == null:
+			continue
+		for i: int in skin.get_bind_count():
+			var bone: int = skeleton.find_bone(String(skin.get_bind_name(i)))
+			if bone == -1:
+				bone = skin.get_bind_bone(i)
+			if bone >= 0:
+				bind[bone] = skin.get_bind_pose(i).affine_inverse()
+	if bind.is_empty():
+		return
+	var turn: Transform3D = Transform3D(_facing(skeleton, bind), Vector3.ZERO)
+	var globals: Dictionary[int, Transform3D] = {}
+	var todo: Array[int] = []
+	todo.assign(skeleton.get_parentless_bones())
+	while not todo.is_empty():
+		var bone: int = todo.pop_front()
+		var parent: int = skeleton.get_bone_parent(bone)
+		var above: Transform3D = globals[parent] if parent != -1 else Transform3D.IDENTITY
+		var global: Transform3D = turn * bind[bone] if bind.has(bone) else above * skeleton.get_bone_rest(bone)
+		globals[bone] = global
+		var local: Transform3D = above.affine_inverse() * global
+		skeleton.set_bone_pose_position(bone, local.origin)
+		skeleton.set_bone_pose_rotation(bone, local.basis.get_rotation_quaternion())
+		skeleton.set_bone_pose_scale(bone, local.basis.get_scale())
+		todo.append_array(skeleton.get_bone_children(bone))
+
+
+## The turn about the vertical bringing the feet as sculpted (heel to toes,
+## both feet together) to point to the front (+Z): the delivered file may
+## face another way. No turn without feet.
+static func _facing(skeleton: Skeleton3D, bind: Dictionary[int, Transform3D]) -> Basis:
+	var front: Vector3 = Vector3.ZERO
+	for side: String in [LEFT, RIGHT]:
+		var foot: int = skeleton.find_bone(side + "Foot")
+		var toes: int = skeleton.find_bone(side + "Toes")
+		if foot != -1 and toes != -1 and bind.has(foot) and bind.has(toes):
+			front += (bind[toes].origin - bind[foot].origin).normalized()
+	front.y = 0.0
+	if front.length() < 0.000001:
+		return Basis.IDENTITY
+	return Basis(Vector3.UP, front.signed_angle_to(Vector3.BACK, Vector3.UP))
+
+
+## Every bone's local pose, to put back with restore().
+static func snapshot(skeleton: Skeleton3D) -> Array[Transform3D]:
+	var poses: Array[Transform3D] = []
+	for bone: int in skeleton.get_bone_count():
+		poses.append(skeleton.get_bone_pose(bone))
+	return poses
+
+
+static func restore(skeleton: Skeleton3D, poses: Array[Transform3D]) -> void:
+	for bone: int in mini(poses.size(), skeleton.get_bone_count()):
+		skeleton.set_bone_pose_position(bone, poses[bone].origin)
+		skeleton.set_bone_pose_rotation(bone, poses[bone].basis.get_rotation_quaternion())
+		skeleton.set_bone_pose_scale(bone, poses[bone].basis.get_scale())
 
 
 ## A bone's pose in the skeleton's space, from the local poses (the

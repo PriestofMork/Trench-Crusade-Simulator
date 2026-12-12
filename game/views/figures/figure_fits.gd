@@ -26,10 +26,15 @@ extends RefCounted
 ## Brief 020d adds the "rigged" section (rigged figures, keyed by their rig
 ## scene's name) and two weapon marks, the hand pose of each grip:
 ##   "rigged": {"figures": {"Lieutenant": {"sockets": {"grip_R": SOCKET, ...},
-##                                         "size": 1.0, "lift": 0.0}},
-##              "stances": {"rifle": "rifle", "pistol+shield": "melee_1h_shield"},
-##              "pins": {"trench_polearm": "two_handed"}}
-##   SOCKET: HAND plus "bone"; weapon: "main_pose", "support_pose" (RigPosing.HAND_POSES).
+##                                         "size": 1.0, "lift": 0.0, "item_scale": 1.0,
+##                                         "poses": {CATEGORY: POSE}}},
+##              "categories": {CATEGORY: {"right": HAND, "left": HAND}},
+##              "weapon_fits": {"Rifle": MATRIX}}
+##   SOCKET: HAND plus "bone". CATEGORY: PoseCategory. Brief 020e:
+##   POSE: {"bones": {bone: [x, y, z, w] (its local pose rotation)},
+##          "hands": {"Right": finger pose, "Left": ...}, "shield": MATRIX};
+##   MATRIX: to_matrix(). Older keys ("stances", "pins", weapons'
+##   "main_pose") are no longer read.
 ## Saved to FILE; an exported build cannot write there and saves to
 ## USER_FILE, which is read first when it exists.
 
@@ -250,42 +255,59 @@ func set_rig_lift(rig: String, value: float) -> void:
 	_rig(rig, true)["lift"] = value
 
 
-## The clavicle's reach limits for `stance` on the rig `rig`: "comfort"
-## (arm lengths), "forward" and "up" (degrees). The defaults (RigPosing),
-## then "rigged" "shoulder" (its own keys, then its "stances" entry), then
-## the rig's own "shoulder" (heavy armour may allow less).
-func shoulder_limits(rig: String, stance: String) -> Dictionary:
-	var result: Dictionary = {"comfort": RigPosing.COMFORT, "forward": RigPosing.SHOULDER_FORWARD, "up": RigPosing.SHOULDER_UP}
-	var shared: Dictionary = _rigged().get("shoulder", {})
-	for layer: Dictionary in [shared, shared.get("stances", {}).get(stance, {}), _rig(rig).get("shoulder", {})]:
-		for key: String in ["comfort", "forward", "up"]:
-			if layer.has(key):
-				result[key] = float(layer[key])
-	return result
+## How much bigger than their own size items are drawn on `rig` ("item_scale"
+## of its "rigged" "figures" entry; owner feedback: a huge figure such as the
+## Mechanized Heavy Infantry carries everything a little bigger).
+func item_scale(rig: String) -> float:
+	return float(_rig(rig).get("item_scale", 1.0))
 
 
-## The owner's entries of the stance table (StanceChoice.TABLE keys to stances).
-func stance_table() -> Dictionary:
-	return _rigged().get("stances", {})
+# --- Poses and hand markers (brief 020e) -----------------------------------------
 
 
-## Item ids or kinds pinned to a stance.
-func stance_pins() -> Dictionary:
-	return _rigged().get("pins", {})
+## The rig's pose for a PoseCategory (raw: "bones", "hands", "shield"), or {}.
+func pose_record(rig: String, category: String) -> Dictionary:
+	return _rig(rig).get("poses", {}).get(category, {})
 
 
-## Pins `id` (an item id or kind) to `stance`; "" removes the pin.
-func set_stance_pin(id: String, stance: String) -> void:
-	var pins: Dictionary = _rigged(true).get_or_add("pins", {})
-	if stance == "":
-		pins.erase(id)
+func has_pose(rig: String, category: String) -> bool:
+	return not pose_record(rig, category).is_empty()
+
+
+## Sets the rig's pose for `category`; {} removes it.
+func set_pose(rig: String, category: String, record: Dictionary) -> void:
+	var poses: Dictionary = _rig(rig, true).get_or_add("poses", {})
+	if record.is_empty():
+		poses.erase(category)
 	else:
-		pins[id] = stance
+		poses[category] = record.duplicate(true)
 
 
-## The hand pose of a weapon's grip ("main_pose" or "support_pose"), or "".
-func hand_pose(weapon: String, grip: String) -> String:
-	return String(weapon_record(weapon).get(grip, ""))
+## A category's hand marker (PoseCategory.RIGHT or LEFT) as set, or null.
+func category_marker(category: String, side: String) -> GripMarks.Hand:
+	return GripMarks.Hand.read(_rigged().get("categories", {}).get(category, {}).get(side))
+
+
+func set_category_marker(category: String, side: String, hand: GripMarks.Hand) -> void:
+	var record: Dictionary = _rigged(true).get_or_add("categories", {}).get_or_add(category, {})
+	if hand == null:
+		record.erase(side)
+	else:
+		record[side] = hand.write()
+
+
+## A weapon's fit into its category's frame (Transform3D, scale included), or null.
+func weapon_fit(weapon: String) -> Variant:
+	var raw: Variant = _rigged().get("weapon_fits", {}).get(weapon)
+	return from_matrix(raw) if raw is Dictionary else null
+
+
+func set_weapon_fit(weapon: String, transform: Variant) -> void:
+	var fits: Dictionary = _rigged(true).get_or_add("weapon_fits", {})
+	if transform is Transform3D:
+		fits[weapon] = to_matrix(transform)
+	else:
+		fits.erase(weapon)
 
 
 func _rigged(make: bool = false) -> Dictionary:
@@ -326,6 +348,25 @@ static func from_fit(fit: Dictionary) -> Transform3D:
 	var r: Array = fit.get("rotation", [0, 0, 0])
 	var euler: Vector3 = Vector3(deg_to_rad(float(r[0])), deg_to_rad(float(r[1])), deg_to_rad(float(r[2])))
 	return Transform3D(Basis.from_euler(euler), Vector3(float(p[0]), float(p[1]), float(p[2])))
+
+
+## A transform with its scale: {"basis": [9 numbers, column by column], "origin": [x, y, z]}.
+static func to_matrix(transform: Transform3D) -> Dictionary:
+	var b: Basis = transform.basis
+	var numbers: Array = []
+	for column: Vector3 in [b.x, b.y, b.z]:
+		numbers.append_array([_round(column.x), _round(column.y), _round(column.z)])
+	var o: Vector3 = transform.origin
+	return {"basis": numbers, "origin": [_round(o.x), _round(o.y), _round(o.z)]}
+
+
+static func from_matrix(raw: Dictionary) -> Transform3D:
+	var n: Array = raw.get("basis", [1, 0, 0, 0, 1, 0, 0, 0, 1])
+	var o: Array = raw.get("origin", [0, 0, 0])
+	if n.size() != 9 or o.size() != 3:
+		return Transform3D.IDENTITY
+	var b: Basis = Basis(Vector3(float(n[0]), float(n[1]), float(n[2])), Vector3(float(n[3]), float(n[4]), float(n[5])), Vector3(float(n[6]), float(n[7]), float(n[8])))
+	return Transform3D(b, Vector3(float(o[0]), float(o[1]), float(o[2])))
 
 
 static func _round(value: float) -> float:

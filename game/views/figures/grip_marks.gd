@@ -20,7 +20,10 @@ extends RefCounted
 ##   weapon: {"type": "one" | "two" | "ranged", "grip": P, "front": V,
 ##            "axis": V (one), "second": P (two: the other hand; ranged: the
 ##            barrel's front), "barrel": P (ranged: the barrel's back),
-##            "sling": P, "size": s}
+##            "sling": P, "size": s, "support_at": P (two: where the support
+##            hand's middle goes, when the grip has one set place for it)}
+## Every point a hand takes ("grip", "support_at") is the middle of that
+## hand (owner rule), not the edge of the fist.
 
 ## The hand slots and the sheath marks of a pose.
 const RIGHT_HAND: String = "RightHand"
@@ -84,6 +87,9 @@ class Grips:
 	var axis: Vector3 = Vector3.UP
 	var front: Vector3 = Vector3(0, 0, 1)
 	var has_second: bool = false
+	## The support hand's set place (its middle), if the grip has one.
+	var has_support_at: bool = false
+	var support_at: Vector3 = Vector3.ZERO
 	var second: Vector3 = Vector3.ZERO
 	var has_barrel: bool = false
 	var barrel: Vector3 = Vector3.ZERO
@@ -93,6 +99,12 @@ class Grips:
 	var size: float = 1.0
 	## Whether its grip was marked (false: the defaults above).
 	var marked: bool = false
+	## A gun without a pistol grip: the main hand wraps the stock's wrist,
+	## along the wood, instead of a handle across it.
+	var stock: bool = false
+	## The support hand takes its part from above, a handle on top gripped
+	## from the side, instead of cradling it from below.
+	var support_over: bool = false
 
 	static func read(raw: Variant) -> Grips:
 		var g: Grips = Grips.new()
@@ -111,6 +123,10 @@ class Grips:
 		g.barrel = GripMarks.vec(d.get(GripMarks.BARREL))
 		g.has_sling = d.has(GripMarks.SLING)
 		g.sling = GripMarks.vec(d.get(GripMarks.SLING))
+		g.stock = bool(d.get("stock", false))
+		g.support_over = String(d.get("support", "")) == "over"
+		g.has_support_at = d.has("support_at")
+		g.support_at = GripMarks.vec(d.get("support_at"))
 		return g
 
 	## Where it hangs when sheathed: the sling point, else the grip.
