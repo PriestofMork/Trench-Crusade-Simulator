@@ -162,9 +162,24 @@ static func knock_down(state: GameState, model: ModelState, events: Array[GameEv
 static func take_out_of_action(state: GameState, model: ModelState, events: Array[GameEvent], cause: Dictionary = {}) -> void:
 	model.out_of_action = true
 	model.down = false
+	model.hidden = false
 	events.append(GameEvent.new(GameEvent.Kind.MODEL_OUT_OF_ACTION, model.player, model.id, cause.duplicate()))
 	if state.turn.in_activation(model.id):
 		end_activation_when_done(state, events, "taken Out of Action")
+	# Brief 024: what its abilities do then (Dark Blessing, Fiery Exodus).
+	Abilities.on_out_of_action(state, model, events)
+
+
+## Brief 024 (Law of Hell): the model is removed from the game. It is not
+## Out of Action: it leaves the table and no longer counts for its warband
+## (Morale) nor for any VP. During its own activation, that activation ends.
+static func remove_from_game(state: GameState, model: ModelState, events: Array[GameEvent], reason: String) -> void:
+	model.removed = true
+	model.down = false
+	model.hidden = false
+	events.append(GameEvent.new(GameEvent.Kind.MODEL_REMOVED, model.player, model.id, {"reason": reason}))
+	if state.turn.in_activation(model.id):
+		end_activation_when_done(state, events, "removed from the game")
 
 
 ## The one place every movement budget passes through: `inches` of movement
@@ -189,6 +204,14 @@ static func offer_move(
 	state: GameState, model: ModelState, action_id: StringName, events: Array[GameEvent], zones: EnemyZones = null
 ) -> void:
 	_open_move(state, model, action_id, movement_budget(state, model), events, zones)
+
+
+## Opens a move of a fixed `budget` (inches) for `model` (brief 024,
+## Harrowing Assault: up to 3", whatever its Movement).
+static func offer_fixed_move(
+	state: GameState, model: ModelState, action_id: StringName, budget: float, events: Array[GameEvent], zones: EnemyZones = null
+) -> void:
+	_open_move(state, model, action_id, budget, events, zones)
 
 
 ## Opens a move inside something else that is under way (on
@@ -323,6 +346,7 @@ static func _clear_activation(t: TurnState) -> void:
 	t.charged.clear()
 	t.shots.clear()
 	t.effects.clear()
+	t.harrowing.clear()
 	t.team_ids.clear()
 	t.parked.clear()
 	t.team_hits.clear()

@@ -133,6 +133,20 @@ enum Kind {
 	DEPLOYABLE_PLACED,
 	## A deployed piece was removed by a hit or a blast (`model_id`, "item").
 	DEPLOYABLE_REMOVED,
+	## Brief 024. `model_id` is hidden ("hidden": true) or no longer ("reason").
+	HIDDEN_CHANGED,
+	## `model_id` was removed from the game, not Out of Action ("reason";
+	## Law of Hell). It no longer counts for morale or any VP.
+	MODEL_REMOVED,
+	## A model's ability did something worth a line in the log ("text",
+	## "ability": its label).
+	ABILITY_USED,
+	## A Puppet Master move is to be made: `model_id` moves up to "distance"
+	## inches in a straight line ("by_id": the Priest).
+	LINE_MOVE_OFFERED,
+	## A model is blown away by an explosion (`model_id`, "distance", "from",
+	## "to", "reason"; Mighty Explosion).
+	BLOWN_AWAY,
 }
 
 var kind: Kind

@@ -74,6 +74,9 @@ func error(catalog: ItemCatalog) -> String:
 			return "Unknown item '%s'." % id
 		if weapon.is_equipment():
 			return "'%s' is equipment: list it under \"equipment\", not \"weapons\"." % id
+		if unit != null and unit.pre_equipped.has(id) and Abilities.built_in_weapons_take_no_hands(model):
+			# Brief 024 (Assault Beast): the unit's own weapons take no hands.
+			continue
 		items.append(weapon)
 	for id: StringName in equipment:
 		var item: Weapon = catalog.get_item(id)

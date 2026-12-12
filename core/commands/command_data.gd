@@ -26,6 +26,7 @@ static func types() -> Dictionary[String, Callable]:
 		"end_activation": EndActivationCommand.from_data,
 		"morale_choice": MoraleChoiceCommand.from_data,
 		"move": MoveCommand.from_data,
+		"line_move": LineMoveCommand.from_data,
 		"place_model": PlaceModelCommand.from_data,
 		"place_terrain": PlaceTerrainCommand.from_data,
 		"place_deployable": PlaceDeployableCommand.from_data,

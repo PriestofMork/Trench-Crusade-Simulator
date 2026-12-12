@@ -10,7 +10,7 @@ extends RefCounted
 
 ## Faction tags of units (stored and shown; they matter where an item
 ## restriction or an ability names them).
-const FACTIONS: Array[String] = ["NEW ANTIOCH", "PILGRIM", "TEST LEAGUE"]
+const FACTIONS: Array[String] = ["NEW ANTIOCH", "HERETIC", "PILGRIM", "TEST LEAGUE"]
 const RANKS: Array[String] = ["ELITE", "TROOPER"]
 
 static var _standard: TagRegistry = null

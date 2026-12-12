@@ -41,6 +41,10 @@ var team_hits: Dictionary[int, Array] = {}
 ## Hold Your Fire! (brief 023): the model the player to act must activate
 ## next, or -1. Cleared when an activation begins or the turn ends.
 var forced_model_id: int = -1
+## Brief 024, Harrowing Assault: the enemies the active model's Tartarus
+## Claws took Down or Out of Action this activation (its 3" move was then
+## offered; empty if not). A per-model field (fields()).
+var harrowing: Array[int] = []
 
 
 func has_activated(model_id: int) -> bool:
@@ -61,6 +65,7 @@ func fields() -> Dictionary:
 	return {
 		"actions_used": actions_used.duplicate(), "move_action_used": move_action_used, "stood_up": stood_up,
 		"charged": charged.duplicate(), "shots": shots.duplicate(), "effects": effects.duplicate(),
+		"harrowing": harrowing.duplicate(),
 	}
 
 
@@ -71,6 +76,7 @@ func load_fields(data: Dictionary) -> void:
 	charged.assign(data.get("charged", []))
 	shots.assign(data.get("shots", []))
 	effects.assign(data.get("effects", []))
+	harrowing.assign(data.get("harrowing", []))
 
 
 func clear_fields() -> void:
@@ -80,6 +86,7 @@ func clear_fields() -> void:
 	charged.clear()
 	shots.clear()
 	effects.clear()
+	harrowing.clear()
 
 
 ## Makes parked team member `model_id` the active one, parking the one that
@@ -117,4 +124,5 @@ func copy() -> TurnState:
 	c.parked = parked.duplicate(true)
 	c.team_hits = team_hits.duplicate(true)
 	c.forced_model_id = forced_model_id
+	c.harrowing = harrowing.duplicate()
 	return c

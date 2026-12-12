@@ -27,5 +27,5 @@ func upgrade_keywords() -> Array[KeywordEntry]:
 	return [KeywordEntry.new(KeywordRegistry.standard().get_keyword(&"infiltrator"))]
 
 
-func upgrade_limit(others_ducats: int) -> int:
+func upgrade_limit(others_ducats: int, _without_upgrade: int = 0) -> int:
 	return RAISED_LIMIT if others_ducats >= RAISED_AT else LIMIT

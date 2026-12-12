@@ -28,11 +28,16 @@ static var _built_in: Dictionary[StringName, Weapon] = {}
 ## The item with this id, or null.
 func get_item(id: StringName) -> Weapon:
 	var item: Weapon = _items.get(id)
-	return item if item != null else _built_in.get(id)
+	if item == null:
+		item = _built_in.get(id)
+	if item == null and String(id).contains(Ammunition.SEPARATOR):
+		# Brief 024: a weapon loaded with ammunition, made on demand.
+		item = Ammunition.loaded(self, id)
+	return item
 
 
 func has(id: StringName) -> bool:
-	return _items.has(id) or _built_in.has(id)
+	return _items.has(id) or _built_in.has(id) or (String(id).contains(Ammunition.SEPARATOR) and get_item(id) != null)
 
 
 ## Adds an item the rules make themselves (shared by every catalog).

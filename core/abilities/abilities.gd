@@ -83,6 +83,51 @@ static func negates(state: GameState, model: ModelState, id: StringName) -> bool
 	return false
 
 
+## Brief 024: `model` was just taken Out of Action: its abilities react
+## (Dark Blessing, Fiery Exodus).
+static func on_out_of_action(state: GameState, model: ModelState, events: Array[GameEvent]) -> void:
+	for ability: Ability in model.abilities:
+		ability.on_out_of_action(state, model, events)
+
+
+## The ability of `model` that may keep its activation going after a failed
+## risky roll (Talisman), or null.
+static func risky_failure_saver(state: GameState, model: ModelState) -> Ability:
+	if model == null:
+		return null
+	for ability: Ability in model.abilities:
+		if ability.can_save_risky_failure(state, model):
+			return ability
+	return null
+
+
+## Whether an ability of `model` lets it take `action` again this activation.
+static func allows_repeat(state: GameState, model: ModelState, action: ActionDef) -> bool:
+	for ability: Ability in model.abilities:
+		if ability.allows_repeat(state, model, action):
+			return true
+	return false
+
+
+## Whether `model` makes no risky roll to climb or jump and no injury roll
+## when it falls (Levitate).
+static func floats(model: ModelState) -> bool:
+	if model == null:
+		return false
+	for ability: Ability in model.abilities:
+		if ability.floats():
+			return true
+	return false
+
+
+## Whether `model`'s unit's fixed weapons take no hands (Assault Beast).
+static func built_in_weapons_take_no_hands(model: ModelState) -> bool:
+	for ability: Ability in model.abilities:
+		if ability.built_in_weapons_take_no_hands():
+			return true
+	return false
+
+
 ## Why `player` may not deploy a late model (INFILTRATOR) at `position`
 ## with a base of `base_mm` because of an enemy's ability (Survey the Land), or "".
 static func late_placement_error(state: GameState, player: int, position: Vector3, base_mm: int) -> String:

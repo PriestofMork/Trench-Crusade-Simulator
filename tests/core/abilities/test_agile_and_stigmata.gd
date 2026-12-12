@@ -137,4 +137,4 @@ func test_the_registry_knows_the_three_abilities() -> void:
 		assert_true(registry.has(id), "brief 013 added more")
 	for id: StringName in registry.ids():
 		assert_ne(registry.get_ability(id).meaning, "", "a rule text for the panel's hover")
-	assert_null(registry.get_ability(&"levitate"))
+	assert_null(registry.get_ability(&"teleport"))

@@ -31,6 +31,12 @@ func _build() -> void:
 		HoldYourFireAbility.new(), TrenchMoleAbility.new(), BattlefieldDemolitionAbility.new(), FortifyAbility.new(),
 		SetMineAbility.new(), DefuseMineAbility.new(), BallisticBoxArmourAbility.new(), DespatchAbility.new(),
 		SurveyTheLandAbility.new(), SiteOfWorshipAbility.new(), TearItDownAbility.new(), DugInAbility.new(),
+		# Brief 024 (Heretic Legion).
+		PuppetMasterAbility.new(), HideAbility.new(), StealthGeneratorAbility.new(), UnholyHymnsAbility.new(),
+		HereticLegionnaireAbility.new(), LopingDashAbility.new(), AssaultBeastAbility.new(), LevitateAbility.new(),
+		AbioticLifeAbility.new(), ArtilleryWitchBatteryAbility.new(), DuckAbility.new(), InfernalStrikeAbility.new(),
+		MightyExplosionAbility.new(), LawOfHellAbility.new(), DarkBlessingAbility.new(), SilentAbility.new(),
+		HarrowingAssaultAbility.new(), EvilPowerAbility.new(), TalismanAbility.new(), FieryExodusAbility.new(),
 	]:
 		add(ability)
 

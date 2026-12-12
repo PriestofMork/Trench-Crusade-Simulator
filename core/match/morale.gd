@@ -30,7 +30,8 @@ static func reason(state: GameState, player: int) -> String:
 	var total: int = 0
 	var out: int = 0
 	for model: ModelState in state.models:
-		if model.player != player or model.is_deployable():
+		# Brief 024: a model removed from the game (Law of Hell) no longer counts.
+		if model.player != player or model.is_deployable() or model.removed:
 			continue
 		total += 1
 		if model.down or not model.on_table():

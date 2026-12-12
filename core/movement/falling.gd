@@ -27,6 +27,7 @@ static func fall(state: GameState, model: ModelState, over: Vector3, events: Arr
 	data.merge(cause)
 	events.append(GameEvent.new(GameEvent.Kind.MODEL_FELL, model.player, model.id, data))
 	model.position = landing
+	Hiding.after_move(state, model, events)
 	return height
 
 

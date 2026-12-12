@@ -80,8 +80,9 @@ static func run(warband: Warband, units: UnitCatalog, items: ItemCatalog) -> War
 		var unit_name: String = _unit_name(unit_id, units)
 		if count < roster.min_count:
 			check.problems.append("%s: at least %d per warband, you have %d." % [unit_name, roster.min_count, count])
-		if roster.max_count >= 0 and count > roster.max_count:
-			check.problems.append("%s: at most %d per warband, you have %d." % [unit_name, roster.max_count, count])
+		var most: int = roster_max(warband, check, unit_id, roster.max_count, units)
+		if most >= 0 and count > most:
+			check.problems.append("%s: at most %d per warband, you have %d." % [unit_name, most, count])
 	for item_id: StringName in check.item_counts:
 		var limit: int = faction.items[item_id].limit
 		if limit > 0 and check.item_counts[item_id] > limit:
@@ -193,6 +194,8 @@ static func _check_model(
 	for problem: String in unit.loadout_errors(entry.items, items, costs):
 		_add(model.problems, problem)
 	_add(model.problems, unit.upgrades_error(entry.upgrades))
+	# Brief 024: each ammunition goes on one weapon it may go on.
+	_add(model.problems, Ammunition.assignment_error(entry.ammunition, unit.pre_equipped + entry.items, items))
 	for upgrade: StringName in entry.upgrades:
 		var ability: Ability = unit.upgrade_ability(upgrade)
 		if ability != null:
@@ -201,7 +204,9 @@ static func _check_model(
 
 
 ## Each upgrade's warband limit (Trench Mole: 2, or 3 when the warband's
-## other models cost 1,000 ducats or more).
+## other models cost 1,000 ducats or more; brief 024, the Legionnaire: no
+## more than the Troopers without it). Counted per ability, whichever of its
+## options (Ranged or Melee) a model took.
 static func _check_upgrades(warband: Warband, check: WarbandCheck, units: UnitCatalog) -> void:
 	var counts: Dictionary[StringName, int] = {}
 	var abilities: Dictionary[StringName, Ability] = {}
@@ -211,18 +216,49 @@ static func _check_upgrades(warband: Warband, check: WarbandCheck, units: UnitCa
 			var ability: Ability = unit.upgrade_ability(upgrade) if unit != null else null
 			if ability == null:
 				continue
-			counts[upgrade] = counts.get(upgrade, 0) + 1
-			abilities[upgrade] = ability
-	for upgrade: StringName in counts:
+			counts[ability.id] = counts.get(ability.id, 0) + 1
+			abilities[ability.id] = ability
+	for ability_id: StringName in counts:
+		var ability: Ability = abilities[ability_id]
 		var others: int = 0
+		var without: int = 0
 		for i: int in warband.entries.size():
-			if not warband.entries[i].upgrades.has(upgrade):
-				others += check.models[i].ducats
-		var limit: int = abilities[upgrade].upgrade_limit(others)
-		if limit >= 0 and counts[upgrade] > limit:
-			check.problems.append("%s: at most %d per warband (the others cost %d ducats), you have %d." % [
-				abilities[upgrade].upgrade_label(), limit, others, counts[upgrade]
+			var entry: Warband.Entry = warband.entries[i]
+			if _has_upgrade_of(entry, ability):
+				continue
+			others += check.models[i].ducats
+			var unit: Unit = units.get_unit(entry.unit_id)
+			if unit != null and unit.abilities.has(ability):
+				without += 1
+		var limit: int = ability.upgrade_limit(others, without)
+		if limit >= 0 and counts[ability_id] > limit:
+			check.problems.append("%s: at most %d per warband (%s), you have %d." % [
+				ability.upgrade_label(), limit, ability.upgrade_limit_text(others, without), counts[ability_id]
 			])
+
+
+static func _has_upgrade_of(entry: Warband.Entry, ability: Ability) -> bool:
+	for upgrade: StringName in entry.upgrades:
+		if ability.upgrade_ids().has(upgrade):
+			return true
+	return false
+
+
+## Brief 024: the most models of `unit_id` the warband may have, the
+## roster's maximum as its unit's abilities change it (Artillery Witch
+## Battery: what the other models cost decides), -1 for none.
+static func roster_max(warband: Warband, check: WarbandCheck, unit_id: StringName, base_max: int, units: UnitCatalog) -> int:
+	var unit: Unit = units.get_unit(unit_id)
+	if unit == null:
+		return base_max
+	var others: int = 0
+	for i: int in warband.entries.size():
+		if warband.entries[i].unit_id != unit_id:
+			others += check.models[i].ducats
+	var result: int = base_max
+	for ability: Ability in unit.abilities:
+		result = ability.roster_max(result, others)
+	return result
 
 
 static func _add(list: PackedStringArray, problem: String) -> void:

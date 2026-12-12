@@ -131,6 +131,7 @@ static func place_command(state: GameState, player: int, entry: int, position: V
 	var model: Warband.Entry = state.match_state.warbands[player].entries[entry]
 	var command: PlaceModelCommand = PlaceModelCommand.for_unit(player, position, model.unit_id, model.items)
 	command.upgrade_ids = model.upgrades.duplicate()
+	command.ammunition = model.ammunition.duplicate()
 	return command
 
 

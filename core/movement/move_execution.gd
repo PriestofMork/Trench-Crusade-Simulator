@@ -82,7 +82,8 @@ static func _advance(state: GameState, events: Array[GameEvent]) -> void:
 	var leg_cost: float = 0.0
 	while staged.next < staged.segments.size():
 		var segment: MoveSegment = staged.segments[staged.next]
-		if segment.roll_before() and staged.waiting != StagedMove.CLEARED and staged.partial == 0.0:
+		# Brief 024 (Levitate): a model that floats makes no climb or jump roll.
+		if segment.roll_before() and staged.waiting != StagedMove.CLEARED and staged.partial == 0.0 and not Abilities.floats(model):
 			_move_leg(state, staged, leg, kinds, leg_cost, events)
 			staged.waiting = StagedMove.BEFORE
 			_start_risky_roll(state, staged, segment, events)
@@ -114,7 +115,7 @@ static func _advance(state: GameState, events: Array[GameEvent]) -> void:
 		staged.spent += rest
 		staged.next += 1
 		var fall: float = segment.injury_drop()
-		if fall > 0.0:
+		if fall > 0.0 and not Abilities.floats(model):
 			_move_leg(state, staged, leg, kinds, leg_cost, events)
 			staged.waiting = StagedMove.LANDING_INJURY
 			_start_injury_roll(state, staged, fall, "landing from a %s of %.1f\"" % [
@@ -198,7 +199,7 @@ static func _fail(state: GameState, staged: StagedMove, events: Array[GameEvent]
 		return
 	# It falls into the gap from over its middle.
 	var height: float = Falling.fall(state, model, segment.fall_point, events, "the jump failed")
-	if Falling.hurts(height):
+	if Falling.hurts(height) and not Abilities.floats(model):
 		staged.waiting = StagedMove.FALL_INJURY
 		_start_injury_roll(state, staged, height, "falling %.1f\"" % height, events)
 		return
@@ -215,7 +216,10 @@ static func _stop(state: GameState, staged: StagedMove, events: Array[GameEvent]
 	if staged.on_end.is_valid():
 		staged.on_end.call(state, staged, true, events)
 	var reason: String = staged.end_reason if staged.end_reason != "" else why
-	if state.turn.active_model_id == staged.model_id:
+	# Brief 024 (Talisman): a failed risky roll whose activation was kept
+	# going leaves no end_reason; the move stops, the activation goes on.
+	var standing: bool = model.on_table() and not model.down
+	if state.turn.active_model_id == staged.model_id and (staged.end_reason != "" or not standing):
 		TurnFlow.end_activation(state, events, reason)
 
 
@@ -251,6 +255,8 @@ static func _move_leg(
 	model.position = end
 	# COVER until it moves (Fortify, Dug In; brief 023) ends.
 	CoverUntilMoved.clear(model, events)
+	# Brief 024: hiding ends, its own or a hidden enemy's it comes near.
+	Hiding.after_move(state, model, events)
 	var data: Dictionary = {"path": leg.duplicate(), "kinds": kinds.duplicate(), "cost": cost, "left": staged.left()}
 	data.merge(staged.event_data)
 	events.append(GameEvent.new(GameEvent.Kind.MODEL_MOVED, staged.player, staged.model_id, data))

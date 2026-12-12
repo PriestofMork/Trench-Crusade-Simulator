@@ -30,6 +30,9 @@ var unit_id: StringName = &""
 var item_ids: Array[StringName] = []
 ## Upgrades of the unit it takes (brief 023: "trench_mole").
 var upgrade_ids: Array[StringName] = []
+## Brief 024: which weapon each ammunition it carries goes on (ammunition
+## item id -> weapon item id; Ammunition).
+var ammunition: Dictionary = {}
 ## Id of the placed model, set by apply().
 var placed_model_id: int = -1
 
@@ -68,7 +71,10 @@ func validate(state: GameState) -> String:
 		var upgrade_error: String = unit.upgrades_error(upgrade_ids)
 		if upgrade_error != "":
 			return "%s: %s" % [unit.name, upgrade_error]
-		profile = unit.profile(item_ids, state.rules.items, upgrade_ids)
+		var ammo_error: String = Ammunition.assignment_error(ammunition, unit.pre_equipped + item_ids, state.rules.items)
+		if ammo_error != "":
+			return "%s: %s" % [unit.name, ammo_error]
+		profile = unit.profile(item_ids, state.rules.items, upgrade_ids, ammunition)
 	if player != 0 and player != 1:
 		return "Player must be 0 or 1, got %d." % player
 	if not BaseSizes.is_known(base_mm):
@@ -142,8 +148,15 @@ func to_data() -> Dictionary:
 	return {
 		"type": "place_model", "player": player, "position": DataReader.vec3(position), "base_mm": base_mm,
 		"movement": movement, "markers": marker_data, "unit_id": String(unit_id), "item_ids": DataReader.names(item_ids),
-		"upgrade_ids": DataReader.names(upgrade_ids),
+		"upgrade_ids": DataReader.names(upgrade_ids), "ammunition": _ammunition_data(),
 	}
+
+
+func _ammunition_data() -> Dictionary:
+	var result: Dictionary = {}
+	for key: Variant in ammunition:
+		result[String(key)] = String(ammunition[key])
+	return result
 
 
 static func from_data(r: DataReader) -> Command:
@@ -152,6 +165,13 @@ static func from_data(r: DataReader) -> Command:
 	command.item_ids = r.strings_of("item_ids")
 	if r.data.has("upgrade_ids"):
 		command.upgrade_ids = r.strings_of("upgrade_ids")
+	if r.data.has("ammunition"):
+		var loads: Dictionary = r.dict_of("ammunition")
+		for key: Variant in loads:
+			if not key is String or not loads[key] is String:
+				r.error = "Field \"ammunition\": item id to item id."
+				return null
+			command.ammunition[StringName(key as String)] = StringName(loads[key] as String)
 	var raw: Dictionary = r.dict_of("markers")
 	for kind: Variant in raw:
 		if not kind is String or not Markers.KINDS.has(StringName(kind as String)) or not DataReader._is_whole(raw[kind]):

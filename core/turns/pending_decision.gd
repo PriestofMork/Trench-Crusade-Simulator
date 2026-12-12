@@ -51,6 +51,10 @@ enum Kind {
 	## deployable item `action_id` (the Field Shrine) or skips it
 	## (PlaceDeployableCommand).
 	PLACE_DEPLOYABLE,
+	## Brief 024, Puppet Master: `player` (the Priest's) moves model
+	## `model_id` up to `budget` inches in one straight line, or not at all
+	## (LineMoveCommand). `by_id` is the Priest.
+	LINE_MOVE,
 }
 
 ## Means either player may answer.
@@ -100,6 +104,11 @@ var on_roll_off: Callable = Callable()
 var options: Array[Vector2i] = []
 var option_labels: PackedStringArray = PackedStringArray()
 var on_choice: Callable = Callable()
+## LINE_MOVE: the model whose ability asked for it (the Priest), or -1.
+var by_id: int = -1
+## ATTACK_CHOICE (brief 024, Assault Beast): the player may also stop
+## attacking (ChooseAttackCommand with slot -1).
+var can_stop: bool = false
 
 
 func _init(p_kind: Kind, p_player: int, p_prompt: String = "") -> void:

@@ -16,6 +16,8 @@ extends RefCounted
 ## Brief 023: an optional "fireteams": [[i, j], ...] (model indices, from 0;
 ## Fireteams) and, per model, optional "upgrades": ["trench_mole"] (an
 ## ability of its unit offers each; Ability.upgrade_id()).
+## Brief 024: per model, optional "ammunition": {"incendiary_ammunition":
+## "pistol_revolver"} (which weapon each ammunition goes on; Ammunition).
 
 const FOLDER: String = "res://data/warbands"
 const PRIVATE_FOLDER: String = "res://data/private/warbands"
@@ -30,6 +32,9 @@ class Entry:
 	var name: String = ""
 	## Upgrades bought for it (brief 023: "trench_mole").
 	var upgrades: Array[StringName] = []
+	## Brief 024: the weapon each ammunition it carries goes on (ammunition
+	## item id -> weapon item id; Ammunition).
+	var ammunition: Dictionary = {}
 
 
 var id: StringName = &""
@@ -149,6 +154,13 @@ static func parse(
 			continue
 		for upgrade: Variant in raw_upgrades:
 			entry.upgrades.append(StringName(String(upgrade)))
+		var raw_ammo: Variant = model.get("ammunition", {})
+		if not raw_ammo is Dictionary:
+			errors.append("%s: \"ammunition\" must map ammunition item ids to weapon item ids." % where)
+			failed = true
+			continue
+		for key: Variant in raw_ammo:
+			entry.ammunition[StringName(String(key))] = StringName(String(raw_ammo[key]))
 		if units.get_unit(entry.unit_id) == null:
 			errors.append("%s: unknown unit '%s'." % [where, entry.unit_id])
 			failed = true
@@ -215,6 +227,11 @@ func to_data() -> Dictionary:
 			model["name"] = entry.name
 		if not entry.upgrades.is_empty():
 			model["upgrades"] = DataReader.names(entry.upgrades)
+		if not entry.ammunition.is_empty():
+			var loads: Dictionary = {}
+			for key: Variant in entry.ammunition:
+				loads[String(key)] = String(entry.ammunition[key])
+			model["ammunition"] = loads
 		models.append(model)
 	var data: Dictionary = {"name": name}
 	if description != "":

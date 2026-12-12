@@ -137,6 +137,8 @@ func target_error(target: ModelState) -> String:
 		return "Only an enemy model can be charged."
 	if not target.on_table():
 		return "Model %d is Out of Action." % target.id
+	if Hiding.target_error(target) != "":
+		return Hiding.target_error(target)
 	if MeleeZone.gap(charger, target) > RANGE_INCHES + EPSILON:
 		return "Model %d is more than %d\" away." % [target.id, int(RANGE_INCHES)]
 	if not state.rules.sight.can_see(state, charger, target):

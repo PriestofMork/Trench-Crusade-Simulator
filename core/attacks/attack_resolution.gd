@@ -48,6 +48,13 @@ var point: Vector3 = Vector3.ZERO
 var blast_hits: Array[int] = []
 ## The model whose injury roll gets the critical die, or -1.
 var critical_id: int = -1
+## Brief 024: the blast's own target (the declared model on a success, or
+## the model the point scattered onto), or -1 (Attacks.PRIMARY).
+var primary_id: int = -1
+## Brief 024 (Mighty Explosion): the model being blown back goes over a
+## ledge at the end of its line, and falls from this point.
+var blown_falls: bool = false
+var blown_fall_over: Vector3 = Vector3.ZERO
 ## The resolution this one sits inside (a Retreat), or null.
 var parent: Resolution = null
 ## A free attack: called as done(state, events) once it is over
@@ -76,6 +83,9 @@ func copy() -> Resolution:
 	result.point = point
 	result.blast_hits = blast_hits.duplicate()
 	result.critical_id = critical_id
+	result.primary_id = primary_id
+	result.blown_falls = blown_falls
+	result.blown_fall_over = blown_fall_over
 	result.parent = parent.copy() if parent != null else null
 	result.done = done
 	return result

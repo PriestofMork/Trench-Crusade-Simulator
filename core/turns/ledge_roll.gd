@@ -75,7 +75,7 @@ static func _on_roll(state: GameState, result: RollResult, events: Array[GameEve
 	var over: Vector3 = Vector3(over_2d.x, roll.ledge_point.y, over_2d.y)
 	var fall_cause: Dictionary = Cause.via_fall(roll.cause)
 	var height: float = Falling.fall(state, model, over, events, "failed ledge roll", fall_cause)
-	if not Falling.hurts(height):
+	if not Falling.hurts(height) or Abilities.floats(model):
 		_down_and_finish(state, roll, events)
 		return
 	roll.waiting = FALL_INJURY

@@ -374,7 +374,9 @@ func wall_cost(u: Vector2, su: int, v: Vector2, sv: int, preferred: Transitions.
 ## (Transitions: kind, and the height paid), both ends must be passable and
 ## the way clear of enemy zones; last_kind, last_drop and last_rise say how it
 ## was taken.
-func level_change_cost(u: Vector3, v: Vector3, max_horizontal: float) -> float:
+## Brief 024: `with_rolls` also allows the crossings that need a roll (a
+## straight-line move that climbs; LineMove).
+func level_change_cost(u: Vector3, v: Vector3, max_horizontal: float, with_rolls: bool = false) -> float:
 	last_kind = Transitions.Kind.NONE
 	last_result = Result.NO_WAY
 	var u2: Vector2 = Vector2(u.x, u.z)
@@ -404,7 +406,7 @@ func level_change_cost(u: Vector3, v: Vector3, max_horizontal: float) -> float:
 					if not Transitions.climbs(option):
 						off.append(option)
 				options = off
-			var kind: Transitions.Kind = Transitions.pick_wall_kind(options, going_up, wall_height, false)
+			var kind: Transitions.Kind = Transitions.pick_wall_kind(options, going_up, wall_height, with_rolls)
 			if kind == Transitions.Kind.NONE:
 				last_result = Result.NEEDS_ROLL if not options.is_empty() else Result.NO_WAY
 				continue
@@ -423,7 +425,7 @@ func level_change_cost(u: Vector3, v: Vector3, max_horizontal: float) -> float:
 	if best < INF:
 		last_result = Result.OK
 		last_gap = 0.0
-		last_rolls = 0
+		last_rolls = Transitions.roll_count(last_kind, last_drop) if with_rolls else 0
 	return best
 
 

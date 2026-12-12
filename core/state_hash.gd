@@ -21,6 +21,7 @@ static func data(state: GameState) -> Dictionary:
 			"markers": _keyed(model.markers), "spent": DataReader.names(model.spent_keywords), "uses": _keyed(model.item_uses),
 			"weapons": DataReader.names(model.weapons), "equipment": DataReader.names(model.equipment),
 			"cover_until_moved": String(model.cover_until_moved), "deployable": String(model.deployable),
+			"hidden": model.hidden, "removed": model.removed,
 		})
 	var t: TurnState = state.turn
 	var activated: Array = t.activated.keys()
@@ -32,6 +33,7 @@ static func data(state: GameState) -> Dictionary:
 			"activated": activated, "actions": DataReader.names(t.actions_used), "moved": t.move_action_used,
 			"stood_up": t.stood_up, "charged": t.charged.duplicate(), "shots": t.shots.duplicate(), "effects": DataReader.names(t.effects),
 			"team": t.team_ids.duplicate(), "parked": _keyed(t.parked), "team_hits": _keyed(t.team_hits), "forced": t.forced_model_id,
+			"harrowing": t.harrowing.duplicate(),
 		},
 		"mines": _keyed(state.mines),
 		"fireteams": state.fireteams.map(func(pair: Vector2i) -> Array: return [pair.x, pair.y]),
@@ -46,7 +48,10 @@ static func data(state: GameState) -> Dictionary:
 	}
 	var p: PendingDecision = state.pending
 	if p != null:
-		result["pending"] = {"kind": int(p.kind), "player": p.player, "model": p.model_id, "budget": p.budget, "prompt": p.prompt}
+		result["pending"] = {
+			"kind": int(p.kind), "player": p.player, "model": p.model_id, "budget": p.budget, "prompt": p.prompt,
+			"by": p.by_id, "can_stop": p.can_stop,
+		}
 	var m: MatchState = state.match_state
 	if m != null:
 		result["match"] = {

@@ -163,15 +163,24 @@ func base_for(item_ids: Array[StringName], catalog: ItemCatalog) -> int:
 ## pre-equipped items): its characteristics from the unit, its weapons and
 ## its other items split by category. Unknown items are left out (see
 ## loadout_error()).
-func profile(item_ids: Array[StringName], catalog: ItemCatalog, upgrades: Array[StringName] = []) -> Profile:
+func profile(
+	item_ids: Array[StringName], catalog: ItemCatalog, upgrades: Array[StringName] = [], ammunition: Dictionary = {}
+) -> Profile:
 	var weapons: Array[StringName] = []
 	var equipment: Array[StringName] = []
+	# Brief 024: the weapon each ammunition goes on is carried loaded (once).
+	var loading: Dictionary = {}
+	for ammo: Variant in ammunition:
+		loading[StringName(String(ammunition[ammo]))] = StringName(String(ammo))
 	for item_id: StringName in pre_equipped + item_ids:
 		var item: Weapon = catalog.get_item(item_id)
 		if item == null:
 			continue
 		if item.is_equipment():
 			equipment.append(item_id)
+		elif loading.has(item_id):
+			weapons.append(Ammunition.loaded_id(item_id, loading[item_id]))
+			loading.erase(item_id)
 		else:
 			weapons.append(item_id)
 	# The model keywords and abilities its items give it (brief 013).
@@ -197,7 +206,13 @@ func profile(item_ids: Array[StringName], catalog: ItemCatalog, upgrades: Array[
 		for id: StringName in ability.alternative_melee_weapons():
 			if not weapons.has(id):
 				weapons.append(id)
-	var result: Profile = Profile.new(movement, ranged, melee, armour, weapons, equipment, model_keywords, melee_hands, ranged_hands)
+	# Characteristics an upgrade changes (brief 024: the Legionnaire's +1).
+	var stats: Dictionary = {"ranged": ranged, "melee": melee}
+	for upgrade: StringName in upgrades:
+		var by: Ability = upgrade_ability(upgrade)
+		if by != null:
+			stats.merge(by.upgrade_stats(upgrade), true)
+	var result: Profile = Profile.new(movement, int(stats["ranged"]), int(stats["melee"]), armour, weapons, equipment, model_keywords, melee_hands, ranged_hands)
 	result.unit = self
 	result.abilities = model_abilities
 	return result
@@ -207,7 +222,7 @@ func profile(item_ids: Array[StringName], catalog: ItemCatalog, upgrades: Array[
 ## Trench Mole), or null.
 func upgrade_ability(upgrade_id: StringName) -> Ability:
 	for ability: Ability in abilities:
-		if ability.upgrade_id() != &"" and ability.upgrade_id() == upgrade_id:
+		if upgrade_id != &"" and ability.upgrade_ids().has(upgrade_id):
 			return ability
 	return null
 
@@ -216,7 +231,7 @@ func upgrade_ability(upgrade_id: StringName) -> Ability:
 func upgrade_abilities() -> Array[Ability]:
 	var result: Array[Ability] = []
 	for ability: Ability in abilities:
-		if ability.upgrade_id() != &"":
+		if not ability.upgrade_ids().is_empty():
 			result.append(ability)
 	return result
 
@@ -234,12 +249,18 @@ func upgrade_keywords(upgrades: Array[StringName]) -> Array[KeywordEntry]:
 ## Why a model of this unit may not take `upgrades`, or "".
 func upgrades_error(upgrades: Array[StringName]) -> String:
 	var seen: Array[StringName] = []
+	var by: Array[Ability] = []
 	for upgrade: StringName in upgrades:
-		if upgrade_ability(upgrade) == null:
+		var ability: Ability = upgrade_ability(upgrade)
+		if ability == null:
 			return "%s has no upgrade '%s'." % [name, upgrade]
 		if seen.has(upgrade):
 			return "Upgrade '%s' is listed twice." % upgrade
+		if by.has(ability):
+			# Brief 024: one option of an upgrade (the Legionnaire: Ranged or Melee).
+			return "%s: choose one option only." % ability.upgrade_label()
 		seen.append(upgrade)
+		by.append(ability)
 	return ""
 
 

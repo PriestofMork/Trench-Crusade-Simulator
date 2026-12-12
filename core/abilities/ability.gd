@@ -133,6 +133,23 @@ func upgrade_id() -> StringName:
 	return &""
 
 
+## Brief 024: every upgrade id this ability offers, of which a model takes
+## at most one (the Legionnaire: Ranged or Melee). Default: upgrade_id().
+func upgrade_ids() -> Array[StringName]:
+	return [upgrade_id()] if upgrade_id() != &"" else [] as Array[StringName]
+
+
+## The label of upgrade `upgrade` (one of upgrade_ids()).
+func upgrade_option_label(_upgrade: StringName) -> String:
+	return upgrade_label()
+
+
+## Brief 024: what upgrade `upgrade` changes in the model's characteristics,
+## by ModelState property name ({"ranged": 1}): the new value of each.
+func upgrade_stats(_upgrade: StringName) -> Dictionary:
+	return {}
+
+
 ## The upgrade's label, cost (ducats) and the model keywords it gives.
 func upgrade_label() -> String:
 	return label
@@ -148,9 +165,15 @@ func upgrade_keywords() -> Array[KeywordEntry]:
 
 ## How many models of a warband may take the upgrade, when everything else
 ## in it (the models without the upgrade, with their items) costs
-## `others_ducats`; -1 for no limit.
-func upgrade_limit(_others_ducats: int) -> int:
+## `others_ducats` and `without_upgrade` models of the units offering it
+## have not taken it (brief 024: Legionnaires); -1 for no limit.
+func upgrade_limit(_others_ducats: int, _without_upgrade: int = 0) -> int:
 	return -1
+
+
+## The reason shown with the limit ("the others cost 950 ducats").
+func upgrade_limit_text(others_ducats: int, _without_upgrade: int) -> String:
+	return "the others cost %d ducats" % others_ducats
 
 
 ## A deployed piece of an item with this ability counts as this many extra
@@ -181,3 +204,81 @@ func alternative_melee_weapons() -> Array[StringName]:
 ## At the start of the game (when the first turn begins), for `model`.
 func on_game_start(_state: GameState, _model: ModelState, _events: Array[GameEvent]) -> void:
 	pass
+
+
+# --- Brief 024 -------------------------------------------------------------------
+
+
+## When `model`, which has this ability, has just been taken Out of Action
+## (Dark Blessing, Fiery Exodus).
+func on_out_of_action(_state: GameState, _model: ModelState, _events: Array[GameEvent]) -> void:
+	pass
+
+
+## Whether `model` (with this ability) may keep its activation going after
+## its risky roll failed, once a game, if its player says so (Talisman). The
+## ability records the use itself (use_saving()).
+func can_save_risky_failure(_state: GameState, _model: ModelState) -> bool:
+	return false
+
+
+func use_saving(_state: GameState, _model: ModelState, _events: Array[GameEvent]) -> void:
+	pass
+
+
+## Whether `model` (with this ability) may take `action` once more this
+## activation although it took it already (Harrowing Assault: a second Fight).
+func allows_repeat(_state: GameState, _model: ModelState, _action: ActionDef) -> bool:
+	return false
+
+
+## Whether the unit's own fixed weapons (pre-equipped) take no hands (the
+## War Wolf's built-in weapons; Assault Beast).
+func built_in_weapons_take_no_hands() -> bool:
+	return false
+
+
+## The attacks a Fight by `attacker` (with this ability) may make next,
+## from `options` (Attacks.fight_options()): Assault Beast orders them.
+## `attack` is the Fight under way.
+func fight_options(_state: GameState, _attacker: ModelState, _attack: AttackResolution, options: Array[Vector2i]) -> Array[Vector2i]:
+	return options
+
+
+## Whether `attacker` (with this ability) may stop a Fight before its next
+## attack (Assault Beast: a second attack is its choice).
+func fight_may_stop(_state: GameState, _attacker: ModelState, _attack: AttackResolution) -> bool:
+	return false
+
+
+## After one melee attack of `attacker` (with this ability) is over, in the
+## Fight `attack` (Harrowing Assault notes a target taken Down or Out of
+## Action by its item).
+func after_melee_attack(_state: GameState, _attacker: ModelState, _attack: AttackResolution) -> void:
+	pass
+
+
+## After `attacker`'s Fight action is over (Harrowing Assault: the 3" move).
+## Returns whether it opened something the player answers.
+func after_fight(_state: GameState, _attacker: ModelState, _events: Array[GameEvent]) -> bool:
+	return false
+
+
+## Whether a model with this ability makes no risky roll to climb or jump
+## and no injury roll when it falls (Levitate).
+func floats() -> bool:
+	return false
+
+
+## After the injury roll of a blast hit by an item with this ability against
+## `model_id` (Mighty Explosion); `done(state, events)` carries the blast on.
+## Returns whether it took over (and will call `done`).
+func after_blast_injury(_state: GameState, _attack: AttackResolution, _model_id: int, _events: Array[GameEvent], _done: Callable) -> bool:
+	return false
+
+
+## The most models of the unit with this ability a warband may have, given
+## the roster's `base_max` (-1: none) and what everything else in the
+## warband costs, `others_ducats` (Artillery Witch Battery).
+func roster_max(base_max: int, _others_ducats: int) -> int:
+	return base_max

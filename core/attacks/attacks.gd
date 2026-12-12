@@ -56,6 +56,14 @@ const FUMBLE_TOTAL: int = 2
 ## Context id on an injury roll (brief 023): the attacker's Fireteam partner
 ## hit this target earlier in the joint activation (Concentrated Attack).
 const CONCENTRATED: StringName = &"concentrated_attack"
+## Brief 024: ATTACK_CHOICE answered with this slot stops the Fight (can_stop).
+const STOP: int = -1
+## Brief 024: on an injury roll, the model was the attack's own target (the
+## declared one on a success, or the one under a scattered point), not just
+## caught in the blast (Infernal Strike).
+const PRIMARY: StringName = &"primary_target"
+## Brief 024: on a blast's injury rolls, the blast's point (Duck).
+const BLAST_POINT: StringName = &"blast_point"
 
 
 ## Edge to edge between the two models' cylinders, in 3D, ignoring terrain.
@@ -183,6 +191,9 @@ static func target_error(
 		return "Model %d is Out of Action." % target.id
 	if enemy_only and target.player == attacker.player:
 		return "Model %d is not an enemy." % target.id
+	if weapon.is_ranged() and target.player != attacker.player and Hiding.target_error(target) != "":
+		# Brief 024: a hidden model is never picked as a ranged target.
+		return Hiding.target_error(target)
 	if weapon.is_ranged() and not in_range(weapon, attacker, target):
 		return "Model %d is out of range: %.1f\" away, %s reaches %s." % [
 			target.id, distance(attacker, target), weapon.name, weapon.range_text()
@@ -236,6 +247,8 @@ static func start_shoot(
 ) -> void:
 	var attack: AttackResolution = _new_resolution(state, model, action.id, RANGED)
 	state.resolution = attack
+	# Brief 024: a ranged attack ends the shooter's hiding.
+	Hiding.reveal(model, "it made a ranged attack", events)
 	var used: int = shot_slot(state, model, slot)
 	if state.turn.active_model_id == model.id:
 		state.turn.shots.append(used)
@@ -298,6 +311,8 @@ static func choice_error(state: GameState, player: int, slot: int, target_id: in
 	var error: String = PendingDecision.check(state, PendingDecision.Kind.ATTACK_CHOICE, player)
 	if error != "":
 		return error
+	if slot == STOP and state.pending.can_stop:
+		return ""
 	if not state.pending.attack_options.has(Vector2i(slot, target_id)):
 		return "Not one of the attacks on offer: weapon %d against model %d." % [slot, target_id]
 	return ""
@@ -305,6 +320,9 @@ static func choice_error(state: GameState, player: int, slot: int, target_id: in
 
 ## Answers ATTACK_CHOICE.
 static func choose(state: GameState, slot: int, target_id: int, events: Array[GameEvent]) -> void:
+	if slot == STOP:
+		stop_fight(state, events)
+		return
 	state.pending = null
 	_begin_attack(state, slot, target_id, events)
 
@@ -351,6 +369,9 @@ static func fight_options(state: GameState, attack: AttackResolution) -> Array[V
 			if is_alternative(attacker, slot):
 				# Used instead of every other melee weapon (the Shovel; brief 023).
 				alternatives.append(slot)
+			elif built_in_free(attacker, slot):
+				# Brief 024 (Assault Beast): built-in weapons hold no hands.
+				continue
 			elif Keywords.two_handed_melee(attacker.weapon_in(state.rules.items, slot), attacker):
 				two_handed.append(slot)
 		if not two_handed.is_empty():
@@ -358,7 +379,28 @@ static func fight_options(state: GameState, attack: AttackResolution) -> Array[V
 	for slot: int in _distinct_slots(attacker, slots, attack.main_slot):
 		for enemy: int in enemies:
 			options.append(Vector2i(slot, enemy))
+	# Brief 024: the attacker's abilities may narrow them (Assault Beast).
+	for ability: Ability in attacker.abilities:
+		options = ability.fight_options(state, attacker, attack, options)
 	return options
+
+
+## Whether `slot` holds one of the unit's own weapons and they take no hands
+## (brief 024, Assault Beast).
+static func built_in_free(attacker: ModelState, slot: int) -> bool:
+	if attacker.unit == null or slot < 0 or slot >= attacker.weapons.size():
+		return false
+	return attacker.unit.pre_equipped.has(attacker.weapons[slot]) and Abilities.built_in_weapons_take_no_hands(attacker)
+
+
+## Whether `attacker` may stop its Fight before the next attack (brief 024).
+static func fight_may_stop(state: GameState, attacker: ModelState, attack: AttackResolution) -> bool:
+	if attack.attacks_made == 0:
+		return false
+	for ability: Ability in attacker.abilities:
+		if ability.fight_may_stop(state, attacker, attack):
+			return true
+	return false
 
 
 static func _next_fight_attack(state: GameState, events: Array[GameEvent]) -> void:
@@ -372,7 +414,25 @@ static func _next_fight_attack(state: GameState, events: Array[GameEvent]) -> vo
 		_finish(state, events)
 		return
 	var which: String = "first (main-hand)" if attack.attacks_made == 0 else "next (another weapon is off-hand, -1 die)"
-	_choose_or_begin(state, attacker, options, "Model %d fights: choose the weapon and target of its %s attack." % [attacker.id, which], events)
+	var prompt: String = "Model %d fights: choose the weapon and target of its %s attack." % [attacker.id, which]
+	if fight_may_stop(state, attacker, attack):
+		# Brief 024 (Assault Beast): a further attack is the player's choice.
+		var decision: PendingDecision = PendingDecision.new(PendingDecision.Kind.ATTACK_CHOICE, attacker.player, prompt + " Or stop attacking.")
+		decision.model_id = attacker.id
+		decision.attack_options = options
+		decision.can_stop = true
+		TurnFlow.ask(state, decision, events)
+		return
+	_choose_or_begin(state, attacker, options, prompt, events)
+
+
+## Brief 024: the player stops the Fight before its next attack (only when
+## ATTACK_CHOICE says can_stop).
+static func stop_fight(state: GameState, events: Array[GameEvent]) -> void:
+	state.pending = null
+	var attack: AttackResolution = state.resolution as AttackResolution
+	attack.slots_left.clear()
+	_finish(state, events)
 
 
 ## The next of a Shoot's attacks (AUTOMATIC): against one of the targets the
@@ -431,6 +491,7 @@ static func _begin_attack(state: GameState, slot: int, target_id: int, events: A
 	attack.target_id = target_id
 	attack.blast_hits.clear()
 	attack.critical_id = -1
+	attack.primary_id = -1
 	# BLAST (brief 014): the point is the target's base centre, or the one chosen.
 	attack.has_point = attack.attack_kind == RANGED and Keywords.blast_radius(weapon, attacker) > 0.0
 	attack.point = target.position if target != null else point
@@ -620,6 +681,7 @@ static func _blast(state: GameState, critical_id: int, critical: bool, events: A
 		hit.push_front(critical_id)
 	attack.blast_hits = hit.duplicate()
 	attack.critical_id = critical_id if critical else -1
+	attack.primary_id = critical_id if critical_id != -1 else _model_under(state, attack.point, hit)
 	events.append(GameEvent.new(GameEvent.Kind.BLAST_HITS, attack.player, attacker.id, {
 		"point": attack.point, "radius": radius, "hit_ids": hit, "weapon": weapon.name,
 	}))
@@ -641,7 +703,32 @@ static func _next_blast_injury(state: GameState, events: Array[GameEvent]) -> vo
 
 
 static func _on_blast_injury(state: GameState, _result: RollResult, events: Array[GameEvent]) -> void:
+	# Brief 024: an ability of the weapon may act on the model first
+	# (Mighty Explosion); it then calls continue_blast().
+	var attack: AttackResolution = state.resolution as AttackResolution
+	var weapon: Weapon = state.get_model(attack.attacker_id).weapon_in(state.rules.items, attack.slot)
+	for ability: Ability in weapon.abilities:
+		if ability.after_blast_injury(state, attack, attack.target_id, events, Callable()):
+			return
 	_next_blast_injury(state, events)
+
+
+## Brief 024: the blast goes on with its next injury roll (once an ability
+## that took over in after_blast_injury() is done; the attack is on
+## GameState.resolution again).
+static func continue_blast(state: GameState, events: Array[GameEvent]) -> void:
+	_next_blast_injury(state, events)
+
+
+## The model among `hit` whose base the point lies on (a scatter or a
+## fumble landing on a model), or -1. The attacker's own base after a fumble
+## counts too, so the caller sees it.
+static func _model_under(state: GameState, point: Vector3, hit: Array[int]) -> int:
+	for id: int in hit:
+		var model: ModelState = state.get_model(id)
+		if model != null and Vector2(model.position.x - point.x, model.position.z - point.z).length() <= model.base_radius_inches() + Within.SLACK:
+			return id
+	return -1
 
 
 ## `done` (default _on_injury) carries on once it is resolved.
@@ -668,6 +755,10 @@ static func _injury_roll(state: GameState, critical: bool, events: Array[GameEve
 	}
 	if concentrated:
 		request.context[CONCENTRATED] = true
+	if attack.has_point:
+		request.context[BLAST_POINT] = attack.point
+		if target.id == attack.primary_id and target.player != attack.player:
+			request.context[PRIMARY] = true
 	request.on_resolved = on_done
 	RollPipeline.start(state, request, events)
 
@@ -687,6 +778,11 @@ static func _miss(state: GameState, attack: AttackResolution, reason: String, ev
 ## standing on the table stops the rest.
 static func _attack_over(state: GameState, events: Array[GameEvent]) -> void:
 	var attack: AttackResolution = state.resolution as AttackResolution
+	if attack.attack_kind == MELEE:
+		# Brief 024: abilities note how the attack went (Harrowing Assault).
+		var by: ModelState = state.get_model(attack.attacker_id)
+		for ability: Ability in by.abilities:
+			ability.after_melee_attack(state, by, attack)
 	if attack.action_id != &"" and attack.attack_kind == MELEE and not attack.free:
 		_next_fight_attack(state, events)
 		return
@@ -728,3 +824,11 @@ static func _finish(state: GameState, events: Array[GameEvent]) -> void:
 			attack.end_reason = "%s (%s)" % [ends.keyword.label, weapon.name]
 	if attack.end_reason != "" and state.turn.active_model_id == attack.model_id:
 		TurnFlow.end_activation(state, events, attack.end_reason)
+		return
+	if attack.attack_kind == MELEE and attack.end_reason == "" and state.turn.active_model_id == attack.model_id:
+		# Brief 024: what the attacker's abilities do after its Fight (Harrowing Assault).
+		var fighter: ModelState = state.get_model(attack.attacker_id)
+		if fighter != null and fighter.on_table():
+			for ability: Ability in fighter.abilities:
+				if ability.after_fight(state, fighter, events):
+					return

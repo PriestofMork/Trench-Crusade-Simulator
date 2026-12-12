@@ -34,6 +34,7 @@ static func take(state: GameState) -> GameSnapshot:
 			"spent_keywords": model.spent_keywords.duplicate(),
 			"item_uses": model.item_uses.duplicate(),
 			"cover_until_moved": model.cover_until_moved, "deployable": model.deployable,
+			"hidden": model.hidden, "removed": model.removed,
 		})
 	snapshot._next_model_id = state._next_model_id
 	snapshot._turn = _copy_turn(state.turn)
@@ -68,6 +69,8 @@ func restore(state: GameState) -> void:
 		model.spent_keywords.assign(data["spent_keywords"])
 		model.item_uses.assign(data["item_uses"])
 		model.cover_until_moved = data["cover_until_moved"]
+		model.hidden = data["hidden"]
+		model.removed = data["removed"]
 		model.set_profile(data["profile"])
 		model.markers.clear()
 		for kind: StringName in markers:

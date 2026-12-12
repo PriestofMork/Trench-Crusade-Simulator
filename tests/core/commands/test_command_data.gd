@@ -23,6 +23,7 @@ func _samples() -> Array[Command]:
 		DeployModelCommand.new(1, 2, Vector3(45, 0, 4.5)),
 		EndActivationCommand.new(0, 5),
 		MoraleChoiceCommand.new(1, true),
+		LineMoveCommand.new(0, Vector2(0.6, -0.8), 4.5),
 		MoveCommand.new(0, 2, [Vector3(1, 0, 1), Vector3(2.0 / 7.0, 1.5, 3)] as Array[Vector3], Transitions.DescentMode.CLIMB_DOWN),
 		place,
 		PlaceDeployableCommand.new(1, Vector3(3, 0, 4.5)),

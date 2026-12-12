@@ -14,6 +14,11 @@ var order: Array[int] = []
 var next: int = 0
 
 
+## The free attacks are over (brief 024: PuppetMove goes on differently).
+func attacks_over(state: GameState, events: Array[GameEvent]) -> void:
+	RetreatBehaviour.retreat_move(state, events)
+
+
 func copy() -> Resolution:
 	var result: RetreatResolution = RetreatResolution.new()
 	copy_into(result)

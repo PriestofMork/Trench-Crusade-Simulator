@@ -41,6 +41,8 @@ func _build() -> void:
 		ConsumableKeyword.new(), BlastKeyword.new(), ScatterKeyword.new(), FumbleKeyword.new(),
 		# Brief 023.
 		DeployableKeyword.new(), MinedKeyword.new(),
+		# Brief 024.
+		IgnoreElevatedKeyword.new(), AmmunitionKeyword.new(), AmmunitionNotKeyword.new(),
 	]:
 		add(keyword)
 	# Model keywords.
@@ -48,6 +50,8 @@ func _build() -> void:
 		StrongKeyword.new(), NegateKeyword.new(), BlessedKeyword.new(), DemonicKeyword.new(), FearKeyword.new(),
 		GolemKeyword.new(), RegenerateKeyword.new(), ToughKeyword.new(), SkirmisherKeyword.new(),
 		LeaderKeyword.new(), InfiltratorKeyword.new(), CoverKeyword.new(),
+		# Brief 024.
+		ArtificialKeyword.new(), DifficultTerrainKeyword.new(),
 	]:
 		add(keyword)
 

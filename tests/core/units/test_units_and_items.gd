@@ -95,7 +95,7 @@ func test_a_private_folder_adds_units_and_items_and_ids_must_differ() -> void:
 
 func test_unit_load_errors_are_clear() -> void:
 	var cases: Array = [
-		[{"tags": ["levitate"]}, "unknown tag 'levitate'"],
+		[{"tags": ["teleport"]}, "unknown tag 'teleport'"],
 		[{"tags": ["HEAVY"]}, "a weapon keyword"],
 		[{"tags": ["MELEE"]}, "an item's tag"],
 		[{"tags": ["ELITE", "TROOPER"]}, "two ranks"],

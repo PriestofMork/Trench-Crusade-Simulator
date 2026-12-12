@@ -13,5 +13,10 @@ func unavailable_reason(state: GameState, model: ModelState, _action: ActionDef)
 	return ""
 
 
+## Brief 024: an ability may allow a second Fight (Harrowing Assault).
+func repeat_allowed(state: GameState, model: ModelState, action: ActionDef) -> bool:
+	return Abilities.allows_repeat(state, model, action)
+
+
 func begin(state: GameState, model: ModelState, action: ActionDef, events: Array[GameEvent], _plan: ActionPlan = null) -> void:
 	Attacks.start_fight(state, model, action, events)

@@ -77,6 +77,14 @@ static func _next_attack(state: GameState, events: Array[GameEvent]) -> void:
 			continue
 		state.rules.free_attack.resolve(state, attacker.id, model.id, events, _attack_done)
 		return
+	# Brief 024: a Puppet Master move that leaves melee goes on its own way.
+	retreat.attacks_over(state, events)
+
+
+## The free attacks are over: the move, if the model still stands.
+static func retreat_move(state: GameState, events: Array[GameEvent]) -> void:
+	var retreat: RetreatResolution = state.resolution as RetreatResolution
+	var model: ModelState = state.get_model(retreat.model_id)
 	state.resolution = null
 	var standing: bool = model.on_table() and not model.down
 	if retreat.end_reason != "" or not standing:

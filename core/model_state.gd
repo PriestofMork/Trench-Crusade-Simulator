@@ -57,6 +57,13 @@ var cover_until_moved: StringName = &""
 ## item id; &"" for a model. It never activates and counts for nothing a
 ## model counts for (Deployables).
 var deployable: StringName = &""
+## Brief 024, Hide: hidden from enemy ranged attacks and charges until it
+## moves, charges, retreats, shoots or an enemy comes within 1.5" (Hiding).
+var hidden: bool = false
+## Brief 024, Law of Hell: removed from the game, which is not Out of Action.
+## It is off the table and no longer counts for its warband (morale), and no
+## VP or deed treats it as taken Out of Action.
+var removed: bool = false
 
 
 func _init(
@@ -69,9 +76,10 @@ func _init(
 	movement = p_movement
 
 
-## Whether the model is still on the table (not Out of Action).
+## Whether the model is still on the table (not Out of Action, not removed
+## from the game).
 func on_table() -> bool:
-	return not out_of_action
+	return not out_of_action and not removed
 
 
 ## Whether it is a deployed piece (a Field Shrine) rather than a model.

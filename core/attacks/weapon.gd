@@ -132,6 +132,30 @@ func unusable_reason() -> String:
 	return "%s cannot be used yet: %s not implemented." % [name, ", ".join(names)]
 
 
+## A copy of this item as `p_id`, named `p_name`, with keywords `extra`
+## added (brief 024: a weapon loaded with ammunition; Ammunition).
+func loaded_copy(p_id: StringName, p_name: String, extra: Array[KeywordEntry]) -> Weapon:
+	var copy: Weapon = Weapon.new()
+	copy.id = p_id
+	copy.name = p_name
+	copy.kind = kind
+	copy.kinds = kinds.duplicate()
+	copy.hands = hands
+	copy.armour = armour
+	copy.cost = cost
+	copy.limit = limit
+	copy.restrictions = restrictions.duplicate()
+	copy.range_inches = range_inches
+	copy.shoot_actions = shoot_actions
+	copy.uses_per_game = uses_per_game
+	copy.keywords = keywords.duplicate()
+	copy.keywords.append_array(extra)
+	copy.abilities = abilities.duplicate()
+	copy.model_keywords = model_keywords.duplicate()
+	copy.not_implemented = not_implemented.duplicate()
+	return copy
+
+
 ## "Bolt Carbine: RANGED(22), 2-HANDED, +1 DICE".
 func describe() -> String:
 	return "%s: %s" % [name, ", ".join(tag_texts())]
