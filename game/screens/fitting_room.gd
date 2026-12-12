@@ -17,8 +17,12 @@ extends Node3D
 ## others as ghosts: click one to pick it), the two marker points and the
 ## weapon moved onto them.
 ##
-## A picked handle shows Blender's tool: drag an arrow to move along it, a
-## ring to turn about it, the handle itself to move freely. Keys as Blender:
+## A picked handle shows Blender's tool for the mode picked with the Move,
+## Rotate and Scale buttons: arrows to move along, rings to turn about, a
+## square to scale by; dragging the handle itself moves, turns or scales
+## freely. An elbow turned swings the forearm (and what its hand holds). An
+## upper arm's handle turns it about its own length only (a twist the arm's
+## solving left in it), its elbow and hand kept. Keys as Blender:
 ## G move, R rotate, X Y Z lock an axis (again: its local axis), click or
 ## Enter confirms, right click or Esc cancels. Ctrl+Z, Ctrl+Shift+Z (Ctrl+Y):
 ## undo, redo. Middle drag (or right drag) orbits, Shift+middle drag pans,
@@ -39,6 +43,9 @@ const HAND_R: String = "Right hand"
 const HAND_L: String = "Left hand"
 const ELBOW_R: String = "Right elbow"
 const ELBOW_L: String = "Left elbow"
+## The upper arms' twist (about their own length).
+const UPPER_R: String = "Right upper arm"
+const UPPER_L: String = "Left upper arm"
 const SHOULDER_R: String = "Right shoulder"
 const SHOULDER_L: String = "Left shoulder"
 const WAIST: String = "Waist"
@@ -48,8 +55,12 @@ const SHIELD: String = "Shield"
 const MARKER_R: String = "Right marker"
 const MARKER_L: String = "Left marker"
 ## Handles that only turn, and those that only move.
-const TURN_ONLY: Array[String] = [WAIST, CHEST, HEAD]
-const MOVE_ONLY: Array[String] = [ELBOW_R, ELBOW_L, MARKER_R, MARKER_L]
+const TURN_ONLY: Array[String] = [WAIST, CHEST, HEAD, UPPER_R, UPPER_L]
+## Handles that turn only about one axis of their own (the tool's Y).
+const TWIST: Array[String] = [UPPER_R, UPPER_L]
+const MOVE_ONLY: Array[String] = [MARKER_R, MARKER_L]
+## The tool's modes (the buttons): what the tool shows and a handle does when dragged.
+const TOOL_MODES: Dictionary[String, String] = {"G": "Move", "R": "Rotate", "S": "Scale"}
 
 const RIGHT_COLOUR: Color = Color(1.0, 0.35, 0.3)
 const LEFT_COLOUR: Color = Color(0.35, 0.9, 0.4)
@@ -81,6 +92,9 @@ var weapon_key: String = ""
 var picked: String = ""
 ## The tool's axes: the handle's own (true) or the world's.
 var local_axes: bool = false
+## The tool's mode: "G" move, "R" rotate, "S" scale.
+var tool_mode: String = "G"
+var _tool_buttons: Dictionary[String, Button] = {}
 
 var _units_shown: Array[StringName] = []
 var _rig_key: String = ""
@@ -149,6 +163,7 @@ func _ready() -> void:
 	_hand_library = library.pose_library()
 	_build_world()
 	_build_panels()
+	pick_tool_mode(tool_mode)
 	if not _units_shown.is_empty():
 		pick_unit(_units_shown[0])
 
@@ -460,6 +475,7 @@ func _handles() -> Dictionary[String, Vector3]:
 		if grip != null:
 			result[HAND_R if right else HAND_L] = to_world * grip.at
 		result[ELBOW_R if right else ELBOW_L] = to_world * ArmIK.elbow_of(_skeleton, side)
+		result[UPPER_R if right else UPPER_L] = to_world * ArmIK.shoulder_of(_skeleton, side).lerp(ArmIK.elbow_of(_skeleton, side), 0.5)
 		result[SHOULDER_R if right else SHOULDER_L] = to_world * ArmIK.shoulder_of(_skeleton, side)
 	for entry: Array in [[WAIST, "Spine"], [CHEST, _chest_bone()], [HEAD, "Head"]]:
 		var bone: int = _skeleton.find_bone(String(entry[1]))
@@ -482,12 +498,28 @@ func _handle_basis(handle: String) -> Basis:
 			return (to_world * _main_frame.basis).orthonormalized()
 		OFF:
 			return (to_world * _off_frame.basis).orthonormalized()
+		UPPER_R, UPPER_L:
+			# Y along the bone, shoulder to elbow.
+			var side: String = RigPosing.RIGHT if handle == UPPER_R else RigPosing.LEFT
+			var along: Vector3 = (to_world * (ArmIK.elbow_of(_skeleton, side) - ArmIK.shoulder_of(_skeleton, side))).normalized()
+			var across: Vector3 = along.cross(Vector3.FORWARD if absf(along.z) < 0.9 else Vector3.RIGHT).normalized()
+			return Basis(across, along, across.cross(along).normalized())
 		HAND_R, HAND_L:
 			return (to_world * ArmIK.hand_of(_skeleton, RigPosing.RIGHT if handle == HAND_R else RigPosing.LEFT).basis).orthonormalized()
 		SHIELD:
 			if _shield_node != null:
 				return _shield_node.global_basis.orthonormalized()
 	return Basis.IDENTITY
+
+
+## What dragging `handle` does in the tool's mode: the mode if the handle
+## allows it, else what it does allow.
+func _how_for(handle: String) -> String:
+	var parts: int = _parts_of(handle)
+	var want: int = {"G": FittingGizmo.MOVE, "R": FittingGizmo.TURN, "S": FittingGizmo.SCALE}[tool_mode]
+	if parts & want:
+		return tool_mode
+	return "R" if parts == FittingGizmo.TURN else "G"
 
 
 func _parts_of(handle: String) -> int:
@@ -542,8 +574,12 @@ func _draw() -> void:
 	_gizmo.tool_parts = 0
 	if handles.has(picked):
 		_gizmo.tool_at = _tf.get("at", handles[picked])
-		_gizmo.tool_basis = _handle_basis(picked) if local_axes else Basis.IDENTITY
-		_gizmo.tool_parts = _parts_of(picked)
+		var twist: bool = TWIST.has(picked)
+		_gizmo.tool_basis = _handle_basis(picked) if local_axes or twist else Basis.IDENTITY
+		_gizmo.tool_only = "turn1" if twist else ""
+		var want: int = {"G": FittingGizmo.MOVE, "R": FittingGizmo.TURN, "S": FittingGizmo.SCALE}[tool_mode]
+		# A handle that cannot do the mode's shows what it can.
+		_gizmo.tool_parts = _parts_of(picked) & want if _parts_of(picked) & want else _parts_of(picked)
 	if not _tf.is_empty() and Vector3(_tf["axis"]) != Vector3.ZERO:
 		var axis: Vector3 = _tf["axis"]
 		var at: Vector3 = _tf["at"]
@@ -573,12 +609,10 @@ func _key(event: InputEventKey) -> void:
 		redo()
 		return
 	match key:
-		KEY_G:
-			_start(picked, "G", get_viewport().get_mouse_position(), false)
-		KEY_R:
-			_start(picked, "R", get_viewport().get_mouse_position(), false)
-		KEY_S:
-			_start(picked, "S", get_viewport().get_mouse_position(), false)
+		KEY_G, KEY_R, KEY_S:
+			var how: String = {KEY_G: "G", KEY_R: "R", KEY_S: "S"}[key]
+			pick_tool_mode(how)
+			_start(picked, how, get_viewport().get_mouse_position(), false)
 		KEY_X, KEY_Y, KEY_Z:
 			_lock([KEY_X, KEY_Y, KEY_Z].find(key))
 		KEY_ENTER, KEY_KP_ENTER:
@@ -596,7 +630,7 @@ func _key(event: InputEventKey) -> void:
 ## X, Y, Z during a transform: the world axis, pressed again the handle's own,
 ## a third time free.
 func _lock(axis: int) -> void:
-	if _tf.is_empty():
+	if _tf.is_empty() or TWIST.has(String(_tf["handle"])):
 		return
 	if int(_tf["axis_key"]) != axis:
 		_tf["axis_key"] = axis
@@ -703,7 +737,7 @@ func _mouse_motion(event: InputEventMouseMotion) -> void:
 	elif not _press.is_empty() and Vector2(_press["mouse"]).distance_to(event.position) > DRAG_PIXELS:
 		var handle: String = _press["handle"]
 		_press = {}
-		_start(handle, "R" if TURN_ONLY.has(handle) else "G", event.position, true)
+		_start(handle, _how_for(handle), event.position, true)
 		_update(event.position)
 	elif _orbiting:
 		_yaw -= event.relative.x * 0.008
@@ -732,12 +766,18 @@ func _start(handle: String, how: String, mouse: Vector2, drag: bool) -> void:
 		how = "G"
 	if how == "S" and handle != WEAPON:
 		return
+	var twist: bool = TWIST.has(handle)
 	_tf = {
 		"handle": handle, "how": how, "axis": Vector3.ZERO, "axis_key": -1, "axis_local": false, "mouse": mouse,
 		"at": handles[handle], "drag": drag, "data": fits.snapshot(),
 		"bones": RigPosing.snapshot(_skeleton) if _skeleton != null else [], "main": _main_frame, "off": _off_frame,
 		"pose_scale": _pose_scale(), "factor": 1.0,
 	}
+	if twist:
+		# Only about its own length.
+		_tf["axis"] = _handle_basis(handle).y
+		_tf["axis_key"] = 1
+		_tf["axis_local"] = true
 	_fill_status()
 
 
@@ -829,13 +869,22 @@ func _update(mouse: Vector2) -> void:
 				_main_frame.affine_inverse() * (s * (_main_frame * point)))
 		ELBOW_R, ELBOW_L:
 			var side: String = RigPosing.RIGHT if handle == ELBOW_R else RigPosing.LEFT
-			ArmIK.solve(_skeleton, side, ArmIK.hand_of(_skeleton, side), s * ArmIK.elbow_of(_skeleton, side))
+			if moving:
+				# Where the elbow points; the hand stays.
+				ArmIK.solve(_skeleton, side, ArmIK.hand_of(_skeleton, side), s * ArmIK.elbow_of(_skeleton, side))
+			elif attach.has(side):
+				# The forearm swings about the elbow, the weapon in its hand with it.
+				_carry(s, side == RigPosing.LEFT and not PoseCategory.two_handed(category))
+			else:
+				ArmIK.solve(_skeleton, side, (s * ArmIK.hand_of(_skeleton, side)).orthonormalized(), s * ArmIK.elbow_of(_skeleton, side))
 		SHOULDER_R, SHOULDER_L:
 			var side: String = RigPosing.RIGHT if handle == SHOULDER_R else RigPosing.LEFT
 			if moving:
 				ArmIK.aim_shoulder(_skeleton, side, s * ArmIK.shoulder_of(_skeleton, side))
 			else:
 				ArmIK.turn_bone(_skeleton, side + "Shoulder", s.basis)
+		UPPER_R, UPPER_L:
+			ArmIK.turn_bone(_skeleton, (RigPosing.RIGHT if handle == UPPER_R else RigPosing.LEFT) + "UpperArm", s.basis)
 		WAIST:
 			ArmIK.turn_bone(_skeleton, "Spine", s.basis)
 		CHEST:
@@ -979,6 +1028,13 @@ func pick_category(value: String) -> void:
 	if not _weapons_shown.has(weapon_key):
 		weapon_key = _weapons_shown[0] if not _weapons_shown.is_empty() else ""
 	_refresh()
+
+
+func pick_tool_mode(how: String) -> void:
+	tool_mode = how
+	for value: String in _tool_buttons:
+		_tool_buttons[value].set_pressed_no_signal(value == how)
+	_gizmo.tool_hover = ""
 
 
 ## The left arm and its item made the mirror of the right (one-handed).
@@ -1192,6 +1248,18 @@ func _build_panels() -> void:
 	_small_button(marker_row, "Reset weapon", reset_weapon)
 	_small_button(marker_row, "Reset markers", reset_markers)
 
+	var tool_row: HBoxContainer = HBoxContainer.new()
+	left.add_child(tool_row)
+	for how: String in TOOL_MODES:
+		var button: Button = UiStyle.button("%s (%s)" % [TOOL_MODES[how], how], "Tool%s" % TOOL_MODES[how])
+		button.toggle_mode = true
+		button.focus_mode = Control.FOCUS_NONE
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.add_theme_font_size_override("font_size", 14)
+		var value: String = how
+		button.pressed.connect(func() -> void: pick_tool_mode(value))
+		tool_row.add_child(button)
+		_tool_buttons[how] = button
 	var axes: CheckBox = CheckBox.new()
 	axes.text = "Tool on the handle's own axes"
 	axes.focus_mode = Control.FOCUS_NONE
@@ -1204,7 +1272,7 @@ func _build_panels() -> void:
 	_status.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left.add_child(_status)
 	left.add_child(UiStyle.label(
-		"Click a handle or the weapon. Drag an arrow to move along it, a ring to turn about it, the handle to move freely. "
+		"Click a handle or the weapon; pick Move, Rotate or Scale. Drag an arrow to move along it, a ring to turn about it, the handle to do it freely. "
 		+ "White ring: turn about the line of sight; white square or S: scale the weapon. Or G move / R rotate, X Y Z lock an axis (twice: its own), click or Enter confirm, right click or Esc cancel. "
 		+ "Ctrl+Z undo, Ctrl+Shift+Z redo. Middle or right drag orbit, Shift+middle pan, wheel zoom, numpad 1 3 7 views.",
 		12, UiStyle.DIM_COLOUR))

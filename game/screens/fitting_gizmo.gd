@@ -34,6 +34,8 @@ var tool_parts: int = 0
 ## The part under the mouse or held: "move0".."move2", "turn0".."turn2",
 ## "view" (the camera-facing ring), "scale", or "".
 var tool_hover: String = ""
+## When set, the tool shows only this part (a twist: one ring).
+var tool_only: String = ""
 
 var _lines: Array[Array] = []
 var _mesh: ImmediateMesh = ImmediateMesh.new()
@@ -113,6 +115,11 @@ func _tool_shapes(camera: Camera3D) -> Dictionary[String, PackedVector3Array]:
 		shapes["scale"] = PackedVector3Array([
 			tool_at + (right + up) * h, tool_at + (right - up) * h, tool_at + (-right - up) * h,
 			tool_at + (-right + up) * h, tool_at + (right + up) * h])
+	if tool_only != "":
+		var only: Dictionary[String, PackedVector3Array] = {}
+		if shapes.has(tool_only):
+			only[tool_only] = shapes[tool_only]
+		return only
 	return shapes
 
 

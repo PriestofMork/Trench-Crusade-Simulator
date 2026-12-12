@@ -120,7 +120,8 @@ static func turn_bone(skeleton: Skeleton3D, name_: String, turn: Basis) -> void:
 	skeleton.set_bone_pose_rotation(bone, (parent_basis.inverse() * turned).get_rotation_quaternion())
 	for side: String in SIDES:
 		# The trunk carries both arms, a clavicle its own; the head none.
-		if ["Spine", "Chest", "UpperChest"].has(name_) or name_ == side + "Shoulder":
+		# An upper arm turned about its own length (its twist) keeps its hand too.
+		if ["Spine", "Chest", "UpperChest"].has(name_) or name_ == side + "Shoulder" or name_ == side + "UpperArm":
 			solve(skeleton, side, hands[side], elbows[side])
 
 
