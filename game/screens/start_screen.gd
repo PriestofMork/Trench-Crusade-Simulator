@@ -9,6 +9,10 @@ extends Control
 ## data/private/warbands/ and user://warbands/; one WarbandCheck finds a
 ## problem with is listed but cannot be picked. Starting swaps this screen
 ## for the table scene (main.tscn) with the picks.
+## Brief 025: the main menu matches the owner's mockup: the painted background,
+## the title card and five picture buttons (MenuStyle). PLAY opens the game
+## entries, WARBAND BUILDER the builder, RULES COMPENDIUM and OPTIONS
+## placeholder pages (Options holds Test table and Fitting room), EXIT quits.
 
 const MAIN_SCENE: String = "res://game/main.tscn"
 const START_SCENE: String = "res://game/screens/start_screen.tscn"
@@ -23,7 +27,23 @@ var scenario_pick: int = 0
 var map_pick: int = 0
 var warband_picks: Array[int] = [0, 1]
 
-var _menu: VBoxContainer
+## The mockup's size: the title and the pages are laid out in these units and
+## scaled to fit the window.
+const MENU_SIZE: Vector2 = Vector2(2000, 1125)
+const TITLE_CENTRE: Vector2 = Vector2(1000, 175)
+const PAGES_TOP: Vector2 = Vector2(1000, 433)
+
+## A test seam: when set, called with the scene to swap to (null to quit)
+## instead of swapping or quitting.
+var swap_hook: Callable = Callable()
+
+var _stage: Control
+var _build: Label
+var _main_page: VBoxContainer
+var _play_page: VBoxContainer
+var _rules_page: VBoxContainer
+var _options_page: VBoxContainer
+var _pages: Array[VBoxContainer] = []
 var _setup: PanelContainer
 var _scenario_box: VBoxContainer
 var _map_box: VBoxContainer
@@ -62,9 +82,13 @@ var save_pick: int = 0
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var background: ColorRect = ColorRect.new()
-	background.color = Color(0.1, 0.09, 0.08)
+	var background: TextureRect = TextureRect.new()
+	background.name = "Background"
+	background.texture = MenuStyle.art("background.jpg")
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
 	_load_choices()
 	_build_menu()
@@ -116,24 +140,108 @@ func _load_choices() -> void:
 
 
 func _build_menu() -> void:
-	_menu = VBoxContainer.new()
-	_menu.name = "Menu"
-	_menu.add_theme_constant_override("separation", 14)
-	_menu.custom_minimum_size = Vector2(360, 0)
-	add_child(_menu)
-	var title: Label = UiStyle.label("Trench Crusade Simulator", 40, UiStyle.GOLD_COLOUR)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_menu.add_child(title)
-	var build: Label = UiStyle.label("Build %s" % BuildInfo.id(), 14, UiStyle.GOLD_COLOUR.darkened(0.3))
-	build.name = "BuildLabel"
-	build.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_menu.add_child(build)
-	for entry: Array in [["Local game", "NewGameButton", show_setup], ["Host online game", "HostButton", show_host], ["Join online game", "JoinButton", show_join], ["Load saved game", "LoadButton", show_load], ["Test table", "TestTableButton", open_test_table], ["Fitting room", "FittingRoomButton", open_fitting_room], ["Warbands", "WarbandsButton", open_builder], ["Quit", "QuitButton", quit]]:
-		var button: Button = UiStyle.button(entry[0], entry[1])
-		button.custom_minimum_size = Vector2(360, 48)
-		button.add_theme_font_size_override("font_size", 22)
+	_stage = Control.new()
+	_stage.name = "Menu"
+	_stage.size = MENU_SIZE
+	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_stage)
+	var title: TextureRect = TextureRect.new()
+	title.name = "Title"
+	title.texture = MenuStyle.art("title.png")
+	title.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	title.size = title.texture.get_size() * MenuArtButton.ART_SCALE
+	title.position = TITLE_CENTRE - title.size / 2.0
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(title)
+	_main_page = _page("MainPage")
+	for entry: Array in [["play", "PlayButton", show_play], ["warband_builder", "WarbandsButton", open_builder],
+			["rules_compendium", "RulesButton", show_rules], ["options", "OptionsButton", show_options], ["exit", "QuitButton", quit]]:
+		var button: MenuArtButton = MenuStyle.art_button(entry[0], entry[1])
 		button.pressed.connect(entry[2])
-		_menu.add_child(button)
+		_main_page.add_child(button)
+	_play_page = _page("PlayPage")
+	_play_page.add_child(MenuStyle.art_heading("play"))
+	_page_buttons(_play_page, [["Local game", "NewGameButton", show_setup], ["Host online game", "HostButton", show_host],
+		["Join online game", "JoinButton", show_join], ["Load saved game", "LoadButton", show_load]])
+	_rules_page = _page("RulesPage")
+	_rules_page.add_child(MenuStyle.art_heading("rules_compendium"))
+	_rules_page.add_child(MenuStyle.heading("Coming soon", 44))
+	_page_buttons(_rules_page, [])
+	_options_page = _page("OptionsPage")
+	_options_page.add_child(MenuStyle.art_heading("options"))
+	_page_buttons(_options_page, [["Test table", "TestTableButton", open_test_table], ["Fitting room", "FittingRoomButton", open_fitting_room]])
+	_build = UiStyle.label("Build %s" % BuildInfo.id(), 14, MenuStyle.CREAM)
+	_build.name = "BuildLabel"
+	_build.autowrap_mode = TextServer.AUTOWRAP_OFF
+	add_child(_build)
+
+
+func _page(node_name: String) -> VBoxContainer:
+	var page: VBoxContainer = VBoxContainer.new()
+	page.name = node_name
+	page.add_theme_constant_override("separation", 10)
+	page.visible = _pages.is_empty()
+	_stage.add_child(page)
+	_pages.append(page)
+	return page
+
+
+## The page's [text, node name, callable] buttons, then Back to the main page.
+func _page_buttons(page: VBoxContainer, entries: Array) -> void:
+	for entry: Array in entries + [["Back", "BackButton", show_page.bind(_main_page)]]:
+		var button: Button = MenuStyle.button(entry[0], entry[1], 48)
+		button.pressed.connect(entry[2])
+		page.add_child(button)
+
+
+## Shows one menu page (over the background, under the title).
+func show_page(page: VBoxContainer) -> void:
+	_stage.visible = true
+	for each: VBoxContainer in _pages:
+		each.visible = each == page
+	for panel: PanelContainer in [_setup, _host_panel, _join_panel, _load_panel]:
+		panel.visible = false
+
+
+func show_play() -> void:
+	show_page(_play_page)
+
+
+func show_rules() -> void:
+	show_page(_rules_page)
+
+
+func show_options() -> void:
+	show_page(_options_page)
+
+
+## The page or panel showing now.
+func current_page() -> Control:
+	for panel: PanelContainer in [_setup, _host_panel, _join_panel, _load_panel]:
+		if panel.visible:
+			return panel
+	for page: VBoxContainer in _pages:
+		if page.visible:
+			return page
+	return null
+
+
+## Keyboard or controller: the first press with nothing focused focuses the
+## page's first button.
+func _unhandled_input(event: InputEvent) -> void:
+	if get_viewport().gui_get_focus_owner() != null:
+		return
+	if not (event.is_action_pressed(&"ui_down") or event.is_action_pressed(&"ui_up") or event.is_action_pressed(&"ui_focus_next") or event.is_action_pressed(&"ui_focus_prev")):
+		return
+	var page: Control = current_page()
+	if page == null:
+		return
+	for node: Node in page.find_children("*", "Button", true, false):
+		var button: Button = node as Button
+		if button.is_visible_in_tree() and button.focus_mode != Control.FOCUS_NONE and not button.disabled:
+			button.grab_focus()
+			get_viewport().set_input_as_handled()
+			return
 
 
 func _build_setup() -> void:
@@ -145,7 +253,7 @@ func _build_setup() -> void:
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	_setup.add_child(box)
-	box.add_child(UiStyle.label("Local game (hot seat)", 28, UiStyle.GOLD_COLOUR))
+	box.add_child(MenuStyle.heading("Local game (hot seat)", 32))
 	var columns: HBoxContainer = HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 24)
 	box.add_child(columns)
@@ -169,14 +277,11 @@ func _build_setup() -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	box.add_child(row)
-	var back: Button = UiStyle.button("Back", "BackButton")
+	var back: Button = MenuStyle.button("Back", "BackButton", 26)
 	back.custom_minimum_size = Vector2(140, 42)
-	back.pressed.connect(func() -> void:
-		_setup.visible = false
-		_menu.visible = true
-	)
+	back.pressed.connect(back_to_menu)
 	row.add_child(back)
-	var start: Button = UiStyle.button("Start", "StartButton")
+	var start: Button = MenuStyle.button("Start", "StartButton", 26)
 	start.custom_minimum_size = Vector2(200, 42)
 	start.pressed.connect(start_game)
 	row.add_child(start)
@@ -195,7 +300,14 @@ func _column(parent: Container, heading: String) -> VBoxContainer:
 
 
 func _process(delta: float) -> void:
-	_menu.position = (size - _menu.get_combined_minimum_size()) / 2.0
+	var scale_by: float = minf(size.x / MENU_SIZE.x, size.y / MENU_SIZE.y)
+	_stage.scale = Vector2(scale_by, scale_by)
+	_stage.position = (size - MENU_SIZE * scale_by) / 2.0
+	for page: VBoxContainer in _pages:
+		page.size = Vector2.ZERO
+		page.position = Vector2(PAGES_TOP.x - page.size.x / 2.0, PAGES_TOP.y)
+	_build.size = Vector2.ZERO
+	_build.position = size - _build.size - Vector2(12, 8)
 	for panel: PanelContainer in [_setup, _host_panel, _join_panel, _load_panel]:
 		panel.size = Vector2.ZERO
 		panel.position = (size - panel.get_combined_minimum_size()) / 2.0
@@ -241,8 +353,7 @@ func _fill(column: VBoxContainer, names: PackedStringArray, prefix: String, pick
 
 
 func show_setup() -> void:
-	_menu.visible = false
-	_setup.visible = true
+	_show_only(_setup)
 
 
 ## The match the picks make: {"scenario", "map", "warbands", "seed"}.
@@ -296,11 +407,17 @@ func open_fitting_room() -> void:
 
 
 func quit() -> void:
+	if swap_hook.is_valid():
+		swap_hook.call(null)
+		return
 	get_tree().quit()
 
 
 ## Replaces this screen with `scene` as the current scene.
 func _swap_to(scene: Node) -> void:
+	if swap_hook.is_valid():
+		swap_hook.call(scene)
+		return
 	var tree: SceneTree = get_tree()
 	tree.root.add_child(scene)
 	tree.current_scene = scene
@@ -354,7 +471,7 @@ func _panel(node_name: String, title: String) -> PanelContainer:
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	panel.add_child(box)
-	box.add_child(UiStyle.label(title, 28, UiStyle.GOLD_COLOUR))
+	box.add_child(MenuStyle.heading(title, 32))
 	return panel
 
 
@@ -385,12 +502,12 @@ func _buttons(box: VBoxContainer, entries: Array) -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	box.add_child(row)
-	var back: Button = UiStyle.button("Back", "BackButton")
+	var back: Button = MenuStyle.button("Back", "BackButton", 26)
 	back.custom_minimum_size = Vector2(140, 42)
 	back.pressed.connect(back_to_menu)
 	row.add_child(back)
 	for entry: Array in entries:
-		var button: Button = UiStyle.button(entry[0], entry[1])
+		var button: Button = MenuStyle.button(entry[0], entry[1], 26)
 		button.custom_minimum_size = Vector2(200, 42)
 		button.pressed.connect(entry[2])
 		row.add_child(button)
@@ -423,7 +540,7 @@ func _refresh_online() -> void:
 
 
 func _show_only(panel: PanelContainer) -> void:
-	_menu.visible = false
+	_stage.visible = false
 	for each: PanelContainer in [_setup, _host_panel, _join_panel, _load_panel]:
 		each.visible = each == panel
 
@@ -446,9 +563,7 @@ func show_load() -> void:
 
 func back_to_menu() -> void:
 	_close_net()
-	for each: PanelContainer in [_setup, _host_panel, _join_panel, _load_panel]:
-		each.visible = false
-	_menu.visible = true
+	show_page(_play_page)
 
 
 func _close_net() -> void:

@@ -43,6 +43,31 @@ func test_the_start_screen_lists_scenarios_and_warbands() -> void:
 	assert_typeof(config["seed"], TYPE_INT)
 
 
+func test_the_main_menu_buttons_open_their_pages() -> void:
+	var screen: StartScreen = load(StartScreen.START_SCENE).instantiate()
+	var opened: Array[String] = []
+	screen.swap_hook = func(scene: Node) -> void:
+		opened.append(scene.scene_file_path if scene != null else "quit")
+		if scene != null:
+			scene.free()
+	add_child_autoqfree(screen)
+	var press: Callable = func(button_name: String) -> void:
+		(screen.find_child(button_name, true, false) as Button).pressed.emit()
+	press.call("PlayButton")
+	assert_true((screen.find_child("NewGameButton", true, false) as Button).is_visible_in_tree(), "PLAY: the game entries")
+	assert_true((screen.find_child("LoadButton", true, false) as Button).is_visible_in_tree())
+	screen.show_page(screen.find_child("MainPage", true, false))
+	press.call("RulesButton")
+	assert_true(screen.find_child("RulesPage", true, false).visible, "RULES COMPENDIUM: the placeholder page")
+	screen.show_page(screen.find_child("MainPage", true, false))
+	press.call("OptionsButton")
+	assert_true((screen.find_child("TestTableButton", true, false) as Button).is_visible_in_tree(), "OPTIONS: the tools")
+	assert_true((screen.find_child("FittingRoomButton", true, false) as Button).is_visible_in_tree())
+	press.call("WarbandsButton")
+	press.call("QuitButton")
+	assert_eq(opened, [StartScreen.BUILDER_SCENE, "quit"] as Array[String], "WARBAND BUILDER, then EXIT")
+
+
 func test_deployment_on_the_table() -> void:
 	_start()
 	var state: GameState = main.state
