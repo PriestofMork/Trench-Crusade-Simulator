@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Units/Lieutenant-2h-ranged.glb" id="1_6ovu7"]
+
+[node name="Lieutenant-2h-ranged" type="Node3D" unique_id=1779690948]
+
+[node name="Lieutenant-2h-ranged" type="Node3D" parent="." unique_id=1918823351 instance=ExtResource("1_6ovu7")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="RightHand" type="Marker3D" parent="." unique_id=325462096]
+transform = Transform3D(0.60837984, 0.110696435, 0.9457908, 0, 1.1223389, -0.13135983, -0.9522468, 0.07072272, 0.6042552, -0.3995, 0.93500006, 0)
+gizmo_extents = 0.15
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=1605533480]
+transform = Transform3D(1.13, 0, 0, 0, 1.13, 0, 0, 0, 1.13, 0.2125, 0.91800004, 0.39100003)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=774920965]
+transform = Transform3D(0.9257321, 0.6480124, 0, -0.6480124, 0.9257321, 0, 0, 0, 1.13, 0, 1.19, -0.34)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=1309858360]
+transform = Transform3D(0, 0, 1.13, 0.27406526, 1.096261, 0, -1.096261, 0.27406526, 0, 0.289, 0.799, -0.136)
+gizmo_extents = 0.15

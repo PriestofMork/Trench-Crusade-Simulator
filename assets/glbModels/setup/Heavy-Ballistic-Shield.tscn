@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Heavy-Ballistic-Shield.glb" id="1_in6t1"]
+
+[node name="Heavy-Ballistic-Shield" type="Node3D" unique_id=275016708]
+
+[node name="Heavy-Ballistic-Shield" type="Node3D" parent="." unique_id=624643572 instance=ExtResource("1_in6t1")]
+transform = Transform3D(0, 0, -1.1, 0, 1.1, 0, 1.1, 0, 0, 0, -0.55, 0.0935)

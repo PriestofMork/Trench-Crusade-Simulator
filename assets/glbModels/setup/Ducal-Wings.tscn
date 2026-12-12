@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Ducal-Wings.glb" id="1_7ov25"]
+
+[node name="Ducal-Wings" type="Node3D" unique_id=595981111]
+
+[node name="Ducal-Wings" type="Node3D" parent="." unique_id=1913845255 instance=ExtResource("1_7ov25")]
+transform = Transform3D(0, 0, -0.9, 0, 0.9, 0, 0.9, 0, 0, 0, -0.45, 0)

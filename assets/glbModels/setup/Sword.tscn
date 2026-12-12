@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Sword.glb" id="1_fwr5v"]
+
+[node name="Sword" type="Node3D" unique_id=1841833170]
+
+[node name="Sword" type="Node3D" parent="." unique_id=1767219474 instance=ExtResource("1_fwr5v")]
+transform = Transform3D(-0.75, 0, 0, 0, -0.75, 0, 0, 0, 0.75, 0, 0.70274997, 0.018)

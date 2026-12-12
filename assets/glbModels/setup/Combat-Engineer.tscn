@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Units/Combat-Engineer.glb" id="1_ta3k8"]
+
+[node name="Combat-Engineer" type="Node3D" unique_id=108044325]
+
+[node name="Combat-Engineer" type="Node3D" parent="." unique_id=552153530 instance=ExtResource("1_ta3k8")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=1444439894]
+transform = Transform3D(1, 0, 0, 0, 0.9805807, -0.19611615, 0, 0.19611615, 0.9805807, 0.5025, 0.81000006, 0)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=326106177]
+transform = Transform3D(0.8192319, 0.5734623, 0, -0.5734623, 0.8192319, 0, 0, 0, 1, 0, 1.05, -0.54)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=720996629]
+transform = Transform3D(0, 0, 1, 0.24253564, 0.97014254, 0, -0.97014254, 0.24253564, 0, 0.285, 0.63, -0.12)
+gizmo_extents = 0.15

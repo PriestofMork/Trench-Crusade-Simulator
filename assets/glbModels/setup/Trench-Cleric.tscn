@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Units/Trench-Cleric.glb" id="1_2f6si"]
+
+[node name="Trench-Cleric" type="Node3D" unique_id=2054267685]
+
+[node name="Trench-Cleric2" type="Node3D" parent="." unique_id=891621817 instance=ExtResource("1_2f6si")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="RightHand" type="Marker3D" parent="." unique_id=294272461]
+transform = Transform3D(1.13, 0, 0, 0, 1.1080562, -0.22161125, 0, 0.22161125, 1.1080562, -0.5015, 0.8755, 0.051)
+gizmo_extents = 0.15
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=663182587]
+transform = Transform3D(1.13, 0, 0, 0, 1.1080562, -0.22161125, 0, 0.22161125, 1.1080562, 0.476, 1.054, 0.28050002)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=313871832]
+transform = Transform3D(0.9257321, 0.6480124, 0, -0.6480124, 0.9257321, 0, 0, 0, 1.13, 0, 1.19, -0.39100003)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=1886950127]
+transform = Transform3D(0, 0, 1.13, 0.27406526, 1.096261, 0, -1.096261, 0.27406526, 0, 0.30600002, 0.799, -0.136)
+gizmo_extents = 0.15

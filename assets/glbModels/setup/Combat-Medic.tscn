@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Units/Combat-Medic.glb" id="1_670qf"]
+
+[node name="Combat-Medic" type="Node3D" unique_id=113077105]
+
+[node name="Combat-Medic" type="Node3D" parent="." unique_id=2147200033 instance=ExtResource("1_670qf")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=286093185]
+transform = Transform3D(1, 0, 0, 0, 0.9805807, -0.19611615, 0, 0.19611615, 0.9805807, 0.42000002, 0.79499996, 0.285)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=1685181468]
+transform = Transform3D(0.8192319, 0.5734623, 0, -0.5734623, 0.8192319, 0, 0, 0, 1, 0, 1.05, -0.255)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=453062616]
+transform = Transform3D(0, 0, 1, 0.24253564, 0.97014254, 0, -0.97014254, 0.24253564, 0, 0.255, 0.705, -0.12)
+gizmo_extents = 0.15

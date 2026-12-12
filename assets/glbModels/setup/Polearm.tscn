@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Polearm.glb" id="1_gccr4"]
+
+[node name="Polearm" type="Node3D" unique_id=817074129]
+
+[node name="Polearm" type="Node3D" parent="." unique_id=1347836438 instance=ExtResource("1_gccr4")]
+transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, 0, -0.060000002, -0.018000001)

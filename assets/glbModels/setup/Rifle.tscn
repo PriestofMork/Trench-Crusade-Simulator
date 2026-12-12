@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Rifle-Bolt-Action-&-Sniper.glb" id="1_u2ei8"]
+
+[node name="Rifle" type="Node3D" unique_id=1869977238]
+
+[node name="Rifle-Bolt-Action-&-Sniper" type="Node3D" parent="." unique_id=1865707913 instance=ExtResource("1_u2ei8")]
+transform = Transform3D(-0.95, 0, 0, 0, 0.95, 0, 0, 0, -0.95, 0, -0.12825, 0.22799999)

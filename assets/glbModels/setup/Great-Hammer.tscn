@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Great-Hammer.glb" id="1_wj6ji"]
+
+[node name="Great-Hammer" type="Node3D" unique_id=1563897182]
+
+[node name="Great-Hammer" type="Node3D" parent="." unique_id=312038314 instance=ExtResource("1_wj6ji")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, -0.3105, -0.0575)

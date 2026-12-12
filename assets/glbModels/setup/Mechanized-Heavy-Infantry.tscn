@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Units/Mechanized-Heavy-Infantry.glb" id="1_a87r3"]
+
+[node name="Mechanized-Heavy-Infantry" type="Node3D" unique_id=1034939483]
+
+[node name="Mechanized-Heavy-Infantry" type="Node3D" parent="." unique_id=321489153 instance=ExtResource("1_a87r3")]
+transform = Transform3D(1.786, 0, 0, 0, 1.786, 0, 0, 0, 1.786, 0, 0, 0)
+
+[node name="RightHand" type="Marker3D" parent="." unique_id=1547172410]
+transform = Transform3D(1.2, 0, 0, 0, 1.1766969, -0.23533939, 0, 0.23533939, 1.1766969, -0.675108, 1.23234, 0.37506)
+gizmo_extents = 0.15
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=614185307]
+transform = Transform3D(1.2, 0, 0, 0, 1.1766969, -0.23533939, 0, 0.23533939, 1.1766969, 0.65189004, 1.00016, 0.33934)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=1250572805]
+transform = Transform3D(0.98307836, 0.6881548, 0, -0.6881548, 0.98307836, 0, 0, 0, 1.2, 0, 1.3395, -0.60724)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=897620840]
+transform = Transform3D(0, 0, 1.2, 0.29104277, 1.1641711, 0, -1.1641711, 0.29104277, 0, 0.39292, 0.893, -0.0893)
+gizmo_extents = 0.15

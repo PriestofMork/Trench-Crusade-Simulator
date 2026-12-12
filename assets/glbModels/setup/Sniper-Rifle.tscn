@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Rifle-Bolt-Action-&-Sniper.glb" id="1_g0xdl"]
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Sniper-Scope.glb" id="2_ceq4h"]
+
+[node name="Sniper-Rifle" type="Node3D" unique_id=1888623375]
+
+[node name="Rifle-Bolt-Action-&-Sniper" type="Node3D" parent="." unique_id=1865707913 instance=ExtResource("1_g0xdl")]
+transform = Transform3D(-1.05, 0, 0, 0, 1.05, 0, 0, 0, -1.05, 0, -0.14175, 0.25199997)
+
+[node name="Sniper-Scope" type="Node3D" parent="." unique_id=310219360 instance=ExtResource("2_ceq4h")]
+transform = Transform3D(-0.32, 0, 0, 0, 0.32, 0, 0, 0, -0.32, -0.018, 0.125, 0.2)

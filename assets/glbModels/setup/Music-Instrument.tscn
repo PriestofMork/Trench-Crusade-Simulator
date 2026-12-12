@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Music-Instrument.glb" id="1_7hrh8"]
+
+[node name="Music-Instrument" type="Node3D" unique_id=1618663188]
+
+[node name="Music-Instrument" type="Node3D" parent="." unique_id=600601910 instance=ExtResource("1_7hrh8")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, -0.46750003, 0.2475)

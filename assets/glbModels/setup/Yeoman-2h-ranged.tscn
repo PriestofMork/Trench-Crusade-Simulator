@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Units/Yeoman-2h-ranged.glb" id="1_a084e"]
+
+[node name="Yeoman-2h-ranged" type="Node3D" unique_id=1510893554]
+
+[node name="Yeoman-2h-ranged" type="Node3D" parent="." unique_id=326398307 instance=ExtResource("1_a084e")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="RightHand" type="Marker3D" parent="." unique_id=609907343]
+transform = Transform3D(0.37729686, -0.12587959, 0.91749734, 0, 0.990719, 0.13592552, -0.9260924, -0.051284272, 0.37379518, -0.2625, 0.86249995, 0.24)
+gizmo_extents = 0.15
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=1142928073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1425, 0.98249996, 0.40500003)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=719535557]
+transform = Transform3D(0.8192319, 0.5734623, 0, -0.5734623, 0.8192319, 0, 0, 0, 1, 0, 1.05, -0.32999998)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=1334745910]
+transform = Transform3D(0, 0, 1, 0.24253564, 0.97014254, 0, -0.97014254, 0.24253564, 0, 0.255, 0.705, -0.12)
+gizmo_extents = 0.15

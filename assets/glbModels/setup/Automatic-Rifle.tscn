@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Automatic-Rifle.glb" id="1_4xufb"]
+
+[node name="Automatic-Rifle" type="Node3D" unique_id=76142602]
+
+[node name="Automatic-Rifle" type="Node3D" parent="." unique_id=1152094735 instance=ExtResource("1_4xufb")]
+transform = Transform3D(-0.95, 0, 0, 0, 0.95, 0, 0, 0, -0.95, 0, -0.12825, 0.2356)

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Units/Sniper-Priest.glb" id="1_x6no0"]
+
+[node name="Sniper-Priest" type="Node3D" unique_id=322337749]
+
+[node name="Sniper-Priest" type="Node3D" parent="." unique_id=1113025108 instance=ExtResource("1_x6no0")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="RightHand" type="Marker3D" parent="." unique_id=643984716]
+transform = Transform3D(1, 0, 0, 0, 0.9805807, -0.19611615, 0, 0.19611615, 0.9805807, -0.42000002, 0.79499996, 0.12)
+gizmo_extents = 0.15
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=90730463]
+transform = Transform3D(1, 0, 0, 0, 0.9805807, -0.19611615, 0, 0.19611615, 0.9805807, 0.4275, 0.90000004, -0.075)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=689068390]
+transform = Transform3D(0.8192319, 0.5734623, 0, -0.5734623, 0.8192319, 0, 0, 0, 1, 0, 1.05, -0.3)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=1491150943]
+transform = Transform3D(0, 0, 1, 0.24253564, 0.97014254, 0, -0.97014254, 0.24253564, 0, 0.27, 0.67499995, 0)
+gizmo_extents = 0.15

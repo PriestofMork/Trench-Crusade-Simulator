@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/glbModels/Units/Yeoman.obj" id="1_01fcy"]
+[ext_resource type="Texture2D" path="res://assets/glbModels/Units/Yeoman-2h-melee_Yeoman_basecolor-2h-melee.jpg" id="2_uuwmv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wmwj0"]
+albedo_texture = ExtResource("2_uuwmv")
+roughness = 0.9
+
+[node name="Yeoman" type="Node3D" unique_id=1491538341]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1450495372]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+mesh = ExtResource("1_01fcy")
+surface_material_override/0 = SubResource("StandardMaterial3D_wmwj0")
+
+[node name="RightHand" type="Marker3D" parent="." unique_id=680205471]
+transform = Transform3D(1, 0, 0, 0, 0.9805807, -0.19611615, 0, 0.19611615, 0.9805807, -0.3825, 0.84000003, 0.16499999)
+gizmo_extents = 0.15
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=732642169]
+transform = Transform3D(1, 0, 0, 0, 0.9805807, -0.19611615, 0, 0.19611615, 0.9805807, 0.39, 0.75, 0.12)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=826348474]
+transform = Transform3D(0.8192319, 0.5734623, 0, -0.5734623, 0.8192319, 0, 0, 0, 1, 0, 1.05, -0.39)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=224771197]
+transform = Transform3D(0, 0, 1, 0.24253564, 0.97014254, 0, -0.97014254, 0.24253564, 0, 0.255, 0.705, -0.12)
+gizmo_extents = 0.15

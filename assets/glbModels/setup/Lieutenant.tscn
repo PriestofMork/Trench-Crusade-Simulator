@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Units/Lieutenant.glb" id="1_2rhta"]
+
+[node name="Lieutenant" type="Node3D" unique_id=558811410]
+
+[node name="Lieutenant2" type="Node3D" parent="." unique_id=1396990730 instance=ExtResource("1_2rhta")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="RightHand" type="Marker3D" parent="." unique_id=1647381275]
+transform = Transform3D(1.13, 0, 0, 0, 1.1080562, -0.22161125, 0, 0.22161125, 1.1080562, -0.45049998, 0.93500006, -0.051)
+gizmo_extents = 0.15
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=1895336792]
+transform = Transform3D(1.13, 0, 0, 0, 1.1080562, -0.22161125, 0, 0.22161125, 1.1080562, 0.3485, 0.90950006, 0.34)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=350435696]
+transform = Transform3D(0.9257321, 0.6480124, 0, -0.6480124, 0.9257321, 0, 0, 0, 1.13, 0, 1.19, -0.34)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=503653969]
+transform = Transform3D(0, 0, 1.13, 0.27406526, 1.096261, 0, -1.096261, 0.27406526, 0, 0.289, 0.799, -0.136)
+gizmo_extents = 0.15

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/glbModels/Units/Shocktrooper.obj" id="1_q6aj2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dpgkq"]
+albedo_color = Color(0.43137255, 0.41568628, 0.32156864, 1)
+roughness = 0.9
+
+[node name="Shocktrooper" type="Node3D" unique_id=958576058]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1333625726]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+mesh = ExtResource("1_q6aj2")
+surface_material_override/0 = SubResource("StandardMaterial3D_dpgkq")
+surface_material_override/1 = SubResource("StandardMaterial3D_dpgkq")
+
+[node name="RightHand" type="Marker3D" parent="." unique_id=1552277797]
+transform = Transform3D(1, 0, 0, 0, 0.9805807, -0.19611615, 0, 0.19611615, 0.9805807, -0.4725, 0.87749994, 0.315)
+gizmo_extents = 0.15
+
+[node name="LeftHand" type="Marker3D" parent="." unique_id=946276606]
+transform = Transform3D(1, 0, 0, 0, 0.9805807, -0.19611615, 0, 0.19611615, 0.9805807, 0.45000002, 0.93, 0.3)
+gizmo_extents = 0.15
+
+[node name="Back" type="Marker3D" parent="." unique_id=374390768]
+transform = Transform3D(0.8192319, 0.5734623, 0, -0.5734623, 0.8192319, 0, 0, 0, 1, 0, 1.08, -0.45000002)
+gizmo_extents = 0.15
+
+[node name="Hip" type="Marker3D" parent="." unique_id=922344687]
+transform = Transform3D(0, 0, 1, 0.24253564, 0.97014254, 0, -0.97014254, 0.24253564, 0, 0.285, 0.705, -0.12)
+gizmo_extents = 0.15

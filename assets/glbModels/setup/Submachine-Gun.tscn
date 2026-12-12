@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Submachine-Gun.glb" id="1_uqbgq"]
+
+[node name="Submachine-Gun" type="Node3D" unique_id=728475534]
+
+[node name="Submachine-Gun" type="Node3D" parent="." unique_id=113706871 instance=ExtResource("1_uqbgq")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.22350001, 0.20250002)

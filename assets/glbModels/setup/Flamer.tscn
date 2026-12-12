@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Flamer-Heavy-&-Normal.glb" id="1_4kivu"]
+
+[node name="Flamer" type="Node3D" unique_id=129774052]
+
+[node name="Flamer-Heavy-&-Normal" type="Node3D" parent="." unique_id=170007220 instance=ExtResource("1_4kivu")]
+transform = Transform3D(-0.85, 0, 0, 0, 0.85, 0, 0, 0, -0.85, 0, -0.1615, 0.23120002)
