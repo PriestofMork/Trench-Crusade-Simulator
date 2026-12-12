@@ -93,7 +93,8 @@
 		"bayonet": {
 			"scene": "Knife.tscn",
 			"carry": "Hip",
-			"pose": "one_handed"
+			"pose": "one_handed",
+			"attach": "ranged"
 		}
 	}
 }

@@ -112,6 +112,34 @@ func test_the_drawn_set_takes_its_category_pose_strong_the_one_handed() -> void:
 	skeleton.free()
 
 
+func test_a_bayonet_rides_on_its_rifle_where_the_category_puts_it() -> void:
+	var skeleton: Skeleton3D = _arm()
+	skeleton.add_bone("RightHand")
+	skeleton.set_bone_rest(3, Transform3D(Basis.IDENTITY, Vector3(-0.6, 1, 0)))
+	skeleton.reset_bone_poses()
+	var sockets: Dictionary[String, RigPosing.Socket] = {}
+	for name_: String in RigPosing.SOCKETS:
+		sockets[name_] = RigPosing.standard_socket(skeleton, name_)
+	var gear: RiggedFigure.Loadout = RiggedFigure.Loadout.new()
+	gear.items = _items([&"bolt_action_rifle", &"bayonet"])
+	gear.kinds.assign([FigureChoice.RIFLE, FigureChoice.ONE_HANDED_MELEE])
+	gear.grips.assign([GripMarks.Grips.new(), GripMarks.Grips.new()])
+	gear.keys.assign(["Rifle", "Knife"])
+	gear.categories.assign([PoseCategory.RANGED, PoseCategory.ONE_HANDED])
+	gear.attach.assign(["", PoseCategory.RANGED])
+	var fits: FigureFits = FigureFits.new({})
+	var on: Transform3D = Transform3D(Basis(Vector3.UP, 0.3), Vector3(0, 0.1, 0.5))
+	fits.set_attach_fit(PoseCategory.RANGED, "bayonet", on)
+	var frames: Dictionary[int, Transform3D] = {}
+	var placements: Array[FigureChoice.Placement] = []
+	RiggedFigure.pose_figure(skeleton, ModelState.new(1, 0, Vector3.ZERO, 25), gear, true, fits, sockets, 1.0, frames, placements, "Rig")
+	assert_true(frames.has(0) and frames.has(1), "in melee the rifle is held, the bayonet on it")
+	var category_frame: Transform3D = frames[0] * PoseCategory.weapon_fit(fits, "Rifle", PoseCategory.RANGED).affine_inverse()
+	assert_almost_eq(frames[1].origin, (category_frame * on).origin, Vector3.ONE * 0.0001)
+	assert_eq(placements[1].slot, placements[0].slot, "it goes where the rifle goes")
+	skeleton.free()
+
+
 func test_a_unit_without_a_rig_keeps_its_static_figure() -> void:
 	var folder: String = "user://test_rigged_figures/"
 	DirAccess.make_dir_recursive_absolute(folder)

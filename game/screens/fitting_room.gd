@@ -12,7 +12,12 @@ extends Node3D
 ## way the elbow points), shoulders, waist, chest and head, and a held shield.
 ## The category's marker points can be moved here too, on the figure (the
 ## same shared markers): the weapon stays, the hand goes to the new point.
-## A marker lies on its hand: clicking there again picks the other.
+## A held shield is moved and turned where it sits on the left forearm (each
+## model, each pose; it follows the forearm). A hand's handle is at its
+## wrist; the markers are diamonds; the tick boxes hide groups of handles.
+## Markers mode also has the shields (category "Shield": the one point that
+## sits on the forearm) and, for two-handed ranged, the bayonet, placed once
+## on the category's frame for every such weapon. Hands stay as sculpted.
 ## Markers mode: the category's weapons together (the picked one solid, the
 ## others as ghosts: click one to pick it), the two marker points and the
 ## weapon moved onto them.
@@ -54,6 +59,16 @@ const HEAD: String = "Head"
 const SHIELD: String = "Shield"
 const MARKER_R: String = "Right marker"
 const MARKER_L: String = "Left marker"
+## An item riding on the category's weapon (a bayonet), Markers mode: this
+## prefix and the item's id.
+const RIDER: String = "Attach:"
+## Groups of handles, each shown or hidden with a tick box.
+const GROUPS: Dictionary[String, Array] = {
+	"Arms": [HAND_R, HAND_L, ELBOW_R, ELBOW_L, UPPER_R, UPPER_L, SHOULDER_R, SHOULDER_L],
+	"Body": [WAIST, CHEST, HEAD],
+	"Weapons": [WEAPON, OFF, SHIELD],
+	"Markers": [MARKER_R, MARKER_L],
+}
 ## Handles that only turn, and those that only move.
 const TURN_ONLY: Array[String] = [WAIST, CHEST, HEAD, UPPER_R, UPPER_L]
 ## Handles that turn only about one axis of their own (the tool's Y).
@@ -102,7 +117,8 @@ var _body: Node3D = null
 var _skeleton: Skeleton3D = null
 var _sockets: Dictionary[String, RigPosing.Socket] = {}
 var _scale: float = 1.0
-var _hand_library: Dictionary = {}
+## Groups of handles hidden (GROUPS).
+var _hidden: Array[String] = []
 var _held: Node3D = null
 var _bench: Node3D = null
 ## Pose mode: the category frame (skeleton space, at the item scale) and the
@@ -112,6 +128,9 @@ var _off_frame: Transform3D = Transform3D.IDENTITY
 var _main_node: Node3D = null
 var _off_node: Node3D = null
 var _shield_node: Node3D = null
+## The held shield's frame (skeleton space) and the bayonet's node (Pose mode).
+var _shield_frame: Transform3D = Transform3D.IDENTITY
+var _rider_node: Node3D = null
 ## Clickable boxes (world AABBs): handle or weapon key to boxes.
 var _boxes: Dictionary[String, Array] = {}
 
@@ -143,7 +162,6 @@ var _left_pick: OptionButton
 var _weapon_pick: OptionButton
 var _pose_size: SpinBox
 var _weapon_size: SpinBox
-var _finger_picks: Dictionary[String, OptionButton] = {}
 var _pose_box: VBoxContainer
 var _mirror_row: HBoxContainer
 var _marker_box: VBoxContainer
@@ -160,7 +178,6 @@ func _ready() -> void:
 		if library.rig_path(id) != "" and units.get_unit(id) != null:
 			_units_shown.append(id)
 	_units_shown.sort_custom(func(a: StringName, b: StringName) -> bool: return units.get_unit(a).name < units.get_unit(b).name)
-	_hand_library = library.pose_library()
 	_build_world()
 	_build_panels()
 	pick_tool_mode(tool_mode)
@@ -307,7 +324,7 @@ func _apply_pose() -> void:
 	if _skeleton == null:
 		return
 	var record: Dictionary = _record()
-	RiggedFigure.apply_pose(_skeleton, record, _hand_library)
+	RiggedFigure.apply_pose(_skeleton, record)
 	var right_hand: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.GRIP_R])
 	var left_hand: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.GRIP_L])
 	var two: bool = PoseCategory.two_handed(category)
@@ -317,6 +334,21 @@ func _apply_pose() -> void:
 	_off_frame = off if off is Transform3D else PoseCategory.default_frame(fits, PoseCategory.ONE_HANDED, left_hand, null, _k())
 	if _posed():
 		_attach_hands()
+	_shield_frame = PoseCategory.shield_frame(_skeleton, _sockets[RigPosing.SHIELD], fits, record, _plain_k())
+
+
+## Skeleton units per inch, without the pose's own size (shields).
+func _plain_k() -> float:
+	return fits.item_scale(_rig_key) / _scale
+
+
+## The items that ride on `cat`'s weapon (a bayonet), with a scene.
+func _riders_of(cat: String) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for id: StringName in library.item_ids():
+		if library.item_attach(id) == cat and library.item_path(id) != "" and catalog.get_item(id) != null:
+			result.append(id)
+	return result
 
 
 ## Where each hand attaches (skeleton space): side to point.
@@ -355,6 +387,14 @@ func _build_held() -> void:
 	_main_node = _add_item(_held, item_id, 1.0) if item_id != &"" else null
 	_off_node = _add_item(_held, left_id, 1.0) if _off_item() else null
 	_shield_node = _add_item(_held, left_id, 1.0) if _shield() else null
+	# A bayonet on the weapon, when this model can carry one.
+	_rider_node = null
+	var unit: Unit = units.get_unit(unit_id)
+	for id: StringName in _riders_of(category):
+		if _main_node != null and _can_carry(unit, catalog.get_item(id)):
+			_rider_node = _add_item(_held, id, 1.0)
+			_rider_node.set_meta("id", String(id))
+			break
 	_place_held()
 
 
@@ -366,8 +406,10 @@ func _place_held() -> void:
 		var own: String = PoseCategory.of_item(catalog.get_item(left_id), library)
 		_off_node.transform = _off_frame * PoseCategory.weapon_fit(fits, library.weapon_key(left_id), own)
 	if _shield_node != null:
-		var g: GripMarks.Grips = fits.grips(library.weapon_key(left_id))
-		_shield_node.transform = RiggedFigure.shield_frame(_skeleton, _sockets, g, g.size * _k(), _record())
+		_shield_node.transform = _shield_frame * PoseCategory.weapon_fit(fits, library.weapon_key(left_id), PoseCategory.SHIELD)
+	if _rider_node != null:
+		var id: String = _rider_node.get_meta("id")
+		_rider_node.transform = _main_frame * PoseCategory.attach_fit(fits, category, id, library.weapon_key(StringName(id)))
 
 
 ## Every weapon of the category on the bench (Markers mode).
@@ -380,11 +422,18 @@ func _build_bench() -> void:
 			continue
 		var node: Node3D = _add_item(_bench, id, 1.0 if key == weapon_key else GHOST_ALPHA)
 		node.set_meta("key", key)
+	for id: StringName in _riders_of(category):
+		var rider: Node3D = _add_item(_bench, id, 1.0)
+		rider.set_meta("rider", String(id))
 	_place_bench()
 
 
 func _place_bench() -> void:
 	for node: Node in _bench.get_children():
+		if node.has_meta("rider"):
+			var id: String = node.get_meta("rider")
+			(node as Node3D).transform = PoseCategory.attach_fit(fits, category, id, library.weapon_key(StringName(id)))
+			continue
 		var key: String = node.get_meta("key", "")
 		(node as Node3D).transform = PoseCategory.weapon_fit(fits, key, category)
 
@@ -447,6 +496,11 @@ func _handles() -> Dictionary[String, Vector3]:
 		if p[1] is Vector3:
 			result[MARKER_L] = space * Vector3(p[1])
 		for node: Node in _bench.get_children():
+			if node.has_meta("rider"):
+				var rider: String = RIDER + String(node.get_meta("rider"))
+				_boxes[rider] = _boxes_of(node as Node3D)
+				result[rider] = _centre_of(_boxes[rider], space * Vector3(p[0]))
+				continue
 			var key: String = node.get_meta("key", "")
 			_boxes[key] = _boxes_of(node as Node3D)
 			if key == weapon_key:
@@ -466,14 +520,11 @@ func _handles() -> Dictionary[String, Vector3]:
 		result[OFF] = _centre_of(_boxes[OFF], to_world * _off_frame.origin)
 	if _shield_node != null:
 		_boxes[SHIELD] = _boxes_of(_shield_node)
-		var mark: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.SHIELD])
-		if mark != null:
-			result[SHIELD] = to_world * mark.at
+		result[SHIELD] = _centre_of(_boxes[SHIELD], to_world * _shield_frame.origin)
 	for side: String in ArmIK.SIDES:
 		var right: bool = side == RigPosing.RIGHT
-		var grip: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.GRIP_R if right else RigPosing.GRIP_L])
-		if grip != null:
-			result[HAND_R if right else HAND_L] = to_world * grip.at
+		# At the wrist: apart from the marker the hand holds.
+		result[HAND_R if right else HAND_L] = to_world * ArmIK.hand_of(_skeleton, side).origin
 		result[ELBOW_R if right else ELBOW_L] = to_world * ArmIK.elbow_of(_skeleton, side)
 		result[UPPER_R if right else UPPER_L] = to_world * ArmIK.shoulder_of(_skeleton, side).lerp(ArmIK.elbow_of(_skeleton, side), 0.5)
 		result[SHOULDER_R if right else SHOULDER_L] = to_world * ArmIK.shoulder_of(_skeleton, side)
@@ -507,8 +558,7 @@ func _handle_basis(handle: String) -> Basis:
 		HAND_R, HAND_L:
 			return (to_world * ArmIK.hand_of(_skeleton, RigPosing.RIGHT if handle == HAND_R else RigPosing.LEFT).basis).orthonormalized()
 		SHIELD:
-			if _shield_node != null:
-				return _shield_node.global_basis.orthonormalized()
+			return (to_world * _shield_frame.basis).orthonormalized()
 	return Basis.IDENTITY
 
 
@@ -527,7 +577,7 @@ func _parts_of(handle: String) -> int:
 		return FittingGizmo.TURN
 	if MOVE_ONLY.has(handle):
 		return FittingGizmo.MOVE
-	if handle == WEAPON:
+	if handle == WEAPON or handle.begins_with(RIDER):
 		return FittingGizmo.MOVE | FittingGizmo.TURN | FittingGizmo.SCALE
 	return FittingGizmo.MOVE | FittingGizmo.TURN
 
@@ -539,8 +589,26 @@ func _chest_bone() -> String:
 	return "Spine"
 
 
+## A handle's name as shown.
+func _label(handle: String) -> String:
+	if handle.begins_with(RIDER):
+		var item: Weapon = catalog.get_item(StringName(handle.trim_prefix(RIDER)))
+		return item.name if item != null else handle
+	if handle == MARKER_R and category == PoseCategory.SHIELD:
+		return "Shield point"
+	return handle
+
+
+## Whether `handle` is shown (its group not hidden).
+func _shown(handle: String) -> bool:
+	for group: String in _hidden:
+		if GROUPS[group].has(handle):
+			return false
+	return true
+
+
 func _colour(handle: String) -> Color:
-	if handle == WEAPON or handle == OFF or handle == SHIELD:
+	if handle == WEAPON or handle == OFF or handle == SHIELD or handle.begins_with(RIDER):
 		return WEAPON_COLOUR
 	if handle.begins_with("Right"):
 		return RIGHT_COLOUR
@@ -553,7 +621,8 @@ func _draw() -> void:
 	_gizmo.clear()
 	var handles: Dictionary[String, Vector3] = _handles()
 	for name_: String in handles:
-		_gizmo.handle(name_, handles[name_], PICKED_COLOUR if name_ == picked else _colour(name_))
+		if _shown(name_):
+			_gizmo.handle(name_, handles[name_], PICKED_COLOUR if name_ == picked else _colour(name_), MOVE_ONLY.has(name_))
 	_gizmo.hover = picked
 	if mode == MARKERS:
 		var p: Array = PoseCategory.points(fits, category)
@@ -567,9 +636,9 @@ func _draw() -> void:
 			var right: bool = side == RigPosing.RIGHT
 			var at: Vector3 = to_world * attach[side]
 			_gizmo.cross(at, RIGHT_COLOUR if right else LEFT_COLOUR, _camera)
-			var hand: String = HAND_R if right else HAND_L
-			if handles.has(hand) and handles[hand].distance_to(at) > ON_MARKER:
-				_gizmo.line(at, handles[hand], UiStyle.BAD_COLOUR)
+			var grip: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.GRIP_R if right else RigPosing.GRIP_L])
+			if grip != null and (to_world * grip.at).distance_to(at) > ON_MARKER:
+				_gizmo.line(at, to_world * grip.at, UiStyle.BAD_COLOUR)
 	# The tool on the picked handle; a locked axis as a long line.
 	_gizmo.tool_parts = 0
 	if handles.has(picked):
@@ -770,7 +839,7 @@ func _start(handle: String, how: String, mouse: Vector2, drag: bool) -> void:
 	_tf = {
 		"handle": handle, "how": how, "axis": Vector3.ZERO, "axis_key": -1, "axis_local": false, "mouse": mouse,
 		"at": handles[handle], "drag": drag, "data": fits.snapshot(),
-		"bones": RigPosing.snapshot(_skeleton) if _skeleton != null else [], "main": _main_frame, "off": _off_frame,
+		"bones": RigPosing.snapshot(_skeleton) if _skeleton != null else [], "main": _main_frame, "off": _off_frame, "shield": _shield_frame,
 		"pose_scale": _pose_scale(), "factor": 1.0,
 	}
 	if twist:
@@ -834,6 +903,9 @@ func _update(mouse: Vector2) -> void:
 		var t: Transform3D = _in_space(change, _bench.global_transform)
 		if handle == WEAPON:
 			fits.set_weapon_fit(weapon_key, t * PoseCategory.weapon_fit(fits, weapon_key, category))
+		elif handle.begins_with(RIDER):
+			var id: String = handle.trim_prefix(RIDER)
+			fits.set_attach_fit(category, id, t * PoseCategory.attach_fit(fits, category, id, library.weapon_key(StringName(id))))
 		else:
 			var index: int = 0 if handle == MARKER_R else 1
 			fits.set_category_marker(category, PoseCategory.RIGHT if index == 0 else PoseCategory.LEFT, t * Vector3(PoseCategory.points(fits, category)[index]))
@@ -892,13 +964,11 @@ func _update(mouse: Vector2) -> void:
 		HEAD:
 			ArmIK.turn_bone(_skeleton, "Head", s.basis)
 		SHIELD:
-			var mark: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.SHIELD])
-			var at: Transform3D = Transform3D(GripMarks._frame(mark.pole, mark.front), mark.at)
-			var record: Dictionary = _record().duplicate(true)
-			var nudge: Transform3D = FigureFits.from_matrix(record["shield"]) if record.get("shield") is Dictionary else Transform3D.IDENTITY
-			record["shield"] = FigureFits.to_matrix(at.affine_inverse() * s * at * nudge)
-			fits.set_pose(_rig_key, category, record)
+			_shield_frame = s * Transform3D(_tf["shield"])
 	_attach_hands()
+	if handle != SHIELD:
+		# The shield rides on the forearm, wherever the arm went.
+		_shield_frame = PoseCategory.shield_frame(_skeleton, _sockets[RigPosing.SHIELD], fits, _record(), _plain_k())
 	_keep_pose()
 	_place_held()
 
@@ -942,13 +1012,13 @@ func _cancel() -> void:
 ## Keeps the figure as it is now as the category's pose: its bones and frames.
 func _keep_pose() -> void:
 	var record: Dictionary = _record().duplicate(true)
-	if not record.has("hands"):
-		var hands: Array = PoseCategory.HAND_POSES.get(category, ["", ""])
-		record["hands"] = {RigPosing.RIGHT: hands[0], RigPosing.LEFT: hands[1]}
+	record.erase("hands")
 	record["bones"] = ArmIK.read_bones(_skeleton)
 	record[PoseCategory.WEAPON_KEY] = FigureFits.to_matrix(PoseCategory.anchor_of(_main_frame, fits, category))
 	if category == PoseCategory.ONE_HANDED:
 		record[PoseCategory.OFF_KEY] = FigureFits.to_matrix(PoseCategory.anchor_of(_off_frame, fits, PoseCategory.ONE_HANDED))
+	if _shield():
+		record[PoseCategory.SHIELD_KEY] = FigureFits.to_matrix(PoseCategory.shield_anchor(_skeleton, _sockets[RigPosing.SHIELD], fits, _shield_frame))
 	fits.set_pose(_rig_key, category, record)
 
 
@@ -999,7 +1069,7 @@ func pick_unit(id: StringName) -> void:
 	unit_id = id
 	picked = ""
 	_build_figure()
-	_categories_shown = _categories_of(units.get_unit(id))
+	_categories_shown = _mode_categories()
 	if not _categories_shown.has(category):
 		category = _categories_shown[0] if not _categories_shown.is_empty() else PoseCategory.ONE_HANDED
 	pick_category(category)
@@ -1008,6 +1078,10 @@ func pick_unit(id: StringName) -> void:
 func pick_mode(value: String) -> void:
 	mode = value
 	picked = ""
+	_categories_shown = _mode_categories()
+	if not _categories_shown.has(category):
+		category = _categories_shown[0] if not _categories_shown.is_empty() else PoseCategory.ONE_HANDED
+		pick_category(category)
 	if mode == POSE and _skeleton != null:
 		_look_at_figure()
 	else:
@@ -1052,16 +1126,6 @@ func mirror_right() -> void:
 ## Back to the figure as sculpted for this category.
 func reset_pose() -> void:
 	_change(func() -> void: fits.set_pose(_rig_key, category, {}))
-
-
-func set_fingers(side: String, pose: String) -> void:
-	_change(func() -> void:
-		_apply_pose()
-		_keep_pose()
-		var record: Dictionary = _record().duplicate(true)
-		record.get_or_add("hands", {})[side] = pose
-		fits.set_pose(_rig_key, category, record)
-	)
 
 
 ## This model's weapons in this category at `size` (1: as fitted), the
@@ -1122,6 +1186,16 @@ func reset_markers() -> void:
 # --- What a unit carries -----------------------------------------------------------------
 
 
+## The categories the picker lists: Pose mode the model's, Markers mode
+## every one and the shields.
+func _mode_categories() -> Array[String]:
+	if mode == MARKERS:
+		var all: Array[String] = PoseCategory.ALL.duplicate()
+		all.append(PoseCategory.SHIELD)
+		return all
+	return _categories_of(units.get_unit(unit_id))
+
+
 ## The categories `unit` can carry something of (one-handed always).
 func _categories_of(unit: Unit) -> Array[String]:
 	var result: Array[String] = []
@@ -1138,9 +1212,11 @@ func _items_of(name_: String, own: bool, unit: Unit = null) -> Array[StringName]
 	var result: Array[StringName] = []
 	for id: StringName in library.item_ids():
 		var item: Weapon = catalog.get_item(id)
-		if item == null or library.item_path(id) == "" or item.kind == Weapon.Kind.SHIELD:
+		if item == null or library.item_path(id) == "":
 			continue
-		if PoseCategory.of_item(item, library) != name_:
+		if (item.kind == Weapon.Kind.SHIELD) != (name_ == PoseCategory.SHIELD):
+			continue
+		if name_ != PoseCategory.SHIELD and PoseCategory.of_item(item, library) != name_:
 			continue
 		if own and unit != null and not _can_carry(unit, item):
 			continue
@@ -1220,11 +1296,6 @@ func _build_panels() -> void:
 	_left_pick = _option(_pose_box, func(index: int) -> void:
 		left_id = _lefts_shown[index - 1] if index > 0 else &""
 		_refresh())
-	for side: String in ArmIK.SIDES:
-		_pose_box.add_child(_tag("%s fingers" % side))
-		var finger_side: String = side
-		_finger_picks[side] = _option(_pose_box, func(index: int) -> void:
-			set_fingers(finger_side, "" if index == 0 else RigPosing.HAND_POSES[index - 1]))
 	_mirror_row = HBoxContainer.new()
 	_pose_box.add_child(_mirror_row)
 	_small_button(_mirror_row, "Mirror right arm to left", mirror_right)
@@ -1265,6 +1336,24 @@ func _build_panels() -> void:
 	axes.focus_mode = Control.FOCUS_NONE
 	axes.toggled.connect(func(on: bool) -> void: local_axes = on)
 	left.add_child(axes)
+	var group_row: HFlowContainer = HFlowContainer.new()
+	left.add_child(group_row)
+	for group: String in GROUPS:
+		var shown: CheckBox = CheckBox.new()
+		shown.text = group
+		shown.button_pressed = true
+		shown.focus_mode = Control.FOCUS_NONE
+		shown.add_theme_font_size_override("font_size", 13)
+		var name_: String = group
+		shown.toggled.connect(func(on: bool) -> void:
+			if on:
+				_hidden.erase(name_)
+			else:
+				_hidden.append(name_)
+				if GROUPS[name_].has(picked):
+					picked = ""
+			_fill_panels())
+		group_row.add_child(shown)
 	left.add_child(_tag("Handles (or click the weapon)"))
 	_handle_box = HFlowContainer.new()
 	left.add_child(_handle_box)
@@ -1353,21 +1442,13 @@ func _fill_panels() -> void:
 	_category_pick.clear()
 	for name_: String in _categories_shown:
 		var done: bool = fits.has_pose(_rig_key, name_)
-		_category_pick.add_item("%s%s" % [PoseCategory.NAMES[name_], "" if done or mode == MARKERS else "  (not posed)"])
+		_category_pick.add_item("%s%s" % [PoseCategory.NAMES.get(name_, "Shield"), "" if done or mode == MARKERS else "  (not posed)"])
 	_category_pick.select(_categories_shown.find(category))
 	_pose_box.visible = mode == POSE
 	_mirror_row.visible = category == PoseCategory.ONE_HANDED
 	_marker_box.visible = mode == MARKERS
 	_fill_list(_item_pick, _items_shown, item_id)
 	_fill_list(_left_pick, _lefts_shown, left_id)
-	var hands: Dictionary = _record().get("hands", {})
-	for side: String in _finger_picks:
-		var pick: OptionButton = _finger_picks[side]
-		pick.clear()
-		pick.add_item("As sculpted")
-		for pose: String in RigPosing.HAND_POSES:
-			pick.add_item(pose.capitalize())
-		pick.select(RigPosing.HAND_POSES.find(String(hands.get(side, ""))) + 1)
 	_weapon_pick.clear()
 	for key: String in _weapons_shown:
 		_weapon_pick.add_item(key)
@@ -1376,8 +1457,10 @@ func _fill_panels() -> void:
 	for child: Node in _handle_box.get_children():
 		child.free()
 	for name_: String in _handles():
+		if not _shown(name_):
+			continue
 		var handle: String = name_
-		_small_button(_handle_box, name_, func() -> void:
+		_small_button(_handle_box, _label(name_), func() -> void:
 			picked = handle
 			_fill_status(), false)
 	_filling = false
@@ -1400,7 +1483,7 @@ func _fill_status() -> void:
 			{"G": "Moving", "R": "Turning", "S": "Scaling"}[String(_tf["how"])], _tf["handle"],
 			"" if axis == -1 else " along %s%s" % ["XYZ"[axis], " (own)" if bool(_tf["axis_local"]) else ""]])
 	elif picked != "":
-		lines.append("Picked: [b]%s[/b]" % picked)
+		lines.append("Picked: [b]%s[/b]" % _label(picked))
 		if mode == POSE and (picked == MARKER_R or picked == MARKER_L):
 			lines.append("[color=#9a9a9e]A shared marker: moving it changes this category for every model.[/color]")
 	else:

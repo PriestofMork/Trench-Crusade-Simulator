@@ -28,17 +28,15 @@ const LEFT: String = "left"
 ## Pose record keys: the main and the off-hand frames.
 const WEAPON_KEY: String = "weapon"
 const OFF_KEY: String = "off"
+## Shields: not a pose, but marked as a category is: one shared point (the
+## "right" marker) that sits on the left forearm, each shield fitted onto it;
+## a pose keeps where it sits on the forearm (SHIELD_KEY).
+const SHIELD: String = "shield"
+const SHIELD_KEY: String = "shield"
 ## The weapon whose 020c grip marks seed a category's markers.
 const REFERENCE: Dictionary[String, String] = {
-	ONE_HANDED: "Sword", POLE: "Polearm", BLADE: "Greatsword", RANGED: "Rifle", HEAVY: "Machine-Gun",
+	ONE_HANDED: "Sword", POLE: "Polearm", BLADE: "Greatsword", RANGED: "Rifle", HEAVY: "Machine-Gun", SHIELD: "Trench-Shield",
 }
-## Finger poses a pose starts with (RigPosing.HAND_POSES), by category.
-const HAND_POSES: Dictionary[String, Array] = {
-	ONE_HANDED: [RigPosing.FIST, ""], POLE: [RigPosing.FIST, RigPosing.FIST], BLADE: [RigPosing.FIST, RigPosing.FIST],
-	RANGED: [RigPosing.PISTOL_GRIP, RigPosing.SUPPORT_PALM], HEAVY: [RigPosing.PISTOL_GRIP, RigPosing.FIST],
-}
-
-
 ## The category a FigureChoice kind is posed in.
 static func of_kind(kind: String) -> String:
 	match kind:
@@ -63,7 +61,7 @@ static func of_item(item: Weapon, library: FigureLibrary) -> String:
 
 ## Whether a category's weapons are held in both hands.
 static func two_handed(category: String) -> bool:
-	return category != ONE_HANDED
+	return category == POLE or category == BLADE or category == RANGED or category == HEAVY
 
 
 ## The category's marker points, [right, left] (Vector3; left null when
@@ -121,6 +119,40 @@ static func frame_of(record: Dictionary, key: String, fits: FigureFits, category
 ## What a pose keeps of a frame: its turn, at the right marker.
 static func anchor_of(frame: Transform3D, fits: FigureFits, category: String) -> Transform3D:
 	return Transform3D(frame.basis.orthonormalized(), frame * Vector3(points(fits, category)[0]))
+
+
+## Where an item that rides on the category's weapon (models.json "attach":
+## a bayonet) sits in the category's frame, its size included: the owner's,
+## else on the left marker as it comes.
+static func attach_fit(fits: FigureFits, category: String, item_id: String, key: String) -> Transform3D:
+	var stored: Variant = fits.attach_fit(category, item_id)
+	if stored is Transform3D:
+		return stored
+	var g: GripMarks.Grips = fits.grips(key)
+	var p: Array = points(fits, category)
+	var at: Vector3 = p[1] if p[1] is Vector3 else p[0]
+	var basis: Basis = Basis() * g.size
+	return Transform3D(basis, at - basis * g.grip)
+
+
+## A held shield's frame (skeleton space) on the left forearm: the pose's
+## (SHIELD_KEY, kept in the shield socket bone's space, anchored at the
+## shield point), else the shield point on the shield socket.
+static func shield_frame(skeleton: Skeleton3D, socket: RigPosing.Socket, fits: FigureFits, record: Dictionary, k: float) -> Transform3D:
+	var bone: int = skeleton.find_bone(socket.bone)
+	var forearm: Transform3D = RigPosing.global_pose(skeleton, bone) if bone != -1 else Transform3D.IDENTITY
+	var stored: Variant = frame_of(record, SHIELD_KEY, fits, SHIELD, k)
+	if stored is Transform3D:
+		return forearm * stored
+	var mark: GripMarks.Hand = RigPosing.posed(skeleton, socket)
+	return default_frame(fits, SHIELD, mark, null, k) if mark != null else forearm
+
+
+## What a pose keeps of a shield frame (skeleton space) on its forearm.
+static func shield_anchor(skeleton: Skeleton3D, socket: RigPosing.Socket, fits: FigureFits, frame: Transform3D) -> Transform3D:
+	var bone: int = skeleton.find_bone(socket.bone)
+	var forearm: Transform3D = RigPosing.global_pose(skeleton, bone) if bone != -1 else Transform3D.IDENTITY
+	return anchor_of(forearm.affine_inverse() * frame, fits, SHIELD)
 
 
 static func _seed_markers(fits: FigureFits, category: String) -> Array[GripMarks.Hand]:

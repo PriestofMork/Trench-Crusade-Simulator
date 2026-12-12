@@ -80,8 +80,9 @@ func cross(at: Vector3, colour: Color, camera: Camera3D) -> void:
 		line(at - axis * s, at + axis * s, colour)
 
 
-func handle(id: String, at: Vector3, colour: Color) -> void:
-	handles.append({"id": id, "at": at, "colour": colour})
+## A handle; `diamond`: drawn as a diamond (a marker), else a square.
+func handle(id: String, at: Vector3, colour: Color, diamond: bool = false) -> void:
+	handles.append({"id": id, "at": at, "colour": colour, "diamond": diamond})
 
 
 ## The tool's parts as screen-space polylines: part name to points (world).
@@ -177,6 +178,12 @@ func draw(camera: Camera3D) -> void:
 		var s: float = camera.global_position.distance_to(at) * HANDLE_SHARE
 		var u: Vector3 = camera.global_basis.x * s
 		var v: Vector3 = camera.global_basis.y * s
+		if entry.get("diamond", false):
+			var tips: Array[Vector3] = [at + u * 1.5, at + v * 1.5, at - u * 1.5, at - v * 1.5]
+			for k: int in 4:
+				all.append([tips[k], tips[(k + 1) % 4], colour])
+			all.append([at + u * 0.4, at - u * 0.4, colour])
+			continue
 		var corners: Array[Vector3] = [at + u + v, at + u - v, at - u - v, at - u + v]
 		for k: int in 4:
 			all.append([corners[k], corners[(k + 1) % 4], colour])

@@ -163,6 +163,13 @@ func item_kind(item_id: StringName) -> String:
 	return String((entry as Dictionary).get("kind", "")) if entry is Dictionary else ""
 
 
+## The PoseCategory whose weapon the item rides on ("attach": a bayonet on
+## a two-handed ranged weapon), or "" (brief 020e).
+func item_attach(item_id: StringName) -> String:
+	var entry: Variant = _items.get(String(item_id), "")
+	return String((entry as Dictionary).get("attach", "")) if entry is Dictionary else ""
+
+
 ## The PoseCategory the mapping file names for the item ("pose"), or "" (brief 020e).
 func item_pose(item_id: StringName) -> String:
 	var entry: Variant = _items.get(String(item_id), "")

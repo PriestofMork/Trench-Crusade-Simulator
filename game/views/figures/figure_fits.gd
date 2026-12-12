@@ -29,10 +29,14 @@ extends RefCounted
 ##                                         "size": 1.0, "lift": 0.0, "item_scale": 1.0,
 ##                                         "poses": {CATEGORY: POSE}}},
 ##              "categories": {CATEGORY: {"right": [x, y, z], "left": [x, y, z]}},
-##              "weapon_fits": {"Rifle": MATRIX}}
+##              "weapon_fits": {"Rifle": MATRIX, "Trench-Shield": MATRIX},
+##              "attach_fits": {CATEGORY: {"bayonet": MATRIX}}}
+##   The category "shield" (PoseCategory.SHIELD) has one marker, "right".
+##   Finger poses ("hands") are no longer read: hands stay as sculpted.
 ##   SOCKET: HAND plus "bone". CATEGORY: PoseCategory. Brief 020e:
 ##   POSE: {"bones": {bone: [x, y, z, w] (its local pose rotation)},
-##          "hands": {"Right": finger pose, "Left": ...}, "shield": MATRIX,
+##          "shield": MATRIX (a held shield on the shield socket's bone,
+##          PoseCategory.shield_frame()),
 ##          "weapon": MATRIX, "off": MATRIX, "scale": the size of the
 ##          category's weapons on this figure (1: as fitted)} ("weapon", "off": where the held
 ##          category frames sit, PoseCategory.anchor_of());
@@ -268,7 +272,7 @@ func item_scale(rig: String) -> float:
 # --- Poses and hand markers (brief 020e) -----------------------------------------
 
 
-## The rig's pose for a PoseCategory (raw: "bones", "hands", "shield"), or {}.
+## The rig's pose for a PoseCategory (raw: "bones", "weapon", "shield"), or {}.
 func pose_record(rig: String, category: String) -> Dictionary:
 	return _rig(rig).get("poses", {}).get(category, {})
 
@@ -320,6 +324,21 @@ func set_weapon_fit(weapon: String, transform: Variant) -> void:
 		fits[weapon] = to_matrix(transform)
 	else:
 		fits.erase(weapon)
+
+
+## Where an item riding on a category's weapon (a bayonet) sits in the
+## category's frame (Transform3D), or null.
+func attach_fit(category: String, item_id: String) -> Variant:
+	var raw: Variant = _rigged().get("attach_fits", {}).get(category, {}).get(item_id)
+	return from_matrix(raw) if raw is Dictionary else null
+
+
+func set_attach_fit(category: String, item_id: String, transform: Variant) -> void:
+	var record: Dictionary = _rigged(true).get_or_add("attach_fits", {}).get_or_add(category, {})
+	if transform is Transform3D:
+		record[item_id] = to_matrix(transform)
+	else:
+		record.erase(item_id)
 
 
 func _rigged(make: bool = false) -> Dictionary:
