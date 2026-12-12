@@ -35,6 +35,8 @@ const KEYWORDS: Dictionary[String, String] = {
 	"kw_skirmisher": "skirmisher", "kw_strong": "strong", "kw_tough": "tough",
 	# Brief 023.
 	"kw_mined": "mined", "kw_deployable": "deployable",
+	# Brief 024.
+	"kw_artificial": "artificial", "kw_difficultterrain": "difficult_terrain",
 }
 ## Snapshot keyword id -> rank keyword (the unit's "rank").
 const RANKS: Dictionary[String, String] = {"kw_elite": "ELITE"}
@@ -51,10 +53,22 @@ const ABILITIES: Dictionary[String, String] = {
 	"ab_holdyourfire": "hold_your_fire", "ab_trenchmole": "trench_mole", "ab_battlefielddemolition": "battlefield_demolition",
 	"ab_fortifyeng": "fortify", "ab_demineengineer": "defuse_mine", "ab_setmineengineer": "set_mine",
 	"ab_ballisticboxarmour": "ballistic_box_armour", "ab_despatch": "despatch",
+	# Brief 024 (Heretic Legion).
+	"ab_puppetmaster": "puppet_master", "ab_hide": "hide", "ab_stealthgenerator": "stealth_generator",
+	"ab_unholyhymns": "unholy_hymns", "ab_hereticlegionnaire": "heretic_legionnaire", "ab_lopingdash": "loping_dash",
+	"ab_assaultbeast": "assault_beast", "ab_levitate": "levitate", "ab_abioticlife": "abiotic_life",
+	"ab_artillerywitchbattery": "artillery_witch_battery", "ab_duck": "duck", "ab_infernalstrike": "infernal_strike",
+	"ab_mightyexplosion": "mighty_explosion", "ab_lawofhell": "law_of_hell", "ab_darkblessing": "dark_blessing",
+	"ab_gunsilent": "silent", "ab_pairedweapon": "harrowing_assault", "ab_evilpower": "evil_power",
+	"ab_talisman": "talisman", "ab_contract": "fiery_exodus",
 }
 ## Snapshot upgrade id -> our ability that implements it in the warband
 ## builder (brief 023: the Yeoman's INFILTRATOR upgrade is the Trench Mole).
-const UPGRADES: Dictionary[String, String] = {"up_infiltrator": "trench_mole"}
+const UPGRADES: Dictionary[String, String] = {
+	"up_infiltrator": "trench_mole",
+	# Brief 024: the Heretic Trooper's Legionnaire upgrade.
+	"up_heretictrooper_hereticlegionnaire": "heretic_legionnaire",
+}
 ## Snapshot ability id -> an item property it stands for (brief 014): the
 ## Satchel Charge's Heavy Explosive is USES PER GAME(1).
 const ABILITY_PROPERTIES: Dictionary[String, Dictionary] = {"ab_heavyexplosive": {"uses_per_game": 1}}
@@ -69,7 +83,18 @@ const IGNORED_PROPERTIES: Array[String] = [
 ## What ignore_mod names -> our keyword.
 const IGNORE_MODIFIERS: Dictionary[String, String] = {
 	"cover": "ignore_cover", "long_range": "ignore_long_range", "armour": "ignore_armour",
+	# Brief 024 (the Infernal Bomb).
+	"elevated_position": "ignore_elevated",
 }
+## Item properties that stand for an ability of ours (brief 024: the
+## Blasphemous Staff's choice of a bonus is Evil Power).
+const PROPERTY_ABILITIES: Dictionary[String, String] = {"choose_bonus_ability": "evil_power"}
+## Snapshot keyword ids named only in an ammunition's "antikeyword" check
+## whose keyword of ours takes a value (BLAST(X)), so they are not in KEYWORDS.
+const CHECK_KEYWORDS: Dictionary[String, String] = {"kw_blast": "blast"}
+## Snapshot abilities that only matter in a campaign: reported apart, not as
+## missing (brief 024: Chattel).
+const CAMPAIGN_ONLY: Array[String] = ["ab_chattel"]
 ## Snapshot categories we import (others, such as "special", are left out).
 const CATEGORIES: Array[String] = ["ranged", "melee", "grenade", "armour", "shield", "equipment"]
 ## Snapshot movetype -> our movement type.
@@ -86,6 +111,8 @@ class Report:
 	## "Unit or item: NAME (snapshot id)" per thing not implemented.
 	var not_implemented_abilities: PackedStringArray = PackedStringArray()
 	var not_implemented_keywords: PackedStringArray = PackedStringArray()
+	## Abilities that are campaign rules only (brief 024: Chattel).
+	var campaign_only: PackedStringArray = PackedStringArray()
 	## Properties of items with no mapping (neither mapped nor ignored).
 	var unknown_properties: PackedStringArray = PackedStringArray()
 	## Snapshot restrictions with no rule kind yet (LoadoutRule).
@@ -100,6 +127,7 @@ class Report:
 		lines.append("Items (%d): %s" % [items.size(), ", ".join(items)])
 		for pair: Array in [
 			["Abilities not implemented", not_implemented_abilities], ["Keywords not implemented", not_implemented_keywords],
+			["Campaign only (no effect in a single game)", campaign_only],
 			["Item properties with no mapping", unknown_properties],
 			["Restrictions with no rule kind", unmapped_restrictions], ["Left out", skipped], ["Errors", errors],
 		]:
@@ -243,6 +271,7 @@ func _import_item(item: Dictionary, out_dir: String) -> String:
 	var model_keywords: Array = []
 	var negated: Array = []
 	var not_implemented: Array = []
+	var extra_abilities: Array = []
 	var weapon: bool = category == "ranged" or category == "melee" or category == "grenade"
 	if category == "ranged" or category == "melee":
 		data["hands"] = int(stats.get("hands_ranged" if category == "ranged" else "hands_melee", 1))
@@ -279,6 +308,26 @@ func _import_item(item: Dictionary, out_dir: String) -> String:
 						_report.unknown_properties.append("%s: ignore_mod %s" % [name, what])
 			"extra_attack":
 				data["shoot_actions"] = 1 + int((value as Dictionary).get("value", 1))
+			"cleave_mod":
+				# Brief 024: the Tartarus Claws' cleave value is CLEAVE(X).
+				_add_value(keywords, "cleave", _first(value, "modifiers"))
+			"ammunition_keyword_add":
+				# Brief 024: Incendiary Ammunition gives its weapon these keywords.
+				var added: Array = []
+				for kw: Variant in (value as Dictionary).get("value", []):
+					added.append(_check_keyword(String(kw), name))
+				keywords.append({"ammunition": added})
+			"equipment_add_to":
+				# Brief 024: what a weapon must not have to take the ammunition.
+				var refused: Array = []
+				for check: Variant in (value as Dictionary).get("equip_check", []):
+					if String((check as Dictionary).get("check_type", "")) != "antikeyword":
+						_report.unknown_properties.append("%s: equipment_add_to %s" % [name, check.get("check_type")])
+						continue
+					for kw: Variant in (check as Dictionary).get("value", []):
+						refused.append(_check_keyword(String(kw), name))
+				if not refused.is_empty():
+					keywords.append({"ammunition_not": refused})
 			"keyword_add":
 				for kw: Variant in (value as Dictionary).get("value", []):
 					_add_keyword(String(kw), null, name, keywords, model_keywords, not_implemented)
@@ -290,14 +339,19 @@ func _import_item(item: Dictionary, out_dir: String) -> String:
 					if String(upgrade.get("stat", "")) == "armour":
 						data["armour"] = absi(int(upgrade.get("value", 0)))
 			_:
-				if not IGNORED_PROPERTIES.has(key):
+				if PROPERTY_ABILITIES.has(key):
+					# What the item's ability already is (Evil Power): added if not listed.
+					var ability_id: String = _ability_of(PROPERTY_ABILITIES[key])
+					if not (item.get("abilities", []) as Array).has(ability_id):
+						_add_ability(ability_id, name, extra_abilities, not_implemented)
+				elif not IGNORED_PROPERTIES.has(key):
 					_report.unknown_properties.append("%s: %s" % [name, key])
 	if category == "shield" and not _has_keyword(keywords, "held"):
 		# A shield takes one hand of each (HELD, ruling 4 of brief 011).
 		keywords.append("held")
 	if not negated.is_empty():
 		model_keywords.append({"negate": negated})
-	var abilities: Array = []
+	var abilities: Array = extra_abilities
 	for ab: Variant in item.get("abilities", []):
 		if ABILITY_PROPERTIES.has(String(ab)):
 			data.merge(ABILITY_PROPERTIES[String(ab)], true)
@@ -538,10 +592,32 @@ func _not_implemented(list: Array, kind: String, id: String, label: String, text
 			return
 	list.append({"kind": kind, "id": id, "name": label, "text": text})
 	var line: String = "%s: %s (%s)" % [owner, label, snapshot_id]
-	if kind == "keyword":
+	if CAMPAIGN_ONLY.has(snapshot_id):
+		_report.campaign_only.append(line)
+	elif kind == "keyword":
 		_report.not_implemented_keywords.append(line)
 	else:
 		_report.not_implemented_abilities.append(line)
+
+
+## Our keyword id for snapshot keyword `kw` as named in an item check (the
+## keywords an ammunition adds or refuses), or the snapshot's own name,
+## reported, if we have none.
+func _check_keyword(kw: String, owner: String) -> String:
+	if KEYWORDS.has(kw):
+		return KEYWORDS[kw]
+	if CHECK_KEYWORDS.has(kw):
+		return CHECK_KEYWORDS[kw]
+	_report.unknown_properties.append("%s: keyword %s in an item check" % [owner, kw])
+	return _snake(_keyword_name(kw))
+
+
+## The snapshot ability id that maps to our ability `ours`, or "".
+static func _ability_of(ours: String) -> String:
+	for key: String in ABILITIES:
+		if ABILITIES[key] == ours:
+			return key
+	return ""
 
 
 func _keyword_name(kw: String) -> String:

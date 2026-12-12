@@ -23,6 +23,8 @@ func after_all() -> void:
 func _clear(folder: String) -> void:
 	for sub: String in ["units", "items", "factions"]:
 		var path: String = folder.path_join(sub)
+		if not DirAccess.dir_exists_absolute(path):
+			continue
 		for file: String in DirAccess.get_files_at(path):
 			DirAccess.remove_absolute(path.path_join(file))
 
@@ -81,3 +83,15 @@ func test_public_data_is_refused_as_the_output() -> void:
 	var refused: SnapshotImporter.Report = SnapshotImporter.new().run(FIXTURE, "fc_testers", "res://data/items")
 	assert_eq(refused.errors.size(), 1)
 	assert_false(FileAccess.file_exists("res://data/items/test_rifle.json"))
+
+
+## Brief 024: factions are imported side by side; an item both use comes
+## out byte for byte the same from either import.
+func test_two_factions_sharing_an_item_write_the_same_file() -> void:
+	var other: String = "user://import_test_rivals"
+	var rivals: SnapshotImporter.Report = SnapshotImporter.new().run(FIXTURE, "fc_rivals", other)
+	assert_eq(rivals.errors.size(), 0, "\n".join(rivals.errors))
+	var mine: String = FileAccess.get_file_as_string(OUT.path_join("items/test_rifle.json"))
+	assert_ne(mine, "")
+	assert_eq(FileAccess.get_file_as_string(other.path_join("items/test_rifle.json")), mine)
+	_clear(other)
