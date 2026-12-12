@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl76vjd763xnf"
-path="res://.godot/imported/rules_compendium_hover.png-41aafcddf147c4605a497b2643124a95.ctex"
+path="res://.godot/imported/rules_compendium_hover.png-8cf898cce0ce0f67da4fc6f1b242bc8b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/private/ui/menu/rules_compendium_hover.png"
-dest_files=["res://.godot/imported/rules_compendium_hover.png-41aafcddf147c4605a497b2643124a95.ctex"]
+source_file="res://assets/ui/menu/rules_compendium_hover.png"
+dest_files=["res://.godot/imported/rules_compendium_hover.png-8cf898cce0ce0f67da4fc6f1b242bc8b.ctex"]
 
 [params]
 

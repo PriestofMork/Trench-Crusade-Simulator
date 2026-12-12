@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://p6iwvepv7y88"
-path="res://.godot/imported/warband_builder.png-627834f5d3a739b921b6945022ff7121.ctex"
+path="res://.godot/imported/warband_builder.png-49abe795a7d0cd867da1c161014f7cf4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/private/ui/menu/warband_builder.png"
-dest_files=["res://.godot/imported/warband_builder.png-627834f5d3a739b921b6945022ff7121.ctex"]
+source_file="res://assets/ui/menu/warband_builder.png"
+dest_files=["res://.godot/imported/warband_builder.png-49abe795a7d0cd867da1c161014f7cf4.ctex"]
 
 [params]
 

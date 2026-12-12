@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wu4mrlxhkn00"
-path="res://.godot/imported/play_hover.png-574217876acb5f1b5bc847644cf37152.ctex"
+path="res://.godot/imported/play_hover.png-2eda6e3f76205088979c66e09a1f0426.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/private/ui/menu/play_hover.png"
-dest_files=["res://.godot/imported/play_hover.png-574217876acb5f1b5bc847644cf37152.ctex"]
+source_file="res://assets/ui/menu/play_hover.png"
+dest_files=["res://.godot/imported/play_hover.png-2eda6e3f76205088979c66e09a1f0426.ctex"]
 
 [params]
 
