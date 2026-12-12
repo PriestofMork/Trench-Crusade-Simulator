@@ -3,7 +3,8 @@ extends RefCounted
 ## Brief 020d: a rigged figure posed to hold what it carries (ruling 4).
 ## Brief 020e: for the drawn set, the rig's hand-made pose for the main
 ## item's PoseCategory (FigureFits), the main weapon placed through the
-## category's hand markers (PoseCategory.place()), a shield on the left
+## pose's weapon frame, the hands attached to the category's marker points
+## (ArmIK.attach()), a shield on the left
 ## forearm, a one-handed off item in the left hand, the rest sheathed at the
 ## back, hip and thigh sockets. A two-handed melee weapon the model may hold
 ## in one hand (STRONG, Hands) always is, in the one-handed pose. A
@@ -241,23 +242,31 @@ static func pose_figure(
 	var left_hand: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_L])
 	if pose.main != -1 and right_hand != null:
 		var i: int = pose.main
-		var markers: Array[GripMarks.Hand] = PoseCategory.markers(fits, gear.categories[i])
-		var both: bool = pose.category != PoseCategory.ONE_HANDED and markers[1] != null and left_hand != null
-		var frame: Transform3D = PoseCategory.place(right_hand, left_hand if both else null, markers[0], markers[1] if both else null, k)
-		frames[i] = frame * PoseCategory.weapon_fit(fits, gear.keys[i], gear.categories[i])
+		var own: String = gear.categories[i]
+		var two: bool = pose.category != PoseCategory.ONE_HANDED
+		var stored: Variant = PoseCategory.frame_of(record, PoseCategory.WEAPON_KEY, fits, own, k) if own == pose.category else null
+		var frame: Transform3D = stored if stored is Transform3D else PoseCategory.default_frame(fits, own, right_hand, left_hand if two else null, k)
+		frames[i] = frame * PoseCategory.weapon_fit(fits, gear.keys[i], own)
 		pose.held_by[i] = RigPosing.GRIP_R
-		if both:
-			pose.reach_error = PoseCategory.gap(frame, left_hand, markers[1]) * scale
+		var left_point: Variant = PoseCategory.points(fits, own)[1] if two else null
+		if left_point is Vector3 and left_hand != null:
+			# The left hand attaches to its marker wherever the markers now are.
+			if pose.posed:
+				ArmIK.attach(skeleton, RigPosing.LEFT, sockets[RigPosing.GRIP_L], frame * Vector3(left_point))
+			pose.reach_error = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_L]).at.distance_to(frame * Vector3(left_point)) * scale
 	if pose.off != -1:
 		var i: int = pose.off
 		if items[i].kind == Weapon.Kind.SHIELD:
 			frames[i] = shield_frame(skeleton, sockets, gear.grips[i], gear.grips[i].size * k, record)
 			pose.held_by[i] = RigPosing.SHIELD
 		elif left_hand != null:
-			var markers: Array[GripMarks.Hand] = PoseCategory.markers(fits, gear.categories[i])
-			var frame: Transform3D = PoseCategory.place(left_hand, null, markers[0], null, k)
-			frames[i] = frame * PoseCategory.weapon_fit(fits, gear.keys[i], gear.categories[i])
+			var own: String = gear.categories[i]
+			var stored: Variant = PoseCategory.frame_of(record, PoseCategory.OFF_KEY, fits, own, k) if own == pose.category else null
+			var frame: Transform3D = stored if stored is Transform3D else PoseCategory.default_frame(fits, own, left_hand, null, k)
+			frames[i] = frame * PoseCategory.weapon_fit(fits, gear.keys[i], own)
 			pose.held_by[i] = RigPosing.GRIP_L
+			if stored is Transform3D and pose.posed:
+				ArmIK.attach(skeleton, RigPosing.LEFT, sockets[RigPosing.GRIP_L], frame * Vector3(PoseCategory.points(fits, own)[0]))
 	_sheathe(skeleton, items, gear.grips, sockets, scale, frames, placements, fits.item_scale(rig))
 	return pose
 

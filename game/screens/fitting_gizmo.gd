@@ -4,6 +4,9 @@ extends MeshInstance3D
 ## (points, poles, front and up arrows, gaps) and small squares for the
 ## handles that can be dragged (a pole's end, an arrow's tip). Drawn on top
 ## of everything. Handles are picked by distance on screen.
+## Brief 020e: the transform tool on the picked handle, as Blender's: three
+## axis arrows to move along and three rings to turn about (X red, Y green,
+## Z blue), picked and dragged with the mouse.
 
 const PICK_PIXELS: float = 10.0
 ## A handle's half size as a share of the camera's distance.
@@ -13,6 +16,19 @@ const HOVER_COLOUR: Color = Color(1.0, 0.95, 0.4)
 ## The handles: {"id": String, "at": Vector3 (world), "colour": Color}.
 var handles: Array[Dictionary] = []
 var hover: String = ""
+
+## The transform tool: shown when `tool_parts` is not 0.
+const MOVE: int = 1
+const TURN: int = 2
+## The tool's size as a share of the camera's distance.
+const TOOL_SHARE: float = 0.12
+const RING_SEGMENTS: int = 48
+const AXIS_COLOURS: Array[Color] = [Color(0.95, 0.3, 0.3), Color(0.45, 0.9, 0.35), Color(0.35, 0.55, 1.0)]
+var tool_at: Vector3 = Vector3.ZERO
+var tool_basis: Basis = Basis.IDENTITY
+var tool_parts: int = 0
+## The part under the mouse or held: "move0".."move2", "turn0".."turn2", or "".
+var tool_hover: String = ""
 
 var _lines: Array[Array] = []
 var _mesh: ImmediateMesh = ImmediateMesh.new()
@@ -61,10 +77,67 @@ func handle(id: String, at: Vector3, colour: Color) -> void:
 	handles.append({"id": id, "at": at, "colour": colour})
 
 
+## The tool's parts as screen-space polylines: part name to points (world).
+func _tool_shapes(camera: Camera3D) -> Dictionary[String, PackedVector3Array]:
+	var shapes: Dictionary[String, PackedVector3Array] = {}
+	if tool_parts == 0:
+		return shapes
+	var size: float = camera.global_position.distance_to(tool_at) * TOOL_SHARE
+	for i: int in 3:
+		var axis: Vector3 = tool_basis[i].normalized()
+		if tool_parts & MOVE:
+			shapes["move%d" % i] = PackedVector3Array([tool_at + axis * size * 0.2, tool_at + axis * size])
+		if tool_parts & TURN:
+			var u: Vector3 = tool_basis[(i + 1) % 3].normalized()
+			var v: Vector3 = axis.cross(u).normalized()
+			var ring: PackedVector3Array = PackedVector3Array()
+			for k: int in RING_SEGMENTS + 1:
+				var a: float = TAU * k / RING_SEGMENTS
+				ring.append(tool_at + (u * cos(a) + v * sin(a)) * size * 0.8)
+			shapes["turn%d" % i] = ring
+	return shapes
+
+
+## The tool part under `mouse`, or "".
+func pick_tool(camera: Camera3D, mouse: Vector2) -> String:
+	var best: String = ""
+	var best_distance: float = PICK_PIXELS
+	var shapes: Dictionary[String, PackedVector3Array] = _tool_shapes(camera)
+	for part: String in shapes:
+		var points: PackedVector3Array = shapes[part]
+		for k: int in points.size() - 1:
+			if camera.is_position_behind(points[k]) or camera.is_position_behind(points[k + 1]):
+				continue
+			var a: Vector2 = camera.unproject_position(points[k])
+			var b: Vector2 = camera.unproject_position(points[k + 1])
+			var distance: float = mouse.distance_to(Geometry2D.get_closest_point_to_segment(mouse, a, b))
+			if distance < best_distance:
+				best_distance = distance
+				best = part
+	return best
+
+
+## The axis (world) of a tool part.
+func tool_axis(part: String) -> Vector3:
+	return tool_basis[int(part.right(1))].normalized()
+
+
 ## Redraws for `camera`.
 func draw(camera: Camera3D) -> void:
 	_mesh.clear_surfaces()
 	var all: Array[Array] = _lines.duplicate()
+	var shapes: Dictionary[String, PackedVector3Array] = _tool_shapes(camera)
+	for part: String in shapes:
+		var colour: Color = HOVER_COLOUR if part == tool_hover else AXIS_COLOURS[int(part.right(1))]
+		var points: PackedVector3Array = shapes[part]
+		for k: int in points.size() - 1:
+			all.append([points[k], points[k + 1], colour])
+		if part.begins_with("move"):
+			var tip: Vector3 = points[1]
+			var d: Vector3 = points[1] - points[0]
+			var side: Vector3 = d.cross(camera.global_basis.z).normalized() * d.length() * 0.08
+			all.append([tip, tip - d * 0.18 + side, colour])
+			all.append([tip, tip - d * 0.18 - side, colour])
 	for entry: Dictionary in handles:
 		var at: Vector3 = entry["at"]
 		var colour: Color = HOVER_COLOUR if entry["id"] == hover else entry["colour"]

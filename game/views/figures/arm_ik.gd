@@ -77,6 +77,18 @@ static func solve(skeleton: Skeleton3D, side: String, hand: Transform3D, pole: V
 	skeleton.set_bone_pose_rotation(hand_bone, (lower_basis.inverse() * hand.basis.orthonormalized()).get_rotation_quaternion())
 
 
+## Moves `side`'s hand, turned as it is, so its grip socket `s` comes to
+## `target` (skeleton space): a hand attaching to a weapon's marker point.
+## The elbow keeps its way.
+static func attach(skeleton: Skeleton3D, side: String, s: RigPosing.Socket, target: Vector3) -> void:
+	var grip: GripMarks.Hand = RigPosing.posed(skeleton, s)
+	if grip == null:
+		return
+	var hand: Transform3D = hand_of(skeleton, side).orthonormalized()
+	hand.origin += target - grip.at
+	solve(skeleton, side, hand, elbow_of(skeleton, side))
+
+
 ## Turns `side`'s clavicle so the shoulder joint moves toward `point`, the
 ## hand kept where it was (the arm solved again).
 static func aim_shoulder(skeleton: Skeleton3D, side: String, point: Vector3) -> void:

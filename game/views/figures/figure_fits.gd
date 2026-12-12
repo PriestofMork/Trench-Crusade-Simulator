@@ -28,11 +28,13 @@ extends RefCounted
 ##   "rigged": {"figures": {"Lieutenant": {"sockets": {"grip_R": SOCKET, ...},
 ##                                         "size": 1.0, "lift": 0.0, "item_scale": 1.0,
 ##                                         "poses": {CATEGORY: POSE}}},
-##              "categories": {CATEGORY: {"right": HAND, "left": HAND}},
+##              "categories": {CATEGORY: {"right": [x, y, z], "left": [x, y, z]}},
 ##              "weapon_fits": {"Rifle": MATRIX}}
 ##   SOCKET: HAND plus "bone". CATEGORY: PoseCategory. Brief 020e:
 ##   POSE: {"bones": {bone: [x, y, z, w] (its local pose rotation)},
-##          "hands": {"Right": finger pose, "Left": ...}, "shield": MATRIX};
+##          "hands": {"Right": finger pose, "Left": ...}, "shield": MATRIX,
+##          "weapon": MATRIX, "off": MATRIX} ("weapon", "off": where the held
+##          category frames sit, PoseCategory.anchor_of());
 ##   MATRIX: to_matrix(). Older keys ("stances", "pins", weapons'
 ##   "main_pose") are no longer read.
 ## Saved to FILE; an exported build cannot write there and saves to
@@ -283,17 +285,26 @@ func set_pose(rig: String, category: String, record: Dictionary) -> void:
 		poses[category] = record.duplicate(true)
 
 
-## A category's hand marker (PoseCategory.RIGHT or LEFT) as set, or null.
-func category_marker(category: String, side: String) -> GripMarks.Hand:
-	return GripMarks.Hand.read(_rigged().get("categories", {}).get(category, {}).get(side))
+## A category's hand marker (PoseCategory.RIGHT or LEFT) as set: a point
+## (Vector3, inches in the category's frame), or null. A marker is only
+## where the hand attaches; it has no direction.
+func category_marker(category: String, side: String) -> Variant:
+	var raw: Variant = _rigged().get("categories", {}).get(category, {}).get(side)
+	if raw is Array and raw.size() == 3:
+		return Vector3(float(raw[0]), float(raw[1]), float(raw[2]))
+	if raw is Dictionary:
+		var hand: GripMarks.Hand = GripMarks.Hand.read(raw)
+		return hand.at if hand != null else null
+	return null
 
 
-func set_category_marker(category: String, side: String, hand: GripMarks.Hand) -> void:
+func set_category_marker(category: String, side: String, point: Variant) -> void:
 	var record: Dictionary = _rigged(true).get_or_add("categories", {}).get_or_add(category, {})
-	if hand == null:
-		record.erase(side)
+	if point is Vector3:
+		var p: Vector3 = point
+		record[side] = [snappedf(p.x, 0.0001), snappedf(p.y, 0.0001), snappedf(p.z, 0.0001)]
 	else:
-		record[side] = hand.write()
+		record.erase(side)
 
 
 ## A weapon's fit into its category's frame (Transform3D, scale included), or null.

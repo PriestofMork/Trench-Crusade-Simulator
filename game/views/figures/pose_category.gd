@@ -4,11 +4,14 @@ extends RefCounted
 ## hand markers each kind shares across its weapons, and where a held weapon
 ## goes from the hands. Plain maths: drawing only.
 ##
-## A category's markers live in its own frame, measured in inches: one for
-## the right hand and (two-handed) one for the left, each a GripMarks.Hand
-## (the point is the middle of the hand, the pole the way a stick lies in the
-## fist, the front the knuckles' way). Each weapon has a fit: its scene's
-## transform into that frame (its true size included), set by the owner.
+## A category's markers live in its own frame, measured in inches: a point
+## for the right hand and (two-handed) one for the left, nothing more: the
+## hand attaches there (ArmIK.attach()) and turns freely. Each weapon has a
+## fit: its scene's transform into that frame (its true size included), set
+## by the owner. A pose keeps where the frame sits on the figure ("weapon";
+## "off" for a one-handed item in the left hand), anchored at the right
+## marker (anchor_of()), so the right hand keeps its weapon when the markers
+## move.
 
 const ONE_HANDED: String = "one_handed"
 const POLE: String = "pole"
@@ -22,6 +25,9 @@ const NAMES: Dictionary[String, String] = {
 }
 const RIGHT: String = "right"
 const LEFT: String = "left"
+## Pose record keys: the main and the off-hand frames.
+const WEAPON_KEY: String = "weapon"
+const OFF_KEY: String = "off"
 ## The weapon whose 020c grip marks seed a category's markers.
 const REFERENCE: Dictionary[String, String] = {
 	ONE_HANDED: "Sword", POLE: "Polearm", BLADE: "Greatsword", RANGED: "Rifle", HEAVY: "Machine-Gun",
@@ -60,60 +66,61 @@ static func two_handed(category: String) -> bool:
 	return category != ONE_HANDED
 
 
-## The category's markers, [right, left] (left null when one-handed): the
-## owner's, else made from the reference weapon's 020c grip marks.
-static func markers(fits: FigureFits, category: String) -> Array[GripMarks.Hand]:
+## The category's marker points, [right, left] (Vector3; left null when
+## one-handed): the owner's, else from the reference weapon's 020c grip marks.
+static func points(fits: FigureFits, category: String) -> Array:
 	var seeded: Array[GripMarks.Hand] = _seed_markers(fits, category)
-	var right: GripMarks.Hand = fits.category_marker(category, RIGHT)
-	var left: GripMarks.Hand = fits.category_marker(category, LEFT)
-	var result: Array[GripMarks.Hand] = [right if right != null else seeded[0], null]
+	var right: Variant = fits.category_marker(category, RIGHT)
+	var result: Array = [right if right is Vector3 else seeded[0].at, null]
 	if two_handed(category):
-		result[1] = left if left != null else seeded[1]
+		var left: Variant = fits.category_marker(category, LEFT)
+		result[1] = left if left is Vector3 else seeded[1].at
 	return result
 
 
 ## A weapon's fit into its category's frame: the owner's, else its 020c grip
-## lined up on the right marker.
+## on the right marker, lined up as the reference weapon's.
 static func weapon_fit(fits: FigureFits, weapon: String, category: String) -> Transform3D:
 	var stored: Variant = fits.weapon_fit(weapon)
 	if stored is Transform3D:
 		return stored
-	var right: GripMarks.Hand = markers(fits, category)[0]
+	var seed: GripMarks.Hand = _seed_markers(fits, category)[0]
 	var g: GripMarks.Grips = fits.grips(weapon)
 	var way: Array[Vector3] = _way(g, category)
-	var basis: Basis = GripMarks._frame(right.pole, right.front) * GripMarks._frame(way[0], way[1]).transposed()
+	var basis: Basis = GripMarks._frame(seed.pole, seed.front) * GripMarks._frame(way[0], way[1]).transposed()
 	basis = basis.scaled(Vector3.ONE * g.size)
-	return Transform3D(basis, right.at - basis * g.grip)
+	return Transform3D(basis, points(fits, category)[0] - basis * g.grip)
 
 
-## The category's frame in the skeleton's space, from the posed grip marks of
-## the right hand (`right_hand`) and, two-handed, the left (`left_hand`, or
-## null): the right marker in the right hand, turned so the left marker
-## points at the left hand. `k`: skeleton units per inch (item scale over the
-## figure's scale).
-static func place(right_hand: GripMarks.Hand, left_hand: GripMarks.Hand, right: GripMarks.Hand, left: GripMarks.Hand, k: float) -> Transform3D:
-	var basis: Basis = GripMarks._frame(right_hand.pole, right_hand.front) * GripMarks._frame(right.pole, right.front).transposed()
-	if left_hand != null and left != null:
-		var was: Vector3 = basis * (left.at - right.at)
+## The category's frame in the skeleton's space before the owner placed it:
+## the right marker in the right hand's grip (`right_hand`), turned as the
+## hand is, and (`left_hand` not null) so the left marker points at the left
+## hand. `k`: skeleton units per inch (item scale over the figure's scale).
+static func default_frame(fits: FigureFits, category: String, right_hand: GripMarks.Hand, left_hand: GripMarks.Hand, k: float) -> Transform3D:
+	var seed: GripMarks.Hand = _seed_markers(fits, category)[0]
+	var p: Array = points(fits, category)
+	var basis: Basis = GripMarks._frame(right_hand.pole, right_hand.front) * GripMarks._frame(seed.pole, seed.front).transposed()
+	if left_hand != null and p[1] is Vector3:
+		var was: Vector3 = basis * (Vector3(p[1]) - Vector3(p[0]))
 		var want: Vector3 = left_hand.at - right_hand.at
 		if was.length() > 0.000001 and want.length() > 0.000001 and was.normalized().dot(want.normalized()) > -0.999:
 			basis = Basis(Quaternion(was.normalized(), want.normalized())) * basis
-	basis = basis.scaled(Vector3.ONE * k)
-	return Transform3D(basis, right_hand.at - basis * right.at)
+	basis = basis * k
+	return Transform3D(basis, right_hand.at - basis * Vector3(p[0]))
 
 
-## How far (skeleton units) the left marker of the frame `frame` is from
-## the left hand.
-static func gap(frame: Transform3D, left_hand: GripMarks.Hand, left: GripMarks.Hand) -> float:
-	if left_hand == null or left == null:
-		return 0.0
-	return (frame * left.at).distance_to(left_hand.at)
+## The frame a pose keeps under `key` (WEAPON_KEY, OFF_KEY), at `k`, or null.
+static func frame_of(record: Dictionary, key: String, fits: FigureFits, category: String, k: float) -> Variant:
+	if not record.get(key) is Dictionary:
+		return null
+	var anchor: Transform3D = FigureFits.from_matrix(record[key])
+	var basis: Basis = anchor.basis.orthonormalized() * k
+	return Transform3D(basis, anchor.origin - basis * Vector3(points(fits, category)[0]))
 
 
-## The left hand's mark where the frame's left marker is (to snap it there).
-static func left_target(frame: Transform3D, left: GripMarks.Hand) -> GripMarks.Hand:
-	var b: Basis = frame.basis.orthonormalized()
-	return GripMarks.Hand.new(frame * left.at, b * left.pole, b * left.front)
+## What a pose keeps of a frame: its turn, at the right marker.
+static func anchor_of(frame: Transform3D, fits: FigureFits, category: String) -> Transform3D:
+	return Transform3D(frame.basis.orthonormalized(), frame * Vector3(points(fits, category)[0]))
 
 
 static func _seed_markers(fits: FigureFits, category: String) -> Array[GripMarks.Hand]:
@@ -132,6 +139,8 @@ static func _seed_markers(fits: FigureFits, category: String) -> Array[GripMarks
 	return [right, left]
 
 
+## The seed: a reference weapon's grips as directed hand marks (the right
+## hand's way on it gives a new weapon's first fit and an unposed frame).
 ## The right hand's way on a weapon in its own space, [pole, front] (the
 ## line through the fist and the knuckles' way), as RigPosing.hold() has
 ## it: a gun's pistol grip runs through the fist, its barrel where the

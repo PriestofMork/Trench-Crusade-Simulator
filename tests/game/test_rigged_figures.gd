@@ -60,24 +60,21 @@ func test_arm_ik_puts_the_hand_on_its_target_the_elbow_toward_the_pole() -> void
 	assert_gt(ArmIK.elbow_of(skeleton, RigPosing.LEFT).z, 0.0, "and in front")
 
 
-func test_the_category_frame_puts_the_markers_in_the_hands() -> void:
-	var right: GripMarks.Hand = GripMarks.Hand.new(Vector3(0, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1))
-	var left: GripMarks.Hand = GripMarks.Hand.new(Vector3(0, 0, 5), Vector3(0, 0, 1), Vector3(1, 0, 0))
-	var right_hand: GripMarks.Hand = GripMarks.Hand.new(Vector3(1, 1, 1), Vector3(0, 1, 0), Vector3(1, 0, 0))
-	var left_hand: GripMarks.Hand = GripMarks.Hand.new(Vector3(1, 1, 1) + Vector3(0, 0.3, 0.4), Vector3(0, 0, 1), Vector3(1, 0, 0))
-	# 0.1 skeleton units per inch: the 5" between the markers is 0.5, as between the hands.
-	var frame: Transform3D = PoseCategory.place(right_hand, left_hand, right, left, 0.1)
-	assert_almost_eq(frame * right.at, right_hand.at, Vector3.ONE * 0.0001, "the right marker in the right hand")
-	assert_almost_eq(PoseCategory.gap(frame, left_hand, left), 0.0, 0.0001, "the left marker in the left hand")
-	var one: Transform3D = PoseCategory.place(right_hand, null, right, null, 0.1)
-	assert_almost_eq((one.basis * Vector3(0, 0, 1)).normalized(), right_hand.front, Vector3.ONE * 0.0001, "one-handed: turned by the hand alone")
+func test_a_kept_frame_comes_back_at_the_right_marker_at_any_size() -> void:
+	var fits: FigureFits = FigureFits.new({})
+	fits.set_category_marker(PoseCategory.RANGED, PoseCategory.RIGHT, Vector3(0, 0, 1))
+	fits.set_category_marker(PoseCategory.RANGED, PoseCategory.LEFT, Vector3(0, 0, 6))
+	var points: Array = PoseCategory.points(fits, PoseCategory.RANGED)
+	assert_eq(points[1], Vector3(0, 0, 6), "a marker is a point")
+	var frame: Transform3D = Transform3D(Basis(Vector3.UP, 0.4) * 0.1, Vector3(1, 2, 3))
+	var record: Dictionary = {PoseCategory.WEAPON_KEY: FigureFits.to_matrix(PoseCategory.anchor_of(frame, fits, PoseCategory.RANGED))}
+	var back: Transform3D = PoseCategory.frame_of(record, PoseCategory.WEAPON_KEY, fits, PoseCategory.RANGED, 0.1)
+	assert_almost_eq(back.origin, frame.origin, Vector3.ONE * 0.0001, "the same frame")
+	var bigger: Transform3D = PoseCategory.frame_of(record, PoseCategory.WEAPON_KEY, fits, PoseCategory.RANGED, 0.2)
+	assert_almost_eq(bigger * Vector3(0, 0, 1), frame * Vector3(0, 0, 1), Vector3.ONE * 0.0001, "bigger, the right marker where it was")
 	assert_eq(PoseCategory.of_kind(FigureChoice.RIFLE), PoseCategory.RANGED)
 	assert_eq(PoseCategory.of_kind(FigureChoice.POLEARM), PoseCategory.POLE)
-	assert_eq(PoseCategory.of_kind(FigureChoice.HEAVY_GUN), PoseCategory.HEAVY)
 	assert_eq(PoseCategory.of_kind(FigureChoice.PISTOL), PoseCategory.ONE_HANDED)
-	var fit: Transform3D = Transform3D(Basis(Vector3.UP, 0.4).scaled(Vector3.ONE * 1.3), Vector3(1, 2, 3))
-	var back: Transform3D = FigureFits.from_matrix(FigureFits.to_matrix(fit))
-	assert_almost_eq(back.basis.get_scale(), Vector3.ONE * 1.3, Vector3.ONE * 0.001, "a fit keeps its scale")
 
 
 func test_the_drawn_set_takes_its_category_pose_strong_the_one_handed() -> void:
@@ -97,14 +94,14 @@ func test_the_drawn_set_takes_its_category_pose_strong_the_one_handed() -> void:
 	gear.categories.assign([PoseCategory.BLADE])
 	var turn: Quaternion = Quaternion(Vector3.FORWARD, 0.7)
 	var fits: FigureFits = FigureFits.new({"rigged": {"figures": {"Rig": {"poses": {
-		PoseCategory.BLADE: {"bones": {"LeftUpperArm": [turn.x, turn.y, turn.z, turn.w]}}}}}}})
+		PoseCategory.BLADE: {"bones": {"RightHand": [turn.x, turn.y, turn.z, turn.w]}}}}}}})
 	var model: ModelState = ModelState.new(1, 0, Vector3.ZERO, 32)
 	var frames: Dictionary[int, Transform3D] = {}
 	var placements: Array[FigureChoice.Placement] = []
 	var pose: RiggedFigure.Pose = RiggedFigure.pose_figure(skeleton, model, gear, true, fits, sockets, 1.0, frames, placements, "Rig")
 	assert_eq(pose.category, PoseCategory.BLADE)
 	assert_true(pose.posed, "the rig has that pose")
-	assert_true(skeleton.get_bone_pose_rotation(0).is_equal_approx(turn), "its bones set")
+	assert_true(skeleton.get_bone_pose_rotation(3).is_equal_approx(turn), "its bones set")
 	assert_true(frames.has(0), "the axe placed")
 	assert_gte(pose.reach_error, 0.0, "the left hand's gap measured")
 	model.keywords.append(KeywordEntry.new(KeywordRegistry.standard().get_keyword(&"strong")))
