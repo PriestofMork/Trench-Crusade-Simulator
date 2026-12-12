@@ -72,6 +72,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `020d-rigged-figures.md` | Done |
 | `024-heretic-legion.md` | Done |
 | `025-main-menu.md` | In progress |
+| `020e-pose-room.md` | Done |
 
 ## Planned next (not yet written)
 
