@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/930441531074026210/DAD21C61CD5495030B130231F72BB6026A44DE0A/",
+	"diffuse": "",
+	"name": "Sand_Bag narrow tall",
+	"mesh_name": "Sand_Bag narrow tall",
+	"notes": [],
+	"anchor": [
+		0.0,
+		-0.8216,
+		0.0
+	],
+	"size": [
+		0.7062,
+		1.6432,
+		1.8377
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

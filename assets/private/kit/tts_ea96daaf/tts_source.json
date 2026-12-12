@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1302053624124394699/EA96DAAF5AA7670F37A1DED13DFAF09D8D054749/",
+	"diffuse": "",
+	"name": "floortile_smashed1",
+	"mesh_name": "floortile_smashed1",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"size": [
+		3.1964,
+		0.1,
+		3.1388
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

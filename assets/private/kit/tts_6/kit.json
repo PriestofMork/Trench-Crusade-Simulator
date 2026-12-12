@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_6",
+	"name": "6",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[1.37,5.3439,1.37],"auto":true}
+	]
+}

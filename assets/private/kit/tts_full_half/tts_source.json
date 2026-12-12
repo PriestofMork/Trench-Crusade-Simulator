@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/10071608254940000786/1CAA998F0513FD572A6DBBA33711C26C39FA97F6/",
+	"diffuse": "",
+	"name": "full_half",
+	"mesh_name": "full_half",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.1,
+		1.3333
+	],
+	"size": [
+		6.1584,
+		2.0,
+		2.6667
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

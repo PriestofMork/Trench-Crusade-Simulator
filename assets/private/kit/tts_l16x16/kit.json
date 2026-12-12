@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_l16x16",
+	"name": "L16x16",
+	"blocks": [
+		{"name":"Box","center":[0.0,0.0],"size":[16.0,0.1,16.0]}
+	]
+}

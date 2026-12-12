@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_3851d15c",
+	"name": "Base_Broken_Corner_02",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[5.409,4.0394,6.2664],"auto":true}
+	]
+}

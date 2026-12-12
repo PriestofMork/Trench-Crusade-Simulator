@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1674743174462714184/3BAE92710B991A8B3631E0C94DFE9AFFE4167527/",
+	"diffuse": "",
+	"name": "eso_w9_skeleton2",
+	"mesh_name": "eso_w9_skeleton2",
+	"notes": [],
+	"anchor": [
+		-0.2805,
+		-0.0287,
+		0.5999
+	],
+	"size": [
+		1.483,
+		0.9644,
+		1.8782
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

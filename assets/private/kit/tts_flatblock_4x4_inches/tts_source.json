@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/915827513479503256/5FDC00D68DD0723EF6D3B51FC00658997871B686/",
+	"diffuse": "",
+	"name": "FlatBlock_4x4_Inches",
+	"mesh_name": "Trench_Plain_1x1",
+	"notes": [],
+	"anchor": [
+		0.0,
+		-1.0,
+		0.0
+	],
+	"size": [
+		4.0,
+		2.5,
+		4.0
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

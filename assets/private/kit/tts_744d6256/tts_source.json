@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1487830416936563815/744D62569904713242D534D7E939D16CF314BFB9/",
+	"diffuse": "",
+	"name": "geo_skull_m",
+	"mesh_name": "geo_skull_m",
+	"notes": [],
+	"anchor": [
+		-0.0036,
+		0.0094,
+		-0.0099
+	],
+	"size": [
+		0.3371,
+		0.3576,
+		0.4523
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

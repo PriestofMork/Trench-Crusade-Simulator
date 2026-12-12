@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_b33f5626",
+	"name": "wdoska",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[1.6216,0.135,5.1367],"auto":true}
+	]
+}

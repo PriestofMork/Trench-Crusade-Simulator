@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_cf23d5c6",
+	"name": "o_mdl_env_propCrateB",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.9976,0.9974,0.9976],"auto":true}
+	]
+}

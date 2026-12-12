@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/2027216923342764631/3734E5B1DDD9D660B93F7D4AE527433DA2E0FC56/",
+	"diffuse": "",
+	"name": "wzabor7",
+	"mesh_name": "wzabor7",
+	"notes": [],
+	"anchor": [
+		-0.0324,
+		0.0044,
+		-0.0696
+	],
+	"size": [
+		2.0949,
+		1.2904,
+		0.2573
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

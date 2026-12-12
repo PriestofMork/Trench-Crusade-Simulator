@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1626318291357674632/B4AA5B3C8BD17518C026D3A43A80F3ACDF0A77FE/",
+	"diffuse": "",
+	"name": "Ruins_TerrainWood_C",
+	"mesh_name": "Ruins_TerrainWood_C",
+	"notes": [],
+	"anchor": [
+		0.0,
+		-0.0223,
+		0.0
+	],
+	"size": [
+		1.8053,
+		0.0445,
+		0.1784
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

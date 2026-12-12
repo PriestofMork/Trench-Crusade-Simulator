@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/private/kit/tts_744d6256/tts_744d6256.glb" id="1_glb"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_box.gd" id="2_box"]
+
+[node name="Tts744d6256" type="Node3D"]
+metadata/kit_name = "geo_skull_m"
+
+[node name="Visual" parent="." instance=ExtResource("1_glb")]
+
+[node name="AutoBox" type="Node3D" parent="."]
+script = ExtResource("2_box")
+size = Vector3(0.3371, 0.3576, 0.4523)
+auto = true

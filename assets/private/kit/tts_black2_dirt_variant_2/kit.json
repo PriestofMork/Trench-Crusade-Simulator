@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_black2_dirt_variant_2",
+	"name": "black2_dirt (variant 2)",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[5.6521,2.0,4.3313],"auto":true}
+	]
+}

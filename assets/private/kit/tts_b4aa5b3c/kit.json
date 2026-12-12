@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_b4aa5b3c",
+	"name": "Ruins_TerrainWood_C",
+	"blocks": [
+		{"name":"Box","center":[0.0,0.0],"size":[1.8053,0.05,0.1784]}
+	]
+}

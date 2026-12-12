@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/10753485052635615173/61C6908564A58DAA2172C8B6D45A972EE0506AED/",
+	"diffuse": "",
+	"name": "full",
+	"mesh_name": "full",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.1,
+		0.0
+	],
+	"size": [
+		6.1584,
+		2.0,
+		5.3333
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "model",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/972105166180498415/76D66F4F5C5633BE7DAD362AF0D45FA3CA70110C/",
+	"diffuse": "https://steamusercontent-a.akamaihd.net/ugc/972105166180499625/7964CAB452AEF472E1092CDCDFD889160C1C06AC/",
+	"name": "Model 76d66f4f",
+	"mesh_name": "Model 76d66f4f",
+	"notes": [],
+	"anchor": [
+		-1.6322,
+		-0.1407,
+		-0.3184
+	],
+	"size": [
+		4.2067,
+		0.2654,
+		0.7507
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

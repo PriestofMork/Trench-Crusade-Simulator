@@ -1,0 +1,20 @@
+{
+	"kind": "model",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/18684416515726379/E2FD37C1AC372CAAAE9B33DCB63BA80E5C76873F/",
+	"diffuse": "https://steamusercontent-a.akamaihd.net/ugc/18684416515726470/966E5747E9A966099C1329CA54B9A62B41989960/",
+	"name": "Carcass",
+	"mesh_name": "Model e2fd37c1",
+	"notes": [],
+	"anchor": [
+		0.0055,
+		-0.0739,
+		0.194
+	],
+	"size": [
+		0.8125,
+		0.5199,
+		1.0221
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/private/kit/tts_corner_reverse_board_variant_2/tts_corner_reverse_board_variant_2.glb" id="1_glb"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_box.gd" id="2_box"]
+
+[node name="TtsCornerReverseBoardVariant2" type="Node3D"]
+metadata/kit_name = "corner_reverse_board (variant 2)"
+
+[node name="Visual" parent="." instance=ExtResource("1_glb")]
+
+[node name="AutoBox" type="Node3D" parent="."]
+script = ExtResource("2_box")
+size = Vector3(6.1584, 2.3145, 5.5642)
+auto = true

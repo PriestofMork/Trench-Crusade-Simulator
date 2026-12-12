@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_altar_of_leviathan",
+	"name": "Altar of Leviathan",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[3.0684,4.6043,2.2904],"auto":true}
+	]
+}

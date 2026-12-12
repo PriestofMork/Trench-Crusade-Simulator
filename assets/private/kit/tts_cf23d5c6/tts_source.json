@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1293046436375781074/CF23D5C6220F445EDCEE2F97B95D85A8214A4A4B/",
+	"diffuse": "",
+	"name": "o_mdl_env_propCrateB",
+	"mesh_name": "o_mdl_env_propCrateB",
+	"notes": [],
+	"anchor": [
+		0.0254,
+		0.0009,
+		-0.0219
+	],
+	"size": [
+		0.9976,
+		0.9974,
+		0.9976
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

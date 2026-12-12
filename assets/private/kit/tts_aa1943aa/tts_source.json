@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1824519657649141005/AA1943AABBEA2B704D4D7FD450AAA54F3DBB1DDE/",
+	"diffuse": "",
+	"name": "tentacle",
+	"mesh_name": "tentacle",
+	"notes": [],
+	"anchor": [
+		-0.0132,
+		-0.5857,
+		-0.0241
+	],
+	"size": [
+		0.9827,
+		2.5849,
+		0.9478
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

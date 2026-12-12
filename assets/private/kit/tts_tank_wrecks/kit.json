@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_tank_wrecks",
+	"name": "Tank Wrecks",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.9698,0.365,0.934],"auto":true}
+	]
+}

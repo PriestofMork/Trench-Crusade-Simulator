@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/12813016843266589717/06467110A1BF3C4DA8227A9F88FC02432CC7EC5B/",
+	"diffuse": "",
+	"name": "ramp1_board",
+	"mesh_name": "ramp1_board",
+	"notes": [],
+	"anchor": [
+		-0.334,
+		0.0,
+		0.0
+	],
+	"size": [
+		5.4904,
+		2.335,
+		5.3333
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

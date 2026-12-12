@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_corner_dirt",
+	"name": "corner_dirt",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[2.5385,2.0,1.7022],"auto":true}
+	]
+}

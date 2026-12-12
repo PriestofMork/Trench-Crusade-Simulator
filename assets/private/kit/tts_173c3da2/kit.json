@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_173c3da2",
+	"name": "eso_w10_bluecrate3",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[1.1982,1.0227,1.215],"auto":true}
+	]
+}

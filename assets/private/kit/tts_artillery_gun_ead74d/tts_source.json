@@ -1,0 +1,20 @@
+{
+	"kind": "model",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/15225339897201440918/EAD74D960D37679CB961D4381F3407C86DF330EF/",
+	"diffuse": "https://steamusercontent-a.akamaihd.net/ugc/10781794225295439116/5A0AB2A44C39964BAAF488A256C3E41F705A86E7/",
+	"name": "Artillery Gun",
+	"mesh_name": "Model ead74d96",
+	"notes": [],
+	"anchor": [
+		-0.4682,
+		-0.0078,
+		0.0
+	],
+	"size": [
+		3.1489,
+		1.938,
+		1.8247
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

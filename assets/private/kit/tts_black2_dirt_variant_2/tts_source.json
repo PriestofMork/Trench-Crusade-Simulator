@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/13937786125111125992/0E759D3C6E170EB56010B77CFE237C3C808F1BD6/",
+	"diffuse": "",
+	"name": "black2_dirt (variant 2)",
+	"mesh_name": "black2_dirt_v2",
+	"notes": [],
+	"anchor": [
+		0.2532,
+		0.1,
+		-0.501
+	],
+	"size": [
+		5.6521,
+		2.0,
+		4.3313
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

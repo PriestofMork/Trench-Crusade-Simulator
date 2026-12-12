@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_corner_reverse_board_variant_2",
+	"name": "corner_reverse_board (variant 2)",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[6.1584,2.3145,5.5642],"auto":true}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1674743174462718178/173C3DA2A4931918BA16128840C8FE0A0C52E9C7/",
+	"diffuse": "",
+	"name": "eso_w10_bluecrate3",
+	"mesh_name": "eso_w10_bluecrate3",
+	"notes": [],
+	"anchor": [
+		-0.0059,
+		0.0,
+		-0.0022
+	],
+	"size": [
+		1.1982,
+		1.0227,
+		1.215
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

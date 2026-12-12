@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/930441383234233343/1B3F928C95DAE244A3D470E831F6630692901F84/",
+	"diffuse": "",
+	"name": "Military_Radio_GermanRadio",
+	"mesh_name": "Military_Radio_GermanRadio",
+	"notes": [],
+	"anchor": [
+		0.191,
+		0.0001,
+		0.0
+	],
+	"size": [
+		0.3798,
+		1.7548,
+		1.4301
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

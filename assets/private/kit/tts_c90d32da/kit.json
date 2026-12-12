@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_c90d32da",
+	"name": "Sand_Bag long",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.8685,1.6471,6.6305],"auto":true}
+	]
+}

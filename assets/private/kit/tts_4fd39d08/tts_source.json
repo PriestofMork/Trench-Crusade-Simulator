@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/949594800873657697/4FD39D0857302C75446863C2A7B4338DCA83468D/",
+	"diffuse": "",
+	"name": "grp1_3 33",
+	"mesh_name": "grp1_3 33",
+	"notes": [],
+	"anchor": [
+		0.0,
+		-0.0011,
+		0.0
+	],
+	"size": [
+		0.9967,
+		1.1715,
+		0.7686
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

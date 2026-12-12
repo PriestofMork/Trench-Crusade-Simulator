@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_aa1943aa",
+	"name": "tentacle",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.9827,2.5849,0.9478],"auto":true}
+	]
+}

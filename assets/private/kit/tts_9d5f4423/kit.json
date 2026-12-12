@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_9d5f4423",
+	"name": "SM_Cannibal_Dockway_Post_A",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.4876,15.0923,0.4711],"auto":true}
+	]
+}

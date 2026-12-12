@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1179328317495438601/58C880D4752A5864D9C1E67FFEA88ACD0D1EF77E/",
+	"diffuse": "",
+	"name": "TW2_5_DUN_ADDONS_01_9",
+	"mesh_name": "TW2_5_DUN_ADDONS_01_9",
+	"notes": [],
+	"anchor": [
+		0.0366,
+		-0.0067,
+		-0.0141
+	],
+	"size": [
+		4.3589,
+		0.2477,
+		4.3692
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

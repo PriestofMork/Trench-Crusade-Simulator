@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_d4c39ba2",
+	"name": "statue03_b_m",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.9087,2.9893,0.8989],"auto":true}
+	]
+}

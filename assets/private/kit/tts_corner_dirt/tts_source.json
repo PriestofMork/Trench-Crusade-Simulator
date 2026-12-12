@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/10927150676962550352/79878498E3B8BAB035374138EBF42A43E0B819AD/",
+	"diffuse": "",
+	"name": "corner_dirt",
+	"mesh_name": "corner_dirt_v1",
+	"notes": [],
+	"anchor": [
+		1.0402,
+		0.1,
+		-1.8156
+	],
+	"size": [
+		2.5385,
+		2.0,
+		1.7022
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

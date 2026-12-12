@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/13041964035342433136/19CAF5A69AD4FBF8F7ECF4D7CC2886D778C9D746/",
+	"diffuse": "",
+	"name": "ramp2_dirt",
+	"mesh_name": "ramp2_dirt",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.1,
+		0.4838
+	],
+	"size": [
+		6.1584,
+		2.0,
+		4.3657
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

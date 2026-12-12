@@ -1,0 +1,20 @@
+{
+	"kind": "model",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/14342744179144761212/19701C0D27B1E5C8EE86D12C30A0268B183E7603/",
+	"diffuse": "https://steamusercontent-a.akamaihd.net/ugc/15515025871760787187/005FCEEDE76F07738B1255E2E1086225DBCAE087/",
+	"name": "Bunker",
+	"mesh_name": "Model 19701c0d",
+	"notes": [],
+	"anchor": [
+		-0.0205,
+		-0.0287,
+		-0.0455
+	],
+	"size": [
+		3.1329,
+		2.0425,
+		3.2332
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_31831bc9",
+	"name": "Broken_Wall_01",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[1.3261,3.9686,6.0002],"auto":true}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1843665431303212454/1DDF23989DA60CE46AB85447360C789609FC7137/",
+	"diffuse": "",
+	"name": "Animal Skull",
+	"mesh_name": "GEN_PRO_Animal_Skulls_Small_03D_LOD0",
+	"notes": [],
+	"anchor": [
+		-0.0534,
+		0.0045,
+		0.0107
+	],
+	"size": [
+		0.9277,
+		0.5055,
+		1.1678
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "model",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/12114688862420810500/F900B132268F5DA7B3D73260AF22B90BF9F3CD07/",
+	"diffuse": "https://steamusercontent-a.akamaihd.net/ugc/12734824072578942185/3F4562B582F39D78D38537E6D222B1AABB462D5A/",
+	"name": "Artillery Gun",
+	"mesh_name": "Model f900b132",
+	"notes": [],
+	"anchor": [
+		-0.0179,
+		-0.128,
+		-0.9349
+	],
+	"size": [
+		3.7022,
+		3.7885,
+		6.2612
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

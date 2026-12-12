@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/930441531074021678/65C7981AD548E05006E57457068B0A970197835F/",
+	"diffuse": "",
+	"name": "Sand_Bag Centre",
+	"mesh_name": "Sand_Bag Centre",
+	"notes": [],
+	"anchor": [
+		0.0,
+		-0.8236,
+		0.0
+	],
+	"size": [
+		0.8081,
+		1.6471,
+		3.3988
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

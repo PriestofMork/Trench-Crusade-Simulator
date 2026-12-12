@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_lantern",
+	"name": "Lantern",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.2072,1.4932,0.3826],"auto":true}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/13834421970446553288/83D9864F2CE276179ACDAC7D1FDCED6677C9918B/",
+	"diffuse": "",
+	"name": "red5_board (variant 4)",
+	"mesh_name": "red5_board_v4",
+	"notes": [],
+	"anchor": [
+		0.0367,
+		0.0,
+		0.5771
+	],
+	"size": [
+		6.2393,
+		2.3325,
+		4.1791
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

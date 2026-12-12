@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1843665431303207464/106CA0F81871A7732A6727FA892F4B2D0B1C02E7/",
+	"diffuse": "",
+	"name": "Hung Lantern",
+	"mesh_name": "ACK_CWL_Soil_Pile_01A_LOD0",
+	"notes": [],
+	"anchor": [
+		-0.1841,
+		-0.0236,
+		0.1487
+	],
+	"size": [
+		2.5573,
+		0.8275,
+		2.8386
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

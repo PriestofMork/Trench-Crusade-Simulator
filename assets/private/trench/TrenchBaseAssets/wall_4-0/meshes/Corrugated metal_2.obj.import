@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://chj37iwwsmss4"
+path="res://.godot/imported/Corrugated metal_2.obj-f5ff72947f7b1e9ee68961eccb39325f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Corrugated metal_2.obj-f5ff72947f7b1e9ee68961eccb39325f.mesh"]
+
+source_file="res://assets/private/trench/TrenchBaseAssets/wall_4-0/meshes/Corrugated metal_2.obj"
+dest_files=["res://.godot/imported/Corrugated metal_2.obj-f5ff72947f7b1e9ee68961eccb39325f.mesh", "res://.godot/imported/Corrugated metal_2.obj-f5ff72947f7b1e9ee68961eccb39325f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

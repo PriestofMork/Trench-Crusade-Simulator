@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/private/kit/tts_c1dd9314/tts_c1dd9314.glb" id="1_glb"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_box.gd" id="2_box"]
+
+[node name="TtsC1dd9314" type="Node3D"]
+metadata/kit_name = "Model c1dd9314"
+
+[node name="Visual" parent="." instance=ExtResource("1_glb")]
+
+[node name="Box" type="Node3D" parent="."]
+script = ExtResource("2_box")
+size = Vector3(2.6872, 0.6743, 2.7283)

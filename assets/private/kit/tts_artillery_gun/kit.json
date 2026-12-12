@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_artillery_gun",
+	"name": "Artillery Gun",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[3.7022,3.7885,6.2612],"auto":true}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1761451696481924054/3985A2C5B8344FF35C2D0A8D00D3BD5EDD9C4E6D/",
+	"diffuse": "",
+	"name": "SM_Cannibal_Dockway_B",
+	"mesh_name": "SM_Cannibal_Dockway_B",
+	"notes": [],
+	"anchor": [
+		-2.2265,
+		-0.3004,
+		-1.2049
+	],
+	"size": [
+		4.5517,
+		0.4269,
+		2.9575
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

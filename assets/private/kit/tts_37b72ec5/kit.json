@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_37b72ec5",
+	"name": "AEG003_513_1",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.8984,1.2087,0.8815],"auto":true}
+	]
+}

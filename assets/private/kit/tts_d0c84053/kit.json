@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_d0c84053",
+	"name": "TW2_5_ADDON_09_1",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[1.2152,2.658,0.2326],"auto":true}
+	]
+}

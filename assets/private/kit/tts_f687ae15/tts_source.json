@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1491208893073435040/F687AE15F3C0AFADFC06AACA80D5A1106F8F5254/",
+	"diffuse": "",
+	"name": "Base_Broken_01",
+	"mesh_name": "Base_Broken_01",
+	"notes": [],
+	"anchor": [
+		3.5627,
+		-0.0177,
+		-0.061
+	],
+	"size": [
+		7.1254,
+		4.0821,
+		6.1419
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

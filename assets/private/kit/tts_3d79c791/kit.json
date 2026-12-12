@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_3d79c791",
+	"name": "Model 3d79c791",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.3726,0.1635,5.526],"auto":true}
+	]
+}

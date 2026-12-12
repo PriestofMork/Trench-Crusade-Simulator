@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/14547744489042775166/A72A3324CD4305B28DE6229B0A069767A44E98AF/",
+	"diffuse": "",
+	"name": "corner_reverse_board (variant 2)",
+	"mesh_name": "corner_reverse_board_v2",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.0,
+		-0.1154
+	],
+	"size": [
+		6.1584,
+		2.3145,
+		5.5642
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

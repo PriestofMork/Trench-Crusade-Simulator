@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1474319191443524501/D4C39BA2928632F2C0B55850C40DD7623CB5E7E4/",
+	"diffuse": "",
+	"name": "statue03_b_m",
+	"mesh_name": "statue03_b_m",
+	"notes": [],
+	"anchor": [
+		0.0001,
+		0.0,
+		0.0041
+	],
+	"size": [
+		0.9087,
+		2.9893,
+		0.8989
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "model",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/17128825993954285801/82FF1E0CD1D194AB07721609B2F781428B2E233A/",
+	"diffuse": "https://steamusercontent-a.akamaihd.net/ugc/17643843683539794748/168A48BEB1F2358E77437052EE0B98D39F389E42/",
+	"name": "Altar of Leviathan",
+	"mesh_name": "Model 82ff1e0c",
+	"notes": [],
+	"anchor": [
+		0.0058,
+		-0.0147,
+		0.1354
+	],
+	"size": [
+		3.0684,
+		4.6043,
+		2.2904
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

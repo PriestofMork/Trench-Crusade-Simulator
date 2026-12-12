@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1179328317495432949/D0C84053BF6664FFE2AE04FD40066312DE0A89B9/",
+	"diffuse": "",
+	"name": "TW2_5_ADDON_09_1",
+	"mesh_name": "TW2_5_ADDON_09_1",
+	"notes": [],
+	"anchor": [
+		0.0,
+		-0.4905,
+		-0.0486
+	],
+	"size": [
+		1.2152,
+		2.658,
+		0.2326
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

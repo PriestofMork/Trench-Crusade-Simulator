@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_submarine",
+	"name": "Submarine",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[9.808,2.4796,1.6521],"auto":true}
+	]
+}

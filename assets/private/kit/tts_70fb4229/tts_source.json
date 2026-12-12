@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1491208893073432942/70FB42293EB4241FB7CD5B472C5DABD7AF7203AC/",
+	"diffuse": "",
+	"name": "Base_Broken_Corner_01",
+	"mesh_name": "Base_Broken_Corner_01",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"size": [
+		6.0,
+		4.0,
+		6.0
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

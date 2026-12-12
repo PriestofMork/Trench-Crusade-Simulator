@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/2027216378729456487/17A7A300FA04F8CCB63B4E55251EEDA442D90E2E/",
+	"diffuse": "",
+	"name": "dyas14",
+	"mesh_name": "dyas14",
+	"notes": [],
+	"anchor": [
+		0.0375,
+		0.0,
+		0.0005
+	],
+	"size": [
+		2.1038,
+		2.0031,
+		1.1809
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1491208893073470136/E03AD106D4D78CD1223DB7B525D144AAFCF36203/",
+	"diffuse": "",
+	"name": "Column_Broken_05",
+	"mesh_name": "Column_Broken_05",
+	"notes": [],
+	"anchor": [
+		0.0,
+		-0.0074,
+		0.0
+	],
+	"size": [
+		1.2157,
+		4.6961,
+		1.2157
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "model",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/12466756764485292246/3FA037E6FAA5F3AAD34C382731054DEA6C337C61/",
+	"diffuse": "https://steamusercontent-a.akamaihd.net/ugc/10688627260743118936/733FEBE692866ED4D745FB04194A059B46006CB2/",
+	"name": "Tank Wrecks",
+	"mesh_name": "Model 3fa037e6",
+	"notes": [],
+	"anchor": [
+		-0.0005,
+		-0.0055,
+		0.0001
+	],
+	"size": [
+		0.9698,
+		0.365,
+		0.934
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

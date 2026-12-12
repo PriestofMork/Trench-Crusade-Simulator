@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1933752572672221214/6EF918C3710F062073A1E37B14862122ACB85911/",
+	"diffuse": "",
+	"name": "Lantern",
+	"mesh_name": "lantern01",
+	"notes": [],
+	"anchor": [
+		0.0,
+		-0.5,
+		0.0
+	],
+	"size": [
+		0.5035,
+		1.0,
+		0.4767
+	],
+	"has_light": true,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

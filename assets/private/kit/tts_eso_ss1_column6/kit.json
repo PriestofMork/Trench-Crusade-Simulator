@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_eso_ss1_column6",
+	"name": "ESO_Ss1_Column6",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[2.0714,2.5103,2.0576],"auto":true}
+	]
+}

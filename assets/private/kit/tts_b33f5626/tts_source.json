@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/2027216923342763491/B33F5626CC6BCB8A8BA9D1B632B1EBE42EF3CD17/",
+	"diffuse": "",
+	"name": "wdoska",
+	"mesh_name": "wdoska",
+	"notes": [],
+	"anchor": [
+		-0.0346,
+		-0.0511,
+		-0.0205
+	],
+	"size": [
+		1.6216,
+		0.135,
+		5.1367
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

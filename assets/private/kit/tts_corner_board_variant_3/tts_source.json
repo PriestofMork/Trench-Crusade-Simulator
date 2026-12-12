@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/11027703067958349559/728A2AB9B9979AA0A0C4277FD58C6B089413F7AA/",
+	"diffuse": "",
+	"name": "corner_board (variant 3)",
+	"mesh_name": "corner_board_v3",
+	"notes": [],
+	"anchor": [
+		1.0982,
+		0.0,
+		-2.0686
+	],
+	"size": [
+		2.6177,
+		2.3396,
+		1.8711
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

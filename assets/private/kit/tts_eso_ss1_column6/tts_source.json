@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1701781169890198046/6DEE707C6EE614A1891ADF4BA90CBAC2D9F1B880/",
+	"diffuse": "",
+	"name": "ESO_Ss1_Column6",
+	"mesh_name": "eso_ss1_column6",
+	"notes": [],
+	"anchor": [
+		0.0098,
+		-0.9228,
+		-0.7949
+	],
+	"size": [
+		2.0714,
+		2.5103,
+		2.0576
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

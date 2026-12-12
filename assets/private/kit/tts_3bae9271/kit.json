@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_3bae9271",
+	"name": "eso_w9_skeleton2",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[1.483,0.9644,1.8782],"auto":true}
+	]
+}

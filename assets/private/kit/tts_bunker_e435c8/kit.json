@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_bunker_e435c8",
+	"name": "Bunker",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[3.2303,6.353,3.1092],"auto":true}
+	]
+}

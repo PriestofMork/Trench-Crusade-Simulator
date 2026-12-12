@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1674743174462700354/924D93B35E47096294B40E8D1778AFFD9CEE1170/",
+	"diffuse": "",
+	"name": "Chain's Wall",
+	"mesh_name": "eso_w4_orcwoodbeam2",
+	"notes": [],
+	"anchor": [
+		0.0096,
+		0.0691,
+		-0.0196
+	],
+	"size": [
+		0.3593,
+		4.5549,
+		0.3479
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

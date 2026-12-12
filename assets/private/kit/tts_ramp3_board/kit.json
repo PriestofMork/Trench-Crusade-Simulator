@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_ramp3_board",
+	"name": "ramp3_board",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[5.4912,2.3372,6.5292],"auto":true}
+	]
+}

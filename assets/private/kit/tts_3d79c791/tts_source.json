@@ -1,0 +1,20 @@
+{
+	"kind": "model",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/972105166180709611/3D79C791BA97DB76B9F69B5DE060A0A0B943E7D6/",
+	"diffuse": "https://steamusercontent-a.akamaihd.net/ugc/972105166180709766/8E026C643F7616064063E953DA0C7509E7B8B0F1/",
+	"name": "Model 3d79c791",
+	"mesh_name": "Model 3d79c791",
+	"notes": [],
+	"anchor": [
+		0.0607,
+		-0.1015,
+		-1.0981
+	],
+	"size": [
+		0.3726,
+		0.1635,
+		5.526
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

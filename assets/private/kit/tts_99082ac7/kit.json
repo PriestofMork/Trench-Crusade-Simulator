@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_99082ac7",
+	"name": "eso_w1_cratebroken1",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[1.6743,1.4528,1.9438],"auto":true}
+	]
+}

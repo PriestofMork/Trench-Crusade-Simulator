@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_carcass",
+	"name": "Carcass",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.8125,0.5199,1.0221],"auto":true}
+	]
+}

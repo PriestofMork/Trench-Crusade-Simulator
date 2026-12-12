@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/private/kit/tts_corner_board_variant_3/tts_corner_board_variant_3.glb" id="1_glb"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_box.gd" id="2_box"]
+
+[node name="TtsCornerBoardVariant3" type="Node3D"]
+metadata/kit_name = "corner_board (variant 3)"
+
+[node name="Visual" parent="." instance=ExtResource("1_glb")]
+
+[node name="AutoBox" type="Node3D" parent="."]
+script = ExtResource("2_box")
+size = Vector3(2.6177, 2.3396, 1.8711)
+auto = true

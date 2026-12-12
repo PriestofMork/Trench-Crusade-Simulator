@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1843665431303144503/549245F9C155D7E94C949A18626155A85D0806D2/",
+	"diffuse": "",
+	"name": "Lantern",
+	"mesh_name": "GEN_PRO_Lantern_Stand_02A_LOD0",
+	"notes": [],
+	"anchor": [
+		-0.0037,
+		-0.002,
+		-0.1671
+	],
+	"size": [
+		0.2072,
+		1.4932,
+		0.3826
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

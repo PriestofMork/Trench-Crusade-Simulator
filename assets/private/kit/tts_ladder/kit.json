@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_ladder",
+	"name": "Ladder",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.8525,3.5693,0.2593],"auto":true}
+	]
+}

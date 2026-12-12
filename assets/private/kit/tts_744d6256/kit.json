@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_744d6256",
+	"name": "geo_skull_m",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.3371,0.3576,0.4523],"auto":true}
+	]
+}

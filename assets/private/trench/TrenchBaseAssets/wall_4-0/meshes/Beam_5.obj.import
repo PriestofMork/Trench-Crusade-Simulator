@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://tlve2ffnxr1q"
+path="res://.godot/imported/Beam_5.obj-5af1a60d40d0e2a18fa145eb0467ca6e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Beam_5.obj-5af1a60d40d0e2a18fa145eb0467ca6e.mesh"]
+
+source_file="res://assets/private/trench/TrenchBaseAssets/wall_4-0/meshes/Beam_5.obj"
+dest_files=["res://.godot/imported/Beam_5.obj-5af1a60d40d0e2a18fa145eb0467ca6e.mesh", "res://.godot/imported/Beam_5.obj-5af1a60d40d0e2a18fa145eb0467ca6e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

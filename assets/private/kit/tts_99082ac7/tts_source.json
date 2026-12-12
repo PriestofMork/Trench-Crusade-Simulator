@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1674743174462687200/99082AC7A0AAB8F71AA512E20577735596036258/",
+	"diffuse": "",
+	"name": "eso_w1_cratebroken1",
+	"mesh_name": "eso_w1_cratebroken1",
+	"notes": [],
+	"anchor": [
+		0.0048,
+		-0.0083,
+		-0.1467
+	],
+	"size": [
+		1.6743,
+		1.4528,
+		1.9438
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

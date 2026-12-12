@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1491208893073473430/B29829CDB829FF9D3585822D393C8F5BDEB06BC0/",
+	"diffuse": "",
+	"name": "6",
+	"mesh_name": "Column_02",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"size": [
+		1.37,
+		5.3439,
+		1.37
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

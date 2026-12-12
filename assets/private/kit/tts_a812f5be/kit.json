@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_a812f5be",
+	"name": "Model a812f5be",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[4.3845,4.6376,3.9732],"auto":true}
+	]
+}

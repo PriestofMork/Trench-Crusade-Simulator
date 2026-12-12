@@ -1,0 +1,20 @@
+{
+	"kind": "model",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/10379557353371989571/9725ED439A7C57B9E7E1FFBE08C6EAD9752C2588/",
+	"diffuse": "https://steamusercontent-a.akamaihd.net/ugc/13275378272135853768/E6E00F5C236F6CDBE68D9C1CB2A0BA2179DE72EF/",
+	"name": "Submarine",
+	"mesh_name": "Model 9725ed43",
+	"notes": [],
+	"anchor": [
+		0.0,
+		-0.2728,
+		0.0
+	],
+	"size": [
+		9.808,
+		2.4796,
+		1.6521
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

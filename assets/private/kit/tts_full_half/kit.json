@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_full_half",
+	"name": "full_half",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[6.1584,2.0,2.6667],"auto":true}
+	]
+}

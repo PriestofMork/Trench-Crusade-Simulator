@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_red1_dirt",
+	"name": "red1_dirt",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[4.6188,2.0,1.6912],"auto":true}
+	]
+}

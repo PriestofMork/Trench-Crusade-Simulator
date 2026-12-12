@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_chain_s_wall",
+	"name": "Chain's Wall",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.3593,4.5549,0.3479],"auto":true}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/2027216923342763930/90E3BC983A56234C38DEC0108E421C999A1F6E71/",
+	"diffuse": "",
+	"name": "woods4",
+	"mesh_name": "woods4",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"size": [
+		2.0778,
+		1.3615,
+		4.2512
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

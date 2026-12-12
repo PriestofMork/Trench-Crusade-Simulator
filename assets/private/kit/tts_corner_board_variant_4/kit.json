@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_corner_board_variant_4",
+	"name": "corner_board (variant 4)",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[2.616,2.3199,1.8288],"auto":true}
+	]
+}

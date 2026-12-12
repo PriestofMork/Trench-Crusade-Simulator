@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/private/kit/tts_ea96daaf/tts_ea96daaf.glb" id="1_glb"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_box.gd" id="2_box"]
+
+[node name="TtsEa96daaf" type="Node3D"]
+metadata/kit_name = "floortile_smashed1"
+
+[node name="Visual" parent="." instance=ExtResource("1_glb")]
+
+[node name="Box" type="Node3D" parent="."]
+script = ExtResource("2_box")
+size = Vector3(3.1964, 0.1, 3.1388)

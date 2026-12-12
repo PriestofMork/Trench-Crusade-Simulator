@@ -1,0 +1,22 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1774959744799518861/DC0163374563B7AB4DC882CE880A9EBA98779D31/",
+	"diffuse": "",
+	"name": "ShortSeaRiver",
+	"mesh_name": "ShortSeaRiver",
+	"notes": [
+		"water shader (NatureManufacture Shaders/Water/Water River Tesseled Vertex Color Flow): drawn by game/shaders/tts_water.gdshader with its own textures"
+	],
+	"anchor": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"size": [
+		10.0,
+		0.0,
+		20.0
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

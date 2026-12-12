@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_90e3bc98",
+	"name": "woods4",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[2.0778,1.3615,4.2512],"auto":true}
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_5e032a8f",
+	"name": "Sand_Bag Curve",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[4.0142,1.6471,3.7746],"auto":true}
+	]
+}

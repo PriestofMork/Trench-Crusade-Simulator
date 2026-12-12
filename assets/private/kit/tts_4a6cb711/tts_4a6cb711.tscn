@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/private/kit/tts_4a6cb711/tts_4a6cb711.glb" id="1_glb"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_box.gd" id="2_box"]
+
+[node name="Tts4a6cb711" type="Node3D"]
+metadata/kit_name = "Model 4a6cb711"
+
+[node name="Visual" parent="." instance=ExtResource("1_glb")]
+
+[node name="AutoBox" type="Node3D" parent="."]
+script = ExtResource("2_box")
+size = Vector3(12.8927, 4.6376, 0.7818)
+auto = true

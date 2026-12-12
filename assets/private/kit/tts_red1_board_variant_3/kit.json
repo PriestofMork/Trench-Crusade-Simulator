@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_red1_board_variant_3",
+	"name": "red1_board (variant 3)",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[4.7504,2.3249,1.6769],"auto":true}
+	]
+}

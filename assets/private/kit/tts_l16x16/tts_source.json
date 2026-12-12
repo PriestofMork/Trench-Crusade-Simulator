@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/9970785972910959587/BB9FD31462FEEDD2DABEA5A870A71EF58A2771C1/",
+	"diffuse": "",
+	"name": "L16x16",
+	"mesh_name": "16-Terrain-Low",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.0,
+		0.0
+	],
+	"size": [
+		16.0,
+		0.1,
+		16.0
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

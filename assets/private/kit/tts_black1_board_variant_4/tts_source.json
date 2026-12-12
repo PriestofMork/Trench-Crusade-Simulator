@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/16720529314174432413/CEE296D42EB1CA072D88815C23A1E7C67A7E7F97/",
+	"diffuse": "",
+	"name": "black1_board (variant 4)",
+	"mesh_name": "black1_board_v4",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.0,
+		-0.5686
+	],
+	"size": [
+		6.1584,
+		2.3353,
+		4.1961
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

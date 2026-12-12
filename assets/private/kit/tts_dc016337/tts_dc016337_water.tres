@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/shaders/tts_water.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/private/kit/tts_dc016337/tts_dc016337_water_foam.png" id="2_foam"]
+[ext_resource type="Texture2D" path="res://assets/private/kit/tts_dc016337/tts_dc016337_water_noise.png" id="3_noise"]
+[ext_resource type="Texture2D" path="res://assets/private/kit/tts_dc016337/tts_dc016337_water_normal.png" id="4_normal"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/foam_texture = ExtResource("2_foam")
+shader_parameter/noise_texture = ExtResource("3_noise")
+shader_parameter/normal_texture = ExtResource("4_normal")
+shader_parameter/deep = Color(0.052124, 0.132075, 0.029281, 1)
+shader_parameter/shallow = Color(0.23536, 0.40566, 0.279151, 1)
+shader_parameter/normal_tiling = 2
+shader_parameter/foam_tiling = 3
+shader_parameter/noise_tiling = 2
+shader_parameter/speed = 0.2
+shader_parameter/normal_scale = 0.9

@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_65c7981a",
+	"name": "Sand_Bag Centre",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[0.8081,1.6471,3.3988],"auto":true}
+	]
+}

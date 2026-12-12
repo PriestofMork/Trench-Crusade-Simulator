@@ -1,0 +1,20 @@
+{
+	"kind": "bundle",
+	"url": "https://steamusercontent-a.akamaihd.net/ugc/1491208893073479903/3AA03AF2E365234DD8AB10E3CCF6A5C0A2B2D272/",
+	"diffuse": "",
+	"name": "Broken_Wall_04",
+	"mesh_name": "Broken_Wall_04",
+	"notes": [],
+	"anchor": [
+		0.0,
+		0.0,
+		-0.2771
+	],
+	"size": [
+		1.3261,
+		3.9785,
+		4.5542
+	],
+	"has_light": false,
+	"note": "Made by tools/tts_import.py. anchor: the mesh point (Godot axes, TTS units) that is the kit origin."
+}

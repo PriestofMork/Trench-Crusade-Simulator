@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_f687ae15",
+	"name": "Base_Broken_01",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[7.1254,4.0821,6.1419],"auto":true}
+	]
+}

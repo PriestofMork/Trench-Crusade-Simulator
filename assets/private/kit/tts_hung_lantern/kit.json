@@ -1,0 +1,8 @@
+{
+	"format": 1,
+	"id": "tts_hung_lantern",
+	"name": "Hung Lantern",
+	"blocks": [
+		{"name":"AutoBox","center":[0.0,0.0],"size":[2.5573,0.8275,2.8386],"auto":true}
+	]
+}
