@@ -240,12 +240,15 @@ static func pose_figure(
 	var k: float = fits.item_scale(rig) / scale
 	var right_hand: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_R])
 	var left_hand: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_L])
+	# The pose's own size for its category's weapons (the fitting room's).
+	var held_k: float = k * float(record.get("scale", 1.0))
 	if pose.main != -1 and right_hand != null:
 		var i: int = pose.main
 		var own: String = gear.categories[i]
 		var two: bool = pose.category != PoseCategory.ONE_HANDED
-		var stored: Variant = PoseCategory.frame_of(record, PoseCategory.WEAPON_KEY, fits, own, k) if own == pose.category else null
-		var frame: Transform3D = stored if stored is Transform3D else PoseCategory.default_frame(fits, own, right_hand, left_hand if two else null, k)
+		var item_k: float = held_k if own == pose.category else k
+		var stored: Variant = PoseCategory.frame_of(record, PoseCategory.WEAPON_KEY, fits, own, item_k) if own == pose.category else null
+		var frame: Transform3D = stored if stored is Transform3D else PoseCategory.default_frame(fits, own, right_hand, left_hand if two else null, item_k)
 		frames[i] = frame * PoseCategory.weapon_fit(fits, gear.keys[i], own)
 		pose.held_by[i] = RigPosing.GRIP_R
 		var left_point: Variant = PoseCategory.points(fits, own)[1] if two else null
@@ -261,8 +264,9 @@ static func pose_figure(
 			pose.held_by[i] = RigPosing.SHIELD
 		elif left_hand != null:
 			var own: String = gear.categories[i]
-			var stored: Variant = PoseCategory.frame_of(record, PoseCategory.OFF_KEY, fits, own, k) if own == pose.category else null
-			var frame: Transform3D = stored if stored is Transform3D else PoseCategory.default_frame(fits, own, left_hand, null, k)
+			var item_k: float = held_k if own == pose.category else k
+			var stored: Variant = PoseCategory.frame_of(record, PoseCategory.OFF_KEY, fits, own, item_k) if own == pose.category else null
+			var frame: Transform3D = stored if stored is Transform3D else PoseCategory.default_frame(fits, own, left_hand, null, item_k)
 			frames[i] = frame * PoseCategory.weapon_fit(fits, gear.keys[i], own)
 			pose.held_by[i] = RigPosing.GRIP_L
 			if stored is Transform3D and pose.posed:

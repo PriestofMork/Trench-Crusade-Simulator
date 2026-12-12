@@ -6,7 +6,9 @@ extends MeshInstance3D
 ## of everything. Handles are picked by distance on screen.
 ## Brief 020e: the transform tool on the picked handle, as Blender's: three
 ## axis arrows to move along and three rings to turn about (X red, Y green,
-## Z blue), picked and dragged with the mouse.
+## Z blue), picked and dragged with the mouse; a white ring round them,
+## facing the camera, to turn about the line of sight; where scaling is
+## allowed, a white square in the middle to scale by.
 
 const PICK_PIXELS: float = 10.0
 ## A handle's half size as a share of the camera's distance.
@@ -20,6 +22,8 @@ var hover: String = ""
 ## The transform tool: shown when `tool_parts` is not 0.
 const MOVE: int = 1
 const TURN: int = 2
+const SCALE: int = 4
+const VIEW_COLOUR: Color = Color(0.9, 0.9, 0.9)
 ## The tool's size as a share of the camera's distance.
 const TOOL_SHARE: float = 0.12
 const RING_SEGMENTS: int = 48
@@ -27,7 +31,8 @@ const AXIS_COLOURS: Array[Color] = [Color(0.95, 0.3, 0.3), Color(0.45, 0.9, 0.35
 var tool_at: Vector3 = Vector3.ZERO
 var tool_basis: Basis = Basis.IDENTITY
 var tool_parts: int = 0
-## The part under the mouse or held: "move0".."move2", "turn0".."turn2", or "".
+## The part under the mouse or held: "move0".."move2", "turn0".."turn2",
+## "view" (the camera-facing ring), "scale", or "".
 var tool_hover: String = ""
 
 var _lines: Array[Array] = []
@@ -95,7 +100,28 @@ func _tool_shapes(camera: Camera3D) -> Dictionary[String, PackedVector3Array]:
 				var a: float = TAU * k / RING_SEGMENTS
 				ring.append(tool_at + (u * cos(a) + v * sin(a)) * size * 0.8)
 			shapes["turn%d" % i] = ring
+	var right: Vector3 = camera.global_basis.x
+	var up: Vector3 = camera.global_basis.y
+	if tool_parts & TURN:
+		var view: PackedVector3Array = PackedVector3Array()
+		for k: int in RING_SEGMENTS + 1:
+			var a: float = TAU * k / RING_SEGMENTS
+			view.append(tool_at + (right * cos(a) + up * sin(a)) * size * 1.0)
+		shapes["view"] = view
+	if tool_parts & SCALE:
+		var h: float = size * 0.22
+		shapes["scale"] = PackedVector3Array([
+			tool_at + (right + up) * h, tool_at + (right - up) * h, tool_at + (-right - up) * h,
+			tool_at + (-right + up) * h, tool_at + (right + up) * h])
 	return shapes
+
+
+func _part_colour(part: String) -> Color:
+	if part == tool_hover:
+		return HOVER_COLOUR
+	if part == "view" or part == "scale":
+		return VIEW_COLOUR
+	return AXIS_COLOURS[int(part.right(1))]
 
 
 ## The tool part under `mouse`, or "".
@@ -128,7 +154,7 @@ func draw(camera: Camera3D) -> void:
 	var all: Array[Array] = _lines.duplicate()
 	var shapes: Dictionary[String, PackedVector3Array] = _tool_shapes(camera)
 	for part: String in shapes:
-		var colour: Color = HOVER_COLOUR if part == tool_hover else AXIS_COLOURS[int(part.right(1))]
+		var colour: Color = _part_colour(part)
 		var points: PackedVector3Array = shapes[part]
 		for k: int in points.size() - 1:
 			all.append([points[k], points[k + 1], colour])
@@ -173,6 +199,23 @@ func pick(camera: Camera3D, mouse: Vector2) -> String:
 			best_distance = distance
 			best = entry["id"]
 	return best
+
+
+## Every handle near `mouse`, nearest first.
+func pick_all(camera: Camera3D, mouse: Vector2) -> Array[String]:
+	var near: Array[Array] = []
+	for entry: Dictionary in handles:
+		var at: Vector3 = entry["at"]
+		if camera.is_position_behind(at):
+			continue
+		var distance: float = camera.unproject_position(at).distance_to(mouse)
+		if distance < PICK_PIXELS:
+			near.append([distance, entry["id"]])
+	near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var result: Array[String] = []
+	for entry: Array in near:
+		result.append(entry[1])
+	return result
 
 
 ## Where the mouse is on the plane through `through` facing the camera.

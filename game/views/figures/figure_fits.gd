@@ -33,7 +33,8 @@ extends RefCounted
 ##   SOCKET: HAND plus "bone". CATEGORY: PoseCategory. Brief 020e:
 ##   POSE: {"bones": {bone: [x, y, z, w] (its local pose rotation)},
 ##          "hands": {"Right": finger pose, "Left": ...}, "shield": MATRIX,
-##          "weapon": MATRIX, "off": MATRIX} ("weapon", "off": where the held
+##          "weapon": MATRIX, "off": MATRIX, "scale": the size of the
+##          category's weapons on this figure (1: as fitted)} ("weapon", "off": where the held
 ##          category frames sit, PoseCategory.anchor_of());
 ##   MATRIX: to_matrix(). Older keys ("stances", "pins", weapons'
 ##   "main_pose") are no longer read.
