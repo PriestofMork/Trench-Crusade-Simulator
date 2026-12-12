@@ -1,0 +1,31 @@
+Import report: The Principality of New Antioch
+Units (8): Lieutenant, Trench Cleric, Sniper Priest, Yeoman, Shocktrooper, Combat Engineer, Mechanized Heavy Infantry, Combat Medic
+Items (41): Pistol / Revolver, Shotgun, Sniper Rifle, Frag Grenades, Machine Gun, Flamethrower, Trench Knife, Bayonet, Trench Club, Sword / Axe, Trench Polearm, Great Hammer/Maul, Greatsword / Greataxe, Standard Armour, Reinforced Armour, Machine Armour, Heavy Ballistic Shield, Trench Shield, Combat Helmet, Gas Mask, Shovel, Mountaineer Kit, Medi-Kit, Troop Flag, Binoculars, Heavy Shotgun, Bolt-Action Rifle, Semi-Automatic Rifle, Automatic Pistol, Automatic Rifle, Incendiary Grenades, Submachine Gun, Automatic Shotgun, Grenade Launcher, Heavy Flamethrower, Satchel Charge, Musical Instrument, Field Shrine, Martyrdom Pills, Engineer Body Armour, Misericordia
+Abilities not implemented (0):
+Keywords not implemented (0):
+Campaign only (no effect in a single game) (0):
+Item properties with no mapping (0):
+Restrictions with no rule kind (0):
+Left out (21):
+  - Sniper Scope: exploration only
+  - Rocket-Propelled Grenade: exploration only
+  - Salvage Golem: exploration only
+  - Knighthood: exploration only
+  - Smokescreen: exploration only
+  - Field Hospital: exploration only
+  - Resurrection Engine: exploration only
+  - Battlefield Title: exploration only
+  - Book of Battle Prayers: exploration only
+  - Ducal Winged Armour: exploration only
+  - Great Banner of New Antioch: exploration only
+  - Trench Dog Ownership: exploration only
+  - Trench Dog (Guard Dog) Ownership: exploration only
+  - Trench Dog (Mercy Dog) Ownership: exploration only
+  - Mamluk Faris: mercenary
+  - Scripture Guardian: mercenary
+  - Witchburner: mercenary
+  - Communicant Anti-Tank Hunter: mercenary
+  - Mendelist Ammo Monk: mercenary
+  - Observer: mercenary
+  - Combat Biologist: mercenary
+Errors (0):

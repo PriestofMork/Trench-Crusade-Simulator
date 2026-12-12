@@ -1,0 +1,9 @@
+{
+	"cost": null,
+	"name": "Engineer Body Armour",
+	"tags": [
+		"ARMOUR(2)",
+		"NEGATE(SHRAPNEL)",
+		"Ballistic Box Armour"
+	]
+}

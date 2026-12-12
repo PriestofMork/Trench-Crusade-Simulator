@@ -1,0 +1,10 @@
+{
+	"name": "War Cross",
+	"tags": [
+		"GRENADE",
+		"RANGED(6)",
+		"IGNORE LONG RANGE",
+		"ASSAULT"
+	],
+	"cost": null
+}

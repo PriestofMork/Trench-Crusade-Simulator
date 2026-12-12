@@ -1,0 +1,16 @@
+{
+	"name": "New Antioch Vanguard",
+	"faction": "new_antioch",
+	"description": "Private example warband (brief 013), about 700 ducats of the New Antioch core roster.",
+	"models": [
+		{"unit": "lieutenant", "items": ["pistol_revolver", "sword_axe", "standard_armour"]},
+		{"unit": "trench_cleric", "items": ["semi_automatic_rifle", "trench_club"]},
+		{"unit": "sniper_priest", "items": ["sniper_rifle", "trench_knife"]},
+		{"unit": "shocktrooper", "items": ["shotgun", "trench_shield", "sword_axe"]},
+		{"unit": "shocktrooper", "items": ["great_hammer_maul", "combat_helmet"]},
+		{"unit": "yeoman", "items": ["bolt_action_rifle", "bayonet", "gas_mask"]},
+		{"unit": "yeoman", "items": ["bolt_action_rifle", "trench_knife"]},
+		{"unit": "combat_medic", "items": ["shotgun"]},
+		{"unit": "mechanized_heavy_infantry", "items": ["machine_armour", "heavy_ballistic_shield", "submachine_gun", "greatsword_greataxe"]}
+	]
+}

@@ -7,18 +7,12 @@
 export_presets.cfg
 /build/
 
-# Third-party / copyrighted assets (models, TTS rips). Never commit while the repo is public.
-assets/private/
-
 # OS
 Thumbs.db
 .DS_Store
 
-# Private game data (real units and items). Never commit while the repo is public.
-data/private/
-
 # Build id written by tools/build_windows.ps1 for an export only
 /build_id.txt
 
-# The miniature models. Never commit while the repo is public.
-assets/glbModels/
+# Blender backups
+*.blend1

@@ -1,0 +1,41 @@
+{
+	"name": "start",
+	"faction": "new_antioch",
+	"budget": {
+		"ducats": 700,
+		"glory": 6
+	},
+	"models": [
+		{
+			"unit": "lieutenant",
+			"items": [
+				"standard_armour",
+				"sword_axe",
+				"trench_club"
+			]
+		},
+		{
+			"unit": "combat_engineer",
+			"items": [
+				"satchel_charge",
+				"flamethrower"
+			]
+		},
+		{
+			"unit": "mechanized_heavy_infantry",
+			"items": [
+				"reinforced_armour",
+				"great_hammer_maul",
+				"sword_axe"
+			]
+		},
+		{
+			"unit": "shocktrooper",
+			"items": []
+		},
+		{
+			"unit": "trench_cleric",
+			"items": []
+		}
+	]
+}

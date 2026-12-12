@@ -1,0 +1,26 @@
+{
+	"name": "na",
+	"faction": "new_antioch",
+	"budget": {
+		"ducats": 700,
+		"glory": 0
+	},
+	"models": [
+		{
+			"unit": "lieutenant",
+			"items": [
+				"automatic_rifle"
+			]
+		},
+		{
+			"unit": "shocktrooper",
+			"items": []
+		}
+	],
+	"fireteams": [
+		[
+			0,
+			1
+		]
+	]
+}

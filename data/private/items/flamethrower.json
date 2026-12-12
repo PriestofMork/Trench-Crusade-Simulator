@@ -1,0 +1,12 @@
+{
+	"cost": null,
+	"name": "Flamethrower",
+	"tags": [
+		"RANGED(8)",
+		"2-HANDED",
+		"-1 INJURY DICE",
+		"FIRE",
+		"FLAMETHROWER",
+		"IGNORE ARMOUR"
+	]
+}

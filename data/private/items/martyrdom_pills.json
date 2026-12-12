@@ -1,0 +1,10 @@
+{
+	"cost": null,
+	"name": "Martyrdom Pills",
+	"tags": [
+		"EQUIPMENT",
+		"CONSUMABLE",
+		"NEGATE(FEAR)",
+		"Inured to Pain"
+	]
+}

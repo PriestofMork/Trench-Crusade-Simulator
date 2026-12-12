@@ -1,0 +1,21 @@
+{
+	"armour": 0,
+	"base": 32,
+	"cost": 95.0,
+	"equipment_rules": [],
+	"limit": 5,
+	"melee": 1,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Anointed Heavy Infantry",
+	"pre_equipped": [
+		"infernal_brand_mark",
+		"reinforced_armour"
+	],
+	"ranged": 1,
+	"restrictions": [],
+	"tags": [
+		"HERETIC",
+		"STRONG"
+	]
+}

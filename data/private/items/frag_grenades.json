@@ -1,0 +1,13 @@
+{
+	"cost": null,
+	"name": "Frag Grenades",
+	"tags": [
+		"GRENADE",
+		"RANGED(8)",
+		"ASSAULT",
+		"SHRAPNEL",
+		"BLAST(2)",
+		"IGNORE COVER",
+		"IGNORE LONG RANGE"
+	]
+}

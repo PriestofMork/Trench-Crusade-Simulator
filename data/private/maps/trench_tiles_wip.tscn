@@ -1,0 +1,882 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/tc_map_editor/map_root.gd" id="1_root"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/kit_instance.gd" id="2_kit"]
+[ext_resource type="Script" path="res://addons/tc_map_editor/block_box.gd" id="3_box"]
+
+[node name="TrenchTilesWip" type="Node3D"]
+script = ExtResource("1_root")
+map_id = "trench_tiles_wip"
+map_name = "Trench tiles (WIP)"
+table_width = 48
+table_depth = 48
+ground = "brown_mud_02"
+notes = "Imported from Tabletop Simulator (TS_Save_679.json) by tools/tts_import.py."
+
+[node name="Pieces" type="Node3D" parent="."]
+
+[node name="tts_l16x16_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 0, 24)
+script = ExtResource("2_kit")
+kit_id = "tts_l16x16"
+
+[node name="tts_l16x16_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 0, 40)
+script = ExtResource("2_kit")
+kit_id = "tts_l16x16"
+
+[node name="tts_l16x16_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 40, 0, 40)
+script = ExtResource("2_kit")
+kit_id = "tts_l16x16"
+
+[node name="tts_l16x16_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24, 0, 40)
+script = ExtResource("2_kit")
+kit_id = "tts_l16x16"
+
+[node name="tts_full_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 18.8038, 0.1075, 24)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 26.5981, 0.1075, 28.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 31.7942, 0.1075, 28.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 29.1962, 0.1075, 33)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_005" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 34.3923, 0.1075, 33)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_006" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 36.9904, 0.1075, 28.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_007" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 21.4019, 0.1, 28.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_ramp3_board_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, 0.844375, 31.5224, 1.9675, 28.3204)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp3_board"
+
+[node name="tts_full_008" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844582, 0, 0.48714, 0, 0.975, 0, -0.48714, 0, -0.844582, 26.5981, 2.065, 28.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_009" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.839963, 0, 0.495062, 0, 0.975, 0, -0.495062, 0, -0.839963, 24.0213, 0.1019, 32.9842)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_corner_board_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000391, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0.000391, 32.392, 1.9675, 31.9265)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_corner_board_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000393, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0.000393, 34.9901, 1.9675, 27.4265)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_black1_board_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844468, 0, -0.487338, 0, 0.975, 0, 0.487338, 0, 0.844468, 19.0838, 1.9675, 23.5149)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board"
+
+[node name="tts_black2_board_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, 0.844375, 31.7578, 0, 36.8873)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board"
+
+[node name="tts_black1_board_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844283, 0, -0.487659, 0, 0.975, 0, 0.487659, 0, -0.844283, 24.2801, 0, 42.485)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board"
+
+[node name="tts_corner_board_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844535, 0, -0.487223, 0, 0.975, 0, 0.487223, 0, -0.844535, 26.6689, 0, 39.769)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_ramp2_board_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, 0.844375, 28.9198, 0, 42.4785)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp2_board"
+
+[node name="tts_red1_board_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, -0.844375, 14.5371, 1.9669, 22.3877)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board"
+
+[node name="tts_red1_board_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -0.975, 0, 0.975, 0, 0.975, 0, 0, 37.7276, 0, 42.0005)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board"
+
+[node name="tts_full_010" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 44.7846, 0.1075, 33)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_half_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -0.975, 0, 0.975, 0, 0.975, 0, 0, 46.0827, 0.1075, 46.4999)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_full_half_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -0.975, 0, 0.975, 0, 0.975, 0, 0, 46.0827, 0.1075, 37.4998)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_ramp2_board_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.001681, 0, -0.974999, 0, 0.975, 0, 0.974999, 0, -0.001681, 2.6675, 0, 41.9998)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp2_board"
+
+[node name="tts_ramp3_board_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000766, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0.000766, 16.1859, 0, 46.8253)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp3_board"
+
+[node name="tts_full_011" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.84416, 0, 0.487871, 0, 0.975, 0, -0.487871, 0, -0.84416, 26.5981, 0.1075, 46.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_012" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844284, 0, 0.487658, 0, 0.975, 0, -0.487658, 0, -0.844284, 21.4019, 0.1075, 46.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_black1_board_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, -0.844375, 34.6724, 0, 42.485)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board"
+
+[node name="tts_full_013" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.84416, 0, 0.487871, 0, 0.975, 0, -0.487871, 0, -0.84416, 31.7942, 0.1075, 46.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_014" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.84416, 0, 0.487871, 0, 0.975, 0, -0.487871, 0, -0.84416, 44.7846, 0.1075, 42)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_corner_board_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, -0.844375, 37.0617, 0, 39.769)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_ramp3_board_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -0.975, 0, 0.975, 0, 0.975, 0, 0, 39.6081, 0, 32.6747)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp3_board"
+
+[node name="tts_full_015" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 42.1865, 0.1075, 28.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_black2_board_variant_2_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, 0.844375, 29.0996, 2, 32.3793)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_2"
+
+[node name="tts_red1_board_variant_4_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, -0.844375, 24.9356, 2, 31.4437)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_4"
+
+[node name="tts_red1_board_variant_3_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844642, 0, -0.487037, 0, 0.975, 0, 0.487037, 0, -0.844642, 36.0642, 0, 35.823)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_3"
+
+[node name="tts_full_half_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -0.975, 0, 0.975, 0, 0.975, 0, 0, 46.0827, 0.1075, 28.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_black2_board_variant_3_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000592, 0, -0.975, 0, 0.975, 0, 0.975, 0, 0.000592, 8.9663, 0, 42.2765)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_3"
+
+[node name="tts_corner_board_variant_2_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844718, 0, 0.486904, 0, 0.975, 0, -0.486904, 0, 0.844718, 18.7327, 0, 39.7271)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board_variant_2"
+
+[node name="tts_corner_board_variant_3_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844601, 0, -0.487108, 0, 0.975, 0, 0.487108, 0, 0.844601, 12.9448, 0, 36.2877)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board_variant_3"
+
+[node name="tts_corner_board_variant_4_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, -0.844375, 11.0786, 0, 39.7766)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board_variant_4"
+
+[node name="tts_full_016" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844651, 0, 0.487021, 0, 0.975, 0, -0.487021, 0, -0.844651, 11.0095, 0.1075, 46.5034)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_half_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000328, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0.000328, 1.9173, 0.1075, 46.5004)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_full_half_005" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000328, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0.000328, 1.9173, 0.1075, 28.5004)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_corner_reverse_board_variant_2_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.843806, 0, 0.488484, 0, 0.975, 0, -0.488484, 0, 0.843806, 5.7575, 0, 46.4026)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_reverse_board_variant_2"
+
+[node name="tts_black1_board_variant_4_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844225, 0, -0.487759, 0, 0.975, 0, 0.487759, 0, 0.844225, 16.4801, 0, 37.0198)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board_variant_4"
+
+[node name="tts_black1_board_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844165, 0, 0.487862, 0, 0.975, 0, -0.487862, 0, 0.844165, 5.5388, 0, 37.0103)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board"
+
+[node name="tts_full_017" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 18.8038, 0.1075, 33)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_018" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844285, 0, 0.487656, 0, 0.975, 0, -0.487656, 0, -0.844285, 3.2154, 0.1075, 24)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_ramp3_board_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844524, 0, 0.487241, 0, 0.975, 0, -0.487241, 0, -0.844524, 16.4777, 0, 28.6795)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp3_board"
+
+[node name="tts_corner_board_005" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.00018, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.00018, 13.0101, 0, 29.5731)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_red2_board_variant_5_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.845279, 0, -0.48593, 0, 0.975, 0, 0.48593, 0, -0.845279, 26.633, 0, 36.8344)
+script = ExtResource("2_kit")
+kit_id = "tts_red2_board_variant_5"
+
+[node name="tts_red5_board_variant_4_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000395, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0.000395, 42.7418, 0, 37.4642)
+script = ExtResource("2_kit")
+kit_id = "tts_red5_board_variant_4"
+
+[node name="tts_black1_board_variant_5_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.001104, 0, 0.974999, 0, 0.975, 0, -0.974999, 0, -0.001104, 36.4331, 0, 46.5055)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board_variant_5"
+
+[node name="tts_black1_board_variant_3_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000665, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.000665, 42.739, 0, 46.5076)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board_variant_3"
+
+[node name="tts_red1_board_variant_3_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0, 41.5052, 0, 42.0384)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_3"
+
+[node name="tts_black2_board_variant_2_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.003507, 0, 0.974994, 0, 0.975, 0, -0.974994, 0, 0.003507, 5.2595, 0, 28.2319)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_2"
+
+[node name="tts_corner_board_variant_2_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844217, 0, 0.487773, 0, 0.975, 0, -0.487773, 0, 0.844217, 10.9258, 0, 26.2336)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board_variant_2"
+
+[node name="tts_corner_reverse_board_variant_5_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.845061, 0, -0.486309, 0, 0.975, 0, 0.486309, 0, -0.845061, 13.6655, 0, 24.0989)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_reverse_board_variant_5"
+
+[node name="tts_black1_board_variant_2_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.001001, 0, -0.974999, 0, 0.975, 0, 0.974999, 0, 0.001001, 14.1164, 0, 32.9995)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board_variant_2"
+
+[node name="tts_black2_board_variant_4_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.843165, 0, 0.48959, 0, 0.975, 0, -0.48959, 0, -0.843165, 13.104, 0, 42.3443)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_4"
+
+[node name="tts_red1_board_variant_3_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.845045, 0, -0.486337, 0, 0.975, 0, 0.486337, 0, 0.845045, 33.4055, 1.9677, 25.6429)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_3"
+
+[node name="tts_black2_board_variant_2_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, 0.844375, 21.9193, 2.01, 28.1547)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_2"
+
+[node name="tts_red1_board_variant_2_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.84449, 0, 0.4873, 0, 0.975, 0, -0.4873, 0, 0.84449, 19.6961, 0, 43.6155)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_2"
+
+[node name="tts_l16x16_005" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 40, 0, 24)
+script = ExtResource("2_kit")
+kit_id = "tts_l16x16"
+
+[node name="tts_l16x16_006" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 40, 0, 8)
+script = ExtResource("2_kit")
+kit_id = "tts_l16x16"
+
+[node name="tts_l16x16_007" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8, 0, 8)
+script = ExtResource("2_kit")
+kit_id = "tts_l16x16"
+
+[node name="tts_l16x16_008" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 0, 8)
+script = ExtResource("2_kit")
+kit_id = "tts_l16x16"
+
+[node name="tts_full_019" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 29.1962, 0.1075, 24)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_020" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 21.4019, 0.1075, 19.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_021" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 16.2058, 0.1075, 19.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_022" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 18.8038, 0.1075, 15)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_023" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 13.6077, 0.1075, 15)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_024" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 11.0096, 0.1075, 19.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_025" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 26.5981, 0.1, 19.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_ramp3_board_005" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, -0.844375, 16.4776, 1.9675, 19.6796)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp3_board"
+
+[node name="tts_full_026" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844582, 0, -0.48714, 0, 0.975, 0, 0.48714, 0, 0.844582, 21.4019, 2.065, 19.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_027" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844582, 0, -0.48714, 0, 0.975, 0, 0.48714, 0, 0.844582, 24, 0.1075, 15)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_corner_board_006" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000391, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.000391, 15.608, 1.9675, 16.0735)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_corner_board_007" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000393, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.000393, 13.0099, 1.9675, 20.5735)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_black1_board_005" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844468, 0, 0.487338, 0, 0.975, 0, -0.487338, 0, -0.844468, 28.9162, 1.9675, 24.4851)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board"
+
+[node name="tts_black2_board_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, -0.844375, 16.2422, 0, 11.1127)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board"
+
+[node name="tts_black1_board_006" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844283, 0, 0.487659, 0, 0.975, 0, -0.487659, 0, 0.844283, 23.7199, 0, 5.515)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board"
+
+[node name="tts_corner_board_008" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844535, 0, 0.487223, 0, 0.975, 0, -0.487223, 0, 0.844535, 21.3311, 0, 8.231)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_ramp2_board_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, -0.844375, 19.0802, 0, 5.5215)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp2_board"
+
+[node name="tts_red1_board_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, 0.844375, 33.4629, 1.9669, 25.6123)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board"
+
+[node name="tts_red1_board_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0, 10.2724, 0, 5.9995)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board"
+
+[node name="tts_full_028" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 3.2154, 0.1075, 15)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_half_006" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0, 1.9173, 0.1075, 1.5001)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_full_half_007" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0, 1.9173, 0.1075, 10.5002)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_ramp2_board_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.001681, 0, 0.974999, 0, 0.975, 0, -0.974999, 0, 0.001681, 45.3369, 0, 6.0002)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp2_board"
+
+[node name="tts_ramp3_board_006" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000766, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.000766, 31.8141, 0, 1.1747)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp3_board"
+
+[node name="tts_full_029" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844159, 0, -0.487873, 0, 0.975, 0, 0.487873, 0, 0.844159, 21.4019, 0.1075, 1.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_030" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844284, 0, -0.487658, 0, 0.975, 0, 0.487658, 0, 0.844284, 26.5981, 0.1075, 1.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_black1_board_007" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, 0.844375, 13.3276, 0, 5.515)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board"
+
+[node name="tts_full_031" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.84416, 0, -0.487871, 0, 0.975, 0, 0.487871, 0, 0.84416, 16.2058, 0.1075, 1.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_032" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844159, 0, -0.487873, 0, 0.975, 0, 0.487873, 0, 0.844159, 3.2154, 0.1075, 6)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_corner_board_009" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, 0.844375, 10.9383, 0, 8.231)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_ramp3_board_007" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0, 8.3919, 0, 15.3253)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp3_board"
+
+[node name="tts_full_033" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 5.8135, 0.1075, 19.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_black2_board_variant_2_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, -0.844375, 18.9004, 2, 15.6207)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_2"
+
+[node name="tts_red1_board_variant_4_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, 0.844375, 23.0644, 2, 16.5563)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_4"
+
+[node name="tts_red1_board_variant_3_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844642, 0, 0.487037, 0, 0.975, 0, -0.487037, 0, 0.844642, 11.9358, 0, 12.177)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_3"
+
+[node name="tts_full_half_008" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0, 1.9173, 0.1075, 19.5)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_corner_board_010" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000422, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.000422, 38.9905, 0, 11.5734)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_black2_board_variant_3_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000594, 0, 0.975, 0, 0.975, 0, -0.975, 0, -0.000594, 39.0337, 0, 5.7235)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_3"
+
+[node name="tts_corner_board_variant_2_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844718, 0, -0.486904, 0, 0.975, 0, 0.486904, 0, -0.844718, 29.2673, 0, 8.2729)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board_variant_2"
+
+[node name="tts_corner_board_variant_3_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844601, 0, 0.487108, 0, 0.975, 0, -0.487108, 0, -0.844601, 35.0552, 0, 11.7123)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board_variant_3"
+
+[node name="tts_corner_board_variant_4_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, 0.844375, 36.9214, 0, 8.2234)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board_variant_4"
+
+[node name="tts_full_034" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844651, 0, -0.487021, 0, 0.975, 0, 0.487021, 0, 0.844651, 36.9905, 0.1075, 1.4966)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_half_009" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000328, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.000328, 46.0827, 0.1075, 1.4996)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_full_half_010" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000328, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.000328, 46.0827, 0.1075, 19.4996)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_corner_reverse_board_variant_2_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.843806, 0, -0.488484, 0, 0.975, 0, 0.488484, 0, -0.843806, 42.2425, 0, 1.5974)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_reverse_board_variant_2"
+
+[node name="tts_black1_board_variant_4_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844225, 0, 0.487759, 0, 0.975, 0, -0.487759, 0, -0.844225, 31.5199, 0, 10.9802)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board_variant_4"
+
+[node name="tts_red1_board_005" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844239, 0, -0.487734, 0, 0.975, 0, 0.487734, 0, -0.844239, 43.84, 0, 13.4086)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board"
+
+[node name="tts_red1_board_006" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844541, 0, 0.487211, 0, 0.975, 0, -0.487211, 0, 0.844541, 45.7149, 0, 16.6118)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board"
+
+[node name="tts_black5_board_variant_2_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.848413, 0, -0.480437, 0, 0.975, 0, 0.480437, 0, 0.848413, 39.8741, 0, 14.496)
+script = ExtResource("2_kit")
+kit_id = "tts_black5_board_variant_2"
+
+[node name="tts_black1_board_008" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844165, 0, -0.487862, 0, 0.975, 0, 0.487862, 0, -0.844165, 42.4612, 0, 10.9897)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board"
+
+[node name="tts_black2_dirt_variant_2_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000247, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0.000247, 46.8942, 0.1075, 10.2532)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_dirt_variant_2"
+
+[node name="tts_full_035" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 29.1962, 0.1075, 15)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_036" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844285, 0, -0.487656, 0, 0.975, 0, 0.487656, 0, 0.844285, 44.7846, 0.1075, 24)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_ramp3_board_008" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844524, 0, -0.487241, 0, 0.975, 0, 0.487241, 0, 0.844524, 31.5223, 0, 19.3205)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp3_board"
+
+[node name="tts_corner_board_011" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.00018, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0.00018, 34.9899, 0, 18.4269)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board"
+
+[node name="tts_red2_board_variant_5_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.845279, 0, 0.48593, 0, 0.975, 0, -0.48593, 0, 0.845279, 21.367, 0, 11.1656)
+script = ExtResource("2_kit")
+kit_id = "tts_red2_board_variant_5"
+
+[node name="tts_red5_board_variant_4_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000395, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.000395, 5.2582, 0, 10.5358)
+script = ExtResource("2_kit")
+kit_id = "tts_red5_board_variant_4"
+
+[node name="tts_black1_board_variant_5_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.001103, 0, -0.974999, 0, 0.975, 0, 0.974999, 0, 0.001103, 11.5669, 0, 1.4945)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board_variant_5"
+
+[node name="tts_black1_board_variant_3_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000665, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0.000665, 5.261, 0, 1.4924)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board_variant_3"
+
+[node name="tts_red1_board_variant_3_005" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -0.975, 0, 0.975, 0, 0.975, 0, 0, 6.4948, 0, 5.9616)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_3"
+
+[node name="tts_black2_board_variant_2_005" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.003507, 0, -0.974994, 0, 0.975, 0, 0.974994, 0, -0.003507, 42.7405, 0, 19.7681)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_2"
+
+[node name="tts_corner_board_variant_2_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844217, 0, -0.487773, 0, 0.975, 0, 0.487773, 0, -0.844217, 37.0742, 0, 21.7664)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_board_variant_2"
+
+[node name="tts_corner_reverse_board_variant_5_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.845061, 0, 0.486309, 0, 0.975, 0, -0.486309, 0, 0.845061, 34.3345, 0, 23.9011)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_reverse_board_variant_5"
+
+[node name="tts_black1_board_variant_2_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.001001, 0, 0.974999, 0, 0.975, 0, -0.974999, 0, -0.001001, 33.8836, 0, 14.9965)
+script = ExtResource("2_kit")
+kit_id = "tts_black1_board_variant_2"
+
+[node name="tts_black2_board_variant_4_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.843165, 0, -0.48959, 0, 0.975, 0, 0.48959, 0, 0.843165, 34.896, 0, 5.6557)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_4"
+
+[node name="tts_red1_board_variant_3_006" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.845045, 0, 0.486337, 0, 0.975, 0, -0.486337, 0, -0.845045, 14.5945, 1.9677, 22.3571)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_3"
+
+[node name="tts_black2_board_variant_2_006" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, -0.844375, 26.0807, 2.01, 19.8453)
+script = ExtResource("2_kit")
+kit_id = "tts_black2_board_variant_2"
+
+[node name="tts_red1_board_variant_2_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.84449, 0, -0.487301, 0, 0.975, 0, 0.487301, 0, -0.84449, 28.3039, 0, 4.3845)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_board_variant_2"
+
+[node name="tts_full_037" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.866216, 0, 0.499669, 0, 1, 0, -0.499669, 0, -0.866216, 24, 0, 24)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_038" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.865933, 0, 0.50016, 0, 1, 0, -0.50016, 0, -0.865933, 24, 2.02, 24)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_ramp1_board_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.000391, 0, -0.975, 0, 0.975, 0, 0.975, 0, -0.000391, 8.4117, 0, 23.6743)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp1_board"
+
+[node name="tts_ramp1_board_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0, 39.5884, 0, 24.3256)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp1_board"
+
+[node name="tts_red5_board_variant_5_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844255, 0, 0.487708, 0, 0.975, 0, -0.487708, 0, 0.844255, 26.9524, 0, 11.1133)
+script = ExtResource("2_kit")
+kit_id = "tts_red5_board_variant_5"
+
+[node name="tts_red5_board_variant_5_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.84409, 0, -0.487994, 0, 0.975, 0, 0.487994, 0, -0.84409, 21.0476, 0, 36.8871)
+script = ExtResource("2_kit")
+kit_id = "tts_red5_board_variant_5"
+
+[node name="tts_ramp2_dirt_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.845311, 0, 0.485875, 0, 0.975, 0, -0.485875, 0, -0.845311, 21.6379, 2.065, 1.0916)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp2_dirt"
+
+[node name="tts_corner_dirt_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, 0.844375, 23.9931, 2.065, 3.9599)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_dirt"
+
+[node name="tts_red1_dirt_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, -0.975, 0, 0.975, 0, 0.975, 0, 0, 24.8225, 2.065, 1.502)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_dirt"
+
+[node name="tts_corner_dirt_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.848098, 0, -0.480994, 0, 0.975, 0, 0.480994, 0, 0.848098, 17.9813, 2.065, 0.4915)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_dirt"
+
+[node name="tts_corner_dirt_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, 0.4875, 0, 0.975, 0, -0.4875, 0, -0.844375, 30.0307, 2.065, 47.5258)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_dirt"
+
+[node name="tts_ramp2_dirt_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, 0.844375, 26.3622, 2.065, 46.9085)
+script = ExtResource("2_kit")
+kit_id = "tts_ramp2_dirt"
+
+[node name="tts_red1_dirt_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0, 23.1775, 2.065, 46.5002)
+script = ExtResource("2_kit")
+kit_id = "tts_red1_dirt"
+
+[node name="tts_corner_dirt_004" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.844375, 0, -0.4875, 0, 0.975, 0, 0.4875, 0, -0.844375, 24.0065, 2.065, 44.0401)
+script = ExtResource("2_kit")
+kit_id = "tts_corner_dirt"
+
+[node name="tts_bunker_e435c8_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.961698, 0, 0.274112, 0, 1, 0, -0.274112, 0, 0.961698, 28.7928, 4.0291, 31.4704)
+script = ExtResource("2_kit")
+kit_id = "tts_bunker_e435c8"
+
+[node name="tts_submarine_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.919225, 0.046407, 2.855323, -2.521737, -1.420821, -0.78874, 1.3401, -2.641801, 0.47436, 23.3081, 4.1884, 29.771)
+script = ExtResource("2_kit")
+kit_id = "tts_submarine"
+keep_tilt = true
+
+[node name="tts_altar_of_leviathan_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(1.558846, 0, 0.9, 0, 1.8, 0, -0.9, 0, 1.558846, 26.9741, 0, 11.1302)
+script = ExtResource("2_kit")
+kit_id = "tts_altar_of_leviathan"
+
+[node name="tts_artillery_gun_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.961075, 0, -0.276287, 0, 1, 0, 0.276287, 0, 0.961075, 35.0906, 1.9295, 43.1896)
+script = ExtResource("2_kit")
+kit_id = "tts_artillery_gun"
+
+[node name="tts_tank_wrecks_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-6.374176, 0, -1.711688, 0, 6.6, 0, 1.711688, 0, -6.374176, 7.4859, 2.0212, 18.9409)
+script = ExtResource("2_kit")
+kit_id = "tts_tank_wrecks"
+
+[node name="tts_artillery_gun_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.869122, 0, 0.494597, 0, 1, 0, -0.494597, 0, -0.869122, 36.5329, 1.9294, 2.3404)
+script = ExtResource("2_kit")
+kit_id = "tts_artillery_gun"
+
+[node name="tts_bunker_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.58011, 0, 1.107237, 0, 1.25, 0, -1.107237, 0, 0.58011, 42.8349, 2.0495, 28.4712)
+script = ExtResource("2_kit")
+kit_id = "tts_bunker"
+
+[node name="tts_artillery_gun_ead74d_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-1.027774, 0, -1.715716, 0, 2, 0, 1.715716, 0, -1.027774, 12.0799, 2.042, 42.228)
+script = ExtResource("2_kit")
+kit_id = "tts_artillery_gun_ead74d"
+
+[node name="tts_submarine_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(1.152793, -0.473068, 2.728969, -0.321911, -2.958768, -0.376919, 2.750898, -0.147992, -1.187711, 7.7694, 3.4468, 37.0629)
+script = ExtResource("2_kit")
+kit_id = "tts_submarine"
+keep_tilt = true
+
+[node name="tts_full_039" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.000376, 0, -0.98, 0, 0.98, 0, 0.98, 0, 0.000376, 3.22, 0.108, 33)
+script = ExtResource("2_kit")
+kit_id = "tts_full"
+
+[node name="tts_full_half_011" type="Node3D" parent="Pieces"]
+transform = Transform3D(0, 0, 0.975, 0, 0.975, 0, -0.975, 0, 0, 1.9173, 0.1075, 37.5019)
+script = ExtResource("2_kit")
+kit_id = "tts_full_half"
+
+[node name="tts_c90d32da_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.676148, 0, 0.181173, 0, 0.7, 0, -0.181173, 0, 0.676148, 18.8039, 2.0557, 33)
+script = ExtResource("2_kit")
+kit_id = "tts_c90d32da"
+
+[node name="tts_65c7981a_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.35333, 0, 0.604283, 0, 0.7, 0, -0.604283, 0, -0.35333, 21.4313, 2.0565, 32.9198)
+script = ExtResource("2_kit")
+kit_id = "tts_65c7981a"
+
+[node name="tts_dad21c61_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.699668, 0.021411, -0.002417, -0.021257, 0.698736, 0.036285, 0.003522, -0.036194, 0.699055, 25.0158, 4.0479, 30.6118)
+script = ExtResource("2_kit")
+kit_id = "tts_dad21c61"
+keep_tilt = true
+
+[node name="tts_5e032a8f_001" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.652, 0, 0.174703, 0, 0.675, 0, -0.174703, 0, 0.652, 14.6823, 2.056, 32.8165)
+script = ExtResource("2_kit")
+kit_id = "tts_5e032a8f"
+
+[node name="tts_c90d32da_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.350128, 0, -0.606144, 0, 0.7, 0, 0.606144, 0, -0.350128, 20.1432, 4.039, 25.1387)
+script = ExtResource("2_kit")
+kit_id = "tts_c90d32da"
+
+[node name="tts_c90d32da_003" type="Node3D" parent="Pieces"]
+transform = Transform3D(0.351335, 0, 0.605445, 0, 0.7, 0, -0.605445, 0, 0.351335, 20.1028, 5.0297, 25.1435)
+script = ExtResource("2_kit")
+kit_id = "tts_c90d32da"
+
+[node name="tts_bunker_e435c8_002" type="Node3D" parent="Pieces"]
+transform = Transform3D(-0.967538, 0, -0.252726, 0, 1, 0, 0.252726, 0, -0.967538, 19.2587, 4.0291, 16.4367)
+script = ExtResource("2_kit")
+kit_id = "tts_bunker_e435c8"
+
+[node name="Blocks" type="Node3D" parent="."]
+
+[node name="Block_001_invisible" type="Node3D" parent="Blocks"]
+transform = Transform3D(0.500224, 0, -0.865896, 0, 1, 0, 0.865896, 0, 0.500224, 26.9674, 0.0537, 11.1395)
+script = ExtResource("3_box")
+size = Vector3(5.618, 0.0087, 4.4708)
+colour = Color(0, 0.2, 0.823529, 0)

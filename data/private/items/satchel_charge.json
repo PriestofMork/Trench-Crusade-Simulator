@@ -1,0 +1,16 @@
+{
+	"cost": null,
+	"name": "Satchel Charge",
+	"tags": [
+		"GRENADE",
+		"RANGED(6)",
+		"USES PER GAME(1)",
+		"+1 INJURY DICE",
+		"HEAVY",
+		"CONSUMABLE",
+		"IGNORE ARMOUR",
+		"SCATTER",
+		"IGNORE COVER",
+		"BLAST(3)"
+	]
+}

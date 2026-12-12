@@ -1,0 +1,11 @@
+{
+	"cost": null,
+	"name": "Silenced Pistol",
+	"tags": [
+		"RANGED(12)",
+		"1-HANDED",
+		"ASSAULT",
+		"PISTOL",
+		"Silent"
+	]
+}

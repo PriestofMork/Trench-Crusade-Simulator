@@ -1,0 +1,360 @@
+{
+	"fireteams": 2,
+	"items": {
+		"automatic_pistol": {
+			"cost": 20.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"keywords": [
+						"ELITE"
+					],
+					"rule": "model_keyword"
+				},
+				{
+					"count": 3,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"automatic_rifle": {
+			"cost": 40.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"automatic_shotgun": {
+			"cost": 15.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"bayonet": {
+			"cost": 2.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"keyword": "bayonet_lug",
+					"rule": "needs_item_keyword"
+				}
+			]
+		},
+		"binoculars": {
+			"cost": 10.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"keywords": [
+						"ELITE"
+					],
+					"rule": "model_keyword"
+				}
+			]
+		},
+		"bolt_action_rifle": {
+			"cost": 10.0,
+			"cost_type": "ducats"
+		},
+		"combat_helmet": {
+			"cost": 5.0,
+			"cost_type": "ducats"
+		},
+		"field_shrine": {
+			"cost": 2.0,
+			"cost_type": "glory"
+		},
+		"flamethrower": {
+			"cost": 30.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 3,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"frag_grenades": {
+			"cost": 7.0,
+			"cost_type": "ducats"
+		},
+		"gas_mask": {
+			"cost": 5.0,
+			"cost_type": "ducats"
+		},
+		"great_hammer_maul": {
+			"cost": 10.0,
+			"cost_type": "ducats"
+		},
+		"greatsword_greataxe": {
+			"cost": 12.0,
+			"cost_type": "ducats"
+		},
+		"grenade_launcher": {
+			"cost": 30.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"heavy_ballistic_shield": {
+			"cost": 15.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"items": [
+						"machine_armour"
+					],
+					"rule": "needs_item"
+				}
+			]
+		},
+		"heavy_flamethrower": {
+			"cost": 55.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"heavy_shotgun": {
+			"cost": 20.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"incendiary_grenades": {
+			"cost": 15.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"machine_armour": {
+			"cost": 50.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"keywords": [
+						"ELITE"
+					],
+					"rule": "model_keyword"
+				},
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"machine_gun": {
+			"cost": 50.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"martyrdom_pills": {
+			"cost": 1.0,
+			"cost_type": "glory",
+			"restrictions": [
+				{
+					"keywords": [
+						"ELITE"
+					],
+					"rule": "model_keyword"
+				},
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"medi_kit": {
+			"cost": 5.0,
+			"cost_type": "ducats"
+		},
+		"mountaineer_kit": {
+			"cost": 3.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 4,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"musical_instrument": {
+			"cost": 15.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"pistol_revolver": {
+			"cost": 6.0,
+			"cost_type": "ducats"
+		},
+		"reinforced_armour": {
+			"cost": 40.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"keywords": [
+						"ELITE"
+					],
+					"rule": "model_keyword",
+					"units": [
+						"mechanized_heavy_infantry"
+					]
+				}
+			]
+		},
+		"satchel_charge": {
+			"cost": 15.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 3,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"semi_automatic_rifle": {
+			"cost": 15.0,
+			"cost_type": "ducats"
+		},
+		"shotgun": {
+			"cost": 10.0,
+			"cost_type": "ducats"
+		},
+		"shovel": {
+			"cost": 5.0,
+			"cost_type": "ducats"
+		},
+		"sniper_rifle": {
+			"cost": 35.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 3,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"standard_armour": {
+			"cost": 15.0,
+			"cost_type": "ducats"
+		},
+		"submachine_gun": {
+			"cost": 30.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"sword_axe": {
+			"cost": 4.0,
+			"cost_type": "ducats"
+		},
+		"trench_club": {
+			"cost": 3.0,
+			"cost_type": "ducats"
+		},
+		"trench_knife": {
+			"cost": 1.0,
+			"cost_type": "ducats"
+		},
+		"trench_polearm": {
+			"cost": 7.0,
+			"cost_type": "ducats"
+		},
+		"trench_shield": {
+			"cost": 10.0,
+			"cost_type": "ducats"
+		},
+		"troop_flag": {
+			"cost": 1.0,
+			"cost_type": "glory",
+			"restrictions": [
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		}
+	},
+	"keyword": "NEW ANTIOCH",
+	"name": "The Principality of New Antioch",
+	"units": {
+		"combat_engineer": {
+			"cost": 80.0,
+			"max": 2,
+			"min": 0
+		},
+		"combat_medic": {
+			"cost": 65.0,
+			"max": 1,
+			"min": 0
+		},
+		"lieutenant": {
+			"cost": 70.0,
+			"max": 1,
+			"min": 1
+		},
+		"mechanized_heavy_infantry": {
+			"cost": 85.0,
+			"max": 3,
+			"min": 0
+		},
+		"shocktrooper": {
+			"cost": 45.0,
+			"max": 5,
+			"min": 0
+		},
+		"sniper_priest": {
+			"cost": 50.0,
+			"max": 2,
+			"min": 0
+		},
+		"trench_cleric": {
+			"cost": 60.0,
+			"max": 1,
+			"min": 0
+		},
+		"yeoman": {
+			"cost": 30.0,
+			"item_costs": {
+				"bolt_action_rifle": 5.0
+			},
+			"min": 0
+		}
+	}
+}

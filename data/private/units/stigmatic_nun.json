@@ -1,0 +1,35 @@
+{
+	"name": "Stigmatic Nun",
+	"base": 25,
+	"movement": 8,
+	"movement_type": "infantry",
+	"ranged": 1,
+	"melee": 1,
+	"armour": 0,
+	"melee_hands": 2,
+	"ranged_hands": 2,
+	"tags": [
+		"PILGRIM",
+		"TROOPER",
+		"REGENERATE(1)",
+		"Agile",
+		"Blessed Stigmata"
+	],
+	"equipment_rules": [
+		{
+			"categories": [
+				"ranged",
+				"grenade"
+			],
+			"only": [
+				"pistol",
+				"automatic_pistol",
+				"war_cross"
+			]
+		}
+	],
+	"pre_equipped": [],
+	"cost": null,
+	"limit": null,
+	"restrictions": []
+}

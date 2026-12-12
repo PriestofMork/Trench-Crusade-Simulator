@@ -1,0 +1,13 @@
+{
+	"cost": null,
+	"name": "Submachine Gun",
+	"tags": [
+		"RANGED(16)",
+		"2-HANDED",
+		"SHOOT ACTIONS(2)",
+		"ASSAULT",
+		"BAYONET LUG",
+		"SHIELD COMBO",
+		"Quick Bursts"
+	]
+}

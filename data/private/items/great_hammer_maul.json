@@ -1,0 +1,10 @@
+{
+	"cost": null,
+	"name": "Great Hammer/Maul",
+	"tags": [
+		"MELEE",
+		"2-HANDED",
+		"+1 INJURY MODIFIER",
+		"HEAVY"
+	]
+}

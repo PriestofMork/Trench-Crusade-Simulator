@@ -1,0 +1,13 @@
+{
+	"cost": null,
+	"name": "Incendiary Grenades",
+	"tags": [
+		"GRENADE",
+		"RANGED(8)",
+		"ASSAULT",
+		"FIRE",
+		"IGNORE COVER",
+		"IGNORE LONG RANGE",
+		"Liquid Fire"
+	]
+}

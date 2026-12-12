@@ -1,0 +1,32 @@
+{
+	"armour": 0,
+	"base": 40,
+	"cost": 85.0,
+	"equipment_rules": [],
+	"kit_options": [
+		{
+			"cost": 0,
+			"items": [
+				"reinforced_armour"
+			]
+		},
+		{
+			"cost": 10.0,
+			"items": [
+				"machine_armour"
+			]
+		}
+	],
+	"limit": 3,
+	"melee": 0,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Mechanized Heavy Infantry",
+	"pre_equipped": [],
+	"ranged": 1,
+	"restrictions": [],
+	"tags": [
+		"NEW ANTIOCH",
+		"STRONG"
+	]
+}

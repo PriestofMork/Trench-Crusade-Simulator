@@ -1,0 +1,12 @@
+{
+	"cost": null,
+	"name": "Automatic Rifle",
+	"tags": [
+		"RANGED(24)",
+		"2-HANDED",
+		"BAYONET LUG",
+		"ASSAULT",
+		"AUTOMATIC(2)",
+		"Focused Fire"
+	]
+}

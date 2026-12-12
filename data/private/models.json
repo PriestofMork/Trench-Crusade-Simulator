@@ -1,0 +1,99 @@
+{
+	"folder": "res://assets/glbModels/setup/",
+	"rigged": {
+		"folder": "res://assets/glbModels/rigged/",
+		"stances": "stances.glb",
+		"units": {
+			"lieutenant": "Lieutenant.glb",
+			"yeoman": "Yeoman.glb",
+			"shocktrooper": "ShockTrooper.glb",
+			"mechanized_heavy_infantry": "Mechanized-Heavy-Infantry.glb",
+			"sniper_priest": "Sniper-Priest.glb",
+			"combat_medic": "Combat-Medic.glb",
+			"combat_engineer": "Combat-Engineer.glb",
+			"trench_cleric": "Trench-Cleric.glb"
+		},
+		"hands": "hand_poses.glb"
+	},
+	"units": {
+		"lieutenant": {
+			"plain": "Lieutenant.tscn",
+			"2h-melee": "Lieutenant-2h-melee.tscn",
+			"2h-ranged": "Lieutenant-2h-ranged.tscn",
+			"with": {
+				"machine_armour": {
+					"plain": "Mechanized-Heavy-Lieutenant.tscn"
+				}
+			}
+		},
+		"yeoman": {
+			"plain": "Yeoman.tscn",
+			"2h-melee": "Yeoman-2h-melee.tscn",
+			"2h-ranged": "Yeoman-2h-ranged.tscn"
+		},
+		"trench_cleric": {
+			"plain": "Trench-Cleric.tscn",
+			"2h-melee": "Trench-Cleric-2h-melee.tscn",
+			"2h-ranged": "Trench-Cleric-2h-ranged.tscn"
+		},
+		"combat_engineer": {
+			"plain": "Combat-Engineer.tscn"
+		},
+		"combat_medic": {
+			"plain": "Combat-Medic.tscn"
+		},
+		"mechanized_heavy_infantry": {
+			"plain": "Mechanized-Heavy-Infantry.tscn"
+		},
+		"shocktrooper": {
+			"plain": "Shocktrooper.tscn"
+		},
+		"sniper_priest": {
+			"plain": "Sniper-Priest.tscn"
+		}
+	},
+	"items": {
+		"automatic_pistol": "Automatic-Pistol.tscn",
+		"automatic_rifle": "Automatic-Rifle.tscn",
+		"semi_automatic_rifle": "Automatic-Rifle.tscn",
+		"automatic_shotgun": "Automatic-Shotgun.tscn",
+		"bolt_action_rifle": "Rifle.tscn",
+		"sniper_rifle": "Sniper-Rifle.tscn",
+		"flamethrower": {
+			"scene": "Flamer.tscn",
+			"kind": "heavy gun"
+		},
+		"heavy_flamethrower": "Heavy-Flamer.tscn",
+		"great_hammer_maul": {
+			"scene": "Great-Hammer.tscn",
+			"pose": "pole"
+		},
+		"greatsword_greataxe": "Greatsword.tscn",
+		"grenade_launcher": "Grenade-Launcher.tscn",
+		"heavy_ballistic_shield": "Heavy-Ballistic-Shield.tscn",
+		"trench_knife": "Knife.tscn",
+		"machine_gun": "Machine-Gun.tscn",
+		"musical_instrument": "Music-Instrument.tscn",
+		"pistol": "Pistol.tscn",
+		"pistol_revolver": "Pistol.tscn",
+		"trench_polearm": {
+			"scene": "Polearm.tscn",
+			"kind": "polearm"
+		},
+		"shotgun": "Shotgun.tscn",
+		"heavy_shotgun": {
+			"scene": "Shotgun.tscn",
+			"pose": "ranged"
+		},
+		"submachine_gun": "Submachine-Gun.tscn",
+		"sword_axe": "Sword.tscn",
+		"trench_club": "Trench-Club.tscn",
+		"trench_shield": "Trench-Shield.tscn",
+		"troop_flag": "Troop-Flag.tscn",
+		"bayonet": {
+			"scene": "Knife.tscn",
+			"carry": "Hip",
+			"pose": "one_handed"
+		}
+	}
+}

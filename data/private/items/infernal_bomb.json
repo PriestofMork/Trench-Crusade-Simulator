@@ -1,0 +1,18 @@
+{
+	"cost": null,
+	"name": "Infernal Bomb",
+	"tags": [
+		"RANGED(36)",
+		"1-HANDED",
+		"RELOAD",
+		"SHRAPNEL",
+		"SCATTER",
+		"IGNORE COVER",
+		"IGNORE LONG RANGE",
+		"IGNORE ELEVATED",
+		"BLAST(3)",
+		"Duck",
+		"Infernal Strike",
+		"Mighty Explosion"
+	]
+}

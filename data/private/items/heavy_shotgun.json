@@ -1,0 +1,14 @@
+{
+	"cost": null,
+	"name": "Heavy Shotgun",
+	"tags": [
+		"RANGED(12)",
+		"2-HANDED",
+		"+1 INJURY DICE",
+		"+1 DICE",
+		"SHIELD COMBO",
+		"HEAVY",
+		"SHOTGUN",
+		"Tungsten-Orichalcum Alloy Shot"
+	]
+}

@@ -1,0 +1,11 @@
+{
+	"cost": null,
+	"name": "Greatsword / Greataxe",
+	"tags": [
+		"MELEE",
+		"2-HANDED",
+		"+1 INJURY DICE",
+		"CRITICAL",
+		"HEAVY"
+	]
+}

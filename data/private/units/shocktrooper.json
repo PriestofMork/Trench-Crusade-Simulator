@@ -1,0 +1,19 @@
+{
+	"armour": 0,
+	"base": 25,
+	"cost": 45.0,
+	"equipment_rules": [],
+	"limit": 5,
+	"melee": 1,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Shocktrooper",
+	"pre_equipped": [],
+	"ranged": 0,
+	"restrictions": [],
+	"tags": [
+		"NEW ANTIOCH",
+		"Shock Charge",
+		"Assault Drill"
+	]
+}

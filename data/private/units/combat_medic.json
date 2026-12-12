@@ -1,0 +1,25 @@
+{
+	"armour": 0,
+	"base": 25,
+	"cost": 65.0,
+	"equipment_rules": [],
+	"limit": 1,
+	"melee": 0,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Combat Medic",
+	"pre_equipped": [
+		"gas_mask",
+		"standard_armour",
+		"medi_kit",
+		"misericordia"
+	],
+	"ranged": 0,
+	"restrictions": [],
+	"tags": [
+		"NEW ANTIOCH",
+		"NEGATE(FEAR)",
+		"Finish the Fallen",
+		"Expert Medic"
+	]
+}

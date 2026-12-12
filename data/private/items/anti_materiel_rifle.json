@@ -1,0 +1,12 @@
+{
+	"cost": null,
+	"name": "Anti-Materiel Rifle",
+	"tags": [
+		"RANGED(36)",
+		"2-HANDED",
+		"+1 INJURY DICE",
+		"HEAVY",
+		"CRITICAL",
+		"IGNORE ARMOUR"
+	]
+}

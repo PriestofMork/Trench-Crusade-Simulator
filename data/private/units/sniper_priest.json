@@ -1,0 +1,20 @@
+{
+	"armour": 0,
+	"base": 25,
+	"cost": 50.0,
+	"equipment_rules": [],
+	"limit": 2,
+	"melee": -1,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Sniper Priest",
+	"pre_equipped": [],
+	"ranged": 2,
+	"restrictions": [],
+	"tags": [
+		"NEW ANTIOCH",
+		"ELITE",
+		"Aim",
+		"Absolute Faith"
+	]
+}

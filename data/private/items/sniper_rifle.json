@@ -1,0 +1,12 @@
+{
+	"cost": null,
+	"name": "Sniper Rifle",
+	"tags": [
+		"RANGED(48)",
+		"2-HANDED",
+		"+1 DICE",
+		"RISKY",
+		"CRITICAL",
+		"Bull's Eye"
+	]
+}

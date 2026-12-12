@@ -1,0 +1,25 @@
+{
+	"armour": 0,
+	"base": 25,
+	"cost": 80.0,
+	"equipment_rules": [],
+	"limit": 2,
+	"melee": 1,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Combat Engineer",
+	"pre_equipped": [
+		"engineer_body_armour",
+		"shovel"
+	],
+	"ranged": 0,
+	"restrictions": [],
+	"tags": [
+		"NEW ANTIOCH",
+		"NEGATE(MINED)",
+		"Battlefield Demolition",
+		"Fortify",
+		"Defuse Mine",
+		"Set Mine"
+	]
+}

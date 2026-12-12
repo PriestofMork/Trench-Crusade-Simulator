@@ -1,0 +1,341 @@
+{
+	"items": {
+		"anti_materiel_rifle": {
+			"cost": 3.0,
+			"cost_type": "glory",
+			"restrictions": [
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"automatic_rifle": {
+			"cost": 2.0,
+			"cost_type": "glory",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"automatic_shotgun": {
+			"cost": 15.0,
+			"cost_type": "ducats"
+		},
+		"bayonet": {
+			"cost": 2.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"keyword": "bayonet_lug",
+					"rule": "needs_item_keyword"
+				}
+			]
+		},
+		"blasphemous_staff": {
+			"cost": 2.0,
+			"cost_type": "glory",
+			"restrictions": [
+				{
+					"keywords": [
+						"ELITE"
+					],
+					"rule": "model_keyword"
+				}
+			]
+		},
+		"bolt_action_rifle": {
+			"cost": 10.0,
+			"cost_type": "ducats"
+		},
+		"combat_helmet": {
+			"cost": 5.0,
+			"cost_type": "ducats"
+		},
+		"flamethrower": {
+			"cost": 30.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 3,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"frag_grenades": {
+			"cost": 7.0,
+			"cost_type": "ducats"
+		},
+		"gas_grenades": {
+			"cost": 10.0,
+			"cost_type": "ducats"
+		},
+		"gas_mask": {
+			"cost": 5.0,
+			"cost_type": "ducats"
+		},
+		"great_hammer_maul": {
+			"cost": 10.0,
+			"cost_type": "ducats"
+		},
+		"greatsword_greataxe": {
+			"cost": 12.0,
+			"cost_type": "ducats"
+		},
+		"grenade_launcher": {
+			"cost": 30.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"heavy_flamethrower": {
+			"cost": 55.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"hellblade": {
+			"cost": 1.0,
+			"cost_type": "glory",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"hellbound_soul_contract": {
+			"cost": 5.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"rule": "model_keyword",
+					"units": [
+						"heretic_trooper"
+					]
+				},
+				{
+					"count": 3,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"incendiary_ammunition": {
+			"cost": 15.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"incendiary_grenades": {
+			"cost": 15.0,
+			"cost_type": "ducats"
+		},
+		"infernal_brand_mark": {
+			"cost": 5.0,
+			"cost_type": "ducats"
+		},
+		"machine_gun": {
+			"cost": 50.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"mountaineer_kit": {
+			"cost": 3.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"musical_instrument": {
+			"cost": 15.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"pistol_revolver": {
+			"cost": 6.0,
+			"cost_type": "ducats"
+		},
+		"reinforced_armour": {
+			"cost": 40.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"keywords": [
+						"ELITE"
+					],
+					"rule": "model_keyword",
+					"units": [
+						"anointed_heavy_infantry"
+					]
+				}
+			]
+		},
+		"sacrificial_blade": {
+			"cost": 23.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"keywords": [
+						"ELITE"
+					],
+					"rule": "model_keyword"
+				},
+				{
+					"count": 2,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"semi_automatic_rifle": {
+			"cost": 15.0,
+			"cost_type": "ducats"
+		},
+		"shotgun": {
+			"cost": 10.0,
+			"cost_type": "ducats"
+		},
+		"shovel": {
+			"cost": 5.0,
+			"cost_type": "ducats"
+		},
+		"silenced_pistol": {
+			"cost": 15.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"keywords": [
+						"ELITE"
+					],
+					"rule": "model_keyword"
+				}
+			]
+		},
+		"standard_armour": {
+			"cost": 15.0,
+			"cost_type": "ducats"
+		},
+		"submachine_gun": {
+			"cost": 2.0,
+			"cost_type": "glory"
+		},
+		"sword_axe": {
+			"cost": 4.0,
+			"cost_type": "ducats"
+		},
+		"tartarus_claws": {
+			"cost": 15.0,
+			"cost_type": "ducats",
+			"restrictions": [
+				{
+					"rule": "model_keyword",
+					"units": [
+						"death_commando"
+					]
+				}
+			]
+		},
+		"trench_club": {
+			"cost": 3.0,
+			"cost_type": "ducats"
+		},
+		"trench_knife": {
+			"cost": 1.0,
+			"cost_type": "ducats"
+		},
+		"trench_polearm": {
+			"cost": 7.0,
+			"cost_type": "ducats"
+		},
+		"trench_shield": {
+			"cost": 10.0,
+			"cost_type": "ducats"
+		},
+		"troop_flag": {
+			"cost": 1.0,
+			"cost_type": "glory",
+			"restrictions": [
+				{
+					"count": 1,
+					"rule": "warband_limit"
+				}
+			]
+		},
+		"unholy_relic": {
+			"cost": 15.0,
+			"cost_type": "ducats"
+		},
+		"unholy_trinket": {
+			"cost": 15.0,
+			"cost_type": "ducats"
+		}
+	},
+	"keyword": "HERETIC",
+	"name": "Heretic Legion",
+	"units": {
+		"anointed_heavy_infantry": {
+			"cost": 95.0,
+			"max": 5,
+			"min": 0
+		},
+		"artillery_witch": {
+			"cost": 100.0,
+			"max": 1,
+			"min": 0
+		},
+		"death_commando": {
+			"cost": 90.0,
+			"max": 1,
+			"min": 0
+		},
+		"heretic_chorister": {
+			"cost": 65.0,
+			"max": 1,
+			"min": 0
+		},
+		"heretic_priest": {
+			"cost": 80.0,
+			"max": 1,
+			"min": 1
+		},
+		"heretic_trooper": {
+			"cost": 30.0,
+			"min": 0
+		},
+		"war_wolf_assault_beast": {
+			"cost": 145.0,
+			"max": 1,
+			"min": 0
+		},
+		"wretched": {
+			"cost": 25.0,
+			"min": 0
+		}
+	}
+}

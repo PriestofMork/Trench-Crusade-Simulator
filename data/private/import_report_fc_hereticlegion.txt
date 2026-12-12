@@ -1,0 +1,26 @@
+Import report: Heretic Legion
+Units (8): Heretic Priest, Death Commando, Heretic Chorister, Heretic Trooper, Anointed Heavy Infantry, War Wolf Assault Beast, Artillery Witch, Wretched
+Items (44): Pistol / Revolver, Shotgun, Frag Grenades, Machine Gun, Flamethrower, Trench Knife, Bayonet, Trench Club, Sword / Axe, Trench Polearm, Great Hammer/Maul, Greatsword / Greataxe, Standard Armour, Trench Shield, Combat Helmet, Gas Mask, Shovel, Mountaineer Kit, Troop Flag, Bolt-Action Rifle, Semi-Automatic Rifle, Silenced Pistol, Automatic Rifle, Gas Grenades, Incendiary Grenades, Submachine Gun, Automatic Shotgun, Grenade Launcher, Heavy Flamethrower, Anti-Materiel Rifle, Sacrificial Blade, Hellblade, Tartarus Claws, Blasphemous Staff, Reinforced Armour, Hellbound Soul Contract, Unholy Trinket, Unholy Relic, Incendiary Ammunition, Infernal Brand Mark, Musical Instrument, Chain Maw, Shredding Claws, Infernal Bomb
+Abilities not implemented (0):
+Keywords not implemented (0):
+Campaign only (no effect in a single game) (1):
+  - Wretched: Chattel (ab_chattel)
+Item properties with no mapping (0):
+Restrictions with no rule kind (0):
+Left out (15):
+  - Sniper Scope: exploration only
+  - Rocket-Propelled Grenade: exploration only
+  - Knighthood: exploration only
+  - Tormentor Chain: exploration only
+  - Demonic Aura Grenade: exploration only
+  - The Mark of Cain: exploration only
+  - Battlefield Title: exploration only
+  - Executioner's Axe: exploration only
+  - Armour of Cobar: exploration only
+  - Trench Dog Ownership: exploration only
+  - Trench Dog (Guard Dog) Ownership: exploration only
+  - Trench Dog (Hellhound) Ownership: exploration only
+  - Scripture Guardian: mercenary
+  - Sin Eater: mercenary
+  - Goetic Warlock: mercenary
+Errors (0):

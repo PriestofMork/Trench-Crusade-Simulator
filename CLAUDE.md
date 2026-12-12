@@ -63,7 +63,8 @@ Run the tests before reporting a task as done, and include the result in the rep
 
 ## Repository
 
-- The GitHub repo is **public**. Never commit third-party or copyrighted material:
-  miniature models, Tabletop Simulator rips, or verbatim official rules text.
-  Those live in `assets/private/`, which is gitignored.
+- Everything the project needs is committed, models and data included, so a fresh
+  clone on another computer has the full game. The folder names `assets/private/`
+  and `data/private/` are historical; both are tracked. Only the Godot executables,
+  `.godot/`, `build/` and `export_presets.cfg` stay out of git.
 - Commit in small steps with clear messages. Do not push unless asked.

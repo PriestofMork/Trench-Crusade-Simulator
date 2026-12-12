@@ -1,0 +1,188 @@
+TTS import report: relic_hunt (from TS_Save_678.json)
+Table level: TTS y = 5
+
+Kit pieces placed: 1124, from 57 kit pieces (0 new)
+   441  tts_ea96daaf                             floortile_smashed1
+   202  tts_70fb4229                             Base_Broken_Corner_01
+   118  tts_3851d15c                             Base_Broken_Corner_02
+    82  tts_f687ae15                             Base_Broken_01
+    72  tts_b1ae7b6c                             TW2_5_DUN_ADDONS_02_43
+    37  tts_chain_s_wall                         Chain's Wall  (nickname "Chain's Wall")
+    34  tts_b33f5626                             wdoska
+    10  tts_ladder                               Ladder  (nickname "Ladder")
+     8  tts_55394d81                             Model 55394d81
+     8  tts_b4aa5b3c                             Ruins_TerrainWood_C
+     7  tts_3734e5b1                             wzabor7
+     6  tts_6                                    6  (nickname "6")
+     6  tts_9d5f4423                             SM_Cannibal_Dockway_Post_A
+     6  tts_bb88229f                             eso_w10_bluecrate4
+     5  tts_3985a2c5                             SM_Cannibal_Dockway_B
+     4  tts_173c3da2                             eso_w10_bluecrate3
+     4  tts_17a7a300                             dyas14
+     4  tts_4a6cb711                             Model 4a6cb711
+     4  tts_560ee28b                             wzabor2
+     4  tts_f9549c97                             Column_Broken_07
+     3  tts_573f6698                             Workshop_NEW_SM_Smooth3
+     3  tts_744d6256                             geo_skull_m
+     2  tts_1735e763                             dyas17
+     2  tts_1b3f928c                             Military_Radio_GermanRadio
+     2  tts_1d2aeb8f                             Model 1d2aeb8f
+     2  tts_30c0a235                             TW2_5_DUN_ADDONS_01_7
+     2  tts_31831bc9                             Broken_Wall_01
+     2  tts_318eaa03                             Model 318eaa03
+     2  tts_37b72ec5                             AEG003_513_1
+     2  tts_3aa03af2                             Broken_Wall_04
+     2  tts_4fd39d08                             grp1_3 33
+     2  tts_58c880d4                             TW2_5_DUN_ADDONS_01_9
+     2  tts_7c274eeb                             dyas8
+     2  tts_a812f5be                             Model a812f5be
+     2  tts_aa1943aa                             tentacle
+     2  tts_c70eefad                             Model c70eefad
+     2  tts_carcass                              Carcass  (nickname "Carcass")
+     2  tts_cf23d5c6                             o_mdl_env_propCrateB
+     2  tts_d0c84053                             TW2_5_ADDON_09_1
+     2  tts_d4c39ba2                             statue03_b_m
+     2  tts_e03ad106                             Column_Broken_05
+     2  tts_eso_ss1_column6                      ESO_Ss1_Column6  (nickname "ESO_Ss1_Column6")
+     2  tts_fe300f7d                             Model fe300f7d
+     1  tts_21baa006                             TW2_5_DUN_ADDONS_02_52
+     1  tts_38efbb1e                             Model 38efbb1e
+     1  tts_3bae9271                             eso_w9_skeleton2
+     1  tts_3d79c791                             Model 3d79c791
+     1  tts_76d66f4f                             Model 76d66f4f
+     1  tts_90e3bc98                             woods4
+     1  tts_99082ac7                             eso_w1_cratebroken1
+     1  tts_animal_skull                         Animal Skull  (nickname "Animal Skull")
+     1  tts_b29a6701                             TW2_5_DUN_ADDONS_02_51
+     1  tts_b6db8f7b                             Model b6db8f7b
+     1  tts_c1dd9314                             Model c1dd9314
+     1  tts_dc016337                             ShortSeaRiver
+     1  tts_hung_lantern                         Hung Lantern  (nickname "Hung Lantern")
+     1  tts_lantern                              Lantern  (nickname "Lantern")
+
+Primitives as blockout blocks: 10
+    10  BlockSquare
+
+Skipped: 527
+   451  below the tabletop (part of the TTS table)
+    68  light or range-marker sphere
+     6  token or marker (nickname "RELIC (unclaimed)")
+     1  bag
+     1  token
+
+Tilted more than 2° (the visual keeps the tilt, collision stays upright): 94
+  tts_b33f5626_001 (Custom_Assetbundle 517): tilt 0° about x, -90° about z
+  tts_chain_s_wall_008 (Custom_Assetbundle 528): tilt 90° about x, 0° about z
+  tts_chain_s_wall_009 (Custom_Assetbundle 529): tilt 90° about x, 0° about z
+  tts_b33f5626_002 (Custom_Assetbundle 530): tilt 0° about x, -90° about z
+  tts_b33f5626_003 (Custom_Assetbundle 531): tilt 0° about x, -90° about z
+  tts_b33f5626_005 (Custom_Assetbundle 533): tilt 0° about x, -90° about z
+  tts_b33f5626_006 (Custom_Assetbundle 534): tilt 0° about x, -90° about z
+  tts_b33f5626_007 (Custom_Assetbundle 535): tilt 0° about x, -90° about z
+  tts_3734e5b1_001 (Custom_Assetbundle 536): tilt 90° about x, 0° about z
+  tts_b33f5626_008 (Custom_Assetbundle 537): tilt 0° about x, -90° about z
+  tts_b33f5626_009 (Custom_Assetbundle 538): tilt 0° about x, -90° about z
+  tts_3734e5b1_002 (Custom_Assetbundle 539): tilt 90° about x, 0° about z
+  tts_b33f5626_010 (Custom_Assetbundle 546): tilt -90° about x, 0° about z
+  tts_b33f5626_011 (Custom_Assetbundle 547): tilt -90° about x, 0° about z
+  tts_b33f5626_012 (Custom_Assetbundle 548): tilt -90° about x, 0° about z
+  tts_b33f5626_013 (Custom_Assetbundle 549): tilt -90° about x, 0° about z
+  tts_b33f5626_014 (Custom_Assetbundle 551): tilt 0° about x, -90° about z
+  tts_b33f5626_015 (Custom_Assetbundle 552): tilt 0° about x, -90° about z
+  tts_3734e5b1_003 (Custom_Assetbundle 553): tilt 90° about x, 0° about z
+  tts_560ee28b_001 (Custom_Assetbundle 554): tilt -90° about x, 0° about z
+  tts_560ee28b_002 (Custom_Assetbundle 555): tilt -90° about x, 0° about z
+  tts_b33f5626_016 (Custom_Assetbundle 556): tilt 0° about x, -90° about z
+  tts_b33f5626_017 (Custom_Assetbundle 557): tilt 0° about x, -90° about z
+  tts_3734e5b1_004 (Custom_Assetbundle 558): tilt 90° about x, 0° about z
+  tts_3734e5b1_005 (Custom_Assetbundle 559): tilt 90° about x, 0° about z
+  tts_b33f5626_019 (Custom_Assetbundle 565): tilt 0° about x, -90° about z
+  tts_b33f5626_020 (Custom_Assetbundle 566): tilt 0° about x, -90° about z
+  tts_b33f5626_021 (Custom_Assetbundle 568): tilt 0° about x, -90° about z
+  tts_b33f5626_022 (Custom_Assetbundle 570): tilt 0° about x, -90° about z
+  tts_chain_s_wall_021 (Custom_Assetbundle 571): tilt 90° about x, 0° about z
+  tts_chain_s_wall_022 (Custom_Assetbundle 572): tilt 90° about x, 0° about z
+  tts_b33f5626_025 (Custom_Assetbundle 575): tilt -90° about x, 0° about z
+  tts_b33f5626_026 (Custom_Assetbundle 577): tilt -90° about x, 0° about z
+  tts_b33f5626_027 (Custom_Assetbundle 580): tilt 90° about x, 0° about z
+  tts_chain_s_wall_026 (Custom_Assetbundle 581): tilt 90° about x, 0° about z
+  tts_chain_s_wall_029 (Custom_Assetbundle 584): tilt 90° about x, 0° about z
+  tts_b33f5626_028 (Custom_Assetbundle 589): tilt 90° about x, 0° about z
+  tts_3734e5b1_006 (Custom_Assetbundle 591): tilt 90° about x, 0° about z
+  tts_3734e5b1_007 (Custom_Assetbundle 592): tilt 90° about x, 0° about z
+  tts_b33f5626_029 (Custom_Assetbundle 595): tilt -90° about x, 0° about z
+  tts_b33f5626_030 (Custom_Assetbundle 596): tilt -90° about x, 0° about z
+  tts_55394d81_005 (Custom_Model 599): tilt 0° about x, -4.1779° about z
+  tts_9d5f4423_001 (Custom_Assetbundle 601): tilt 23.2° about x, 180° about z
+  tts_9d5f4423_002 (Custom_Assetbundle 602): tilt 4.6° about x, 180° about z
+  tts_9d5f4423_003 (Custom_Assetbundle 603): tilt 32.2° about x, 180° about z
+  tts_9d5f4423_004 (Custom_Assetbundle 604): tilt 23.2° about x, 180° about z
+  tts_9d5f4423_005 (Custom_Assetbundle 605): tilt 90° about x, 0° about z
+  tts_9d5f4423_006 (Custom_Assetbundle 606): tilt 90° about x, 0° about z
+  tts_ladder_001 (Custom_Assetbundle 617): tilt -10.6439° about x, 0° about z
+  tts_ladder_002 (Custom_Assetbundle 618): tilt -10.6439° about x, 0° about z
+  tts_ladder_003 (Custom_Assetbundle 619): tilt -10.6439° about x, 0° about z
+  tts_ladder_004 (Custom_Assetbundle 620): tilt -10.6439° about x, 0° about z
+  tts_744d6256_001 (Custom_Assetbundle 625): tilt 4.5783° about x, 3.6243° about z
+  tts_17a7a300_001 (Custom_Assetbundle 631): tilt -3.0808° about x, -0.1321° about z
+  tts_17a7a300_004 (Custom_Assetbundle 642): tilt -3.1145° about x, -0.3025° about z
+  tts_744d6256_002 (Custom_Assetbundle 644): tilt 4.287° about x, 3.4573° about z
+  tts_744d6256_003 (Custom_Assetbundle 645): tilt 5.3944° about x, 0.2135° about z
+  tts_b4aa5b3c_005 (Custom_Assetbundle 656): tilt 0° about x, 2.4176° about z
+  tts_b4aa5b3c_006 (Custom_Assetbundle 657): tilt 0° about x, 2.4176° about z
+  tts_chain_s_wall_031 (Custom_Assetbundle 660): tilt -16.1971° about x, 0° about z
+  tts_chain_s_wall_032 (Custom_Assetbundle 661): tilt -24.7381° about x, 0° about z
+  tts_560ee28b_003 (Custom_Assetbundle 662): tilt 0° about x, -24.7263° about z
+  tts_560ee28b_004 (Custom_Assetbundle 663): tilt 0° about x, -16.1562° about z
+  tts_b1ae7b6c_057 (Custom_Assetbundle 666): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_058 (Custom_Assetbundle 667): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_059 (Custom_Assetbundle 668): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_060 (Custom_Assetbundle 669): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_061 (Custom_Assetbundle 670): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_062 (Custom_Assetbundle 671): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_063 (Custom_Assetbundle 672): tilt 85.5537° about x, 0° about z
+  tts_b1ae7b6c_064 (Custom_Assetbundle 673): tilt 85.5537° about x, 0° about z
+  tts_b1ae7b6c_065 (Custom_Assetbundle 674): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_066 (Custom_Assetbundle 675): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_067 (Custom_Assetbundle 676): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_068 (Custom_Assetbundle 677): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_069 (Custom_Assetbundle 678): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_070 (Custom_Assetbundle 679): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_071 (Custom_Assetbundle 680): tilt 90° about x, 0° about z
+  tts_b1ae7b6c_072 (Custom_Assetbundle 681): tilt 90° about x, 0° about z
+  tts_aa1943aa_001 (Custom_Assetbundle 682): tilt -7.3061° about x, 20.9431° about z
+  tts_aa1943aa_002 (Custom_Assetbundle 691): tilt -7.3061° about x, 20.9431° about z
+  tts_38efbb1e_001 (Custom_Model 705): tilt 62° about x, 5.1919° about z
+  tts_3d79c791_001 (Custom_Model 706): tilt 80.4493° about x, 0.4534° about z
+  tts_76d66f4f_001 (Custom_Model 707): tilt 0° about x, -90° about z
+  tts_d0c84053_002 (Custom_Assetbundle 709): tilt 89.6262° about x, -179.6581° about z
+  tts_chain_s_wall_033 (Custom_Assetbundle 710): tilt 88.7463° about x, 30.9287° about z
+  tts_573f6698_003 (Custom_Assetbundle 712): tilt 0° about x, -47.1581° about z
+  tts_chain_s_wall_034 (Custom_Assetbundle 713): tilt 88.832° about x, 34.8882° about z
+  tts_chain_s_wall_035 (Custom_Assetbundle 714): tilt -13.1945° about x, -83.9218° about z
+  tts_chain_s_wall_036 (Custom_Assetbundle 715): tilt -89.8357° about x, 81.9803° about z
+  tts_chain_s_wall_037 (Custom_Assetbundle 716): tilt 11.7974° about x, -71.2762° about z
+  tts_animal_skull_001 (Custom_Assetbundle 718): tilt 0° about x, 35.8235° about z
+  tts_carcass_001 (Custom_Model 720): tilt 56.7878° about x, 155.1872° about z
+  tts_carcass_002 (Custom_Model 721): tilt 68.5121° about x, 108.418° about z
+
+Below the table (collision cut at the tabletop): 2
+  tts_eso_ss1_column6_001 (Custom_Assetbundle 587 > Custom_Assetbundle 1): its underside is 0.433" below the table
+  tts_eso_ss1_column6_002 (Custom_Assetbundle 590 > Custom_Assetbundle 1): its underside is 0.433" below the table
+
+Check (imported, but have a look): 13
+  tts_ea96daaf: TTS marks it as a figurine; it is imported as terrain
+  tts_dc016337: water shader (NatureManufacture Shaders/Water/Water River Tesseled Vertex Color Flow): drawn by game/shaders/tts_water.gdshader with its own textures
+  tts_fe300f7d: TTS marks it as a figurine; it is imported as terrain
+  tts_55394d81: TTS marks it as a figurine; it is imported as terrain
+  tts_1d2aeb8f: TTS marks it as a figurine; it is imported as terrain
+  tts_318eaa03: TTS marks it as a figurine; it is imported as terrain
+  tts_4a6cb711: TTS marks it as a figurine; it is imported as terrain
+  tts_a812f5be: TTS marks it as a figurine; it is imported as terrain
+  tts_c70eefad: TTS marks it as a figurine; it is imported as terrain
+  tts_aa1943aa: TTS marks it as a figurine; it is imported as terrain
+  tts_4fd39d08: TTS marks it as a figurine; it is imported as terrain
+  Block_001_invisible: invisible in TTS (colour alpha 0); the game draws it as a block
+  Block_002_invisible: invisible in TTS (colour alpha 0); the game draws it as a block
+
+Failed to extract (left out): 0

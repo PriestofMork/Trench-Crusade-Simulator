@@ -1,0 +1,11 @@
+{
+	"cost": null,
+	"name": "Machine Gun",
+	"tags": [
+		"RANGED(36)",
+		"2-HANDED",
+		"HEAVY",
+		"RELOAD",
+		"AUTOMATIC(3)"
+	]
+}

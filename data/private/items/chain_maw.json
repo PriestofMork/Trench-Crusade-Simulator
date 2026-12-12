@@ -1,0 +1,12 @@
+{
+	"cost": null,
+	"name": "Chain Maw",
+	"tags": [
+		"MELEE",
+		"1-HANDED",
+		"+1 INJURY DICE",
+		"+1 DICE",
+		"RISKY",
+		"IGNORE ARMOUR"
+	]
+}

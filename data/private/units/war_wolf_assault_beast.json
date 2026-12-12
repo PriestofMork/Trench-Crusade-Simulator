@@ -1,0 +1,26 @@
+{
+	"armour": 3,
+	"base": 50,
+	"cost": 145.0,
+	"equipment_rules": [],
+	"limit": 1,
+	"melee": 2,
+	"movement": 8.0,
+	"movement_type": "infantry",
+	"name": "War Wolf Assault Beast",
+	"pre_equipped": [
+		"chain_maw",
+		"shredding_claws"
+	],
+	"ranged": 0,
+	"restrictions": [],
+	"tags": [
+		"HERETIC",
+		"FEAR",
+		"TOUGH",
+		"ARTIFICIAL",
+		"NEGATE(DIFFICULT TERRAIN)",
+		"Loping Dash",
+		"Assault Beast"
+	]
+}

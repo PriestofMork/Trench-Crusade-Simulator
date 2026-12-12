@@ -1,0 +1,21 @@
+{
+	"armour": 0,
+	"base": 32,
+	"cost": 60.0,
+	"equipment_rules": [],
+	"limit": 1,
+	"melee": 1,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Trench Cleric",
+	"pre_equipped": [],
+	"ranged": 1,
+	"restrictions": [],
+	"tags": [
+		"NEW ANTIOCH",
+		"ELITE",
+		"NEGATE(FEAR)",
+		"Onward, Christian Soldiers!",
+		"God is With Us!"
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"name": "Heretic Legion Test",
+	"faction": "heretic_legion",
+	"description": "Private test warband (brief 024), 700 ducats or less of the Heretic Legion.",
+	"models": [
+		{"unit": "heretic_priest", "items": ["pistol_revolver", "sword_axe", "unholy_trinket"]},
+		{"unit": "death_commando", "items": ["silenced_pistol", "trench_knife"]},
+		{"unit": "war_wolf_assault_beast", "items": []},
+		{"unit": "artillery_witch", "items": []},
+		{"unit": "heretic_trooper", "items": ["bolt_action_rifle", "bayonet", "incendiary_ammunition"], "upgrades": ["legionnaire_ranged"], "ammunition": {"incendiary_ammunition": "bolt_action_rifle"}},
+		{"unit": "heretic_trooper", "items": ["bolt_action_rifle", "bayonet"]},
+		{"unit": "heretic_trooper", "items": ["bolt_action_rifle", "bayonet"]},
+		{"unit": "heretic_trooper", "items": ["trench_club"]},
+		{"unit": "wretched", "items": ["trench_knife"]},
+		{"unit": "wretched", "items": ["trench_knife"]}
+	]
+}

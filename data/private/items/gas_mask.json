@@ -1,0 +1,8 @@
+{
+	"cost": null,
+	"name": "Gas Mask",
+	"tags": [
+		"EQUIPMENT",
+		"NEGATE(GAS)"
+	]
+}

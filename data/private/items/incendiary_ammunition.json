@@ -1,0 +1,10 @@
+{
+	"cost": null,
+	"name": "Incendiary Ammunition",
+	"tags": [
+		"EQUIPMENT",
+		"CONSUMABLE",
+		"AMMUNITION NOT(SHRAPNEL, FIRE, GAS, BLAST)",
+		"AMMUNITION(FIRE)"
+	]
+}

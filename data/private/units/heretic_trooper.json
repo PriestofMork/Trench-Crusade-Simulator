@@ -1,0 +1,18 @@
+{
+	"armour": 0,
+	"base": 25,
+	"cost": 30.0,
+	"equipment_rules": [],
+	"limit": null,
+	"melee": 0,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Heretic Trooper",
+	"pre_equipped": [],
+	"ranged": 0,
+	"restrictions": [],
+	"tags": [
+		"HERETIC",
+		"Heretic Legionnaire"
+	]
+}

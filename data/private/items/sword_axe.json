@@ -1,0 +1,9 @@
+{
+	"cost": null,
+	"name": "Sword / Axe",
+	"tags": [
+		"MELEE",
+		"1-HANDED",
+		"CRITICAL"
+	]
+}

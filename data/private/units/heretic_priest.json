@@ -1,0 +1,21 @@
+{
+	"armour": 0,
+	"base": 32,
+	"cost": 80.0,
+	"equipment_rules": [],
+	"limit": 1,
+	"melee": 2,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Heretic Priest",
+	"pre_equipped": [],
+	"ranged": 2,
+	"restrictions": [],
+	"tags": [
+		"HERETIC",
+		"ELITE",
+		"TOUGH",
+		"LEADER",
+		"Puppet Master"
+	]
+}

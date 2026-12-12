@@ -1,0 +1,72 @@
+TTS import report: trench_tiles_wip (from TS_Save_679.json)
+Table level: TTS y = 2
+
+Kit pieces placed: 171, from 44 kit pieces (44 new)
+    39  tts_full                                 full  (nickname "full")
+    11  tts_corner_board                         corner_board  (nickname "corner_board")
+    11  tts_full_half                            full_half  (nickname "full_half")
+     8  tts_black1_board                         black1_board  (nickname "black1_board")
+     8  tts_l16x16                               L16x16  (nickname "L16x16")
+     8  tts_ramp3_board                          ramp3_board  (nickname "ramp3_board")
+     6  tts_black2_board_variant_2               black2_board (variant 2)  (nickname "black2_board (variant 2)")
+     6  tts_red1_board                           red1_board  (nickname "red1_board")
+     6  tts_red1_board_variant_3                 red1_board (variant 3)  (nickname "red1_board (variant 3)")
+     4  tts_corner_board_variant_2               corner_board (variant 2)  (nickname "corner_board (variant 2)")
+     4  tts_corner_dirt                          corner_dirt  (nickname "corner_dirt")
+     4  tts_ramp2_board                          ramp2_board  (nickname "ramp2_board")
+     3  tts_c90d32da                             Sand_Bag long
+     2  tts_artillery_gun                        Artillery Gun  (nickname "Artillery Gun")
+     2  tts_black1_board_variant_2               black1_board (variant 2)  (nickname "black1_board (variant 2)")
+     2  tts_black1_board_variant_3               black1_board (variant 3)  (nickname "black1_board (variant 3)")
+     2  tts_black1_board_variant_4               black1_board (variant 4)  (nickname "black1_board (variant 4)")
+     2  tts_black1_board_variant_5               black1_board (variant 5)  (nickname "black1_board (variant 5)")
+     2  tts_black2_board                         black2_board  (nickname "black2_board")
+     2  tts_black2_board_variant_3               black2_board (variant 3)  (nickname "black2_board (variant 3)")
+     2  tts_black2_board_variant_4               black2_board (variant 4)  (nickname "black2_board (variant 4)")
+     2  tts_bunker_e435c8                        Bunker  (nickname "Bunker")
+     2  tts_corner_board_variant_3               corner_board (variant 3)  (nickname "corner_board (variant 3)")
+     2  tts_corner_board_variant_4               corner_board (variant 4)  (nickname "corner_board (variant 4)")
+     2  tts_corner_reverse_board_variant_2       corner_reverse_board (variant 2)  (nickname "corner_reverse_board (variant 2)")
+     2  tts_corner_reverse_board_variant_5       corner_reverse_board (variant 5)  (nickname "corner_reverse_board (variant 5)")
+     2  tts_ramp1_board                          ramp1_board  (nickname "ramp1_board")
+     2  tts_ramp2_dirt                           ramp2_dirt  (nickname "ramp2_dirt")
+     2  tts_red1_board_variant_2                 red1_board (variant 2)  (nickname "red1_board (variant 2)")
+     2  tts_red1_board_variant_4                 red1_board (variant 4)  (nickname "red1_board (variant 4)")
+     2  tts_red1_dirt                            red1_dirt  (nickname "red1_dirt")
+     2  tts_red2_board_variant_5                 red2_board (variant 5)  (nickname "red2_board (variant 5)")
+     2  tts_red5_board_variant_4                 red5_board (variant 4)  (nickname "red5_board (variant 4)")
+     2  tts_red5_board_variant_5                 red5_board (variant 5)  (nickname "red5_board (variant 5)")
+     2  tts_submarine                            Submarine  (nickname "Submarine")
+     1  tts_5e032a8f                             Sand_Bag Curve
+     1  tts_65c7981a                             Sand_Bag Centre
+     1  tts_altar_of_leviathan                   Altar of Leviathan  (nickname "Altar of Leviathan")
+     1  tts_artillery_gun_ead74d                 Artillery Gun  (nickname "Artillery Gun")
+     1  tts_black2_dirt_variant_2                black2_dirt (variant 2)  (nickname "black2_dirt (variant 2)")
+     1  tts_black5_board_variant_2               black5_board (variant 2)  (nickname "black5_board (variant 2)")
+     1  tts_bunker                               Bunker  (nickname "Bunker")
+     1  tts_dad21c61                             Sand_Bag narrow tall
+     1  tts_tank_wrecks                          Tank Wrecks  (nickname "Tank Wrecks")
+
+Primitives as blockout blocks: 1
+     1  BlockRectangle
+
+Skipped: 40
+    40  hand zone
+
+Tilted more than 2° (the visual keeps the tilt, collision stays upright): 3
+  tts_submarine_001 (Custom_Model 195): tilt 15.243° about x, -119.3982° about z
+  tts_submarine_002 (Custom_Model 202): tilt 7.2177° about x, -173.7907° about z
+  tts_dad21c61_001 (Custom_Assetbundle 207): tilt -2.9713° about x, -1.7425° about z
+
+Below the table (collision cut at the tabletop): 0
+
+Check (imported, but have a look): 7
+  tts_bunker_e435c8: TTS marks it as a figurine; it is imported as terrain
+  tts_altar_of_leviathan: TTS marks it as a figurine; it is imported as terrain
+  tts_artillery_gun: TTS marks it as a figurine; it is imported as terrain
+  tts_tank_wrecks: TTS marks it as a figurine; it is imported as terrain
+  tts_bunker: TTS marks it as a figurine; it is imported as terrain
+  tts_artillery_gun_ead74d: TTS marks it as a figurine; it is imported as terrain
+  Block_001_invisible: invisible in TTS (colour alpha 0); the game draws it as a block
+
+Failed to extract (left out): 0

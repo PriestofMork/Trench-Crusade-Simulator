@@ -1,0 +1,13 @@
+{
+	"cost": null,
+	"name": "Automatic Shotgun",
+	"tags": [
+		"RANGED(12)",
+		"2-HANDED",
+		"+1 DICE",
+		"BAYONET LUG",
+		"SHIELD COMBO",
+		"ASSAULT",
+		"SHOTGUN"
+	]
+}

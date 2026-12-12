@@ -1,0 +1,15 @@
+{
+	"cost": null,
+	"name": "Gas Grenades",
+	"tags": [
+		"GRENADE",
+		"RANGED(8)",
+		"-1 INJURY DICE",
+		"ASSAULT",
+		"GAS",
+		"IGNORE ARMOUR",
+		"IGNORE COVER",
+		"IGNORE LONG RANGE",
+		"BLAST(3)"
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"armour": 0,
+	"base": 32,
+	"cost": 90.0,
+	"equipment_rules": [],
+	"limit": 1,
+	"melee": 2,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Death Commando",
+	"pre_equipped": [],
+	"ranged": 1,
+	"restrictions": [],
+	"tags": [
+		"HERETIC",
+		"ELITE",
+		"INFILTRATOR",
+		"Hide",
+		"Stealth Generator"
+	]
+}

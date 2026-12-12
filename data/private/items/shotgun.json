@@ -1,0 +1,12 @@
+{
+	"cost": null,
+	"name": "Shotgun",
+	"tags": [
+		"RANGED(12)",
+		"2-HANDED",
+		"+1 DICE",
+		"BAYONET LUG",
+		"SHIELD COMBO",
+		"SHOTGUN"
+	]
+}

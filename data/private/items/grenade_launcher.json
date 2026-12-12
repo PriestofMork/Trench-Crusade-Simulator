@@ -1,0 +1,12 @@
+{
+	"cost": null,
+	"name": "Grenade Launcher",
+	"tags": [
+		"RANGED(36)",
+		"2-HANDED",
+		"HEAVY",
+		"SHRAPNEL",
+		"IGNORE COVER",
+		"BLAST(3)"
+	]
+}

@@ -1,0 +1,27 @@
+{
+	"armour": 0,
+	"base": 25,
+	"cost": 25.0,
+	"equipment_rules": [],
+	"limit": null,
+	"melee": -1,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Wretched",
+	"not_implemented": [
+		{
+			"id": "chattel",
+			"kind": "ability",
+			"name": "Chattel",
+			"text": "In a campaign, Wretched can be sold in the Quartermaster Step for 25 👑  plus half the cost in 👑  of any Battlekit they have."
+		}
+	],
+	"pre_equipped": [],
+	"ranged": -1,
+	"restrictions": [],
+	"tags": [
+		"HERETIC",
+		"Law of Hell",
+		"Dark Blessing"
+	]
+}

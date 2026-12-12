@@ -1,0 +1,21 @@
+{
+	"armour": 0,
+	"base": 32,
+	"cost": 70.0,
+	"equipment_rules": [],
+	"limit": 1,
+	"melee": 2,
+	"movement": 6.0,
+	"movement_type": "infantry",
+	"name": "Lieutenant",
+	"pre_equipped": [],
+	"ranged": 2,
+	"restrictions": [],
+	"tags": [
+		"NEW ANTIOCH",
+		"ELITE",
+		"LEADER",
+		"TOUGH",
+		"Hold Your Fire!"
+	]
+}

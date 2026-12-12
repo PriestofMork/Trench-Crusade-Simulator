@@ -1,0 +1,6 @@
+{
+	"items": {
+		"shovel": {"remove": ["EQUIPMENT"], "add": ["MELEE", "2-HANDED"]}
+	},
+	"units": {}
+}
