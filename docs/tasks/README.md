@@ -70,6 +70,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `020c-grip-fitting.md` | Done |
 | `023-new-antioch-special-rules.md` | Done |
 | `020d-rigged-figures.md` | Done |
+| `024-heretic-legion.md` | In progress |
 
 ## Planned next (not yet written)
 
@@ -77,8 +78,8 @@ In this order:
 
 - 021d: map editor ease of use: new-map button, kit palette with pictures,
   click to place on the ground
-- 024 and on: the two-player scenarios, easiest first; each group of special rules
+- 025 and on: the two-player scenarios, easiest first; each group of special rules
   in its own brief
 - then: the campaign (Trauma, Promotions, Experience, Reinforcements, Exploration,
   Quartermaster), built on the warband builder
-- unordered: import of Trench Companion warband exports, Heretic Legion
+- unordered: import of Trench Companion warband exports

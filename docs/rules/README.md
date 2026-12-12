@@ -30,3 +30,4 @@ rulebook, these files win. Do not paste official rules text here: the repository
 | `terrain.md` | tags, slopes, walls, low obstacles, where a model can stand | Mostly confirmed |
 | `warband-building.md` | budget, costs, roster and item limits | Proposed |
 | `new-antioch.md` | Fireteams, New Antioch abilities, MINED | Proposed (rulings open to the owner) |
+| `heretic-legion.md` | Heretic Legion abilities and items | Proposed (rulings open to the owner) |
