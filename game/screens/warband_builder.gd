@@ -584,6 +584,7 @@ func copy_model(index: int) -> void:
 	entry.unit_id = source.unit_id
 	entry.items = source.items.duplicate()
 	entry.upgrades = source.upgrades.duplicate()
+	entry.ammunition = source.ammunition.duplicate()
 	entry.name = source.name
 	warband.entries.insert(index + 1, entry)
 	# Fireteams name models by index: those after the copy move down one.
@@ -608,12 +609,29 @@ func remove_model(index: int) -> void:
 
 
 ## Brief 023: buys or drops upgrade `upgrade_id` (Trench Mole) for the picked model.
+## Brief 024: an ability with several options (the Legionnaire's Ranged or
+## Melee) keeps only the one picked.
 func toggle_upgrade(upgrade_id: StringName) -> void:
 	var entry: Warband.Entry = warband.entries[picked]
 	if entry.upgrades.has(upgrade_id):
 		entry.upgrades.erase(upgrade_id)
 	else:
+		var unit: Unit = rules.units.get_unit(entry.unit_id)
+		var by: Ability = unit.upgrade_ability(upgrade_id) if unit != null else null
+		if by != null:
+			for other: StringName in by.upgrade_ids():
+				entry.upgrades.erase(other)
 		entry.upgrades.append(upgrade_id)
+	_refresh()
+
+
+## Brief 024: puts ammunition `ammo_id` on weapon `weapon_id` (&"": on none yet).
+func assign_ammunition(ammo_id: StringName, weapon_id: StringName) -> void:
+	var entry: Warband.Entry = warband.entries[picked]
+	if weapon_id == &"":
+		entry.ammunition.erase(ammo_id)
+	else:
+		entry.ammunition[ammo_id] = weapon_id
 	_refresh()
 
 
@@ -646,7 +664,14 @@ func add_item(item_id: StringName) -> void:
 
 
 func remove_item(item_id: StringName) -> void:
-	warband.entries[picked].items.erase(item_id)
+	var entry: Warband.Entry = warband.entries[picked]
+	entry.items.erase(item_id)
+	# Brief 024: ammunition goes with the item, or off a weapon that went.
+	if not entry.items.has(item_id):
+		entry.ammunition.erase(item_id)
+		for ammo: Variant in entry.ammunition.keys():
+			if StringName(String(entry.ammunition[ammo])) == item_id:
+				entry.ammunition.erase(ammo)
 	_refresh()
 
 
@@ -786,7 +811,9 @@ func _fill_models() -> void:
 			names.append(item.name if item != null else String(item_id))
 		for upgrade: StringName in entry.upgrades:
 			var ability: Ability = unit.upgrade_ability(upgrade)
-			names.append("[%s]" % (ability.upgrade_label() if ability != null else String(upgrade)))
+			names.append("[%s]" % (ability.upgrade_option_label(upgrade) if ability != null else String(upgrade)))
+		for ammo: Variant in entry.ammunition:
+			names.append("[%s on %s]" % [_item_name(StringName(String(ammo))), _item_name(StringName(String(entry.ammunition[ammo])))])
 		var partner: int = fireteam_partner(i)
 		if partner >= 0:
 			names.append("Fireteam with %d" % (partner + 1))
@@ -834,14 +861,42 @@ func _fill_detail() -> void:
 			button.pressed.connect(func() -> void: choose_kit(index))
 			kit_row.add_child(button)
 	# Brief 023: upgrades its unit offers (Trench Mole), and its Fireteam.
+	# Brief 024: one button per option (the Legionnaire: Ranged or Melee).
 	for ability: Ability in unit.upgrade_abilities():
-		var upgrade: Button = UiStyle.button("%s (+%d ducats)" % [ability.upgrade_label(), ability.upgrade_cost()], "Upgrade_%s" % ability.upgrade_id())
-		upgrade.toggle_mode = true
-		upgrade.set_pressed_no_signal(entry.upgrades.has(ability.upgrade_id()))
-		upgrade.tooltip_text = ability.meaning
-		var upgrade_id: StringName = ability.upgrade_id()
-		upgrade.pressed.connect(func() -> void: toggle_upgrade(upgrade_id))
-		_detail_box.add_child(upgrade)
+		for upgrade_id: StringName in ability.upgrade_ids():
+			var text: String = ability.upgrade_option_label(upgrade_id)
+			var upgrade: Button = UiStyle.button("%s (+%d ducats)" % [text, ability.upgrade_cost()], "Upgrade_%s" % upgrade_id)
+			upgrade.toggle_mode = true
+			upgrade.set_pressed_no_signal(entry.upgrades.has(upgrade_id))
+			upgrade.tooltip_text = ability.meaning
+			var chosen_id: StringName = upgrade_id
+			upgrade.pressed.connect(func() -> void: toggle_upgrade(chosen_id))
+			_detail_box.add_child(upgrade)
+	# Brief 024: which weapon each ammunition it carries goes on.
+	var carried: Array[StringName] = unit.pre_equipped + entry.items
+	for ammo_id: StringName in entry.items:
+		var ammo: Weapon = rules.items.get_item(ammo_id)
+		if not Ammunition.is_ammunition(ammo):
+			continue
+		var ammo_row: HBoxContainer = HBoxContainer.new()
+		ammo_row.add_theme_constant_override("separation", 6)
+		_detail_box.add_child(ammo_row)
+		ammo_row.add_child(UiStyle.label("%s on:" % ammo.name, 15))
+		var weapon_pick: OptionButton = OptionButton.new()
+		weapon_pick.name = "AmmunitionPick_%s" % ammo_id
+		weapon_pick.add_item("choose a weapon")
+		weapon_pick.set_item_metadata(0, "")
+		for weapon_id: StringName in Ammunition.allowed_weapons(ammo, carried, rules.items):
+			weapon_pick.add_item(_item_name(weapon_id))
+			weapon_pick.set_item_metadata(weapon_pick.item_count - 1, String(weapon_id))
+			if StringName(String(entry.ammunition.get(ammo_id, ""))) == weapon_id:
+				weapon_pick.select(weapon_pick.item_count - 1)
+		weapon_pick.tooltip_text = ammo.describe()
+		var for_ammo: StringName = ammo_id
+		weapon_pick.item_selected.connect(func(position: int) -> void:
+			assign_ammunition(for_ammo, StringName(String(weapon_pick.get_item_metadata(position))))
+		)
+		ammo_row.add_child(weapon_pick)
 	if warband.faction != null and warband.faction.fireteams > 0:
 		var team_row: HBoxContainer = HBoxContainer.new()
 		team_row.add_theme_constant_override("separation", 6)

@@ -291,6 +291,12 @@ func _refresh_prompt(state: GameState, attack_order: Array[int] = []) -> void:
 			var target: int = option.y
 			pick.pressed.connect(func() -> void: attack_chosen.emit(slot, target))
 			_prompt_buttons.add_child(pick)
+		if pending.can_stop:
+			# Brief 024 (Assault Beast): a further attack is a choice.
+			var stop: Button = UiStyle.button("Stop attacking", "StopAttacking")
+			stop.custom_minimum_size = Vector2(160, 38)
+			stop.pressed.connect(func() -> void: attack_chosen.emit(Attacks.STOP, -1))
+			_prompt_buttons.add_child(stop)
 		return
 	if order_prompt:
 		var picked: PackedStringArray = PackedStringArray()
@@ -404,12 +410,17 @@ func _refresh_model(state: GameState, selected_id: int, charge_mode: bool = fals
 	for kind: StringName in Markers.KINDS:
 		markers.append("%s %d" % [Markers.label(kind), model.marker_count(kind)])
 	lines.append("  ·  ".join(markers))
-	if not model.on_table():
+	if model.removed:
+		lines.append("[color=#%s]Removed from the game[/color] (not Out of Action; no longer counts for morale)" % UiStyle.BAD_COLOUR.to_html(false))
+	elif not model.on_table():
 		lines.append("[color=#%s]Out of Action[/color] (removed from the table)" % UiStyle.BAD_COLOUR.to_html(false))
 	elif model.down:
 		lines.append("[color=#%s]Down[/color] (stands up when it activates, then moves half)" % UiStyle.BAD_COLOUR.to_html(false))
 	elif t.active_model_id == model.id and t.stood_up:
 		lines.append("Stood up this activation: half movement")
+	# Brief 024: hidden (Hide).
+	if model.hidden:
+		lines.append("[color=#%s]Hidden[/color]: enemies cannot target it with ranged attacks or charges. Ends when it moves or attacks at range, or an enemy comes within 1.5\"." % UiStyle.GOLD_COLOUR.to_html(false))
 	# Brief 023: New Antioch's states.
 	if model.is_deployable():
 		lines.append("A piece set up on the table: enemies may shoot, charge and fight it; any hit removes it.")

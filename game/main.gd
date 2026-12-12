@@ -58,6 +58,9 @@ var fight: FightMode
 var deploy: DeployMode
 var deployable: DeployableMode
 var hold_fire: HoldFireMode
+## Brief 024: Puppet Master's target, and its straight line.
+var puppet: PuppetMode
+var line_move: LineMoveMode
 var sight: SightOverlay
 
 var _session: Session = Session.new()
@@ -205,6 +208,8 @@ func _process(delta: float) -> void:
 		deployable.hover()
 	elif _mode == scatter and not is_busy():
 		scatter.hover()
+	elif _mode == line_move and not is_busy():
+		line_move.hover()
 	elif _session.selection.id != -1 and not is_busy():
 		if not _mode.hover():
 			move.hover()
@@ -302,6 +307,8 @@ func _take_action(action_id: StringName) -> String:
 		return enter_mode(fight)
 	if action_id == HoldYourFireAbility.ACTION:
 		return enter_mode(hold_fire)
+	if action_id == PuppetMasterAbility.ACTION:
+		return enter_mode(puppet)
 	return _session.send(BeginActionCommand.new(model.player, model.id, action_id))
 
 
@@ -357,7 +364,7 @@ func _refresh_all() -> void:
 	for entry: Array in [
 		[deploy, DeployMode.is_pending], [contact, ContactMode.is_pending],
 		[scatter, ScatterMode.is_pending], [next_target, NextTargetMode.is_pending],
-		[deployable, DeployableMode.is_pending],
+		[deployable, DeployableMode.is_pending], [line_move, LineMoveMode.is_pending],
 	]:
 		var decision_mode: InteractionMode = entry[0]
 		var wanted: bool = mine and (entry[1] as Callable).call(state)
@@ -482,6 +489,8 @@ func _build_session() -> void:
 	deploy = DeployMode.new(session)
 	deployable = DeployableMode.new(session)
 	hold_fire = HoldFireMode.new(session)
+	puppet = PuppetMode.new(session)
+	line_move = LineMoveMode.new(session)
 	session.set_view_sync(_sync_views)
 	_mode = move
 	move.active = true

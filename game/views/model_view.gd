@@ -209,6 +209,9 @@ func show_status(model: ModelState, activated: bool, activating: bool, in_melee:
 		parts.append("team+%d" % partner)
 	if model.cover_until_moved != &"":
 		parts.append("cover")
+	# Brief 024 (Hide).
+	if model.hidden:
+		parts.append("HIDDEN")
 	if in_melee:
 		parts.append("melee")
 	if _activated:

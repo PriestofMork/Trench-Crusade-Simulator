@@ -434,6 +434,32 @@ func _play(event: GameEvent) -> void:
 			hud.show_message("Model %d misses: %s." % [event.model_id, why])
 		GameEvent.Kind.PLAYER_TO_ACT:
 			pass
+		# Brief 024 (Heretic Legion).
+		GameEvent.Kind.HIDDEN_CHANGED:
+			if event.data.get("hidden", false):
+				tray.add_effect("Hidden")
+				hud.show_message("Model %d is hidden: no ranged attack or charge may target it." % event.model_id)
+			else:
+				hud.show_message("Model %d is no longer hidden: %s." % [event.model_id, String(event.data.get("reason", ""))])
+		GameEvent.Kind.MODEL_REMOVED:
+			views[event.model_id].visible = false
+			if _session.selection.id == event.model_id:
+				_session.deselect()
+			tray.add_effect("Model %d removed from the game" % event.model_id)
+			hud.show_message("Model %d is removed from the game: %s." % [event.model_id, String(event.data.get("reason", ""))])
+		GameEvent.Kind.ABILITY_USED:
+			tray.add_effect(String(event.data.get("text", "")))
+			hud.show_message("Model %d: %s." % [event.model_id, String(event.data.get("text", ""))])
+		GameEvent.Kind.LINE_MOVE_OFFERED:
+			tray.add_effect("Puppet Master: model %d moves up to %d\"" % [event.model_id, int(event.data.get("inches", 0))])
+		GameEvent.Kind.BLOWN_AWAY:
+			var blown: String = "Model %d blown %.1f\" of %d\"" % [event.model_id, float(event.data.get("distance", 0.0)), int(event.data.get("inches", 0))]
+			if event.data.get("falls", false):
+				blown += ", over a ledge"
+			elif float(event.data.get("distance", 0.0)) < float(event.data.get("inches", 0)) - 0.05:
+				blown += " (stopped: %s)" % String(event.data.get("reason", ""))
+			tray.add_effect(blown)
+			hud.show_message("Mighty Explosion: %s." % blown)
 		_:
 			_play_match(event)
 

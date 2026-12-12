@@ -39,6 +39,8 @@ class Plan:
 	var fall_over: Vector3 = Vector3.ZERO
 	## The points of the line as walked (for drawing), up to where it stops.
 	var points: Array[Vector3] = []
+	## The movement spent to reach each of `points`.
+	var costs: Array[float] = []
 
 	func is_empty() -> bool:
 		return segments.is_empty() and not falls
@@ -50,6 +52,7 @@ static func plan(state: GameState, model: ModelState, direction: Vector2, budget
 	var result: Plan = Plan.new()
 	result.end = model.position
 	result.points.append(model.position)
+	result.costs.append(0.0)
 	if direction.length() < EPSILON or budget <= EPSILON:
 		result.stop_reason = "no distance"
 		return result
@@ -113,6 +116,7 @@ static func plan(state: GameState, model: ModelState, direction: Vector2, budget
 			cur = segment.to
 			surface = change["surface"]
 		result.points.append(cur)
+		result.costs.append(spent)
 		if _may_stop(state, model, legality, cur, surface):
 			stop_count = walked.size()
 			stop_cost = spent
@@ -128,6 +132,7 @@ static func plan(state: GameState, model: ModelState, direction: Vector2, budget
 	result.cost = stop_cost
 	result.end = stop_at
 	result.points = result.points.slice(0, stop_points)
+	result.costs = result.costs.slice(0, stop_points)
 	return result
 
 
