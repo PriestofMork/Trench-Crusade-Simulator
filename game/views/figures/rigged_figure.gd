@@ -256,10 +256,10 @@ static func pose_figure(
 		var item_k: float = held_k if own == pose.category else k
 		var stored: Variant = PoseCategory.frame_of(record, PoseCategory.WEAPON_KEY, fits, own, item_k) if own == pose.category else null
 		var frame: Transform3D = stored if stored is Transform3D else PoseCategory.default_frame(fits, own, right_hand, left_hand if two else null, item_k)
-		var nudge: Transform3D = PoseCategory.nudge(record, PoseCategory.WEAPON_KEY, gear.keys[i]) if own == pose.category else Transform3D.IDENTITY
+		var nudge: Transform3D = PoseCategory.nudge(record, PoseCategory.WEAPON_KEY) if own == pose.category else Transform3D.IDENTITY
 		frames[i] = frame * nudge * PoseCategory.weapon_fit(fits, gear.keys[i], own)
 		pose.held_by[i] = RigPosing.GRIP_R
-		var left_point: Variant = PoseCategory.points(fits, own)[1] if two else null
+		var left_point: Variant = PoseCategory.points(fits, own, record if own == pose.category else {})[1] if two else null
 		if left_point is Vector3 and left_hand != null:
 			# The left hand attaches to its marker wherever the markers now are.
 			if pose.posed:
@@ -276,7 +276,7 @@ static func pose_figure(
 			var item_k: float = held_k if own == pose.category else k
 			var stored: Variant = PoseCategory.frame_of(record, PoseCategory.OFF_KEY, fits, own, item_k) if own == pose.category else null
 			var frame: Transform3D = stored if stored is Transform3D else PoseCategory.default_frame(fits, own, left_hand, null, item_k)
-			var nudge: Transform3D = PoseCategory.nudge(record, PoseCategory.OFF_KEY, gear.keys[i]) if own == pose.category else Transform3D.IDENTITY
+			var nudge: Transform3D = PoseCategory.nudge(record, PoseCategory.OFF_KEY) if own == pose.category else Transform3D.IDENTITY
 			frames[i] = frame * nudge * PoseCategory.weapon_fit(fits, gear.keys[i], own)
 			pose.held_by[i] = RigPosing.GRIP_L
 			if stored is Transform3D and pose.posed:

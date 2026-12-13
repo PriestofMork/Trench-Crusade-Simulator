@@ -112,6 +112,16 @@ func test_the_drawn_set_takes_its_category_pose_strong_the_one_handed() -> void:
 	skeleton.free()
 
 
+func test_a_models_own_marker_keeps_its_offset_when_the_shared_one_moves() -> void:
+	var fits: FigureFits = FigureFits.new({})
+	fits.set_category_marker(PoseCategory.RANGED, PoseCategory.LEFT, Vector3(0, 0, 2))
+	var record: Dictionary = {}
+	PoseCategory.set_marker_offset(record, PoseCategory.LEFT, Vector3(0.5, 0, 0))
+	assert_eq(PoseCategory.points(fits, PoseCategory.RANGED, record)[1], Vector3(0.5, 0, 2))
+	fits.set_category_marker(PoseCategory.RANGED, PoseCategory.LEFT, Vector3(0, 1, 2))
+	assert_eq(PoseCategory.points(fits, PoseCategory.RANGED, record)[1], Vector3(0.5, 1, 2))
+
+
 func test_a_bayonet_rides_on_its_rifle_where_the_category_puts_it() -> void:
 	var skeleton: Skeleton3D = _arm()
 	skeleton.add_bone("RightHand")

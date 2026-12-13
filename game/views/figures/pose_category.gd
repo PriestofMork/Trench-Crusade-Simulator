@@ -66,14 +66,36 @@ static func two_handed(category: String) -> bool:
 
 ## The category's marker points, [right, left] (Vector3; left null when
 ## one-handed): the owner's, else from the reference weapon's 020c grip marks.
-static func points(fits: FigureFits, category: String) -> Array:
+##
+## `record`: a pose of this category; its own marker offsets ("markers":
+## {"right": [x, y, z], ...}, in the category's frame) are added, so a model
+## keeps its markers' places against the shared ones when those move.
+static func points(fits: FigureFits, category: String, record: Dictionary = {}) -> Array:
 	var seeded: Array[GripMarks.Hand] = _seed_markers(fits, category)
 	var right: Variant = fits.category_marker(category, RIGHT)
 	var result: Array = [right if right is Vector3 else seeded[0].at, null]
 	if two_handed(category):
 		var left: Variant = fits.category_marker(category, LEFT)
 		result[1] = left if left is Vector3 else seeded[1].at
+	result[0] = Vector3(result[0]) + marker_offset(record, RIGHT)
+	if result[1] is Vector3:
+		result[1] = Vector3(result[1]) + marker_offset(record, LEFT)
 	return result
+
+
+## A pose's own offset of a marker from the shared one (none: zero).
+static func marker_offset(record: Dictionary, side: String) -> Vector3:
+	var raw: Variant = record.get("markers", {}).get(side)
+	return Vector3(raw[0], raw[1], raw[2]) if raw is Array and raw.size() == 3 else Vector3.ZERO
+
+
+## Keeps `offset` as the pose's own offset of a marker.
+static func set_marker_offset(record: Dictionary, side: String, offset: Vector3) -> void:
+	var markers: Dictionary = record.get_or_add("markers", {})
+	if offset.is_zero_approx():
+		markers.erase(side)
+	else:
+		markers[side] = [snappedf(offset.x, 0.0001), snappedf(offset.y, 0.0001), snappedf(offset.z, 0.0001)]
 
 
 ## A weapon's fit into its category's frame: the owner's, else its 020c grip
@@ -113,12 +135,14 @@ static func frame_of(record: Dictionary, key: String, fits: FigureFits, category
 		return null
 	var anchor: Transform3D = FigureFits.from_matrix(record[key])
 	var basis: Basis = anchor.basis.orthonormalized() * k
-	return Transform3D(basis, anchor.origin - basis * Vector3(points(fits, category)[0]))
+	var own: Dictionary = record if key == WEAPON_KEY else {}
+	return Transform3D(basis, anchor.origin - basis * Vector3(points(fits, category, own)[0]))
 
 
-## What a pose keeps of a frame: its turn, at the right marker.
-static func anchor_of(frame: Transform3D, fits: FigureFits, category: String) -> Transform3D:
-	return Transform3D(frame.basis.orthonormalized(), frame * Vector3(points(fits, category)[0]))
+## What a pose keeps of a frame: its turn, at the right marker (`record`:
+## the pose, for its own marker offsets; the weapon's frame only).
+static func anchor_of(frame: Transform3D, fits: FigureFits, category: String, record: Dictionary = {}) -> Transform3D:
+	return Transform3D(frame.basis.orthonormalized(), frame * Vector3(points(fits, category, record)[0]))
 
 
 ## Where an item that rides on the category's weapon (models.json "attach":
@@ -148,20 +172,20 @@ static func shield_frame(skeleton: Skeleton3D, socket: RigPosing.Socket, fits: F
 	return default_frame(fits, SHIELD, mark, null, k) if mark != null else forearm
 
 
-## A weapon moved in a pose without the hands ("nudge": slot WEAPON_KEY or
-## OFF_KEY, then the weapon's key), in its category's frame; else none.
-static func nudge(record: Dictionary, slot: String, key: String) -> Transform3D:
-	var raw: Variant = record.get("nudge", {}).get(slot, {}).get(key)
-	return FigureFits.from_matrix(raw) if raw is Dictionary else Transform3D.IDENTITY
+## The weapons moved in a pose without the hands ("nudge": slot WEAPON_KEY
+## or OFF_KEY), in the category's frame, every weapon of it alike; else none.
+static func nudge(record: Dictionary, slot: String) -> Transform3D:
+	var raw: Variant = record.get("nudge", {}).get(slot)
+	return FigureFits.from_matrix(raw) if raw is Dictionary and raw.has("basis") else Transform3D.IDENTITY
 
 
 ## Keeps `t` as the nudge in `record` (none: identity).
-static func set_nudge(record: Dictionary, slot: String, key: String, t: Transform3D) -> void:
-	var of_slot: Dictionary = record.get_or_add("nudge", {}).get_or_add(slot, {})
+static func set_nudge(record: Dictionary, slot: String, t: Transform3D) -> void:
+	var nudges: Dictionary = record.get_or_add("nudge", {})
 	if t.is_equal_approx(Transform3D.IDENTITY):
-		of_slot.erase(key)
+		nudges.erase(slot)
 	else:
-		of_slot[key] = FigureFits.to_matrix(t)
+		nudges[slot] = FigureFits.to_matrix(t)
 
 
 ## What a pose keeps of a shield frame (skeleton space) on its forearm.

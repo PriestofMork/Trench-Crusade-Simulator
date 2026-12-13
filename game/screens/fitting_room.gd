@@ -110,6 +110,8 @@ var local_axes: bool = false
 ## Moving the weapon (or left weapon) moves it alone: the hands stay where
 ## they are and the pose keeps the weapon's own offset from them.
 var move_alone: bool = false
+## Markers mode: the category's other weapons shown faintly too.
+var show_others: bool = false
 ## The tool's mode: "G" move, "R" rotate, "S" scale.
 var tool_mode: String = "G"
 var _tool_buttons: Dictionary[String, Button] = {}
@@ -309,10 +311,10 @@ func _pose_scale() -> float:
 
 
 ## `frame` (of `cat`) at `k`, the right marker kept where it is.
-func _rescale(frame: Transform3D, cat: String, k: float) -> Transform3D:
-	var anchor: Transform3D = PoseCategory.anchor_of(frame, fits, cat)
+func _rescale(frame: Transform3D, cat: String, k: float, record: Dictionary = {}) -> Transform3D:
+	var anchor: Transform3D = PoseCategory.anchor_of(frame, fits, cat, record)
 	var basis: Basis = anchor.basis * k
-	return Transform3D(basis, anchor.origin - basis * Vector3(PoseCategory.points(fits, cat)[0]))
+	return Transform3D(basis, anchor.origin - basis * Vector3(PoseCategory.points(fits, cat, record)[0]))
 
 
 ## The picked weapon's size against its 020c size (Markers mode).
@@ -343,16 +345,12 @@ func _apply_pose() -> void:
 
 ## The held weapon's own offset from the hands in this pose (`off`: the left one's).
 func _nudge(off: bool) -> Transform3D:
-	var id: StringName = left_id if off else item_id
-	if id == &"":
-		return Transform3D.IDENTITY
-	return PoseCategory.nudge(_record(), PoseCategory.OFF_KEY if off else PoseCategory.WEAPON_KEY, library.weapon_key(id))
+	return PoseCategory.nudge(_record(), PoseCategory.OFF_KEY if off else PoseCategory.WEAPON_KEY)
 
 
 func _set_nudge(off: bool, t: Transform3D) -> void:
-	var id: StringName = left_id if off else item_id
 	var record: Dictionary = _record().duplicate(true)
-	PoseCategory.set_nudge(record, PoseCategory.OFF_KEY if off else PoseCategory.WEAPON_KEY, library.weapon_key(id), t)
+	PoseCategory.set_nudge(record, PoseCategory.OFF_KEY if off else PoseCategory.WEAPON_KEY, t)
 	fits.set_pose(_rig_key, category, record)
 
 
@@ -373,7 +371,7 @@ func _riders_of(cat: String) -> Array[StringName]:
 ## Where each hand attaches (skeleton space): side to point.
 func _attachments() -> Dictionary[String, Vector3]:
 	var result: Dictionary[String, Vector3] = {}
-	var p: Array = PoseCategory.points(fits, category)
+	var p: Array = PoseCategory.points(fits, category, _record())
 	result[RigPosing.RIGHT] = _main_frame * Vector3(p[0])
 	if p[1] is Vector3:
 		result[RigPosing.LEFT] = _main_frame * Vector3(p[1])
@@ -437,7 +435,7 @@ func _build_bench() -> void:
 		child.free()
 	for key: String in _weapons_shown:
 		var id: StringName = _item_of_key(key)
-		if id == &"":
+		if id == &"" or (key != weapon_key and not show_others):
 			continue
 		var node: Node3D = _add_item(_bench, id, 1.0 if key == weapon_key else GHOST_ALPHA)
 		node.set_meta("key", key)
@@ -529,8 +527,8 @@ func _handles() -> Dictionary[String, Vector3]:
 		return result
 	var to_world: Transform3D = _skeleton.global_transform
 	_boxes[WEAPON] = _boxes_of(_main_node)
-	result[WEAPON] = _centre_of(_boxes[WEAPON], to_world * (_main_frame * Vector3(PoseCategory.points(fits, category)[0])))
-	var p: Array = PoseCategory.points(fits, category)
+	var p: Array = PoseCategory.points(fits, category, _record())
+	result[WEAPON] = _centre_of(_boxes[WEAPON], to_world * (_main_frame * Vector3(p[0])))
 	result[MARKER_R] = to_world * (_main_frame * Vector3(p[0]))
 	if p[1] is Vector3:
 		result[MARKER_L] = to_world * (_main_frame * Vector3(p[1]))
@@ -962,11 +960,16 @@ func _update(mouse: Vector2) -> void:
 			else:
 				ArmIK.solve(_skeleton, side, (s * ArmIK.hand_of(_skeleton, side)).orthonormalized(), ArmIK.elbow_of(_skeleton, side))
 		MARKER_R, MARKER_L:
-			# The shared marker, moved on the weapon as it sits: the hand follows.
+			# This model's own marker, moved on the weapon as it sits: the hand
+			# follows. Kept as an offset from the shared marker, so it moves
+			# along when that one is moved (Markers mode).
 			var index: int = 0 if handle == MARKER_R else 1
-			var point: Vector3 = PoseCategory.points(fits, category)[index]
-			fits.set_category_marker(category, PoseCategory.RIGHT if index == 0 else PoseCategory.LEFT,
-				_main_frame.affine_inverse() * (s * (_main_frame * point)))
+			var side: String = PoseCategory.RIGHT if index == 0 else PoseCategory.LEFT
+			var record: Dictionary = _record().duplicate(true)
+			var point: Vector3 = PoseCategory.points(fits, category, record)[index]
+			var shared: Vector3 = PoseCategory.points(fits, category)[index]
+			PoseCategory.set_marker_offset(record, side, _main_frame.affine_inverse() * (s * (_main_frame * point)) - shared)
+			fits.set_pose(_rig_key, category, record)
 		ELBOW_R, ELBOW_L:
 			var side: String = RigPosing.RIGHT if handle == ELBOW_R else RigPosing.LEFT
 			if moving:
@@ -1042,7 +1045,7 @@ func _keep_pose() -> void:
 	var record: Dictionary = _record().duplicate(true)
 	record.erase("hands")
 	record["bones"] = ArmIK.read_bones(_skeleton)
-	record[PoseCategory.WEAPON_KEY] = FigureFits.to_matrix(PoseCategory.anchor_of(_main_frame, fits, category))
+	record[PoseCategory.WEAPON_KEY] = FigureFits.to_matrix(PoseCategory.anchor_of(_main_frame, fits, category, record))
 	if category == PoseCategory.ONE_HANDED:
 		record[PoseCategory.OFF_KEY] = FigureFits.to_matrix(PoseCategory.anchor_of(_off_frame, fits, PoseCategory.ONE_HANDED))
 	if _shield():
@@ -1161,6 +1164,14 @@ func reset_nudge() -> void:
 			_set_nudge(true, Transform3D.IDENTITY))
 
 
+## This model's markers back on the shared ones (no offsets of its own).
+func reset_own_markers() -> void:
+	_change(func() -> void:
+		var record: Dictionary = _record().duplicate(true)
+		record.erase("markers")
+		fits.set_pose(_rig_key, category, record))
+
+
 func reset_pose() -> void:
 	_change(func() -> void: fits.set_pose(_rig_key, category, {}))
 
@@ -1173,7 +1184,7 @@ func _size_pose(size: float) -> void:
 	record["scale"] = snappedf(clampf(size, 0.2, 5.0), 0.001)
 	fits.set_pose(_rig_key, category, record)
 	if absf(was) > 0.000001:
-		_main_frame = _rescale(_main_frame, category, _k())
+		_main_frame = _rescale(_main_frame, category, _k(), _record())
 		_off_frame = _rescale(_off_frame, PoseCategory.ONE_HANDED, _k())
 	_attach_hands()
 	_keep_pose()
@@ -1342,6 +1353,7 @@ func _build_panels() -> void:
 	_pose_box.add_child(pose_row)
 	_small_button(pose_row, "Reset pose", reset_pose)
 	_small_button(pose_row, "Weapon back in hands", reset_nudge)
+	_small_button(pose_row, "Shared markers", reset_own_markers)
 
 	_marker_box = VBoxContainer.new()
 	left.add_child(_marker_box)
@@ -1356,6 +1368,13 @@ func _build_panels() -> void:
 	_marker_box.add_child(marker_row)
 	_small_button(marker_row, "Reset weapon", reset_weapon)
 	_small_button(marker_row, "Reset markers", reset_markers)
+	var others: CheckBox = CheckBox.new()
+	others.text = "Show the other weapons faintly"
+	others.focus_mode = Control.FOCUS_NONE
+	others.toggled.connect(func(on: bool) -> void:
+		show_others = on
+		_build_bench())
+	_marker_box.add_child(others)
 
 	var tool_row: HBoxContainer = HBoxContainer.new()
 	left.add_child(tool_row)
@@ -1549,7 +1568,7 @@ func _fill_status() -> void:
 		if not missing.is_empty():
 			lines.append("[color=#9a9a9e]Not posed yet: %s[/color]" % ", ".join(missing))
 	elif mode == MARKERS:
-		lines.append("The two markers are shared by every weapon of the category: move each weapon onto them.")
+		lines.append("The two markers are shared by every weapon of the category: move each weapon onto them. A model's own marker moves (Pose mode) stay as offsets from these.")
 	_status.text = "\n".join(lines)
 
 
