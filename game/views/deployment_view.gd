@@ -14,6 +14,13 @@ const REFUSED_COLOUR: Color = Color(0.95, 0.3, 0.25, 0.55)
 
 var _zones: Array[MeshInstance3D] = []
 var _materials: Array[StandardMaterial3D] = []
+## The scenario the zones are drawn for (brief 026: a random scenario's
+## changes once its parts are confirmed), and the ground.
+var scenario: Scenario = null
+var _ground: Ground = null
+## Brief 026: where a reinforcement may go (its zone, a tunnel's circle).
+var _areas: Array[MeshInstance3D] = []
+var _areas_key: String = ""
 var _ghost: MeshInstance3D
 var _ghost_material: StandardMaterial3D
 
@@ -28,9 +35,16 @@ func _init() -> void:
 	add_child(_ghost)
 
 
-## Builds a patch per zone of `scenario` (once).
-func setup(scenario: Scenario, ground: Ground = null) -> void:
-	for zone: DeploymentZone in scenario.zones:
+## Builds a patch per zone of `p_scenario` (again when the scenario changes).
+func setup(p_scenario: Scenario, ground: Ground = null) -> void:
+	scenario = p_scenario
+	_ground = ground
+	for patch: MeshInstance3D in _zones:
+		remove_child(patch)
+		patch.queue_free()
+	_zones.clear()
+	_materials.clear()
+	for zone: DeploymentZone in p_scenario.zones:
 		var mesh: ImmediateMesh = ImmediateMesh.new()
 		mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 		for p: Vector3 in patch_points(zone.polygon, LIFT, ground):
@@ -70,6 +84,8 @@ static func patch_points(polygon: PackedVector2Array, lift: float, ground: Groun
 ## `active_player` (-1: none) brighter; hides them once the game is on.
 func show_zones(state: GameState, active_player: int) -> void:
 	var m: MatchState = state.match_state
+	if m != null and m.scenario != scenario:
+		setup(m.scenario, _ground)
 	for i: int in _zones.size():
 		_zones[i].visible = m != null and m.is_deploying()
 		var owner: int = m.zones.find(i) if m != null else -1
@@ -97,6 +113,31 @@ func show_ghost(position: Variant, base_mm: int, allowed: bool) -> void:
 	_ghost.position = at + Vector3(0, height / 2.0, 0)
 	_ghost_material.albedo_color = ALLOWED_COLOUR if allowed else REFUSED_COLOUR
 	_ghost.visible = true
+
+
+## Brief 026: shows `polygons` as bright patches (where a reinforcement may
+## go); an empty list hides them.
+func show_areas(polygons: Array[PackedVector2Array]) -> void:
+	var key: String = str(polygons)
+	if key == _areas_key:
+		return
+	_areas_key = key
+	for patch: MeshInstance3D in _areas:
+		remove_child(patch)
+		patch.queue_free()
+	_areas.clear()
+	for polygon: PackedVector2Array in polygons:
+		var mesh: ImmediateMesh = ImmediateMesh.new()
+		mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+		for p: Vector3 in patch_points(polygon, LIFT * 2.0, _ground):
+			mesh.surface_add_vertex(p)
+		mesh.surface_end()
+		var patch: MeshInstance3D = MeshInstance3D.new()
+		patch.name = "ReserveArea%d" % _areas.size()
+		patch.mesh = mesh
+		patch.material_override = _material(Color(0.35, 0.9, 0.45, ACTIVE_ALPHA))
+		add_child(patch)
+		_areas.append(patch)
 
 
 func ghost_allowed() -> bool:

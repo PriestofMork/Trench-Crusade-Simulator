@@ -478,7 +478,35 @@ func _play_match(event: GameEvent) -> void:
 			hud.show_message("%s: %s" % [UiStyle.player_bb(event.player), String(event.data.get("reason", ""))])
 		GameEvent.Kind.MODEL_DEPLOYED:
 			_session.sync_views()
-			hud.show_message("%s placed model %d." % [UiStyle.player_bb(event.player), event.model_id])
+			var how: String = "brought in reinforcement" if event.data.get("reserve", false) else "placed"
+			hud.show_message("%s %s model %d." % [UiStyle.player_bb(event.player), how, event.model_id])
+		# Brief 026: the random scenario.
+		GameEvent.Kind.SCENARIO_PART_SET:
+			hud.show_message("Scenario %s: %s%s" % [String(event.data.get("part", "")), String(event.data.get("name", "")), " (chosen)" if event.data.get("by_hand", false) else ""])
+		GameEvent.Kind.SCENARIO_CONFIRMED:
+			if event.data.get("both", false):
+				tray.close()
+				hud.show_message("Scenario: %s." % String(event.data.get("scenario", "")))
+				for line: String in event.data.get("briefing", []):
+					hud.show_message(line)
+			else:
+				hud.show_message("%s confirms the scenario." % UiStyle.player_bb(event.player))
+		GameEvent.Kind.MARKER_PLACED:
+			var at: Vector3 = event.data.get("at", Vector3.ZERO)
+			var what: String = "a tunnel marker" if String(event.data.get("kind", "")) == ObjectiveMarkers.TUNNEL else "objective marker %d" % (int(event.data.get("index", 0)) + 1)
+			hud.show_message("%s places %s at (%.1f, %.1f)." % [UiStyle.player_bb(event.player), what, at.x, at.z])
+		GameEvent.Kind.MARKER_DROPPED, GameEvent.Kind.RESERVE_ACTIVATED, GameEvent.Kind.RESERVES_COLLAPSED:
+			if event.kind == GameEvent.Kind.RESERVES_COLLAPSED:
+				_session.sync_views()
+			hud.show_message(String(event.data.get("text", "")))
+		GameEvent.Kind.GROUPS_SET:
+			hud.show_message("%s splits the warband: %d in the second group." % [UiStyle.player_bb(event.player), (event.data.get("second", []) as Array).size()])
+		GameEvent.Kind.RESERVES_HELD:
+			hud.show_message("%s ends the turn keeping %d reinforcements back." % [UiStyle.player_bb(event.player), int(event.data.get("left", 0))])
+		GameEvent.Kind.GAME_LENGTH_ROLLED:
+			var ends: bool = event.data.get("ends", false)
+			tray.show_effect("Game length: %d — %s" % [int(event.data.get("roll", 0)), "the game ends" if ends else "one more turn"])
+			hud.show_message("Game length roll: %d, %s." % [int(event.data.get("roll", 0)), "the game ends now" if ends else "the game goes on"])
 		GameEvent.Kind.DEPLOYMENT_FINISHED:
 			tray.close()
 			hud.show_message("Every model is placed: turn 1 begins.")

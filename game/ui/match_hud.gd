@@ -16,6 +16,15 @@ signal zone_chosen(zone: int)
 signal morale_chosen(flee: bool)
 ## PLACE_DEPLOYABLE (brief 023): the player skips setting the piece up.
 signal deployable_skipped
+## Brief 026, random scenarios: a part rolled or picked, a player's confirmation.
+signal part_rolled(part: String)
+signal part_picked(part: String, value: String)
+signal scenario_confirmed(player: int)
+## SPLIT_WARBAND: `player`'s second group.
+signal groups_confirmed(player: int, second: Array[int])
+## The player to act brings reinforcement `entry` in, or ends their turn keeping them back.
+signal reserve_activated(entry: int)
+signal end_turn_pressed
 
 var _panel: PanelContainer
 var _title: RichTextLabel
@@ -31,7 +40,18 @@ var _prompt_key: String = ""
 var tray: Control = null
 var _deploy_key: String = ""
 ## Online (brief 015): the player this screen belongs to (-1: hot seat).
-var local_player: int = -1
+var local_player: int = -1:
+	set(value):
+		local_player = value
+		if _scenario_panel != null:
+			_scenario_panel.local_player = value
+			_groups_panel.local_player = value
+## Brief 026: the random scenario's panels, and the reinforcements.
+var _scenario_panel: ScenarioPanel
+var _groups_panel: GroupsPanel
+var _reserve_label: RichTextLabel
+var _reserve_box: VBoxContainer
+var _reserve_key: String = ""
 
 
 func _init() -> void:
@@ -64,6 +84,24 @@ func _init() -> void:
 	_deploy_box.name = "DeployList"
 	_deploy_box.add_theme_constant_override("separation", 4)
 	box.add_child(_deploy_box)
+	_reserve_label = UiStyle.rich(15)
+	_reserve_label.name = "ReserveLabel"
+	box.add_child(_reserve_label)
+	_reserve_box = VBoxContainer.new()
+	_reserve_box.name = "ReserveList"
+	_reserve_box.add_theme_constant_override("separation", 4)
+	box.add_child(_reserve_box)
+
+	_scenario_panel = ScenarioPanel.new()
+	_scenario_panel.visible = false
+	_scenario_panel.part_rolled.connect(func(part: String) -> void: part_rolled.emit(part))
+	_scenario_panel.part_picked.connect(func(part: String, value: String) -> void: part_picked.emit(part, value))
+	_scenario_panel.confirmed.connect(func(player: int) -> void: scenario_confirmed.emit(player))
+	add_child(_scenario_panel)
+	_groups_panel = GroupsPanel.new()
+	_groups_panel.visible = false
+	_groups_panel.groups_confirmed.connect(func(player: int, second: Array[int]) -> void: groups_confirmed.emit(player, second))
+	add_child(_groups_panel)
 
 	_prompt_panel = PanelContainer.new()
 	_prompt_panel.name = "MatchPrompt"
@@ -93,6 +131,9 @@ func _process(_delta: float) -> void:
 	_panel.position = Vector2(view.x - _panel.size.x - 16.0, top)
 	_prompt_panel.size.y = 0.0
 	_prompt_panel.position = Vector2((view.x - _prompt_panel.size.x) / 2.0, view.y * 0.38)
+	for centred: PanelContainer in [_scenario_panel, _groups_panel] as Array[PanelContainer]:
+		centred.size.y = 0.0
+		centred.position = Vector2((view.x - centred.size.x) / 2.0, 70.0)
 
 
 ## Redraws everything from the state; `picked` is the entry the deploy mode
@@ -104,7 +145,9 @@ func refresh(state: GameState, picked: int = -1) -> void:
 		return
 	var t: TurnState = state.turn
 	var when: String = "Deployment"
-	if m.is_finished():
+	if m.phase == MatchState.Phase.SCENARIO:
+		when = "rolling the scenario"
+	elif m.is_finished():
 		when = "Game over"
 	elif t.turn > 0:
 		when = "Turn %d of %d" % [t.turn, m.scenario.turns]
@@ -119,6 +162,9 @@ func refresh(state: GameState, picked: int = -1) -> void:
 	_objectives.text = _objectives_text(state)
 	_refresh_deployment(state, picked)
 	_refresh_prompt(state)
+	_scenario_panel.refresh(state)
+	_groups_panel.refresh(state)
+	_refresh_reserves(state)
 
 
 func _objectives_text(state: GameState) -> String:
@@ -129,16 +175,25 @@ func _objectives_text(state: GameState) -> String:
 		for i: int in m.objective_pieces.size():
 			var controller: int = Objectives.controller(state, m.objective_pieces[i]) if not m.is_deploying() else -1
 			lines.append("  %s: %s" % [m.scenario.objectives[i].name, UiStyle.player_bb(controller) if controller >= 0 else "nobody"])
+	# Brief 026: a random scenario's briefing and its objective markers.
+	for line: String in m.scenario.briefing:
+		lines.append("[color=#%s]%s[/color]" % [UiStyle.DIM_COLOUR.to_html(false), line.replace("[", "(").replace("]", ")")])
+	if not m.markers.is_empty():
+		lines.append("[b]Objective markers[/b]")
+		var playing: bool = m.phase == MatchState.Phase.PLAY or m.phase == MatchState.Phase.END_OF_TURN or m.is_finished()
+		for i: int in m.markers.size():
+			var holder: int = ObjectiveMarkers.controller(state, i) if playing else -1
+			lines.append("  Marker %d: %s" % [i + 1, UiStyle.player_bb(holder) if holder >= 0 else "nobody"])
 	var deeds: Array[GloriousDeed] = m.scenario.deeds()
 	if not deeds.is_empty():
 		lines.append("[b]Glorious deeds[/b] (%d VP each at the end)" % deeds[0].vp)
 		for deed: GloriousDeed in deeds:
-			var who: PackedStringArray = PackedStringArray()
+			var ticks: PackedStringArray = PackedStringArray()
 			for player: int in 2:
-				if m.deed_done(deed.id, player):
-					who.append(UiStyle.player_bb(player))
+				var mark: String = "✔" if m.deed_done(deed.id, player) else "·"
+				ticks.append("[color=#%s]%s P%d[/color]" % [UiStyle.player_colour(player).to_html(false), mark, player + 1])
 			var meaning: String = deed.meaning.replace("\"", "″").replace("[", "(").replace("]", ")")
-			lines.append("  [hint=\"%s\"]%s[/hint]: %s" % [meaning, deed.label, ", ".join(who) if not who.is_empty() else "—"])
+			lines.append("  [hint=\"%s\"]%s[/hint]: %s" % [meaning, deed.label, "  ".join(ticks)])
 	return "\n".join(lines)
 
 
@@ -147,6 +202,14 @@ func _refresh_deployment(state: GameState, picked: int) -> void:
 	var pending: PendingDecision = state.pending
 	if pending != null and pending.kind == PendingDecision.Kind.PLACE_DEPLOYABLE:
 		_refresh_deployable(state)
+		return
+	# Brief 026: a marker or a reinforcement to place (MarkerMode, ReserveMode).
+	if pending != null and (pending.kind == PendingDecision.Kind.PLACE_MARKER or pending.kind == PendingDecision.Kind.PLACE_RESERVE):
+		_deploy_label.visible = true
+		_deploy_box.visible = false
+		_deploy_key = ""
+		var mine: bool = local_player < 0 or pending.is_for(local_player)
+		_deploy_label.text = "%s: %s%s" % [UiStyle.player_bb(pending.player), pending.prompt, " Click the table." if mine else ""]
 		return
 	var placing: bool = DeployMode.is_pending(state) and (local_player < 0 or pending.is_for(local_player))
 	if DeployMode.is_pending(state) and not placing:
@@ -182,6 +245,69 @@ func _refresh_deployment(state: GameState, picked: int) -> void:
 		button.add_theme_color_override("font_color", UiStyle.player_colour(player))
 		button.pressed.connect(func() -> void: entry_picked.emit(entry))
 		_deploy_box.add_child(button)
+
+
+## Brief 026: the reinforcements off the table; for the player to act, a
+## button per one that may come in now, and End turn (disabled with the
+## reason when it is not allowed).
+func _refresh_reserves(state: GameState) -> void:
+	var m: MatchState = state.match_state
+	var split: ReserveRule = Reserves.of(state)
+	var show: bool = split != null and (m.phase == MatchState.Phase.PLAY or m.phase == MatchState.Phase.END_OF_TURN)
+	_reserve_label.visible = show
+	_reserve_box.visible = show
+	if not show:
+		_reserve_key = ""
+		return
+	var lines: PackedStringArray = PackedStringArray(["[b]Reserves[/b] (%s)" % split.label])
+	for player: int in 2:
+		var off: int = m.reserves[player].size()
+		var text: String = "  %s: %d off the table" % [UiStyle.player_bb(player), off]
+		if not m.collapsed[player].is_empty():
+			text += ", %d lost in the tunnel" % m.collapsed[player].size()
+		lines.append(text)
+	var t: TurnState = state.turn
+	var acting: int = t.player_to_act
+	var mine: bool = acting >= 0 and (local_player < 0 or local_player == acting)
+	var available: Array[int] = Reserves.available(state, acting) if mine else ([] as Array[int])
+	var end_error: String = Reserves.end_turn_error(state, acting) if mine else "Not your turn."
+	if mine and Reserves.compulsory(state, acting):
+		lines.append("[color=#%s]Every reinforcement must come in this turn.[/color]" % UiStyle.GOLD_COLOUR.to_html(false))
+	_reserve_label.text = "\n".join(lines)
+	var free: bool = state.pending == null and state.active_roll == null and t.active_model_id == -1
+	var key: String = "%d/%s/%s/%s/%s" % [acting, str(available), end_error, free, Reserves.can_bring_in(state, acting) if acting >= 0 else false]
+	if key == _reserve_key:
+		return
+	_reserve_key = key
+	for child: Node in _reserve_box.get_children():
+		_reserve_box.remove_child(child)
+		child.queue_free()
+	if not mine:
+		return
+	if Reserves.can_bring_in(state, acting):
+		for entry: int in available:
+			var button: Button = UiStyle.button("Bring in: %s" % m.warbands[acting].entry_text(entry, state.rules.units, state.rules.items), "Reserve_%d" % entry)
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.add_theme_color_override("font_color", UiStyle.player_colour(acting))
+			button.disabled = not free
+			button.pressed.connect(func() -> void: reserve_activated.emit(entry))
+			_reserve_box.add_child(button)
+	if Reserves.can_bring_in(state, acting):
+		var end: Button = UiStyle.button("End turn (keep the rest back)", "EndTurnReserves")
+		end.disabled = end_error != ""
+		end.tooltip_text = end_error
+		end.pressed.connect(func() -> void: end_turn_pressed.emit())
+		_reserve_box.add_child(end)
+		if end_error != "" and free:
+			var why: Label = UiStyle.label(end_error, 13, UiStyle.DIM_COLOUR)
+			why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			why.custom_minimum_size = Vector2(380, 0)
+			_reserve_box.add_child(why)
+
+
+## The random scenario's panel (for scripted checks).
+func scenario_panel() -> ScenarioPanel:
+	return _scenario_panel
 
 
 ## Brief 023: a deployable piece (the Field Shrine) waits to be set up.

@@ -61,11 +61,16 @@ var hold_fire: HoldFireMode
 ## Brief 024: Puppet Master's target, and its straight line.
 var puppet: PuppetMode
 var line_move: LineMoveMode
+## Brief 026: objective and tunnel markers, and reinforcements.
+var marker: MarkerMode
+var reserve: ReserveMode
 var sight: SightOverlay
 
 var _session: Session = Session.new()
 ## Brief 023: the marks on MINED terrain pieces.
 var _mines: MineView = MineView.new()
+## Brief 026: the objective and tunnel markers.
+var _markers: MarkerView
 var _mode: InteractionMode
 var _overrides: OverridePanel
 var _net_panel: NetPanel = null
@@ -210,6 +215,8 @@ func _process(delta: float) -> void:
 		scatter.hover()
 	elif _mode == line_move and not is_busy():
 		line_move.hover()
+	elif (_mode == marker or _mode == reserve) and not is_busy():
+		_mode.hover()
 	elif _session.selection.id != -1 and not is_busy():
 		if not _mode.hover():
 			move.hover()
@@ -365,11 +372,12 @@ func _refresh_all() -> void:
 		[deploy, DeployMode.is_pending], [contact, ContactMode.is_pending],
 		[scatter, ScatterMode.is_pending], [next_target, NextTargetMode.is_pending],
 		[deployable, DeployableMode.is_pending], [line_move, LineMoveMode.is_pending],
+		[marker, MarkerMode.is_pending], [reserve, ReserveMode.is_pending],
 	]:
 		var decision_mode: InteractionMode = entry[0]
 		var wanted: bool = mine and (entry[1] as Callable).call(state)
 		if wanted and _mode != decision_mode:
-			if decision_mode == deploy or decision_mode == deployable:
+			if decision_mode == deploy or decision_mode == deployable or decision_mode == marker or decision_mode == reserve:
 				_session.selection.set_id(-1)
 			_switch_to(decision_mode)
 		elif not wanted and _mode == decision_mode:
@@ -401,6 +409,7 @@ func _refresh_match() -> void:
 	var placing: int = state.pending.player if DeployMode.is_pending(state) and _session.decides(state.pending) else -1
 	_session.deployment_view.show_zones(state, placing)
 	_session.objective_view.refresh(state)
+	_markers.refresh(state)
 	_session.match_hud.refresh(state, deploy.entry)
 	_session.end_screen.refresh(state)
 
@@ -438,6 +447,8 @@ func _build_match_views(layer: CanvasLayer) -> void:
 	_session.objective_view = ObjectiveView.new()
 	_session.objective_view.setup(state)
 	add_child(_session.objective_view)
+	_markers = MarkerView.new()
+	add_child(_markers)
 	_session.match_hud = MatchHud.new()
 	_session.match_hud.tray = _session.tray
 	layer.add_child(_session.match_hud)
@@ -491,6 +502,8 @@ func _build_session() -> void:
 	hold_fire = HoldFireMode.new(session)
 	puppet = PuppetMode.new(session)
 	line_move = LineMoveMode.new(session)
+	marker = MarkerMode.new(session)
+	reserve = ReserveMode.new(session)
 	session.set_view_sync(_sync_views)
 	_mode = move
 	move.active = true
@@ -551,6 +564,33 @@ func _build_session() -> void:
 	match_view.morale_chosen.connect(func(flee: bool) -> void:
 		if state.pending != null and state.pending.kind == PendingDecision.Kind.MORALE_CHOICE and not is_busy():
 			session.send(MoraleChoiceCommand.new(state.pending.player, flee))
+	)
+	# Brief 026: the random scenario. Rolls are the host's (player 0) when
+	# online; in hot seat either seat's button sends player 0's roll.
+	match_view.part_rolled.connect(func(part: String) -> void:
+		if not is_busy():
+			session.send(RollScenarioPartCommand.new(maxi(session.local_player, 0), part))
+	)
+	match_view.part_picked.connect(func(part: String, value: String) -> void:
+		if not is_busy():
+			session.send(PickScenarioPartCommand.new(maxi(session.local_player, 0), part, value))
+	)
+	match_view.scenario_confirmed.connect(func(player: int) -> void:
+		if not is_busy():
+			session.send(ConfirmScenarioCommand.new(player, state.match_state.parts.duplicate()))
+	)
+	match_view.groups_confirmed.connect(func(player: int, second: Array[int]) -> void:
+		if not is_busy():
+			session.send(SetGroupsCommand.new(player, second))
+	)
+	match_view.reserve_activated.connect(func(entry: int) -> void:
+		if not is_busy() and state.turn.player_to_act >= 0:
+			session.selection.set_id(-1)
+			session.send(ActivateReserveCommand.new(state.turn.player_to_act, entry))
+	)
+	match_view.end_turn_pressed.connect(func() -> void:
+		if not is_busy() and state.turn.player_to_act >= 0:
+			session.send(EndTurnCommand.new(state.turn.player_to_act))
 	)
 	var end: EndScreen = session.end_screen
 	end.new_game_pressed.connect(new_game)

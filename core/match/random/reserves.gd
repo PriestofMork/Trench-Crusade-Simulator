@@ -174,7 +174,7 @@ static func _on_zone_roll(state: GameState, result: RollResult, events: Array[Ga
 	var chooser: int = 1 - player if result.total <= 1 else player
 	var decision: PendingDecision = PendingDecision.new(
 		PendingDecision.Kind.OPTION_CHOICE, chooser,
-		"Fog of War rolled %d: %s picks the zone where player %d's reinforcement comes in." % [result.total, "you (the opponent)" if chooser != player else "you", player + 1]
+		"Fog of War rolled %d: player %d picks the zone where player %d's reinforcement comes in." % [result.total, chooser + 1, player + 1]
 	)
 	var zones: Array[DeploymentZone] = state.match_state.scenario.zones
 	for i: int in zones.size():

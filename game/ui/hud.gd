@@ -223,6 +223,8 @@ func refresh_status(state: GameState) -> void:
 		_turn_label.text = "[b]Deployment[/b]" if m.is_deploying() else "[b]Turn %d of %d[/b]" % [t.turn, m.scenario.turns]
 		if m.is_finished():
 			_turn_label.text = "[b]Game over[/b] after turn %d" % t.turn
+		elif m.phase == MatchState.Phase.SCENARIO:
+			_turn_label.text = "[b]Set-up[/b]: rolling the scenario"
 	var pending: PendingDecision = state.pending
 	if pending != null and not mine(pending):
 		_decision_label.text = "Waiting for %s:\n%s" % [UiStyle.player_bb(pending.player), pending.prompt]
