@@ -357,6 +357,37 @@ static func base_pose(skeleton: Skeleton3D, base: Dictionary = {}) -> void:
 		skeleton.set_bone_pose_position(bone, Vector3(float(hips[0]), float(hips[1]), float(hips[2])))
 
 
+## The points of `skeleton` that may touch the ground, and their heights
+## above it as it stands now (call it on the pose as sculpted): the feet and
+## toes, a knee as high as its ankle (the kneecap's depth).
+static func ground_points(skeleton: Skeleton3D) -> Dictionary:
+	var lows: Dictionary = {}
+	for side: String in [LEFT, RIGHT]:
+		for part: String in ["Foot", "Toes"]:
+			var bone: int = skeleton.find_bone(side + part)
+			if bone != -1:
+				lows[bone] = global_pose(skeleton, bone).origin.y
+		var knee: int = skeleton.find_bone(side + "LowerLeg")
+		var foot: int = skeleton.find_bone(side + "Foot")
+		if knee != -1 and foot != -1:
+			lows[knee] = global_pose(skeleton, foot).origin.y * 0.8
+	return lows
+
+
+## Moves the hips up or down until the lowest of `lows` (ground_points())
+## is back on the ground.
+static func ground(skeleton: Skeleton3D, lows: Dictionary) -> void:
+	var hips: int = skeleton.find_bone("Hips")
+	if hips == -1 or lows.is_empty():
+		return
+	var drop: float = INF
+	for bone: int in lows:
+		drop = minf(drop, global_pose(skeleton, bone).origin.y - float(lows[bone]))
+	var parent: int = skeleton.get_bone_parent(hips)
+	var above: Basis = global_pose(skeleton, parent).basis if parent != -1 else Basis()
+	skeleton.set_bone_pose_position(hips, skeleton.get_bone_pose_position(hips) - above.inverse() * Vector3(0, drop, 0))
+
+
 ## Opens `side`'s fingers to the base pose's empty hand (a hand holding
 ## nothing); nothing for a rig without one.
 static func relax_hand(skeleton: Skeleton3D, side: String, base: Dictionary) -> void:

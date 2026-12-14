@@ -279,9 +279,24 @@ func item_scale(rig: String) -> float:
 
 
 ## The rig's pose for a PoseCategory (raw: "bones", "weapon", "shield"), or {}.
-## The rig's base pose (BASE_FILE), or {} for a rig standing as sculpted.
+## The rig's base pose: the owner's (the fitting room's Base pose mode),
+## else the generated one (BASE_FILE), else {} for a rig standing as sculpted.
 func base_record(rig: String) -> Dictionary:
-	return base_poses().get(rig, {})
+	var own: Dictionary = _rig(rig).get("base", {})
+	return own if not own.is_empty() else base_poses().get(rig, {})
+
+
+## Whether the owner has set the rig's base pose by hand.
+func has_own_base(rig: String) -> bool:
+	return not _rig(rig).get("base", {}).is_empty()
+
+
+## Sets the rig's own base pose; {} goes back to the generated one.
+func set_base(rig: String, record: Dictionary) -> void:
+	if record.is_empty():
+		_rig(rig, true).erase("base")
+	else:
+		_rig(rig, true)["base"] = record.duplicate(true)
 
 
 ## Every base pose (read once; reload_base_poses() reads the file again).

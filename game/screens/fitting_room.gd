@@ -40,6 +40,8 @@ extends Node3D
 const START_SCENE: String = "res://game/screens/start_screen.tscn"
 const POSE: String = "pose"
 const MARKERS: String = "markers"
+## The model's base pose: the stance its legs always show (FigureFits.base_record()).
+const BASE: String = "base"
 
 ## Handles.
 const WEAPON: String = "Weapon"
@@ -59,6 +61,18 @@ const HEAD: String = "Head"
 const SHIELD: String = "Shield"
 const MARKER_R: String = "Right marker"
 const MARKER_L: String = "Left marker"
+const HIPS: String = "Hips"
+const THIGH_R: String = "Right thigh"
+const THIGH_L: String = "Left thigh"
+const KNEE_R: String = "Right knee"
+const KNEE_L: String = "Left knee"
+const FOOT_R: String = "Right foot"
+const FOOT_L: String = "Left foot"
+## The leg handles (Base pose mode) and the bones they turn.
+const LEG_BONES: Dictionary[String, String] = {
+	THIGH_R: "RightUpperLeg", THIGH_L: "LeftUpperLeg", KNEE_R: "RightLowerLeg",
+	KNEE_L: "LeftLowerLeg", FOOT_R: "RightFoot", FOOT_L: "LeftFoot",
+}
 ## An item riding on the category's weapon (a bayonet), Markers mode: this
 ## prefix and the item's id.
 const RIDER: String = "Attach:"
@@ -68,9 +82,10 @@ const GROUPS: Dictionary[String, Array] = {
 	"Body": [WAIST, CHEST, HEAD],
 	"Weapons": [WEAPON, OFF, SHIELD],
 	"Markers": [MARKER_R, MARKER_L],
+	"Legs": [HIPS, THIGH_R, THIGH_L, KNEE_R, KNEE_L, FOOT_R, FOOT_L],
 }
 ## Handles that only turn, and those that only move.
-const TURN_ONLY: Array[String] = [WAIST, CHEST, HEAD, UPPER_R, UPPER_L]
+const TURN_ONLY: Array[String] = [WAIST, CHEST, HEAD, UPPER_R, UPPER_L, THIGH_R, THIGH_L, KNEE_R, KNEE_L, FOOT_R, FOOT_L]
 ## Handles that turn only about one axis of their own (the tool's Y).
 const TWIST: Array[String] = [UPPER_R, UPPER_L]
 const MOVE_ONLY: Array[String] = [MARKER_R, MARKER_L]
@@ -172,6 +187,8 @@ var _weapon_size: SpinBox
 var _pose_box: VBoxContainer
 var _mirror_row: HBoxContainer
 var _marker_box: VBoxContainer
+var _base_box: VBoxContainer
+var _category_tag: Label
 var _handle_box: HFlowContainer
 var _status: RichTextLabel
 var _categories_shown: Array[String] = []
@@ -283,11 +300,14 @@ func _look_at_figure() -> void:
 ## Shows the pose (from the fits) and the items again.
 func _refresh() -> void:
 	if _body != null:
-		_body.visible = mode == POSE
+		_body.visible = mode != MARKERS
 	_bench.visible = mode == MARKERS
 	if mode == POSE:
 		_apply_pose()
 		_build_held()
+	elif mode == BASE:
+		_apply_base()
+		_clear_held()
 	else:
 		_build_bench()
 	_fill_panels()
@@ -324,6 +344,37 @@ func _fit_size() -> float:
 		return 1.0
 	var g: GripMarks.Grips = fits.grips(weapon_key)
 	return PoseCategory.weapon_fit(fits, weapon_key, category).basis.get_scale().x / maxf(g.size, 0.000001)
+
+
+## The base pose alone on the figure, no weapons (Base pose mode).
+func _apply_base() -> void:
+	if _skeleton != null:
+		RiggedFigure.apply_pose(_skeleton, {}, fits.base_record(_rig_key))
+
+
+func _clear_held() -> void:
+	if _held == null:
+		return
+	for child: Node in _held.get_children():
+		child.free()
+	_main_node = null
+	_off_node = null
+	_shield_node = null
+	_rider_node = null
+
+
+## Keeps the figure as it is now as the model's own base pose: every bone's
+## turn (the fingers' grip with them), the hips' height, the relaxed hand kept.
+func _keep_base() -> void:
+	var record: Dictionary = {"bones": {}, "relaxed": fits.base_record(_rig_key).get("relaxed", {})}
+	for bone: int in _skeleton.get_bone_count():
+		var q: Quaternion = _skeleton.get_bone_pose_rotation(bone)
+		record["bones"][_skeleton.get_bone_name(bone)] = [snappedf(q.x, 0.00001), snappedf(q.y, 0.00001), snappedf(q.z, 0.00001), snappedf(q.w, 0.00001)]
+	var hips: int = _skeleton.find_bone("Hips")
+	if hips != -1:
+		var at: Vector3 = _skeleton.get_bone_pose_position(hips)
+		record["hips"] = [snappedf(at.x, 0.00001), snappedf(at.y, 0.00001), snappedf(at.z, 0.00001)]
+	fits.set_base(_rig_key, record)
 
 
 ## The pose on the figure and its frames, the hands attached as in a match.
@@ -529,6 +580,16 @@ func _handles() -> Dictionary[String, Vector3]:
 	if _skeleton == null:
 		return result
 	var to_world: Transform3D = _skeleton.global_transform
+	if mode == BASE:
+		_body_handles(result, to_world)
+		var hips: int = _skeleton.find_bone("Hips")
+		if hips != -1:
+			result[HIPS] = to_world * RigPosing.global_pose(_skeleton, hips).origin
+		for handle: String in LEG_BONES:
+			var bone: int = _skeleton.find_bone(LEG_BONES[handle])
+			if bone != -1:
+				result[handle] = to_world * RigPosing.global_pose(_skeleton, bone).origin
+		return result
 	_boxes[WEAPON] = _boxes_of(_main_node)
 	var p: Array = PoseCategory.points(fits, category, _record())
 	result[WEAPON] = _centre_of(_boxes[WEAPON], to_world * (_main_frame * Vector3(p[0])))
@@ -541,6 +602,12 @@ func _handles() -> Dictionary[String, Vector3]:
 	if _shield_node != null:
 		_boxes[SHIELD] = _boxes_of(_shield_node)
 		result[SHIELD] = _centre_of(_boxes[SHIELD], to_world * _shield_frame.origin)
+	_body_handles(result, to_world)
+	return result
+
+
+## The arm and body handles (Pose and Base pose modes).
+func _body_handles(result: Dictionary[String, Vector3], to_world: Transform3D) -> void:
 	for side: String in ArmIK.SIDES:
 		var right: bool = side == RigPosing.RIGHT
 		# At the wrist: apart from the marker the hand holds.
@@ -552,7 +619,6 @@ func _handles() -> Dictionary[String, Vector3]:
 		var bone: int = _skeleton.find_bone(String(entry[1]))
 		if bone != -1:
 			result[entry[0]] = to_world * RigPosing.global_pose(_skeleton, bone).origin
-	return result
 
 
 ## A handle's own axes (world), for the tool and local axis locks.
@@ -649,7 +715,7 @@ func _draw() -> void:
 		for i: int in 2:
 			if p[i] is Vector3:
 				_gizmo.cross(_bench.global_transform * Vector3(p[i]), RIGHT_COLOUR if i == 0 else LEFT_COLOUR, _camera)
-	elif _skeleton != null:
+	elif _skeleton != null and mode == POSE:
 		var to_world: Transform3D = _skeleton.global_transform
 		var attach: Dictionary[String, Vector3] = _attachments()
 		for side: String in attach:
@@ -933,6 +999,9 @@ func _update(mouse: Vector2) -> void:
 		_fill_sizes()
 		return
 	RigPosing.restore(_skeleton, _tf["bones"])
+	if mode == BASE:
+		_update_base(handle, String(_tf["how"]) == "G", _in_space(change, _skeleton.global_transform))
+		return
 	_main_frame = _tf["main"]
 	_off_frame = _tf["off"]
 	var s: Transform3D = _in_space(change, _skeleton.global_transform)
@@ -1005,6 +1074,66 @@ func _update(mouse: Vector2) -> void:
 		_shield_frame = PoseCategory.shield_frame(_skeleton, _sockets[RigPosing.SHIELD], fits, _record(), _plain_k())
 	_keep_pose()
 	_place_held()
+
+
+## Base pose mode: `handle` moved (`moving`) or turned by `s` (skeleton space).
+func _update_base(handle: String, moving: bool, s: Transform3D) -> void:
+	match handle:
+		HAND_R, HAND_L:
+			var side: String = RigPosing.RIGHT if handle == HAND_R else RigPosing.LEFT
+			ArmIK.solve(_skeleton, side, (s * ArmIK.hand_of(_skeleton, side)).orthonormalized(), ArmIK.elbow_of(_skeleton, side))
+		ELBOW_R, ELBOW_L:
+			var side: String = RigPosing.RIGHT if handle == ELBOW_R else RigPosing.LEFT
+			if moving:
+				ArmIK.solve(_skeleton, side, ArmIK.hand_of(_skeleton, side), s * ArmIK.elbow_of(_skeleton, side))
+			else:
+				ArmIK.solve(_skeleton, side, (s * ArmIK.hand_of(_skeleton, side)).orthonormalized(), s * ArmIK.elbow_of(_skeleton, side))
+		SHOULDER_R, SHOULDER_L:
+			var side: String = RigPosing.RIGHT if handle == SHOULDER_R else RigPosing.LEFT
+			if moving:
+				ArmIK.aim_shoulder(_skeleton, side, s * ArmIK.shoulder_of(_skeleton, side))
+			else:
+				ArmIK.turn_bone(_skeleton, side + "Shoulder", s.basis)
+		UPPER_R, UPPER_L:
+			ArmIK.turn_bone(_skeleton, (RigPosing.RIGHT if handle == UPPER_R else RigPosing.LEFT) + "UpperArm", s.basis)
+		WAIST:
+			ArmIK.turn_bone(_skeleton, "Spine", s.basis)
+		CHEST:
+			ArmIK.turn_bone(_skeleton, _chest_bone(), s.basis)
+		HEAD:
+			ArmIK.turn_bone(_skeleton, "Head", s.basis)
+		HIPS:
+			var hips: int = _skeleton.find_bone("Hips")
+			if moving:
+				var parent: int = _skeleton.get_bone_parent(hips)
+				var above: Transform3D = RigPosing.global_pose(_skeleton, parent) if parent != -1 else Transform3D.IDENTITY
+				var at: Vector3 = RigPosing.global_pose(_skeleton, hips).origin
+				_skeleton.set_bone_pose_position(hips, above.affine_inverse() * (s * at))
+			else:
+				ArmIK.turn_bone(_skeleton, "Hips", s.basis)
+		_:
+			if LEG_BONES.has(handle):
+				ArmIK.turn_bone(_skeleton, LEG_BONES[handle], s.basis)
+	_keep_base()
+
+
+## Base pose mode: the hips up or down until the lowest foot (or knee) is on
+## the ground, as the figure stood when sculpted.
+func ground_base() -> void:
+	if _skeleton == null:
+		return
+	_change(func() -> void:
+		var now: Array[Transform3D] = RigPosing.snapshot(_skeleton)
+		RigPosing.base_pose(_skeleton)
+		var lows: Dictionary = RigPosing.ground_points(_skeleton)
+		RigPosing.restore(_skeleton, now)
+		RigPosing.ground(_skeleton, lows)
+		_keep_base())
+
+
+## Base pose mode: back to the generated stance (or the pose as sculpted).
+func reset_base() -> void:
+	_change(func() -> void: fits.set_base(_rig_key, {}))
 
 
 ## Moves the weapon frame (or the left one, `off`) by `s` (skeleton space),
@@ -1120,7 +1249,7 @@ func pick_mode(value: String) -> void:
 	if not _categories_shown.has(category):
 		category = _categories_shown[0] if not _categories_shown.is_empty() else PoseCategory.ONE_HANDED
 		pick_category(category)
-	if mode == POSE and _skeleton != null:
+	if mode != MARKERS and _skeleton != null:
 		_look_at_figure()
 	else:
 		_focus = BENCH
@@ -1332,8 +1461,8 @@ func _build_panels() -> void:
 	_unit_pick = _option(left, func(index: int) -> void: pick_unit(_units_shown[index]))
 	var mode_row: HBoxContainer = HBoxContainer.new()
 	left.add_child(mode_row)
-	for entry: Array in [[POSE, "Pose"], [MARKERS, "Markers"]]:
-		var button: Button = UiStyle.button(String(entry[1]), "Mode%s" % entry[1])
+	for entry: Array in [[POSE, "Pose"], [MARKERS, "Markers"], [BASE, "Base pose"]]:
+		var button: Button = UiStyle.button(String(entry[1]), "Mode%s" % String(entry[1]).replace(" ", ""))
 		button.toggle_mode = true
 		button.focus_mode = Control.FOCUS_NONE
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1341,7 +1470,8 @@ func _build_panels() -> void:
 		button.pressed.connect(func() -> void: pick_mode(value))
 		mode_row.add_child(button)
 		_mode_buttons[value] = button
-	left.add_child(_tag("Category"))
+	_category_tag = _tag("Category")
+	left.add_child(_category_tag)
 	_category_pick = _option(left, func(index: int) -> void: pick_category(_categories_shown[index]))
 
 	_pose_box = VBoxContainer.new()
@@ -1378,6 +1508,14 @@ func _build_panels() -> void:
 	_marker_box.add_child(marker_row)
 	_small_button(marker_row, "Reset weapon", reset_weapon)
 	_small_button(marker_row, "Reset markers", reset_markers)
+
+	_base_box = VBoxContainer.new()
+	left.add_child(_base_box)
+	_base_box.add_child(_tag("This model's base pose"))
+	var base_row: HBoxContainer = HBoxContainer.new()
+	_base_box.add_child(base_row)
+	_small_button(base_row, "Feet on the ground", ground_base)
+	_small_button(base_row, "Generated pose", reset_base)
 	var others: CheckBox = CheckBox.new()
 	others.text = "Show the other weapons faintly"
 	others.focus_mode = Control.FOCUS_NONE
@@ -1521,6 +1659,9 @@ func _fill_panels() -> void:
 	_pose_box.visible = mode == POSE
 	_mirror_row.visible = category == PoseCategory.ONE_HANDED
 	_marker_box.visible = mode == MARKERS
+	_base_box.visible = mode == BASE
+	_category_pick.visible = mode != BASE
+	_category_tag.visible = mode != BASE
 	_fill_list(_item_pick, _items_shown, item_id)
 	_fill_list(_left_pick, _lefts_shown, left_id)
 	_weapon_pick.clear()
@@ -1577,6 +1718,10 @@ func _fill_status() -> void:
 				missing.append(PoseCategory.NAMES[name_])
 		if not missing.is_empty():
 			lines.append("[color=#9a9a9e]Not posed yet: %s[/color]" % ", ".join(missing))
+	elif mode == BASE:
+		lines.append("The base pose: the legs and hips always stand in it; the arms, body and head until a category is posed. An empty hand opens. Saved for this model.")
+		if not fits.has_own_base(_rig_key):
+			lines.append("[color=#9a9a9e]%s[/color]" % ("The generated pose: any change makes it this model's own." if not fits.base_record(_rig_key).is_empty() else "No base pose: the figure as sculpted. Any change starts one."))
 	elif mode == MARKERS:
 		lines.append("The two markers are shared by every weapon of the category: move each weapon onto them. A model's own marker moves (Pose mode) stay as offsets from these.")
 	_status.text = "\n".join(lines)

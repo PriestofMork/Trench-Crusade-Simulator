@@ -142,7 +142,7 @@ func _init() -> void:
 static func make(skeleton: Skeleton3D, stance: Dictionary) -> Dictionary:
 	RigPosing.base_pose(skeleton)
 	var up: Vector3 = Vector3.UP
-	var lows: Dictionary = _lows(skeleton)
+	var lows: Dictionary = RigPosing.ground_points(skeleton)
 	# Hips, then the body above them.
 	var hips_frame: Basis = Basis(up, deg_to_rad(stance.get("hips_turn", 0.0)))
 	var hips: int = skeleton.find_bone("Hips")
@@ -192,13 +192,8 @@ static func make(skeleton: Skeleton3D, stance: Dictionary) -> Dictionary:
 	var h: Array = stance.get("head", [0.0, 0.0, 0.0])
 	_turn(skeleton, head, Basis(chest_frame * Vector3.BACK, -deg_to_rad(h[2])) * Basis(chest_frame * Vector3.RIGHT, deg_to_rad(h[1])) * Basis(up, deg_to_rad(h[0])))
 	# Down onto the ground: the lowest foot point where it was.
-	var drop: float = INF
-	for bone: int in lows:
-		drop = minf(drop, RigPosing.global_pose(skeleton, bone).origin.y - float(lows[bone]))
+	RigPosing.ground(skeleton, lows)
 	var hips_position: Vector3 = skeleton.get_bone_pose_position(hips)
-	var parent: int = skeleton.get_bone_parent(hips)
-	var above: Basis = RigPosing.global_pose(skeleton, parent).basis if parent != -1 else Basis()
-	hips_position -= above.inverse() * Vector3(0, drop, 0)
 	var bones: Dictionary = {}
 	var relaxed: Dictionary = {}
 	for side: String in [RigPosing.LEFT, RigPosing.RIGHT]:
@@ -215,22 +210,6 @@ static func make(skeleton: Skeleton3D, stance: Dictionary) -> Dictionary:
 ## A limb direction given for its own side ([out, up, forward]) in skeleton space.
 static func _side(v: Array, out: float) -> Vector3:
 	return Vector3(float(v[0]) * out, float(v[1]), float(v[2])).normalized()
-
-
-## The points that may touch the ground and their heights above it: the feet
-## and toes as sculpted, a knee as high as its ankle (the kneecap's depth).
-static func _lows(skeleton: Skeleton3D) -> Dictionary:
-	var lows: Dictionary = {}
-	for side: String in [RigPosing.LEFT, RigPosing.RIGHT]:
-		for part: String in ["Foot", "Toes"]:
-			var bone: int = skeleton.find_bone(side + part)
-			if bone != -1:
-				lows[bone] = RigPosing.global_pose(skeleton, bone).origin.y
-		var knee: int = skeleton.find_bone(side + "LowerLeg")
-		var foot: int = skeleton.find_bone(side + "Foot")
-		if knee != -1 and foot != -1:
-			lows[knee] = RigPosing.global_pose(skeleton, foot).origin.y * 0.8
-	return lows
 
 
 ## Out of the palm: the knuckle line crossed with the hand's length.
