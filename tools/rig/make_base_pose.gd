@@ -20,11 +20,15 @@ extends SceneTree
 ##     knee          the knee's bend;
 ##     toes_down     the foot pitched toes down (on its ball);
 ##     toe_out       the foot turned out.
+##   grip            false: the hands as sculpted (default true: they grip);
+##   a side left out keeps that leg as sculpted.
 ## Keep them small and each model's own (owner: slight, not all the same).
 const STANCES: Dictionary = {
-	# The legs as sculpted (a rig whose sculpt already stands: the Anointed);
-	# only the hands grip.
-	"sculpted": {},
+	# The legs and hands as sculpted: a rig whose sculpt already stands, its
+	# hands sculpted closed or clawed with finger bones that do not follow
+	# them (the Anointed, the Chorister, the Death Commando), so curling
+	# those bones would only stretch the fingers.
+	"sculpted": {"grip": false},
 	"standing": {
 		"Right": {"thigh": [2.0, 3.0], "knee": 4.0, "toe_out": 8.0},
 		"Left": {"thigh": [-2.0, 3.0], "knee": 3.0, "toe_out": 8.0},
@@ -79,20 +83,21 @@ const STANCES: Dictionary = {
 	},
 }
 ## The grip (the only hand pose): the spread fingers closed together first,
-## then curled mostly at the knuckles (the middle joints of these rigs are
-## lightly weighted and crumple when bent far). Degrees, proximal,
-## intermediate, distal.
+## then each joint curled round a handle. Degrees, proximal, intermediate,
+## distal.
 const GRIP: Dictionary = {
-	"Index": [50.0, 40.0, 20.0], "Middle": [55.0, 42.0, 20.0],
-	"Ring": [60.0, 42.0, 20.0], "Little": [64.0, 42.0, 20.0],
+	"Index": [48.0, 62.0, 34.0], "Middle": [54.0, 64.0, 34.0],
+	"Ring": [58.0, 66.0, 34.0], "Little": [62.0, 66.0, 34.0],
 }
 ## How much of a finger's spread from the middle finger is closed (0..1).
 const CLOSE: float = 0.8
 const FINGERS: Array[String] = ["Index", "Middle", "Ring", "Little"]
 const PHALANGES: Array[String] = ["Proximal", "Intermediate", "Distal"]
 const THUMB: Array[String] = ["ThumbMetacarpal", "ThumbProximal", "ThumbDistal"]
-## The thumb: toward the palm, then its joints across toward the fingers.
-const THUMB_GRIP: Array[float] = [20.0, 22.0, 15.0]
+## The thumb: how far (0..1) its base turns it from where it points toward
+## the curled index finger, then its two joints' bend toward it.
+const THUMB_AIM: float = 0.75
+const THUMB_BEND: Array[float] = [14.0, 22.0]
 
 
 func _init() -> void:
@@ -155,15 +160,18 @@ static func make(skeleton: Skeleton3D, stance: Dictionary) -> Dictionary:
 	# Down onto the ground: the lowest foot point where it was.
 	RigPosing.ground(skeleton, lows)
 	var hips_position: Vector3 = skeleton.get_bone_pose_position(hips)
-	for side: String in [RigPosing.LEFT, RigPosing.RIGHT]:
-		_grip(skeleton, side)
+	if stance.get("grip", true):
+		for side: String in [RigPosing.LEFT, RigPosing.RIGHT]:
+			_grip(skeleton, side)
 	var bones: Dictionary = {}
 	for bone: int in skeleton.get_bone_count():
 		bones[skeleton.get_bone_name(bone)] = _quat(skeleton.get_bone_pose_rotation(bone))
 	return {"bones": bones, "hips": [snappedf(hips_position.x, 0.00001), snappedf(hips_position.y, 0.00001), snappedf(hips_position.z, 0.00001)]}
 
 
-## Closes `side`'s fingers together and curls them into the grip.
+## Closes `side`'s fingers together, curls them round a handle, and brings
+## the thumb over them: its tip at the curled index finger's middle joint,
+## on the outside (where it rests on a gripped handle).
 static func _grip(skeleton: Skeleton3D, side: String) -> void:
 	var middle: int = skeleton.find_bone(side + "MiddleProximal")
 	if middle == -1:
@@ -176,14 +184,40 @@ static func _grip(skeleton: Skeleton3D, side: String) -> void:
 			continue
 		var d: Vector3 = _dir(skeleton, bone, skeleton.get_bone_children(bone)[0])
 		var flat: Vector3 = middle_dir - palm * middle_dir.dot(palm)
-		var turn: Quaternion = Quaternion(d, (d.slerp(flat.normalized(), CLOSE)).normalized())
-		_turn(skeleton, bone, Basis(turn))
-	_curl(skeleton, side, GRIP, THUMB_GRIP)
+		_turn(skeleton, bone, Basis(Quaternion(d, (d.slerp(flat.normalized(), CLOSE)).normalized())))
+	for finger: String in FINGERS:
+		for k: int in PHALANGES.size():
+			_bend(skeleton, skeleton.find_bone(side + finger + PHALANGES[k]), palm, GRIP[finger][k])
+	# The thumb.
+	var chain: Array[int] = []
+	for t: String in THUMB:
+		if skeleton.find_bone(side + t) != -1:
+			chain.append(skeleton.find_bone(side + t))
+	var index_mid: int = skeleton.find_bone(side + "IndexIntermediate")
+	if chain.size() < 2 or index_mid == -1:
+		return
+	var index_len: float = RigPosing.global_pose(skeleton, skeleton.find_bone(side + "IndexProximal")).origin.distance_to(RigPosing.global_pose(skeleton, index_mid).origin)
+	var target: Vector3 = RigPosing.global_pose(skeleton, index_mid).origin + palm * index_len * 0.35
+	var base: Vector3 = RigPosing.global_pose(skeleton, chain[0]).origin
+	var tip: Vector3 = _tip(skeleton, chain)
+	var turn: Quaternion = Quaternion((tip - base).normalized(), (target - base).normalized())
+	_turn(skeleton, chain[0], Basis(Quaternion.IDENTITY.slerp(turn, THUMB_AIM)))
+	for k: int in range(1, chain.size()):
+		var at: Vector3 = RigPosing.global_pose(skeleton, chain[k]).origin
+		var along: Vector3 = (_tip(skeleton, chain) - at).normalized()
+		var axis: Vector3 = along.cross((target - at).normalized())
+		if axis.length() > 0.000001:
+			_turn(skeleton, chain[k], Basis(axis.normalized(), deg_to_rad(THUMB_BEND[mini(k - 1, THUMB_BEND.size() - 1)])))
 
 
-## A limb direction given for its own side ([out, up, forward]) in skeleton space.
-static func _side(v: Array, out: float) -> Vector3:
-	return Vector3(float(v[0]) * out, float(v[1]), float(v[2])).normalized()
+## Where the thumb's tip is: past its last joint by its last segment's length.
+static func _tip(skeleton: Skeleton3D, chain: Array[int]) -> Vector3:
+	var last: Vector3 = RigPosing.global_pose(skeleton, chain[-1]).origin
+	var before: Vector3 = RigPosing.global_pose(skeleton, chain[-2]).origin
+	var kids: PackedInt32Array = skeleton.get_bone_children(chain[-1])
+	if not kids.is_empty():
+		return RigPosing.global_pose(skeleton, kids[0]).origin
+	return last + (last - before) * 0.8
 
 
 ## Out of the palm: the knuckle line crossed with the hand's length.
@@ -195,20 +229,6 @@ static func _palm(skeleton: Skeleton3D, side: String) -> Vector3:
 	var across: Vector3 = index - little
 	var along: Vector3 = middle - wrist
 	return (across.cross(along) if side == RigPosing.RIGHT else along.cross(across)).normalized()
-
-
-static func _curl(skeleton: Skeleton3D, side: String, angles: Dictionary, thumb: Array[float]) -> void:
-	var palm: Vector3 = _palm(skeleton, side)
-	for finger: String in FINGERS:
-		for k: int in PHALANGES.size():
-			_bend(skeleton, skeleton.find_bone(side + finger + PHALANGES[k]), palm, angles[finger][k])
-	# The thumb comes round toward the palm, its tip across toward the little finger.
-	var index: Vector3 = RigPosing.global_pose(skeleton, skeleton.find_bone(side + "IndexProximal")).origin
-	var little: Vector3 = RigPosing.global_pose(skeleton, skeleton.find_bone(side + "LittleProximal")).origin
-	var across: Vector3 = (little - index).normalized()
-	for k: int in THUMB.size():
-		var toward: Vector3 = palm if k == 0 else (palm * 0.6 + across).normalized()
-		_bend(skeleton, skeleton.find_bone(side + THUMB[k]), toward, thumb[k])
 
 
 ## Turns `bone` by `degrees`, its tip toward `palm`.
