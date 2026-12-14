@@ -22,6 +22,9 @@ extends SceneTree
 ##     toe_out       the foot turned out.
 ## Keep them small and each model's own (owner: slight, not all the same).
 const STANCES: Dictionary = {
+	# The legs as sculpted (a rig whose sculpt already stands: the Anointed);
+	# only the hands grip.
+	"sculpted": {},
 	"standing": {
 		"Right": {"thigh": [2.0, 3.0], "knee": 4.0, "toe_out": 8.0},
 		"Left": {"thigh": [-2.0, 3.0], "knee": 3.0, "toe_out": 8.0},
@@ -130,7 +133,9 @@ static func make(skeleton: Skeleton3D, stance: Dictionary) -> Dictionary:
 	_set_global_basis(skeleton, spine, upright)
 	for side: String in [RigPosing.LEFT, RigPosing.RIGHT]:
 		var out: float = 1.0 if side == RigPosing.LEFT else -1.0
-		var limb: Dictionary = stance.get(side, {})
+		if not stance.has(side):
+			continue
+		var limb: Dictionary = stance[side]
 		# The leg: the thigh's direction, the knee bent back, the foot flat
 		# (or on its ball), turned out.
 		var thigh: int = skeleton.find_bone(side + "UpperLeg")
