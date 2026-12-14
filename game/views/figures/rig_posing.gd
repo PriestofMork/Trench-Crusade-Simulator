@@ -346,10 +346,15 @@ static func _aim(skeleton: Skeleton3D, bone: int, child: int, at: Vector3) -> vo
 ## the vertical to face the front (+Z) as its rest does (the import's rest
 ## fixer may turn it). Bones without a bind keep their rest under their parent.
 ## `base` (FigureFits.base_record()): a rig sculpted in a T-pose stands in
-## its base pose instead, its hands gripping.
+## its base pose instead (its stance, the hips lowered onto the ground), its
+## hands gripping.
 static func base_pose(skeleton: Skeleton3D, base: Dictionary = {}) -> void:
 	_bind_pose(skeleton)
 	_write_rotations(skeleton, base.get("bones", {}))
+	var hips: Array = base.get("hips", [])
+	var bone: int = skeleton.find_bone("Hips")
+	if hips.size() == 3 and bone != -1:
+		skeleton.set_bone_pose_position(bone, Vector3(float(hips[0]), float(hips[1]), float(hips[2])))
 
 
 ## Opens `side`'s fingers to the base pose's empty hand (a hand holding
