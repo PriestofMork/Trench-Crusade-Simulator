@@ -116,10 +116,14 @@
 		"sacrificial_blade": "Sacrificial-Blade.tscn",
 		"hellblade": "Hellblade.tscn",
 		"blasphemous_staff": "Blasphemous-Staff.tscn",
-		"anti_materiel_rifle": "Anti-Materiel-Rifle.tscn",
+		"anti_materiel_rifle": {
+			"scene": "Anti-Materiel-Rifle.tscn",
+			"pose": "ranged"
+		},
 		"shovel": {
 			"scene": "Shovel.tscn",
-			"carry": "Hip"
+			"carry": "Hip",
+			"pose": "one_handed"
 		},
 		"misericordia": "Misericordia.tscn"
 	},

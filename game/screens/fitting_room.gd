@@ -364,7 +364,7 @@ func _plain_k() -> float:
 func _riders_of(cat: String) -> Array[StringName]:
 	var result: Array[StringName] = []
 	for id: StringName in library.item_ids():
-		if library.item_attach(id) == cat and library.item_path(id) != "" and catalog.get_item(id) != null:
+		if library.item_attach(id) == cat and library.item_path(id) != "" and _item(id) != null:
 			result.append(id)
 	return result
 
@@ -389,11 +389,11 @@ func _attach_hands() -> void:
 
 ## Whether the left hand holds a one-handed item (not a shield).
 func _off_item() -> bool:
-	return left_id != &"" and catalog.get_item(left_id).kind != Weapon.Kind.SHIELD
+	return left_id != &"" and _item(left_id).kind != Weapon.Kind.SHIELD
 
 
 func _shield() -> bool:
-	return left_id != &"" and catalog.get_item(left_id).kind == Weapon.Kind.SHIELD
+	return left_id != &"" and _item(left_id).kind == Weapon.Kind.SHIELD
 
 
 ## The items in the hands (Pose mode), new.
@@ -405,11 +405,10 @@ func _build_held() -> void:
 	_main_node = _add_item(_held, item_id, 1.0) if item_id != &"" else null
 	_off_node = _add_item(_held, left_id, 1.0) if _off_item() else null
 	_shield_node = _add_item(_held, left_id, 1.0) if _shield() else null
-	# A bayonet on the weapon, when this model can carry one.
+	# A bayonet on the weapon (every model may show one).
 	_rider_node = null
-	var unit: Unit = units.get_unit(unit_id)
 	for id: StringName in _riders_of(category):
-		if _main_node != null and _can_carry(unit, catalog.get_item(id)):
+		if _main_node != null:
 			_rider_node = _add_item(_held, id, 1.0)
 			_rider_node.set_meta("id", String(id))
 			break
@@ -421,7 +420,7 @@ func _place_held() -> void:
 	if _main_node != null:
 		_main_node.transform = _main_frame * _nudge(false) * PoseCategory.weapon_fit(fits, library.weapon_key(item_id), category)
 	if _off_node != null:
-		var own: String = PoseCategory.of_item(catalog.get_item(left_id), library)
+		var own: String = PoseCategory.of_item(_item(left_id), library, left_id)
 		_off_node.transform = _off_frame * _nudge(true) * PoseCategory.weapon_fit(fits, library.weapon_key(left_id), own)
 	if _shield_node != null:
 		_shield_node.transform = _shield_frame * PoseCategory.weapon_fit(fits, library.weapon_key(left_id), PoseCategory.SHIELD)
@@ -475,7 +474,7 @@ func _add_item(parent: Node3D, id: StringName, alpha: float) -> Node3D:
 
 func _item_of_key(key: String) -> StringName:
 	for id: StringName in library.item_ids():
-		if library.weapon_key(id) == key and catalog.get_item(id) != null:
+		if library.weapon_key(id) == key and _item(id) != null:
 			return id
 	return &""
 
@@ -610,7 +609,7 @@ func _chest_bone() -> String:
 ## A handle's name as shown.
 func _label(handle: String) -> String:
 	if handle.begins_with(RIDER):
-		var item: Weapon = catalog.get_item(StringName(handle.trim_prefix(RIDER)))
+		var item: Weapon = _item(StringName(handle.trim_prefix(RIDER)))
 		return item.name if item != null else handle
 	if handle == MARKER_R and category == PoseCategory.SHIELD:
 		return "Shield point"
@@ -1099,10 +1098,10 @@ func _change(action: Callable) -> void:
 
 func pick_unit(id: StringName) -> void:
 	unit_id = id
-	# The unit's faction's own versions of shared items.
+	# Every weapon on every model (what a model carries is decided elsewhere).
 	if _plain_library == null:
 		_plain_library = library
-	library = _plain_library.for_unit(id)
+	library = _plain_library.all_versions()
 	picked = ""
 	_build_figure()
 	_categories_shown = _mode_categories()
@@ -1130,7 +1129,7 @@ func pick_mode(value: String) -> void:
 func pick_category(value: String) -> void:
 	category = value
 	picked = ""
-	_items_shown = _items_of(category, true)
+	_items_shown = _items_of(category)
 	item_id = _items_shown[0] if not _items_shown.is_empty() else &""
 	_lefts_shown = _left_items()
 	left_id = &""
@@ -1249,53 +1248,49 @@ func _mode_categories() -> Array[String]:
 	return _categories_of(units.get_unit(unit_id))
 
 
-## The categories `unit` can carry something of (one-handed always).
-func _categories_of(unit: Unit) -> Array[String]:
+## The categories with a weapon (every model can hold every weapon; what a
+## model carries is decided elsewhere).
+func _categories_of(_unit: Unit) -> Array[String]:
 	var result: Array[String] = []
 	for name_: String in PoseCategory.ALL:
-		if name_ == PoseCategory.ONE_HANDED or not _items_of(name_, true, unit).is_empty():
+		if name_ == PoseCategory.ONE_HANDED or not _items_of(name_).is_empty():
 			result.append(name_)
 	return result
 
 
-## The items of `name_` (the unit's own when `own`), with a scene, by name.
-func _items_of(name_: String, own: bool, unit: Unit = null) -> Array[StringName]:
-	if unit == null:
-		unit = units.get_unit(unit_id)
+## The items of `name_` with a scene, every faction's version, by name.
+func _items_of(name_: String) -> Array[StringName]:
 	var result: Array[StringName] = []
 	for id: StringName in library.item_ids():
-		var item: Weapon = catalog.get_item(id)
+		var item: Weapon = _item(id)
 		if item == null or library.item_path(id) == "":
 			continue
 		if (item.kind == Weapon.Kind.SHIELD) != (name_ == PoseCategory.SHIELD):
 			continue
-		if name_ != PoseCategory.SHIELD and PoseCategory.of_item(item, library) != name_:
-			continue
-		if own and unit != null and not _can_carry(unit, item):
+		if name_ != PoseCategory.SHIELD and PoseCategory.of_item(item, library, id) != name_:
 			continue
 		result.append(id)
-	result.sort_custom(func(a: StringName, b: StringName) -> bool: return catalog.get_item(a).name < catalog.get_item(b).name)
+	result.sort_custom(func(a: StringName, b: StringName) -> bool: return _item_name(a) < _item_name(b))
 	return result
 
 
 ## What may be in the left hand: shields, and one-handed items in the one-handed pose.
 func _left_items() -> Array[StringName]:
-	var unit: Unit = units.get_unit(unit_id)
 	var result: Array[StringName] = []
 	for id: StringName in library.item_ids():
-		var item: Weapon = catalog.get_item(id)
-		if item == null or library.item_path(id) == "" or (unit != null and not _can_carry(unit, item)):
+		var item: Weapon = _item(id)
+		if item == null or library.item_path(id) == "":
 			continue
-		if item.kind == Weapon.Kind.SHIELD or (category == PoseCategory.ONE_HANDED and PoseCategory.of_item(item, library) == PoseCategory.ONE_HANDED):
+		if item.kind == Weapon.Kind.SHIELD or (category == PoseCategory.ONE_HANDED and PoseCategory.of_item(item, library, id) == PoseCategory.ONE_HANDED):
 			result.append(id)
-	result.sort_custom(func(a: StringName, b: StringName) -> bool: return catalog.get_item(a).name < catalog.get_item(b).name)
+	result.sort_custom(func(a: StringName, b: StringName) -> bool: return _item_name(a) < _item_name(b))
 	return result
 
 
 ## The weapon keys of a category (every item's, not only one unit's).
 func _weapon_keys(name_: String) -> Array[String]:
 	var result: Array[String] = []
-	for id: StringName in _items_of(name_, false):
+	for id: StringName in _items_of(name_):
 		var key: String = library.weapon_key(id)
 		if key != "" and not result.has(key):
 			result.append(key)
@@ -1303,9 +1298,16 @@ func _weapon_keys(name_: String) -> Array[String]:
 	return result
 
 
-func _can_carry(unit: Unit, item: Weapon) -> bool:
-	var context: LoadoutRule.Context = LoadoutRule.Context.new(unit, [item], catalog, {})
-	return LoadoutRule.first_error(item.restrictions, context, item) == "" and LoadoutRule.first_error(unit.equipment_rules, context, item) == ""
+## The catalog's item for an id of the library (a version id: its item's).
+func _item(id: StringName) -> Weapon:
+	return catalog.get_item(FigureLibrary.base_id(id))
+
+
+## The name shown for an item id (a faction's version: its faction too).
+func _item_name(id: StringName) -> String:
+	var faction: String = FigureLibrary.version_of(id)
+	var name_: String = _item(id).name
+	return name_ if faction == "" else "%s (%s)" % [name_, faction.capitalize()]
 
 
 # --- Panels ---------------------------------------------------------------------------------
@@ -1540,7 +1542,7 @@ func _fill_list(pick: OptionButton, ids: Array[StringName], current: StringName)
 	pick.clear()
 	pick.add_item("Nothing")
 	for id: StringName in ids:
-		pick.add_item(catalog.get_item(id).name)
+		pick.add_item(_item_name(id))
 	pick.select(ids.find(current) + 1)
 
 

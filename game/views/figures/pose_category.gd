@@ -52,11 +52,13 @@ static func of_kind(kind: String) -> String:
 
 
 ## An item's category: the one models.json names for it ("pose"), else its kind's.
-static func of_item(item: Weapon, library: FigureLibrary) -> String:
-	var named: String = library.item_pose(item.id)
+## `id`: the library's id when it is not the item's (a faction's version).
+static func of_item(item: Weapon, library: FigureLibrary, id: StringName = &"") -> String:
+	var key: StringName = id if id != &"" else item.id
+	var named: String = library.item_pose(key)
 	if ALL.has(named):
 		return named
-	return of_kind(FigureChoice.kind_of(item, library.item_kind(item.id)))
+	return of_kind(FigureChoice.kind_of(item, library.item_kind(key)))
 
 
 ## Whether a category's weapons are held in both hands.

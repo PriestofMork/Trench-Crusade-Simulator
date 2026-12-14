@@ -40,6 +40,9 @@ var _factions: Dictionary = {}
 ## shared items as the plain mapping has them).
 var faction: String = ""
 var _views: Dictionary[String, FigureLibrary] = {}
+const ALL_VERSIONS: String = "*"
+## Between a faction and an item id in a version id (all_versions()).
+const VERSION: String = "/"
 
 
 func _init(data: Dictionary = {}) -> void:
@@ -48,6 +51,36 @@ func _init(data: Dictionary = {}) -> void:
 	_items = data.get("items", {})
 	_rigged = data.get("rigged", {})
 	_factions = data.get("factions", {})
+
+
+## The library with every version of every item (the fitting room: any
+## weapon on any model): a faction's own versions as "<faction>/<item id>".
+func all_versions() -> FigureLibrary:
+	if not _views.has(ALL_VERSIONS):
+		var view: FigureLibrary = FigureLibrary.new()
+		view._folder = _folder
+		view._units = _units
+		view._rigged = _rigged
+		view._items = _items.duplicate()
+		for name_: String in _factions:
+			var items: Dictionary = (_factions[name_] as Dictionary).get("items", {})
+			for id: String in items:
+				view._items[name_ + VERSION + id] = items[id]
+		view.faction = ALL_VERSIONS
+		_views[ALL_VERSIONS] = view
+	return _views[ALL_VERSIONS]
+
+
+## The item id a version id stands for ("heretic_legion/trench_shield": trench_shield).
+static func base_id(id: StringName) -> StringName:
+	var text: String = String(id)
+	return StringName(text.get_slice(VERSION, 1)) if text.contains(VERSION) else id
+
+
+## The faction a version id names, or "".
+static func version_of(id: StringName) -> String:
+	var text: String = String(id)
+	return text.get_slice(VERSION, 0) if text.contains(VERSION) else ""
 
 
 ## The library as `unit_id`'s faction sees it: its own versions of shared
