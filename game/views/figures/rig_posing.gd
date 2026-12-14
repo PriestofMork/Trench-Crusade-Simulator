@@ -388,17 +388,6 @@ static func ground(skeleton: Skeleton3D, lows: Dictionary) -> void:
 	skeleton.set_bone_pose_position(hips, skeleton.get_bone_pose_position(hips) - above.inverse() * Vector3(0, drop, 0))
 
 
-## Opens `side`'s fingers to the base pose's empty hand (a hand holding
-## nothing); nothing for a rig without one.
-static func relax_hand(skeleton: Skeleton3D, side: String, base: Dictionary) -> void:
-	var relaxed: Dictionary = base.get("relaxed", {})
-	var own: Dictionary = {}
-	for name_: String in relaxed:
-		if name_.begins_with(side):
-			own[name_] = relaxed[name_]
-	_write_rotations(skeleton, own)
-
-
 static func _write_rotations(skeleton: Skeleton3D, bones: Dictionary) -> void:
 	for name_: String in bones:
 		var bone: int = skeleton.find_bone(name_)

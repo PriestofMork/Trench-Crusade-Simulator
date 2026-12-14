@@ -364,9 +364,9 @@ func _clear_held() -> void:
 
 
 ## Keeps the figure as it is now as the model's own base pose: every bone's
-## turn (the fingers' grip with them), the hips' height, the relaxed hand kept.
+## turn (the fingers' grip with them), the hips' height.
 func _keep_base() -> void:
-	var record: Dictionary = {"bones": {}, "relaxed": fits.base_record(_rig_key).get("relaxed", {})}
+	var record: Dictionary = {"bones": {}}
 	for bone: int in _skeleton.get_bone_count():
 		var q: Quaternion = _skeleton.get_bone_pose_rotation(bone)
 		record["bones"][_skeleton.get_bone_name(bone)] = [snappedf(q.x, 0.00001), snappedf(q.y, 0.00001), snappedf(q.z, 0.00001), snappedf(q.w, 0.00001)]
@@ -384,8 +384,6 @@ func _apply_pose() -> void:
 	var record: Dictionary = _record()
 	var base: Dictionary = fits.base_record(_rig_key)
 	RiggedFigure.apply_pose(_skeleton, record, base)
-	if not PoseCategory.two_handed(category) and left_id == &"":
-		RigPosing.relax_hand(_skeleton, RigPosing.LEFT, base)
 	var right_hand: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.GRIP_R])
 	var left_hand: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.GRIP_L])
 	var two: bool = PoseCategory.two_handed(category)
@@ -1719,7 +1717,7 @@ func _fill_status() -> void:
 		if not missing.is_empty():
 			lines.append("[color=#9a9a9e]Not posed yet: %s[/color]" % ", ".join(missing))
 	elif mode == BASE:
-		lines.append("The base pose: the legs and hips always stand in it; the arms, body and head until a category is posed. An empty hand opens. Saved for this model.")
+		lines.append("The base pose: the legs and hips always stand in it; the arms, body and head until a category is posed. Saved for this model.")
 		if not fits.has_own_base(_rig_key):
 			lines.append("[color=#9a9a9e]%s[/color]" % ("The generated pose: any change makes it this model's own." if not fits.base_record(_rig_key).is_empty() else "No base pose: the figure as sculpted. Any change starts one."))
 	elif mode == MARKERS:

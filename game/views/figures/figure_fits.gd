@@ -52,7 +52,7 @@ const VERSION: int = 2
 static var _standard: FigureFits = null
 ## Base poses of rigs sculpted in a T-pose (tools/rig/make_base_pose.gd): rig
 ## key to {"bones": local rotations of the standing figure, its hands
-## gripping; "relaxed": the fingers of an empty hand}. Its own file, so the
+## gripping; "hips": the hips' position}. Its own file, so the
 ## fitting room's saving never touches it.
 const BASE_FILE: String = "res://data/private/base_poses.json"
 static var _bases: Variant = null

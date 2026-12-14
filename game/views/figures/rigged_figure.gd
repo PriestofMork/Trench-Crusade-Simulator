@@ -283,12 +283,6 @@ static func pose_figure(
 			pose.held_by[i] = RigPosing.GRIP_L
 			if stored is Transform3D and pose.posed:
 				ArmIK.attach(skeleton, RigPosing.LEFT, sockets[RigPosing.GRIP_L], frame * Vector3(PoseCategory.points(fits, own)[0]))
-	# An empty hand rests open (rigs with a base pose; the others as sculpted).
-	if pose.main == -1:
-		RigPosing.relax_hand(skeleton, RigPosing.RIGHT, base)
-	var left_holds: bool = pose.off != -1 or (pose.main != -1 and pose.category != PoseCategory.ONE_HANDED)
-	if not left_holds:
-		RigPosing.relax_hand(skeleton, RigPosing.LEFT, base)
 	_sheathe(skeleton, items, gear.grips, sockets, scale, frames, placements, fits.item_scale(rig))
 	# A bayonet goes where its weapon is, held or slung: on the category's
 	# frame as fitted there (PoseCategory.attach_fit()).
