@@ -5,7 +5,7 @@ extends RefCounted
 ## item's PoseCategory (FigureFits), the main weapon placed through the
 ## pose's weapon frame, the hands attached to the category's marker points
 ## (ArmIK.attach()), a shield on the left
-## forearm, a one-handed off item in the left hand, the rest sheathed at the
+## forearm, a one-handed off item in the left hand (mirrored), the rest sheathed at the
 ## back, hip and thigh sockets. A two-handed melee weapon the model may hold
 ## in one hand (STRONG, Hands) always is, in the one-handed pose. A
 ## category the rig has no pose for shows the figure as sculpted.
@@ -132,6 +132,11 @@ class Loadout:
 	var categories: Array[String] = []
 	## The category whose weapon each item rides on ("" none: FigureLibrary.item_attach()).
 	var attach: Array[String] = []
+	## The axis each item is mirrored along in the left hand (FigureLibrary.item_mirror_axis()).
+	var mirrored: Array[Vector3] = []
+	## A pair's second item (FigureLibrary.item_pair()) to the first's index:
+	## in the left hand when the first is held, else not drawn.
+	var twins: Dictionary[int, int] = {}
 
 
 static func loadout(model: ModelState, catalog: ItemCatalog, library: FigureLibrary, fits: FigureFits) -> Loadout:
@@ -148,6 +153,11 @@ static func loadout(model: ModelState, catalog: ItemCatalog, library: FigureLibr
 		gear.keys.append(library.weapon_key(id))
 		gear.categories.append(PoseCategory.of_item(item, library))
 		gear.attach.append(library.item_attach(id))
+		gear.mirrored.append(library.item_mirror_axis(id))
+		if library.item_pair(id):
+			gear.twins[gear.items.size()] = gear.items.size() - 1
+			for list: Array in [gear.items, gear.kinds, gear.grips, gear.keys, gear.categories, gear.attach, gear.mirrored]:
+				list.append(list.back())
 	return gear
 
 
@@ -230,6 +240,7 @@ static func pose_figure(
 	# or sheathed by itself.
 	var riders: Dictionary[int, int] = _riders(gear)
 	var unheld: Array[int] = riders.keys()
+	unheld.append_array(gear.twins.keys())
 	placements.assign(FigureChoice.placements(items, [FigureChoice.RIGHT_HAND, FigureChoice.LEFT_HAND], melee, gear.small, unheld))
 	pose.melee_drawn = FigureChoice.drawn_melee(items, melee, unheld)
 	for placement: FigureChoice.Placement in placements:
@@ -238,6 +249,14 @@ static func pose_figure(
 		elif placement.slot == FigureChoice.LEFT_HAND:
 			pose.off = placement.index
 	pose.one_handed = pose.main != -1 and pose.main == one_handed
+	# A pair held: its twin in the left hand.
+	for twin: int in gear.twins:
+		if gear.twins[twin] == pose.main and pose.off == -1:
+			pose.off = twin
+			for placement: FigureChoice.Placement in placements:
+				if placement.index == twin:
+					placement.slot = FigureChoice.LEFT_HAND
+					placement.drawn = true
 	if pose.main != -1:
 		var two: bool = items[pose.main].hands >= 2 and not items[pose.main].is_equipment() and not pose.one_handed
 		pose.category = gear.categories[pose.main] if two else PoseCategory.ONE_HANDED
@@ -279,11 +298,15 @@ static func pose_figure(
 			var stored: Variant = PoseCategory.frame_of(record, PoseCategory.OFF_KEY, fits, own, item_k) if own == pose.category else null
 			var frame: Transform3D = stored if stored is Transform3D else PoseCategory.default_frame(fits, own, left_hand, null, item_k)
 			var nudge: Transform3D = PoseCategory.nudge(record, PoseCategory.OFF_KEY) if own == pose.category else Transform3D.IDENTITY
-			frames[i] = frame * nudge * PoseCategory.weapon_fit(fits, gear.keys[i], own)
+			var axis: Vector3 = gear.mirrored[i] if gear.mirrored.size() > i else Vector3.ZERO
+			frames[i] = frame * nudge * PoseCategory.left_fit(fits, gear.keys[i], own, axis)
 			pose.held_by[i] = RigPosing.GRIP_L
 			if stored is Transform3D and pose.posed:
 				ArmIK.attach(skeleton, RigPosing.LEFT, sockets[RigPosing.GRIP_L], frame * Vector3(PoseCategory.points(fits, own)[0]))
 	_sheathe(skeleton, items, gear.grips, sockets, scale, frames, placements, fits.item_scale(rig))
+	for twin: int in gear.twins:
+		if twin != pose.off:
+			frames.erase(twin)
 	# A bayonet goes where its weapon is, held or slung: on the category's
 	# frame as fitted there (PoseCategory.attach_fit()).
 	for i: int in riders:

@@ -131,6 +131,35 @@ static func default_frame(fits: FigureFits, category: String, right_hand: GripMa
 	return Transform3D(basis, right_hand.at - basis * Vector3(p[0]))
 
 
+## A weapon's own fit for the left hand, mirrored, is kept under its key
+## and this (FigureFits.weapon_fit()).
+const MIRRORED: String = "#mirrored"
+
+
+## A weapon's fit in the left hand, mirrored along `axis`
+## (FigureLibrary.item_mirror_axis()): the owner's own fit of the mirrored
+## weapon, else its fit mirrored (off_mirror()). Zero axis: its fit.
+static func left_fit(fits: FigureFits, weapon: String, category: String, axis: Vector3) -> Transform3D:
+	if axis.is_zero_approx():
+		return weapon_fit(fits, weapon, category)
+	var stored: Variant = fits.weapon_fit(weapon + MIRRORED)
+	if stored is Transform3D:
+		return stored
+	return weapon_fit(fits, weapon, category) * off_mirror(fits, weapon, axis)
+
+
+## A one-handed item in the left hand, mirrored: in the weapon scene's own
+## space, along `axis` (its side to side, FigureLibrary.item_mirror_axis())
+## through its grip, so a symmetric weapon looks as it did and a one-sided
+## one (the Tartarus Claws) is its mirror image. Zero: not mirrored.
+static func off_mirror(fits: FigureFits, weapon: String, axis: Vector3) -> Transform3D:
+	if axis.is_zero_approx():
+		return Transform3D.IDENTITY
+	var grip: Vector3 = fits.grips(weapon).grip
+	var flip: Basis = Basis.from_scale(Vector3.ONE - 2.0 * axis.abs())
+	return Transform3D(flip, grip - flip * grip)
+
+
 ## The frame a pose keeps under `key` (WEAPON_KEY, OFF_KEY), at `k`, or null.
 static func frame_of(record: Dictionary, key: String, fits: FigureFits, category: String, k: float) -> Variant:
 	if not record.get(key) is Dictionary:

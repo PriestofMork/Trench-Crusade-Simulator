@@ -237,6 +237,29 @@ func item_attach(item_id: StringName) -> String:
 	return String((entry as Dictionary).get("attach", "")) if entry is Dictionary else ""
 
 
+## Whether the item is a pair, one in each hand (models.json "pair": the
+## Tartarus Claws): held, the left hand holds its twin, mirrored.
+func item_pair(item_id: StringName) -> bool:
+	var entry: Variant = _items.get(String(item_id), "")
+	return entry is Dictionary and (entry as Dictionary).get("pair", false) == true
+
+
+## The axis of the item's scene it is mirrored along when held in the left
+## hand (its side to side): models.json "mirror": "x", "y" or "z" (default
+## "x"); false: not mirrored (zero).
+func item_mirror_axis(item_id: StringName) -> Vector3:
+	var entry: Variant = _items.get(String(item_id), "")
+	var named: Variant = (entry as Dictionary).get("mirror", "x") if entry is Dictionary else "x"
+	match named:
+		"y":
+			return Vector3.UP
+		"z":
+			return Vector3.BACK
+		false:
+			return Vector3.ZERO
+	return Vector3.RIGHT
+
+
 ## The PoseCategory the mapping file names for the item ("pose"), or "" (brief 020e).
 func item_pose(item_id: StringName) -> String:
 	var entry: Variant = _items.get(String(item_id), "")

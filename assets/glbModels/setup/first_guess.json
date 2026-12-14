@@ -1233,29 +1233,6 @@
 				}
 			]
 		},
-		"Great-Hammer": {
-			"parts": [
-				{
-					"mesh": "Armory/Great-Hammer.glb",
-					"scale": 1.15,
-					"grip": [
-						0,
-						0.27,
-						0.05
-					],
-					"forward": [
-						0,
-						0,
-						1
-					],
-					"up": [
-						0,
-						1,
-						0
-					]
-				}
-			]
-		},
 		"Greatsword": {
 			"parts": [
 				{

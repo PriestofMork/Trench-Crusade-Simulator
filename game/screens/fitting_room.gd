@@ -127,6 +127,9 @@ var local_axes: bool = false
 var move_alone: bool = false
 ## Markers mode: the category's other weapons shown faintly too.
 var show_others: bool = false
+## Markers mode: the weapons as held mirrored in the left hand, fitted apart
+## (PoseCategory.left_fit()).
+var mirrored: bool = false
 ## The tool's mode: "G" move, "R" rotate, "S" scale.
 var tool_mode: String = "G"
 var _tool_buttons: Dictionary[String, Button] = {}
@@ -184,6 +187,7 @@ var _left_pick: OptionButton
 var _weapon_pick: OptionButton
 var _pose_size: SpinBox
 var _weapon_size: SpinBox
+var _mirror_check: CheckBox = null
 var _pose_box: VBoxContainer
 var _mirror_row: HBoxContainer
 var _marker_box: VBoxContainer
@@ -343,7 +347,25 @@ func _fit_size() -> float:
 	if weapon_key == "":
 		return 1.0
 	var g: GripMarks.Grips = fits.grips(weapon_key)
-	return PoseCategory.weapon_fit(fits, weapon_key, category).basis.get_scale().x / maxf(g.size, 0.000001)
+	return absf(_fit_of(weapon_key).basis.get_scale().x) / maxf(g.size, 0.000001)
+
+
+## A weapon's fit as shown on the bench: as held, or mirrored in the left
+## hand (`mirrored`).
+func _fit_of(key: String) -> Transform3D:
+	if mirrored:
+		return PoseCategory.left_fit(fits, key, category, _mirror_axis(key))
+	return PoseCategory.weapon_fit(fits, key, category)
+
+
+## The key the bench's fit of `key` is kept under.
+func _fit_key(key: String) -> String:
+	return key + PoseCategory.MIRRORED if mirrored and not _mirror_axis(key).is_zero_approx() else key
+
+
+func _mirror_axis(key: String) -> Vector3:
+	var id: StringName = _item_of_key(key)
+	return library.item_mirror_axis(id) if id != &"" else Vector3.RIGHT
 
 
 ## The base pose alone on the figure, no weapons (Base pose mode).
@@ -473,7 +495,7 @@ func _place_held() -> void:
 		_main_node.transform = _main_frame * _nudge(false) * PoseCategory.weapon_fit(fits, library.weapon_key(item_id), category)
 	if _off_node != null:
 		var own: String = PoseCategory.of_item(_item(left_id), library, left_id)
-		_off_node.transform = _off_frame * _nudge(true) * PoseCategory.weapon_fit(fits, library.weapon_key(left_id), own)
+		_off_node.transform = _off_frame * _nudge(true) * PoseCategory.left_fit(fits, library.weapon_key(left_id), own, library.item_mirror_axis(left_id))
 	if _shield_node != null:
 		_shield_node.transform = _shield_frame * PoseCategory.weapon_fit(fits, library.weapon_key(left_id), PoseCategory.SHIELD)
 	if _rider_node != null:
@@ -504,7 +526,7 @@ func _place_bench() -> void:
 			(node as Node3D).transform = PoseCategory.attach_fit(fits, category, id, library.weapon_key(StringName(id)))
 			continue
 		var key: String = node.get_meta("key", "")
-		(node as Node3D).transform = PoseCategory.weapon_fit(fits, key, category)
+		(node as Node3D).transform = _fit_of(key)
 
 
 func _add_item(parent: Node3D, id: StringName, alpha: float) -> Node3D:
@@ -623,7 +645,7 @@ func _body_handles(result: Dictionary[String, Vector3], to_world: Transform3D) -
 func _handle_basis(handle: String) -> Basis:
 	if mode == MARKERS:
 		if handle == WEAPON:
-			return (_bench.global_transform.basis * PoseCategory.weapon_fit(fits, weapon_key, category).basis).orthonormalized()
+			return (_bench.global_transform.basis * _fit_of(weapon_key).basis).orthonormalized()
 		return Basis.IDENTITY
 	if _skeleton == null:
 		return Basis.IDENTITY
@@ -986,7 +1008,7 @@ func _update(mouse: Vector2) -> void:
 	if mode == MARKERS:
 		var t: Transform3D = _in_space(change, _bench.global_transform)
 		if handle == WEAPON:
-			fits.set_weapon_fit(weapon_key, t * PoseCategory.weapon_fit(fits, weapon_key, category))
+			fits.set_weapon_fit(_fit_key(weapon_key), t * _fit_of(weapon_key))
 		elif handle.begins_with(RIDER):
 			var id: String = handle.trim_prefix(RIDER)
 			fits.set_attach_fit(category, id, t * PoseCategory.attach_fit(fits, category, id, library.weapon_key(StringName(id))))
@@ -1336,10 +1358,10 @@ func set_pose_size(size: float) -> void:
 ## The picked weapon at `size` times its 020c size, about its middle.
 func set_weapon_size(size: float) -> void:
 	_change(func() -> void:
-		var fit: Transform3D = PoseCategory.weapon_fit(fits, weapon_key, category)
+		var fit: Transform3D = _fit_of(weapon_key)
 		var centre: Vector3 = _bench.global_transform.affine_inverse() * _handles().get(WEAPON, _bench.global_position)
 		var f: float = clampf(size, 0.05, 20.0) / maxf(_fit_size(), 0.000001)
-		fits.set_weapon_fit(weapon_key, Transform3D(Basis() * f, centre - centre * f) * fit)
+		fits.set_weapon_fit(_fit_key(weapon_key), Transform3D(Basis() * f, centre - centre * f) * fit)
 	)
 
 
@@ -1353,9 +1375,19 @@ func _fill_sizes() -> void:
 	_filling = was
 
 
+## Shows the weapons as held mirrored in the left hand (`on`), to fit them
+## apart, or as held.
+func set_mirrored(on: bool) -> void:
+	mirrored = on
+	if _mirror_check != null:
+		_mirror_check.set_pressed_no_signal(on)
+	_build_bench()
+	_fill_sizes()
+
+
 ## The picked weapon back on its 020c grip.
 func reset_weapon() -> void:
-	_change(func() -> void: fits.set_weapon_fit(weapon_key, null))
+	_change(func() -> void: fits.set_weapon_fit(_fit_key(weapon_key), null))
 
 
 func reset_markers() -> void:
@@ -1521,6 +1553,11 @@ func _build_panels() -> void:
 		show_others = on
 		_build_bench())
 	_marker_box.add_child(others)
+	_mirror_check = CheckBox.new()
+	_mirror_check.text = "Left hand, mirrored (fitted apart)"
+	_mirror_check.focus_mode = Control.FOCUS_NONE
+	_mirror_check.toggled.connect(set_mirrored)
+	_marker_box.add_child(_mirror_check)
 
 	var tool_row: HBoxContainer = HBoxContainer.new()
 	left.add_child(tool_row)

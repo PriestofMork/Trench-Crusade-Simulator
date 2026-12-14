@@ -77,7 +77,7 @@
 		},
 		"heavy_flamethrower": "Heavy-Flamer.tscn",
 		"great_hammer_maul": {
-			"scene": "Great-Hammer.tscn",
+			"scene": "HL-Great-Hammer.tscn",
 			"pose": "pole"
 		},
 		"greatsword_greataxe": "Greatsword.tscn",
@@ -110,7 +110,9 @@
 		},
 		"tartarus_claws": {
 			"scene": "Tartarus-Claw.tscn",
-			"pose": "one_handed"
+			"pose": "one_handed",
+			"pair": true,
+			"mirror": "z"
 		},
 		"silenced_pistol": "Silenced-Pistol.tscn",
 		"sacrificial_blade": "Sacrificial-Blade.tscn",
@@ -140,10 +142,6 @@
 				"wretched"
 			],
 			"items": {
-				"great_hammer_maul": {
-					"scene": "HL-Great-Hammer.tscn",
-					"pose": "pole"
-				},
 				"greatsword_greataxe": "Executioner-Axe.tscn",
 				"trench_shield": "HL-Trench-Shield.tscn",
 				"troop_flag": "HL-Troop-Flag.tscn",

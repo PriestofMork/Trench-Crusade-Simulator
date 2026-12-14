@@ -77,6 +77,19 @@ func test_a_kept_frame_comes_back_at_the_right_marker_at_any_size() -> void:
 	assert_eq(PoseCategory.of_kind(FigureChoice.PISTOL), PoseCategory.ONE_HANDED)
 
 
+func test_an_off_hand_item_is_mirrored_through_its_grip() -> void:
+	var fits: FigureFits = FigureFits.new({})
+	var mirror: Transform3D = PoseCategory.off_mirror(fits, "Sword", Vector3.RIGHT)
+	var grip: Vector3 = fits.grips("Sword").grip
+	assert_almost_eq(mirror.basis.determinant(), -1.0, 0.0001, "a mirror image")
+	assert_true((mirror * grip).is_equal_approx(grip), "the grip stays in the hand")
+	assert_eq(PoseCategory.off_mirror(fits, "Sword", Vector3.ZERO), Transform3D.IDENTITY, "unless the item says not to")
+	var own: Transform3D = Transform3D(Basis(), Vector3(1, 2, 3))
+	fits.set_weapon_fit("Sword" + PoseCategory.MIRRORED, own)
+	assert_eq(PoseCategory.left_fit(fits, "Sword", PoseCategory.ONE_HANDED, Vector3.RIGHT), own, "the owner's own mirrored fit")
+	assert_eq(PoseCategory.left_fit(fits, "Sword", PoseCategory.ONE_HANDED, Vector3.ZERO), PoseCategory.weapon_fit(fits, "Sword", PoseCategory.ONE_HANDED), "not mirrored: the plain fit")
+
+
 func test_the_drawn_set_takes_its_category_pose_strong_the_one_handed() -> void:
 	var skeleton: Skeleton3D = _arm()
 	skeleton.add_bone("RightHand")
