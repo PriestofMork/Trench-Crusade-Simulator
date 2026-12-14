@@ -14,6 +14,7 @@ extends SceneTree
 ## A stance, in degrees and in the figure's own directions (x out from the
 ## body on that side, y up, z forward):
 ##   hips_turn       the hips about the vertical, + to the figure's left;
+##   hips_tilt       the hips' left side down (weight on the right leg);
 ##   lean            the body forward; lean_left to the figure's left;
 ##   chest_turn      the chest against the hips, + to the figure's left;
 ##   head            [turn to its left, nod down, tilt to its left];
@@ -21,7 +22,8 @@ extends SceneTree
 ##     arm           the upper arm's direction (in the chest's frame);
 ##     elbow, bend   the elbow's bend and the direction the forearm folds to;
 ##     thigh         [forward, out] from straight down (in the hips' frame);
-##     knee          the knee's bend;
+##     knee          the knee's bend (a knee bent far enough to touch the
+##                   ground kneels on it);
 ##     toes_down     the foot pitched toes down (on the ball: 20-35);
 ##     toe_out       the foot turned out.
 const STANCES: Dictionary = {
@@ -29,12 +31,69 @@ const STANCES: Dictionary = {
 		"Right": {"arm": [0.31, -0.95, 0.1], "elbow": 14.0, "bend": [0, 0, 1], "thigh": [2.0, 3.0], "knee": 4.0, "toe_out": 8.0},
 		"Left": {"arm": [0.31, -0.95, 0.1], "elbow": 14.0, "bend": [0, 0, 1], "thigh": [2.0, 3.0], "knee": 4.0, "toe_out": 8.0},
 	},
-	# Mid-stride, the right foot forward, the right hand raised to signal (the
-	# owner's Combat Engineer photo).
+	# Combat Engineer: mid-stride, the right foot forward, the right hand
+	# raised to signal (the owner's photo).
 	"stride": {
 		"hips_turn": 18.0, "lean": 6.0, "lean_left": 3.0, "chest_turn": -10.0, "head": [-14.0, 4.0, -8.0],
 		"Right": {"arm": [0.8, -0.2, 0.55], "elbow": 105.0, "bend": [0, 1, 0.3], "thigh": [26.0, -2.0], "knee": 28.0, "toes_down": -6.0, "toe_out": 4.0},
 		"Left": {"arm": [0.25, -0.95, -0.12], "elbow": 16.0, "bend": [0, 0, 1], "thigh": [-16.0, 5.0], "knee": 18.0, "toes_down": 28.0, "toe_out": 10.0},
+	},
+	# Heretic Trooper: down on the right knee, the left foot planted forward,
+	# leaning in (trousers: a long robe or dress cannot kneel).
+	"kneel": {
+		"hips_turn": 14.0, "lean": 12.0, "chest_turn": -10.0, "head": [-8.0, 6.0, 0.0],
+		"Right": {"arm": [0.35, -0.6, 0.7], "elbow": 50.0, "bend": [0, 0.5, 1], "thigh": [-4.0, 6.0], "knee": 92.0, "toes_down": 62.0, "toe_out": 6.0},
+		"Left": {"arm": [0.35, -0.85, 0.35], "elbow": 30.0, "bend": [0, 0, 1], "thigh": [76.0, 10.0], "knee": 86.0, "toe_out": 14.0},
+	},
+	# Combat Medic: stopped mid-step to look down at a casualty, the weight on
+	# the left leg, the right foot a short step forward (a long dress: small
+	# leg movements only).
+	"tend": {
+		"hips_turn": -8.0, "hips_tilt": -4.0, "lean": 10.0, "lean_left": 3.0, "chest_turn": -6.0, "head": [8.0, 24.0, 6.0],
+		"Right": {"arm": [0.3, -0.7, 0.6], "elbow": 45.0, "bend": [0, 0.4, 1], "thigh": [10.0, 3.0], "knee": 10.0, "toes_down": -4.0, "toe_out": 14.0},
+		"Left": {"arm": [0.3, -0.85, 0.3], "elbow": 30.0, "bend": [0, 0, 1], "thigh": [-5.0, 3.0], "knee": 4.0, "toe_out": 10.0},
+	},
+	# Wretched: lunging forward, hunched, the left foot leading, the right leg
+	# driving off its toes.
+	"lunge": {
+		"hips_turn": -14.0, "lean": 26.0, "lean_left": -4.0, "chest_turn": 8.0, "head": [10.0, -16.0, 6.0],
+		"Right": {"arm": [0.45, -0.5, 0.75], "elbow": 50.0, "bend": [0, 0.5, 1], "thigh": [-24.0, 6.0], "knee": 22.0, "toes_down": 34.0, "toe_out": 8.0},
+		"Left": {"arm": [0.55, -0.7, -0.2], "elbow": 35.0, "bend": [0, 0, 1], "thigh": [38.0, 6.0], "knee": 44.0, "toes_down": -4.0, "toe_out": 14.0},
+	},
+	# Heretic Priest: preaching, upright and a little back, the left foot
+	# forward on its heel, the weight on the right leg.
+	"preach": {
+		"hips_turn": 10.0, "hips_tilt": 3.0, "lean": -5.0, "chest_turn": -14.0, "head": [-10.0, -10.0, 4.0],
+		"Right": {"arm": [0.6, 0.1, 0.8], "elbow": 30.0, "bend": [0, 1, 0], "thigh": [-6.0, 4.0], "knee": 3.0, "toe_out": 16.0},
+		"Left": {"arm": [0.3, -0.9, 0.25], "elbow": 25.0, "bend": [0, 0, 1], "thigh": [16.0, 7.0], "knee": 6.0, "toes_down": -14.0, "toe_out": 20.0},
+	},
+	# Heretic Chorister: weight on the right leg, the left knee loose and
+	# turned in, head bowed, a slow shuffle.
+	"rest": {
+		"hips_turn": -6.0, "hips_tilt": 6.0, "lean": 4.0, "lean_left": -5.0, "chest_turn": 6.0, "head": [-8.0, 22.0, -10.0],
+		"Right": {"arm": [0.25, -0.85, 0.45], "elbow": 55.0, "bend": [-0.3, 0.4, 1], "thigh": [-3.0, 2.0], "knee": 3.0, "toe_out": 10.0},
+		"Left": {"arm": [0.25, -0.85, 0.45], "elbow": 55.0, "bend": [-0.3, 0.4, 1], "thigh": [8.0, 2.0], "knee": 16.0, "toes_down": 10.0, "toe_out": -6.0},
+	},
+	# Death Commando: crouched low and stalking, knees deep, the right foot
+	# forward, the body forward over it.
+	"stalk": {
+		"hips_turn": 16.0, "lean": 22.0, "chest_turn": -12.0, "head": [-12.0, -18.0, 0.0],
+		"Right": {"arm": [0.4, -0.45, 0.8], "elbow": 60.0, "bend": [0, 0.6, 1], "thigh": [36.0, 6.0], "knee": 46.0, "toe_out": 6.0},
+		"Left": {"arm": [0.5, -0.8, 0.1], "elbow": 40.0, "bend": [0, 0, 1], "thigh": [-12.0, 8.0], "knee": 34.0, "toes_down": 26.0, "toe_out": 14.0},
+	},
+	# Anointed Heavy Infantry: braced wide, knees bent under the armour's
+	# weight, square to the front, ready for impact.
+	"braced": {
+		"hips_turn": 22.0, "lean": 10.0, "chest_turn": -18.0, "head": [-6.0, 4.0, 0.0],
+		"Right": {"arm": [0.55, -0.55, 0.6], "elbow": 45.0, "bend": [0, 0.5, 1], "thigh": [20.0, 16.0], "knee": 30.0, "toe_out": 22.0},
+		"Left": {"arm": [0.5, -0.75, 0.3], "elbow": 35.0, "bend": [0, 0, 1], "thigh": [-12.0, 18.0], "knee": 18.0, "toe_out": 30.0},
+	},
+	# Heretic Trooper: advancing at a walk, the left foot forward, the right
+	# trailing on its ball, the body upright.
+	"advance": {
+		"hips_turn": -10.0, "lean": 5.0, "lean_left": -2.0, "chest_turn": 6.0, "head": [6.0, 2.0, 0.0],
+		"Right": {"arm": [0.3, -0.6, 0.75], "elbow": 70.0, "bend": [-0.3, 0.6, 1], "thigh": [-14.0, 4.0], "knee": 14.0, "toes_down": 24.0, "toe_out": 8.0},
+		"Left": {"arm": [0.3, -0.92, -0.15], "elbow": 18.0, "bend": [0, 0, 1], "thigh": [22.0, 3.0], "knee": 18.0, "toes_down": -8.0, "toe_out": 6.0},
 	},
 }
 ## Finger curls, proximal, intermediate, distal, in degrees.
@@ -87,7 +146,7 @@ static func make(skeleton: Skeleton3D, stance: Dictionary) -> Dictionary:
 	# Hips, then the body above them.
 	var hips_frame: Basis = Basis(up, deg_to_rad(stance.get("hips_turn", 0.0)))
 	var hips: int = skeleton.find_bone("Hips")
-	_turn(skeleton, hips, hips_frame)
+	_turn(skeleton, hips, Basis(hips_frame * Vector3.BACK, deg_to_rad(stance.get("hips_tilt", 0.0))) * hips_frame)
 	var chest_frame: Basis = Basis(up, deg_to_rad(stance.get("chest_turn", 0.0))) * hips_frame
 	var spine: Array[int] = []
 	for n: String in SPINE:
@@ -158,7 +217,8 @@ static func _side(v: Array, out: float) -> Vector3:
 	return Vector3(float(v[0]) * out, float(v[1]), float(v[2])).normalized()
 
 
-## The feet's and toes' heights as sculpted (the ground they stand on).
+## The points that may touch the ground and their heights above it: the feet
+## and toes as sculpted, a knee as high as its ankle (the kneecap's depth).
 static func _lows(skeleton: Skeleton3D) -> Dictionary:
 	var lows: Dictionary = {}
 	for side: String in [RigPosing.LEFT, RigPosing.RIGHT]:
@@ -166,6 +226,10 @@ static func _lows(skeleton: Skeleton3D) -> Dictionary:
 			var bone: int = skeleton.find_bone(side + part)
 			if bone != -1:
 				lows[bone] = RigPosing.global_pose(skeleton, bone).origin.y
+		var knee: int = skeleton.find_bone(side + "LowerLeg")
+		var foot: int = skeleton.find_bone(side + "Foot")
+		if knee != -1 and foot != -1:
+			lows[knee] = RigPosing.global_pose(skeleton, foot).origin.y * 0.8
 	return lows
 
 
