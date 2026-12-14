@@ -127,8 +127,8 @@ var local_axes: bool = false
 var move_alone: bool = false
 ## Markers mode: the category's other weapons shown faintly too.
 var show_others: bool = false
-## Markers mode: the weapons as held mirrored in the left hand, fitted apart
-## (PoseCategory.left_fit()).
+## Markers mode, one-handed: the weapons as held mirrored in the left hand,
+## fitted apart (PoseCategory.left_fit()).
 var mirrored: bool = false
 ## The tool's mode: "G" move, "R" rotate, "S" scale.
 var tool_mode: String = "G"
@@ -1280,6 +1280,9 @@ func pick_mode(value: String) -> void:
 
 func pick_category(value: String) -> void:
 	category = value
+	# Only a one-handed item is held in the left hand, mirrored.
+	if category != PoseCategory.ONE_HANDED:
+		mirrored = false
 	picked = ""
 	_items_shown = _items_of(category)
 	item_id = _items_shown[0] if not _items_shown.is_empty() else &""
@@ -1694,6 +1697,8 @@ func _fill_panels() -> void:
 	_pose_box.visible = mode == POSE
 	_mirror_row.visible = category == PoseCategory.ONE_HANDED
 	_marker_box.visible = mode == MARKERS
+	_mirror_check.visible = category == PoseCategory.ONE_HANDED
+	_mirror_check.set_pressed_no_signal(mirrored)
 	_base_box.visible = mode == BASE
 	_category_pick.visible = mode != BASE
 	_category_tag.visible = mode != BASE
