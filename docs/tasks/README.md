@@ -72,6 +72,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `020d-rigged-figures.md` | Done |
 | `024-heretic-legion.md` | Done |
 | `025-main-menu.md` | Done |
+| `026-random-scenarios.md` | In progress |
 | `020e-pose-room.md` | Done |
 
 ## Planned next (not yet written)
@@ -80,7 +81,9 @@ In this order:
 
 - 021d: map editor ease of use: new-map button, kit palette with pictures,
   click to place on the ground
-- 026 and on: the two-player scenarios, easiest first; each group of special rules
+- 027: the other four random-scenario victory conditions (Breakthrough, Over the Top,
+  Retrieve, Sabotage), with difficult terrain for the Retrieve fog
+- 028 and on: the named two-player scenarios, easiest first; each group of special rules
   in its own brief
 - then: the campaign (Trauma, Promotions, Experience, Reinforcements, Exploration,
   Quartermaster), built on the warband builder
