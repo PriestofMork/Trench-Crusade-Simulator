@@ -17,6 +17,9 @@ enum Phase {
 	END_OF_TURN,
 	## Over: `winner` and `end_reason` say how. No command but undo.
 	FINISHED,
+	## Brief 026: a random scenario's parts are being rolled or chosen
+	## (RandomSetup); deployment follows once both players confirm.
+	SCENARIO,
 }
 
 ## Where the end of a turn has got to.
@@ -62,6 +65,38 @@ var scratch: Dictionary[StringName, Dictionary] = {}
 
 var winner: int = DRAW
 var end_reason: String = ""
+
+## Brief 026, random scenarios (RandomSetup): the parts rolled or chosen so
+## far (RandomParts.empty()), a note per part for the briefing (a victory
+## condition rolled again), and which players have confirmed them.
+var parts: Dictionary = {}
+var part_notes: Dictionary = {}
+var confirmed: Array[bool] = [false, false]
+## While a Roll button's rolls are under way: the part being rolled ("all"
+## for every part), "" otherwise.
+var rolling: String = ""
+## The player who won the zone roll-off, -1 before.
+var zone_winner: int = -1
+## Objective markers (Take and Hold): where each placed one is; how many were
+## dropped (no legal spot); the player who places first.
+var markers: Array[Vector3] = []
+var markers_dropped: int = 0
+var marker_first: int = -1
+## Tunnel markers (Tunnels): each player's own, and whether it is placed.
+var tunnels: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+var tunnel_placed: Array[bool] = [false, false]
+## Splitting the warband (ReserveRules): whether each player has set their
+## groups; the warband entries still off the table as reinforcements; those
+## of them that may only come in from turn 2 (Chance Encounter); those that
+## never came in (Tunnels: Out of Action at the end of turn 3).
+var groups_set: Array[bool] = [false, false]
+var reserves: Array[Array] = [[], []]
+var wave_two: Array[Array] = [[], []]
+var collapsed: Array[Array] = [[], []]
+## The turn in which each player ended their turn with reinforcements left (0: none).
+var held_turn: Array[int] = [0, 0]
+## The game-length D6 (0 until rolled).
+var end_roll: int = 0
 
 
 func _init(p_scenario: Scenario = null, p_warbands: Array[Warband] = []) -> void:
@@ -112,4 +147,35 @@ func copy() -> MatchState:
 	result.scratch = scratch.duplicate(true)
 	result.winner = winner
 	result.end_reason = end_reason
+	result.parts = parts.duplicate(true)
+	result.part_notes = part_notes.duplicate()
+	result.confirmed = confirmed.duplicate()
+	result.rolling = rolling
+	result.zone_winner = zone_winner
+	result.markers = markers.duplicate()
+	result.markers_dropped = markers_dropped
+	result.marker_first = marker_first
+	result.tunnels = tunnels.duplicate()
+	result.tunnel_placed = tunnel_placed.duplicate()
+	result.groups_set = groups_set.duplicate()
+	result.reserves = [reserves[0].duplicate(), reserves[1].duplicate()]
+	result.wave_two = [wave_two[0].duplicate(), wave_two[1].duplicate()]
+	result.collapsed = [collapsed[0].duplicate(), collapsed[1].duplicate()]
+	result.held_turn = held_turn.duplicate()
+	result.end_roll = end_roll
 	return result
+
+
+## Brief 026: the state the hash covers beyond the basics (StateHash).
+func hash_data() -> Dictionary:
+	var deeds_done: Dictionary = {}
+	for id: StringName in deeds:
+		deeds_done[String(id)] = deeds[id].duplicate()
+	return {
+		"scenario": scenario.name if scenario != null else "", "parts": parts.duplicate(true), "confirmed": confirmed.duplicate(),
+		"rolling": rolling, "zone_winner": zone_winner, "markers": markers.map(func(p: Vector3) -> Array: return DataReader.vec3(p)),
+		"dropped": markers_dropped, "marker_first": marker_first,
+		"tunnels": tunnels.map(func(p: Vector3) -> Array: return DataReader.vec3(p)), "tunnel_placed": tunnel_placed.duplicate(),
+		"groups_set": groups_set.duplicate(), "reserves": str(reserves), "wave_two": str(wave_two), "collapsed": str(collapsed),
+		"held": held_turn.duplicate(), "end_roll": end_roll, "deeds": deeds_done, "late_list": str(late),
+	}

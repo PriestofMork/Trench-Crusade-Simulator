@@ -1,0 +1,14 @@
+{
+	"name": "Random scenario",
+	"description": "Brief 026; docs/rules/random-scenarios.md: at the start of the match the players roll (or pick) a deployment, a battlefield type, a victory condition and four glorious deeds from data/scenarios/random/parts.json, then play under them. The zones and turns here only stand in until then.",
+	"random": true,
+	"table": {"width": 48, "depth": 48},
+	"zones": [
+		{"name": "West", "rect": [0, 0, 12, 48]},
+		{"name": "East", "rect": [36, 0, 48, 48]}
+	],
+	"deployment": {"zone_roll_off": true, "infiltrators_last": true},
+	"turns": 6,
+	"objectives": [],
+	"vp": []
+}

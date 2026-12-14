@@ -8,7 +8,7 @@ extends RefCounted
 ## it: each side sends its own.
 
 const FOLDERS: Array[String] = [
-	"res://data/rules", "res://data/items", "res://data/units", "res://data/factions", "res://data/scenarios",
+	"res://data/rules", "res://data/items", "res://data/units", "res://data/factions", "res://data/scenarios", "res://data/scenarios/random",
 	"res://data/tables", "res://data/maps", "res://data/private/maps", "res://data/private/items", "res://data/private/units", "res://data/private/factions",
 ]
 const FILES: Array[String] = ["res://data/overrides.json", "res://data/private/overrides.json"]

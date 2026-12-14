@@ -55,6 +55,17 @@ enum Kind {
 	## `model_id` up to `budget` inches in one straight line, or not at all
 	## (LineMoveCommand). `by_id` is the Priest.
 	LINE_MOVE,
+	## Brief 026: `player` places a marker before deployment
+	## (PlaceMarkerCommand): `action_id` is ObjectiveMarkers.OBJECTIVE (Take
+	## and Hold) or ObjectiveMarkers.TUNNEL (their own tunnel marker).
+	PLACE_MARKER,
+	## Brief 026: each player splits their warband into two groups
+	## (SetGroupsCommand), either player first; `player` is EITHER_PLAYER.
+	SPLIT_WARBAND,
+	## Brief 026: `player` places reinforcement `entry` (a warband entry) that
+	## they activated (PlaceReserveCommand); `zone`: the zone it comes in at
+	## (Fog of War), -1 when its rule needs none.
+	PLACE_RESERVE,
 }
 
 ## Means either player may answer.
@@ -109,6 +120,9 @@ var by_id: int = -1
 ## ATTACK_CHOICE (brief 024, Assault Beast): the player may also stop
 ## attacking (ChooseAttackCommand with slot -1).
 var can_stop: bool = false
+## PLACE_RESERVE: the warband entry placed, and its zone (or -1).
+var entry: int = -1
+var zone: int = -1
 
 
 func _init(p_kind: Kind, p_player: int, p_prompt: String = "") -> void:

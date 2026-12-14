@@ -50,13 +50,14 @@ static func data(state: GameState) -> Dictionary:
 	if p != null:
 		result["pending"] = {
 			"kind": int(p.kind), "player": p.player, "model": p.model_id, "budget": p.budget, "prompt": p.prompt,
-			"by": p.by_id, "can_stop": p.can_stop,
+			"by": p.by_id, "can_stop": p.can_stop, "entry": p.entry, "zone": p.zone, "action": String(p.action_id),
 		}
 	var m: MatchState = state.match_state
 	if m != null:
 		result["match"] = {
 			"phase": int(m.phase), "zones": m.zones.duplicate(), "vp": m.vp.duplicate(), "winner": m.winner,
 			"late": m.late_stage, "last_placer": m.last_placer, "to_place": str(m.to_place), "end": m.end_reason,
+			"random": m.hash_data(),
 		}
 	return result
 

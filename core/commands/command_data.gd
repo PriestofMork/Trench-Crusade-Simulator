@@ -40,6 +40,14 @@ static func types() -> Dictionary[String, Callable]:
 		"set_ground": SetGroundCommand.from_data,
 		"set_markers_override": SetMarkersOverride.from_data,
 		"set_warband_flag_override": SetWarbandFlagOverride.from_data,
+		"roll_scenario_part": RollScenarioPartCommand.from_data,
+		"pick_scenario_part": PickScenarioPartCommand.from_data,
+		"confirm_scenario": ConfirmScenarioCommand.from_data,
+		"place_marker": PlaceMarkerCommand.from_data,
+		"set_groups": SetGroupsCommand.from_data,
+		"activate_reserve": ActivateReserveCommand.from_data,
+		"place_reserve": PlaceReserveCommand.from_data,
+		"end_turn": EndTurnCommand.from_data,
 	}
 
 

@@ -36,7 +36,7 @@ static func begin(state: GameState, events: Array[GameEvent]) -> void:
 		return
 	m.zones = [0, 1]
 	events.append(GameEvent.new(GameEvent.Kind.ZONE_CHOSEN, 0, -1, {"zones": m.zones.duplicate(), "zone": m.scenario.zones[0].name}))
-	_begin_placing(state, events)
+	continue_setup(state, events)
 
 
 static func _on_zone_roll_off(state: GameState, result: RollResult, events: Array[GameEvent]) -> void:
@@ -57,8 +57,8 @@ static func zone_error(state: GameState, player: int, zone: int) -> String:
 	var error: String = PendingDecision.check(state, PendingDecision.Kind.CHOOSE_ZONE, player)
 	if error != "":
 		return error
-	if zone < 0 or zone >= state.match_state.scenario.zones.size():
-		return "There is no zone %d." % zone
+	if zone < 0 or zone >= mini(state.match_state.scenario.zone_picks, state.match_state.scenario.zones.size()):
+		return "There is no zone %d to pick." % zone
 	return ""
 
 
@@ -68,13 +68,28 @@ static func choose_zone(state: GameState, player: int, zone: int, events: Array[
 	state.pending = null
 	m.zones[player] = zone
 	m.zones[1 - player] = 1 - zone
+	m.zone_winner = player
 	events.append(GameEvent.new(GameEvent.Kind.ZONE_CHOSEN, player, -1, {"zones": m.zones.duplicate(), "zone": m.scenario.zones[zone].name}))
+	continue_setup(state, events)
+
+
+## Brief 026: after the zones, the set-up steps a random scenario's
+## deployment adds (tunnel markers, splitting the warband), then placing.
+static func continue_setup(state: GameState, events: Array[GameEvent]) -> void:
+	if state.match_state.scenario.reserve_rule == &"tunnels" and ObjectiveMarkers.ask_tunnel(state, events):
+		return
+	if Reserves.ask_groups(state, events):
+		return
 	_begin_placing(state, events)
 
 
 static func _begin_placing(state: GameState, events: Array[GameEvent]) -> void:
 	var m: MatchState = state.match_state
-	var counts: Array[int] = [m.warbands[0].size(), m.warbands[1].size()]
+	# Brief 026: reinforcements are not placed now.
+	var counts: Array[int] = [m.to_place[0].size() + m.late[0].size(), m.to_place[1].size() + m.late[1].size()]
+	if counts[0] == 0 and counts[1] == 0:
+		_finish(state, events)
+		return
 	if counts[0] != counts[1]:
 		var first: int = 0 if counts[0] > counts[1] else 1
 		events.append(GameEvent.new(GameEvent.Kind.DEPLOYMENT_ORDER, first, -1, {
@@ -162,6 +177,12 @@ static func deploy_error(state: GameState, player: int, entry: int, position: Ve
 			error = late.keyword.late_placement_error(state, player, position, base, late.value)
 			if error != "":
 				return error
+			# Brief 026 (Tunnels): more than 8" from the enemy tunnel marker.
+			var split: ReserveRule = Reserves.of(state)
+			if split != null:
+				error = split.late_placement_error(state, player, position, BaseSizes.radius_inches(base))
+				if error != "":
+					return error
 			# Survey the Land (brief 023): enemy abilities may refuse the spot.
 			return Abilities.late_placement_error(state, player, position, base)
 	return ""
@@ -199,6 +220,9 @@ static func _next(state: GameState, player: int, events: Array[GameEvent]) -> vo
 		return
 	if not m.stage_entries(player).is_empty():
 		_ask_deploy(state, player, events)
+		return
+	if not m.late_stage and m.late[0].is_empty() and m.late[1].is_empty():
+		_finish(state, events)
 		return
 	if not m.late_stage and (not m.late[0].is_empty() or not m.late[1].is_empty()):
 		m.late_stage = true

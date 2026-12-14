@@ -23,6 +23,8 @@ static func turn_over(state: GameState, events: Array[GameEvent]) -> void:
 	var first: int = maxi(state.turn.first_player, 0)
 	m.morale_queue = [first, 1 - first]
 	state.turn.player_to_act = -1
+	# Brief 026 (Tunnels): reinforcements not in by now are Out of Action.
+	Reserves.end_of_turn(state, events)
 
 
 ## Runs after every command applied in a match; `events` are its events.
@@ -46,12 +48,16 @@ static func after_command(state: GameState, events: Array[GameEvent]) -> void:
 ## A warband with no models left on the table loses at once (both: a draw).
 static func _wiped_out(state: GameState, events: Array[GameEvent]) -> bool:
 	var m: MatchState = state.match_state
-	if m.phase == MatchState.Phase.DEPLOYMENT:
+	if m.phase == MatchState.Phase.DEPLOYMENT or m.phase == MatchState.Phase.SCENARIO:
 		return false
 	var gone: Array[bool] = [true, true]
 	for model: ModelState in state.models_on_table():
 		if model.is_fighter():
 			gone[model.player] = false
+	# Brief 026: reinforcements still to come keep a warband in the game.
+	for player: int in 2:
+		if Reserves.waiting(state, player):
+			gone[player] = false
 	if not gone[0] and not gone[1]:
 		return false
 	if gone[0] and gone[1]:
@@ -86,7 +92,14 @@ static func _step(state: GameState, events: Array[GameEvent]) -> bool:
 			m.end_step = MatchState.EndStep.NEXT
 			return true
 		MatchState.EndStep.NEXT:
-			if state.turn.turn >= m.scenario.turns:
+			# Brief 026: at the end of turn 5 a D6 ends the game on 1-2.
+			var rolled: bool = m.scenario.end_roll_turn > 0 and state.turn.turn == m.scenario.end_roll_turn
+			if rolled and m.end_roll == 0:
+				var request: RollRequest = RollRequest.d6(-1, -1, -1, &"", "Game length: the game ends on 1-2")
+				request.on_resolved = _on_game_length
+				RollPipeline.start(state, request, events)
+				return true
+			if state.turn.turn >= m.scenario.turns or (rolled and m.end_roll <= 2):
 				for source: VpSource in m.scenario.vp_sources:
 					source.end_of_game(state, m, events)
 				var winner: int = MatchState.DRAW
@@ -101,6 +114,11 @@ static func _step(state: GameState, events: Array[GameEvent]) -> bool:
 			TurnFlow.start_turn(state, events)
 			return true
 	return false
+
+
+static func _on_game_length(state: GameState, result: RollResult, events: Array[GameEvent]) -> void:
+	state.match_state.end_roll = result.total
+	events.append(GameEvent.new(GameEvent.Kind.GAME_LENGTH_ROLLED, -1, -1, {"roll": result.total, "ends": result.total <= 2}))
 
 
 ## Scores `amount` VP for `player` from source `source_id` (`text` says what for).

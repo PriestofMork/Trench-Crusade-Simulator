@@ -26,6 +26,19 @@ func _build() -> void:
 	add(&"hold_your_ground", func() -> VpSource: return HoldYourGroundDeed.new())
 	add(&"suicidal_bravery", func() -> VpSource: return SuicidalBraveryDeed.new())
 	add(&"resist_and_bite", func() -> VpSource: return ResistAndBiteDeed.new())
+	# Brief 026: random scenarios' victory conditions and glorious deeds.
+	add(&"attritional", func() -> VpSource: return AttritionalVp.new())
+	add(&"take_and_hold", func() -> VpSource: return TakeAndHoldVp.new())
+	add(&"risk_it_all", func() -> VpSource: return RiskItAllDeed.new())
+	add(&"live_dangerously", func() -> VpSource: return LiveDangerouslyDeed.new())
+	add(&"killer_instinct", func() -> VpSource: return CountOutOfActionDeed.new("Killer Instinct", 2, Attacks.MELEE))
+	add(&"no_escape", func() -> VpSource: return NoEscapeDeed.new())
+	add(&"show_of_mercy", func() -> VpSource: return ShowOfMercyDeed.new())
+	add(&"reaper", func() -> VpSource: return CountOutOfActionDeed.new("Reaper", 3))
+	add(&"sharpshooter", func() -> VpSource: return SharpshooterDeed.new())
+	add(&"feigned_retreat", func() -> VpSource: return FeignedRetreatDeed.new())
+	add(&"fickle_luck", func() -> VpSource: return FickleLuckDeed.new())
+	add(&"head_hunter", func() -> VpSource: return CountOutOfActionDeed.new("Head Hunter", 2, Attacks.RANGED))
 
 
 ## Registers `factory` (returning a new VpSource) under `id`.

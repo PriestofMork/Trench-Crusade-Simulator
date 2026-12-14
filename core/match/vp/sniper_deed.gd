@@ -33,12 +33,12 @@ func observe(state: GameState, match_state: MatchState, event: GameEvent, events
 	if pair.is_empty():
 		return
 	var target: ModelState = pair[1]
-	if target.unit == null or not target.unit.tags().has(keyword):
+	if keyword != "" and (target.unit == null or not target.unit.tags().has(keyword)):
 		return
 	var applied: Array = event.data.get(Cause.ATTACK_MODIFIERS, [])
 	for needed: StringName in modifiers:
 		if not applied.has(needed):
 			return
-	complete(match_state, pair[0].player, "Model %d took %s model %d Out of Action at long range in cover." % [
-		pair[0].id, keyword, target.id
+	complete(match_state, pair[0].player, "Model %d took %smodel %d Out of Action at long range in cover." % [
+		pair[0].id, keyword + " " if keyword != "" else "", target.id
 	], events)

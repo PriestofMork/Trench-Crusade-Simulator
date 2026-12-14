@@ -36,6 +36,11 @@ static func reason(state: GameState, player: int) -> String:
 		total += 1
 		if model.down or not model.on_table():
 			out += 1
+	# Brief 026: reinforcements off the table count from the start (ruling);
+	# those that never came in count as Out of Action.
+	var reserve: Array[int] = Reserves.morale_counts(state, player)
+	total += reserve[0]
+	out += reserve[1]
 	# Site of Worship (brief 023): each Field Shrine on the table counts as
 	# extra standing models (Deployables.morale_bonus()).
 	var bonus: int = Deployables.morale_bonus(state, player)

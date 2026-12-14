@@ -64,8 +64,12 @@ func apply(state: GameState) -> Array[GameEvent]:
 			ids.append(state.terrain[index].id)
 		m.objective_pieces.append(ids)
 	state.match_state = m
-	events.append(GameEvent.new(GameEvent.Kind.MATCH_SET_UP, -1, -1, {"scenario": scenario.name}))
-	Deployment.begin(state, events)
+	events.append(GameEvent.new(GameEvent.Kind.MATCH_SET_UP, -1, -1, {"scenario": scenario.name, "random": scenario.random}))
+	# Brief 026: a random scenario's parts are rolled first.
+	if scenario.random:
+		RandomSetup.begin(state, events)
+	else:
+		Deployment.begin(state, events)
 	return events
 
 

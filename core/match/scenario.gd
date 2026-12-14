@@ -45,6 +45,24 @@ var objectives: Array[Objective] = []
 ## Configured VP sources, in scoring order (stateless; see VpSource).
 var vp_sources: Array[VpSource] = []
 
+## Brief 026 (random scenarios). "random": true in data: the match starts by
+## rolling its parts (RandomSetup), which then make the scenario played.
+var random: bool = false
+## A scenario built from rolled parts (RandomScenario): the parts, as
+## {"deployment", "battlefield", "victory", "deeds": [4 ids]}; empty otherwise.
+var parts: Dictionary = {}
+## The briefing lines shown for it.
+var briefing: PackedStringArray = PackedStringArray()
+## The reserve rule of its deployment (ReserveRules: &"tunnels", ...), or &"".
+var reserve_rule: StringName = &""
+## At the end of this turn a D6 is rolled; on 1-2 the game ends (0: none).
+var end_roll_turn: int = 0
+## Objective markers the players set up before deployment (Take and Hold), 0 for none.
+var markers: int = 0
+## How many of `zones` the players pick from (the first ones); the others
+## only take reinforcements (Fog of War's North and South).
+var zone_picks: int = 2
+
 
 ## The scenario files of data/scenarios/, sorted.
 static func files(folder: String = FOLDER) -> PackedStringArray:
@@ -119,6 +137,7 @@ static func parse(
 	else:
 		scenario.zone_roll_off = bool(deployment.get("zone_roll_off", false))
 		scenario.infiltrators_last = bool(deployment.get("infiltrators_last", true))
+	scenario.random = bool(data.get("random", false))
 
 	var turns: Variant = data.get("turns", 4)
 	if not (turns is int or turns is float) or int(turns) < 1 or float(turns) != floorf(float(turns)):

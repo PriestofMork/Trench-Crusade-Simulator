@@ -51,8 +51,12 @@ static func answer_choice(state: GameState, amounts: Array[int], events: Array[G
 	state.pending = null
 	roll.current_choice = null
 	roll.next_choice += 1
+	var keys: Array[StringName] = []
+	for option: RollChoice.Option in choice.options:
+		keys.append(option.key)
 	var event: GameEvent = GameEvent.new(GameEvent.Kind.ROLL_CHOICE_MADE, choice.player, choice.model_id, {
-		"amount": amount, "amounts": amounts.duplicate(), "provider": choice.provider_id, "label": choice.label, "modifiers": added
+		"amount": amount, "amounts": amounts.duplicate(), "provider": choice.provider_id, "label": choice.label, "modifiers": added,
+		"keys": keys,
 	})
 	event.roll = roll
 	events.append(event)

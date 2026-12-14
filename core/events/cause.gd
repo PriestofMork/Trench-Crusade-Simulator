@@ -16,6 +16,8 @@ const CAUSE_ID: String = "cause_id"
 const ATTACK_KIND: String = "attack_kind"
 const ATTACK_MODIFIERS: String = "attack_modifiers"
 const VIA_FALL: String = "via_fall"
+## Brief 026: true when the attack was a BLAST attack (Sharpshooter does not count it).
+const BLAST: String = "blast"
 ## Context id on a roll request: the cause it carries on (the injury roll of
 ## a fall an attack caused).
 const CONTEXT: StringName = &"cause"
@@ -28,10 +30,13 @@ static func of_request(request: RollRequest) -> Dictionary:
 		return (request.context[CONTEXT] as Dictionary).duplicate()
 	if request.actor_id != -1 and request.context.has(Attacks.ATTACK_KIND):
 		var modifiers: Array = request.context.get(Attacks.ATTACK_MODIFIERS, [])
-		return {
+		var cause: Dictionary = {
 			CAUSE_ID: request.actor_id, ATTACK_KIND: request.context[Attacks.ATTACK_KIND],
 			ATTACK_MODIFIERS: modifiers.duplicate(),
 		}
+		if request.context.has(Attacks.BLAST_POINT):
+			cause[BLAST] = true
+		return cause
 	return {}
 
 

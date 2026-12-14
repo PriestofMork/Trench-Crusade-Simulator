@@ -38,6 +38,14 @@ func _samples() -> Array[Command]:
 		SetDownOverride.new(2, true),
 		SetMarkersOverride.new(1, &"blessing", 4),
 		SetWarbandFlagOverride.new(1, &"all_success_rolls_risky", true),
+		RollScenarioPartCommand.new(0, "deeds"),
+		PickScenarioPartCommand.new(0, "deed2", "reaper"),
+		ConfirmScenarioCommand.new(1, {"deployment": "tunnels", "battlefield": "trench_lines", "victory": "take_and_hold", "deeds": ["reaper", "no_escape", "fickle_luck", "sharpshooter"]}),
+		PlaceMarkerCommand.new(1, 20.5, 30.25),
+		SetGroupsCommand.new(0, [3, 1] as Array[int]),
+		ActivateReserveCommand.new(1, 4),
+		PlaceReserveCommand.new(0, Vector3(28, 0, 19.5)),
+		EndTurnCommand.new(1),
 	]
 
 

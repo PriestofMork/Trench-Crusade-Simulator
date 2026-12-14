@@ -97,7 +97,7 @@ static func _start_one(state: GameState, model: ModelState, events: Array[GameEv
 	var t: TurnState = state.turn
 	t.active_model_id = model.id
 	t.activated[model.id] = true
-	events.append(GameEvent.new(GameEvent.Kind.ACTIVATION_STARTED, model.player, model.id))
+	events.append(GameEvent.new(GameEvent.Kind.ACTIVATION_STARTED, model.player, model.id, {"at": model.position}))
 	if model.down:
 		model.down = false
 		t.stood_up = true
@@ -284,7 +284,8 @@ static func has_unactivated(state: GameState, player: int) -> bool:
 	for model: ModelState in state.models:
 		if model.player == player and model.is_fighter() and not state.turn.has_activated(model.id):
 			return true
-	return false
+	# Brief 026: reinforcements still to come in count as activations.
+	return Reserves.can_bring_in(state, player)
 
 
 ## Why `player` may not act with `model` now (start its activation or carry
@@ -322,6 +323,11 @@ static func activation_error(state: GameState, player: int, model: ModelState) -
 		if forced != null and forced.player == player and forced.is_fighter() and not t.has_activated(forced.id):
 			return "Hold Your Fire!: the next activation must be model %d." % forced.id
 	return ""
+
+
+## Brief 026: the next go, to `preferred` if they have an activation left.
+static func hand_over(state: GameState, preferred: int, events: Array[GameEvent]) -> void:
+	_hand_over(state, preferred, events)
 
 
 static func _hand_over(state: GameState, preferred: int, events: Array[GameEvent]) -> void:

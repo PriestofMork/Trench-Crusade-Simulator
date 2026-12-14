@@ -1,0 +1,40 @@
+{
+	"description": "Brief 026; docs/rules/random-scenarios.md: the rolled parts of a random scenario. Table 48in x 48in; x runs West (0) to East (48), z North (0) to South (48). Zones as rectangles [x0, z0, x1, z1] or polygons. 'reserves' names a registered reserve rule (ReserveRules); 'infiltrators': own (their own rules), normal (they deploy normally). 'vp' lists VP sources as in a scenario file; 'deed_vp' is what each glorious deed is worth.",
+	"table": {"width": 48, "depth": 48},
+	"deployments": [
+		{"id": "standard", "name": "Standard Deployment", "d6": 1, "turns": 6, "end_roll_turn": 5, "infiltrators": "own",
+			"zones": [{"name": "West", "rect": [0, 0, 12, 48]}, {"name": "East", "rect": [36, 0, 48, 48]}]},
+		{"id": "flank_attack", "name": "Flank Attack", "d6": 2, "turns": 6, "end_roll_turn": 5, "infiltrators": "own",
+			"zones": [{"name": "West (north half)", "rect": [0, 0, 12, 24]}, {"name": "East (south half)", "rect": [36, 24, 48, 48]}]},
+		{"id": "tunnels", "name": "Tunnels", "d6": 3, "turns": 6, "end_roll_turn": 5, "infiltrators": "own", "reserves": "tunnels",
+			"zones": [{"name": "West", "rect": [0, 0, 12, 48]}, {"name": "East", "rect": [36, 0, 48, 48]}]},
+		{"id": "fog_of_war", "name": "Fog of War", "d6": 4, "turns": 6, "end_roll_turn": 5, "infiltrators": "own", "reserves": "fog_of_war",
+			"zones": [
+				{"name": "West", "rect": [0, 12, 12, 36]}, {"name": "East", "rect": [36, 12, 48, 36]},
+				{"name": "North", "rect": [12, 0, 36, 12]}, {"name": "South", "rect": [12, 36, 36, 48]}
+			]},
+		{"id": "chance_encounter", "name": "Chance Encounter", "d6": 5, "turns": 6, "end_roll_turn": 0, "infiltrators": "normal", "reserves": "chance_encounter",
+			"zones": [{"name": "West", "rect": [0, 0, 9, 48]}, {"name": "East", "rect": [39, 0, 48, 48]}]},
+		{"id": "long_distance", "name": "Long-Distance Battle", "d6": 6, "turns": 6, "end_roll_turn": 0, "infiltrators": "own",
+			"zones": [{"name": "North-west", "polygon": [[0, 0], [8, 0], [0, 8]]}, {"name": "South-east", "polygon": [[48, 48], [40, 48], [48, 40]]}]}
+	],
+	"battlefields": [
+		{"id": "no_mans_land", "name": "No Man's Land", "d6": [1, 2, 3]},
+		{"id": "decimated_ruins", "name": "Decimated Ruins", "d6": [4, 5]},
+		{"id": "trench_lines", "name": "Trench Lines", "d6": [6]}
+	],
+	"victory_conditions": [
+		{"id": "attritional_battle", "name": "Attritional Battle", "d6": 1, "built": true, "deed_vp": 10,
+			"vp": [{"source": "attritional"}]},
+		{"id": "breakthrough", "name": "Breakthrough", "d6": 2, "built": false},
+		{"id": "over_the_top", "name": "Over the Top", "d6": 3, "built": false, "banned_with": ["chance_encounter"]},
+		{"id": "retrieve", "name": "Retrieve", "d6": 4, "built": false},
+		{"id": "sabotage", "name": "Sabotage", "d6": 5, "built": false},
+		{"id": "take_and_hold", "name": "Take and Hold", "d6": 6, "built": true, "deed_vp": 1, "markers": 6,
+			"vp": [{"source": "take_and_hold", "turn": 3, "turn_vp": 3, "end_vp": 5}]}
+	],
+	"deeds": {
+		"A": ["risk_it_all", "live_dangerously", "killer_instinct", "no_escape", "cast_them_down", "show_of_mercy"],
+		"B": ["bloodletting", "reaper", "sharpshooter", "feigned_retreat", "fickle_luck", "head_hunter"]
+	}
+}

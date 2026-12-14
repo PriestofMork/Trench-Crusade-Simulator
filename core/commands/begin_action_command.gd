@@ -143,6 +143,10 @@ static func _unavailable_reason(state: GameState, model: ModelState, p_action_id
 	if action.ability != &"" and not model.has_ability(action.ability):
 		return "Model %d does not have %s." % [model.id, action.label]
 	var t: TurnState = state.turn
+	# Brief 026 (Tunnels): no Dash in the activation a reinforcement comes in.
+	var reserve_error: String = Reserves.action_error(state, model, p_action_id)
+	if reserve_error != "":
+		return reserve_error
 	if t.active_model_id == model.id:
 		if t.action_used(p_action_id) and not action.behaviour.repeat_allowed(state, model, action):
 			return "%s has already been used this activation." % action.label

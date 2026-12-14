@@ -147,6 +147,26 @@ enum Kind {
 	## A model is blown away by an explosion (`model_id`, "distance", "from",
 	## "to", "reason"; Mighty Explosion).
 	BLOWN_AWAY,
+	## Brief 026, random scenarios. A part was rolled or chosen ("part",
+	## "id", "name", "by_hand", "note").
+	SCENARIO_PART_SET,
+	## `player` confirmed the parts (both: the scenario is set, "briefing").
+	SCENARIO_CONFIRMED,
+	## A marker was placed ("kind": ObjectiveMarkers.OBJECTIVE or TUNNEL, "at").
+	MARKER_PLACED,
+	## An objective marker could not be placed anywhere and is dropped ("text").
+	MARKER_DROPPED,
+	## `player` split their warband ("second": the second group's entries).
+	GROUPS_SET,
+	## `player` activated reinforcement "entry" ("zone": where it comes in, "text").
+	RESERVE_ACTIVATED,
+	## `player` ended their turn with reinforcements still off the table.
+	RESERVES_HELD,
+	## `player`'s reinforcements not placed in time are Out of Action
+	## ("entries", "text"; Tunnels, end of turn 3).
+	RESERVES_COLLAPSED,
+	## The game-length D6 ("roll", "ends": whether the game ends now).
+	GAME_LENGTH_ROLLED,
 }
 
 var kind: Kind
