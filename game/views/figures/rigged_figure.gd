@@ -51,6 +51,7 @@ static func create(
 	melee: bool, fits: FigureFits, path: String
 ) -> FigureView:
 	var start: int = Time.get_ticks_usec()
+	library = library.for_unit(model.unit.id)
 	var scene: PackedScene = load(path) as PackedScene
 	var body: Node3D = scene.instantiate() as Node3D if scene != null else null
 	var skeleton: Skeleton3D = RigPosing.skeleton_of(body) if body != null else null

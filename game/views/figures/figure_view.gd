@@ -70,6 +70,8 @@ static func create(
 ) -> FigureView:
 	if model.unit == null:
 		return null
+	# A faction's own versions of shared items (FigureLibrary.for_unit()).
+	library = library.for_unit(model.unit.id)
 	var ids: Array[StringName] = model.weapons + model.equipment
 	if fits == null:
 		fits = FigureFits.standard()

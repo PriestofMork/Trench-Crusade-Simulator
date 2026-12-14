@@ -137,6 +137,7 @@ var _shield_node: Node3D = null
 var _shield_frame: Transform3D = Transform3D.IDENTITY
 var _rider_node: Node3D = null
 var _alone_box: CheckBox = null
+var _plain_library: FigureLibrary = null
 ## Clickable boxes (world AABBs): handle or weapon key to boxes.
 var _boxes: Dictionary[String, Array] = {}
 
@@ -1098,6 +1099,10 @@ func _change(action: Callable) -> void:
 
 func pick_unit(id: StringName) -> void:
 	unit_id = id
+	# The unit's faction's own versions of shared items.
+	if _plain_library == null:
+		_plain_library = library
+	library = _plain_library.for_unit(id)
 	picked = ""
 	_build_figure()
 	_categories_shown = _mode_categories()

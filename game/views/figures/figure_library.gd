@@ -21,6 +21,11 @@ extends RefCounted
 ## item picks other poses):
 ##   "rigged": {"folder": "res://assets/glbModels/rigged/", "stances": "stances.glb",
 ##              "units": {"lieutenant": "Lieutenant.glb"}}
+##
+## Faction versions of shared items: a faction's units draw its own scene
+## for an item id both factions have (for_unit()):
+##   "factions": {"heretic_legion": {"units": ["heretic_trooper", ...],
+##                                   "items": {"trench_shield": "HL-Trench-Shield.tscn"}}}
 
 const FILE: String = "res://data/private/models.json"
 
@@ -30,6 +35,11 @@ var _folder: String = ""
 var _units: Dictionary = {}
 var _items: Dictionary = {}
 var _rigged: Dictionary = {}
+var _factions: Dictionary = {}
+## The faction this library is the view of ("" none: every faction's
+## shared items as the plain mapping has them).
+var faction: String = ""
+var _views: Dictionary[String, FigureLibrary] = {}
 
 
 func _init(data: Dictionary = {}) -> void:
@@ -37,6 +47,30 @@ func _init(data: Dictionary = {}) -> void:
 	_units = data.get("units", {})
 	_items = data.get("items", {})
 	_rigged = data.get("rigged", {})
+	_factions = data.get("factions", {})
+
+
+## The library as `unit_id`'s faction sees it: its own versions of shared
+## items in place of the plain ones. Itself if the unit has no faction here.
+func for_unit(unit_id: StringName) -> FigureLibrary:
+	for name_: String in _factions:
+		var entry: Dictionary = _factions[name_]
+		if not (entry.get("units", []) as Array).has(String(unit_id)):
+			continue
+		if name_ == faction:
+			return self
+		if not _views.has(name_):
+			var view: FigureLibrary = FigureLibrary.new()
+			view._folder = _folder
+			view._units = _units
+			view._rigged = _rigged
+			view._factions = _factions
+			view._items = _items.duplicate()
+			view._items.merge(entry.get("items", {}), true)
+			view.faction = name_
+			_views[name_] = view
+		return _views[name_]
+	return self
 
 
 ## The library of the mapping file (read once; empty if there is none).

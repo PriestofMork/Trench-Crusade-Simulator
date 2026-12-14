@@ -17,6 +17,11 @@ extends SceneTree
 ## standard names first, and the profile's own names are taken as they are.
 ## Bones that match nothing (spine_02, neck_02, metacarpals, twist bones)
 ## are kept and left alone.
+##
+## Two more schemes are read as well: the profile's names with an
+## underscore after the side ("Left_UpperArm", "Left_ThumbProximal": the
+## Heretic Legion rigs and the second Combat Engineer) and Mixamo's
+## ("mixamorig:LeftArm": the second Combat Medic).
 
 ## The standard (UE5 Mannequin) names to the profile's.
 const STANDARD: Dictionary[String, String] = {
@@ -119,6 +124,37 @@ func _names() -> Dictionary[String, String]:
 				result["%s_%02d_%s" % [finger, i + 1, side]] = prefix + FINGERS[finger] + parts[i]
 	for legacy: String in LEGACY:
 		result[legacy] = result[LEGACY[legacy]]
+	# "Left_UpperArm": the profile's names, an underscore after the side;
+	# the thumb's three bones are its metacarpal, proximal and distal.
+	for side: String in ["Left", "Right"]:
+		for part: String in ["Shoulder", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot", "Toes"]:
+			result["%s_%s" % [side, part]] = side + part
+		var thumb: Array[String] = ["Proximal", "Intermediate", "Distal"]
+		for i: int in 3:
+			result["%s_Thumb%s" % [side, thumb[i]]] = side + "Thumb" + THUMB_PARTS[i]
+		for finger: String in ["Index", "Middle", "Ring", "Pinky"]:
+			for part: String in FINGER_PARTS:
+				result["%s_%s%s" % [side, finger, part]] = side + ("Little" if finger == "Pinky" else finger) + part
+	# Mixamo, with ":" as delivered or "_" as an importer may make it.
+	var mixamo: Dictionary[String, String] = {
+		"Hips": "Hips", "Spine": "Spine", "Spine1": "Chest", "Spine2": "UpperChest", "Neck": "Neck", "Head": "Head",
+	}
+	for side: String in ["Left", "Right"]:
+		mixamo[side + "Shoulder"] = side + "Shoulder"
+		mixamo[side + "Arm"] = side + "UpperArm"
+		mixamo[side + "ForeArm"] = side + "LowerArm"
+		mixamo[side + "Hand"] = side + "Hand"
+		mixamo[side + "UpLeg"] = side + "UpperLeg"
+		mixamo[side + "Leg"] = side + "LowerLeg"
+		mixamo[side + "Foot"] = side + "Foot"
+		mixamo[side + "ToeBase"] = side + "Toes"
+		for i: int in 3:
+			mixamo["%sHandThumb%d" % [side, i + 1]] = side + "Thumb" + THUMB_PARTS[i]
+			for finger: String in ["Index", "Middle", "Ring", "Pinky"]:
+				mixamo["%sHand%s%d" % [side, finger, i + 1]] = side + ("Little" if finger == "Pinky" else finger) + FINGER_PARTS[i]
+	for name_: String in mixamo:
+		result["mixamorig:" + name_] = mixamo[name_]
+		result["mixamorig_" + name_] = mixamo[name_]
 	return result
 
 
