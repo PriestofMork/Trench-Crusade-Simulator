@@ -50,6 +50,12 @@ const USER_FILE: String = "user://figure_fits.json"
 const VERSION: int = 2
 
 static var _standard: FigureFits = null
+## Base poses of rigs sculpted in a T-pose (tools/rig/make_base_pose.gd): rig
+## key to {"bones": local rotations of the standing figure, its hands
+## gripping; "relaxed": the fingers of an empty hand}. Its own file, so the
+## fitting room's saving never touches it.
+const BASE_FILE: String = "res://data/private/base_poses.json"
+static var _bases: Variant = null
 
 var data: Dictionary = {}
 ## The file it is saved to ("" for one that is not saved).
@@ -273,6 +279,25 @@ func item_scale(rig: String) -> float:
 
 
 ## The rig's pose for a PoseCategory (raw: "bones", "weapon", "shield"), or {}.
+## The rig's base pose (BASE_FILE), or {} for a rig standing as sculpted.
+func base_record(rig: String) -> Dictionary:
+	return base_poses().get(rig, {})
+
+
+## Every base pose (read once; reload_base_poses() reads the file again).
+static func base_poses() -> Dictionary:
+	if _bases == null:
+		var errors: PackedStringArray = PackedStringArray()
+		_bases = DataFile.read_object(BASE_FILE, errors) if FileAccess.file_exists(BASE_FILE) else {}
+		if not _bases is Dictionary:
+			_bases = {}
+	return _bases
+
+
+static func reload_base_poses() -> void:
+	_bases = null
+
+
 func pose_record(rig: String, category: String) -> Dictionary:
 	return _rig(rig).get("poses", {}).get(category, {})
 

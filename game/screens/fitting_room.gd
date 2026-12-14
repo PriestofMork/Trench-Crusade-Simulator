@@ -331,7 +331,10 @@ func _apply_pose() -> void:
 	if _skeleton == null:
 		return
 	var record: Dictionary = _record()
-	RiggedFigure.apply_pose(_skeleton, record)
+	var base: Dictionary = fits.base_record(_rig_key)
+	RiggedFigure.apply_pose(_skeleton, record, base)
+	if not PoseCategory.two_handed(category) and left_id == &"":
+		RigPosing.relax_hand(_skeleton, RigPosing.LEFT, base)
 	var right_hand: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.GRIP_R])
 	var left_hand: GripMarks.Hand = RigPosing.posed(_skeleton, _sockets[RigPosing.GRIP_L])
 	var two: bool = PoseCategory.two_handed(category)

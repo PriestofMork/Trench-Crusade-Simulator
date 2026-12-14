@@ -345,7 +345,33 @@ static func _aim(skeleton: Skeleton3D, bone: int, child: int, at: Vector3) -> vo
 ## pose its skin was bound in, which is the delivered file's, turned about
 ## the vertical to face the front (+Z) as its rest does (the import's rest
 ## fixer may turn it). Bones without a bind keep their rest under their parent.
-static func base_pose(skeleton: Skeleton3D) -> void:
+## `base` (FigureFits.base_record()): a rig sculpted in a T-pose stands in
+## its base pose instead, its hands gripping.
+static func base_pose(skeleton: Skeleton3D, base: Dictionary = {}) -> void:
+	_bind_pose(skeleton)
+	_write_rotations(skeleton, base.get("bones", {}))
+
+
+## Opens `side`'s fingers to the base pose's empty hand (a hand holding
+## nothing); nothing for a rig without one.
+static func relax_hand(skeleton: Skeleton3D, side: String, base: Dictionary) -> void:
+	var relaxed: Dictionary = base.get("relaxed", {})
+	var own: Dictionary = {}
+	for name_: String in relaxed:
+		if name_.begins_with(side):
+			own[name_] = relaxed[name_]
+	_write_rotations(skeleton, own)
+
+
+static func _write_rotations(skeleton: Skeleton3D, bones: Dictionary) -> void:
+	for name_: String in bones:
+		var bone: int = skeleton.find_bone(name_)
+		var q: Array = bones[name_]
+		if bone != -1 and q.size() == 4:
+			skeleton.set_bone_pose_rotation(bone, Quaternion(float(q[0]), float(q[1]), float(q[2]), float(q[3])).normalized())
+
+
+static func _bind_pose(skeleton: Skeleton3D) -> void:
 	skeleton.reset_bone_poses()
 	var bind: Dictionary[int, Transform3D] = {}
 	for mesh: Node in skeleton.find_children("*", "MeshInstance3D", true, false):

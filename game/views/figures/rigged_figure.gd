@@ -194,7 +194,7 @@ static func scale_for_base(mm: int, fits: FigureFits, key: String, skeleton: Ske
 ## on its base pose, where it is left).
 static func sockets_for(skeleton: Skeleton3D, fits: FigureFits, key: String) -> Dictionary[String, RigPosing.Socket]:
 	var sockets: Dictionary[String, RigPosing.Socket] = {}
-	RigPosing.base_pose(skeleton)
+	RigPosing.base_pose(skeleton, fits.base_record(key))
 	for name_: String in RigPosing.SOCKETS:
 		sockets[name_] = RigPosing.socket(skeleton, name_, fits.socket_record(key, name_))
 	return sockets
@@ -216,7 +216,8 @@ static func pose_figure(
 	for name_: String in sockets:
 		if sockets[name_].standard:
 			pose.standard_sockets.append(name_)
-	RigPosing.base_pose(skeleton)
+	var base: Dictionary = fits.base_record(rig)
+	RigPosing.base_pose(skeleton, base)
 	# A model that may wield a two-handed melee weapon in one hand (STRONG)
 	# does (owner feedback).
 	var one_handed: int = -1
@@ -244,7 +245,7 @@ static func pose_figure(
 		pose.category = PoseCategory.ONE_HANDED
 	var record: Dictionary = fits.pose_record(rig, pose.category) if pose.category != "" else {}
 	pose.posed = not record.is_empty()
-	apply_pose(skeleton, record)
+	apply_pose(skeleton, record, base)
 	var k: float = fits.item_scale(rig) / scale
 	var right_hand: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_R])
 	var left_hand: GripMarks.Hand = RigPosing.posed(skeleton, sockets[RigPosing.GRIP_L])
@@ -282,6 +283,12 @@ static func pose_figure(
 			pose.held_by[i] = RigPosing.GRIP_L
 			if stored is Transform3D and pose.posed:
 				ArmIK.attach(skeleton, RigPosing.LEFT, sockets[RigPosing.GRIP_L], frame * Vector3(PoseCategory.points(fits, own)[0]))
+	# An empty hand rests open (rigs with a base pose; the others as sculpted).
+	if pose.main == -1:
+		RigPosing.relax_hand(skeleton, RigPosing.RIGHT, base)
+	var left_holds: bool = pose.off != -1 or (pose.main != -1 and pose.category != PoseCategory.ONE_HANDED)
+	if not left_holds:
+		RigPosing.relax_hand(skeleton, RigPosing.LEFT, base)
 	_sheathe(skeleton, items, gear.grips, sockets, scale, frames, placements, fits.item_scale(rig))
 	# A bayonet goes where its weapon is, held or slung: on the category's
 	# frame as fitted there (PoseCategory.attach_fit()).
@@ -305,9 +312,10 @@ static func pose_figure(
 
 
 ## Sets a saved pose (FigureFits.pose_record()) on `skeleton`, from its base
-## pose: its bones (the hands as sculpted). {}: the base pose alone.
-static func apply_pose(skeleton: Skeleton3D, record: Dictionary) -> void:
-	RigPosing.base_pose(skeleton)
+## pose: its bones (the hands as sculpted, or the base pose's grip). {}: the
+## base pose alone. `base`: FigureFits.base_record().
+static func apply_pose(skeleton: Skeleton3D, record: Dictionary, base: Dictionary = {}) -> void:
+	RigPosing.base_pose(skeleton, base)
 	ArmIK.write_bones(skeleton, record.get("bones", {}))
 
 
