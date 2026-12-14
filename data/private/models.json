@@ -11,7 +11,13 @@
 			"sniper_priest": "Sniper-Priest.glb",
 			"combat_medic": "Combat-Medic.glb",
 			"combat_engineer": "Combat-Engineer.glb",
-			"trench_cleric": "Trench-Cleric.glb"
+			"trench_cleric": "Trench-Cleric.glb",
+			"wretched": "Wretched.glb",
+			"heretic_priest": "Heretic-Priest.glb",
+			"heretic_chorister": "Heretic-Chorister.glb",
+			"death_commando": "Death-Commando.glb",
+			"anointed_heavy_infantry": "Anointed-Heavy-Infantry.glb",
+			"heretic_trooper": "Heretic-Trooper.glb"
 		},
 		"hands": "hand_poses.glb"
 	},
@@ -50,6 +56,12 @@
 		},
 		"sniper_priest": {
 			"plain": "Sniper-Priest.tscn"
+		},
+		"artillery_witch": {
+			"plain": "Artillery-Witch.tscn"
+		},
+		"war_wolf_assault_beast": {
+			"plain": "War-Wolf.tscn"
 		}
 	},
 	"items": {
@@ -95,6 +107,44 @@
 			"carry": "Hip",
 			"pose": "one_handed",
 			"attach": "ranged"
+		},
+		"tartarus_claws": {
+			"scene": "Tartarus-Claw.tscn",
+			"pose": "one_handed"
+		},
+		"silenced_pistol": "Silenced-Pistol.tscn",
+		"sacrificial_blade": "Sacrificial-Blade.tscn",
+		"hellblade": "Hellblade.tscn",
+		"blasphemous_staff": "Blasphemous-Staff.tscn",
+		"anti_materiel_rifle": "Anti-Materiel-Rifle.tscn",
+		"shovel": {
+			"scene": "Shovel.tscn",
+			"carry": "Hip"
+		},
+		"misericordia": "Misericordia.tscn"
+	},
+	"factions": {
+		"heretic_legion": {
+			"units": [
+				"anointed_heavy_infantry",
+				"artillery_witch",
+				"death_commando",
+				"heretic_chorister",
+				"heretic_priest",
+				"heretic_trooper",
+				"war_wolf_assault_beast",
+				"wretched"
+			],
+			"items": {
+				"great_hammer_maul": {
+					"scene": "HL-Great-Hammer.tscn",
+					"pose": "pole"
+				},
+				"greatsword_greataxe": "Executioner-Axe.tscn",
+				"trench_shield": "HL-Trench-Shield.tscn",
+				"troop_flag": "HL-Troop-Flag.tscn",
+				"musical_instrument": "HL-Music-Instrument.tscn"
+			}
 		}
 	}
 }

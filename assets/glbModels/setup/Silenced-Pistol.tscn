@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Silenced-Pistol.glb" id="1"]
+
+[node name="Silenced-Pistol" type="Node3D"]
+
+[node name="Silenced-Pistol" type="Node3D" parent="." instance=ExtResource("1")]
+transform = Transform3D(-0.000590096, -8.32501e-05, -0.414817, -0.114763, 0.398627, 8.32551e-05, 0.398626, 0.114763, -0.000590096, 0.000347634, -0.0915747, 0.125679)

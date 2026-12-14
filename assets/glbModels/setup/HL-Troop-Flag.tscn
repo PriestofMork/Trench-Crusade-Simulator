@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/HL-Troop-Flag.glb" id="1"]
+
+[node name="HL-Troop-Flag" type="Node3D"]
+
+[node name="HL-Troop-Flag" type="Node3D" parent="." instance=ExtResource("1")]
+transform = Transform3D(1.59998, -0.027466, 0.000197072, 0.027466, 1.59982, -0.0229607, 0.000197072, 0.0229607, 1.60005, 0.00241115, -0.400009, 0.00727183)

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Anti-Materiel-Rifle.glb" id="1"]
+
+[node name="Anti-Materiel-Rifle" type="Node3D"]
+
+[node name="Anti-Materiel-Rifle" type="Node3D" parent="." instance=ExtResource("1")]
+transform = Transform3D(-0.000671333, -1.23235e-05, -1.05657, -0.0387799, 1.05586, 1.23252e-05, 1.05586, 0.0387799, -0.000671333, -1.57479e-05, -0.0608785, 0.251421)

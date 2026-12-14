@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Misericordia.glb" id="1"]
+
+[node name="Misericordia" type="Node3D"]
+
+[node name="Misericordia" type="Node3D" parent="." instance=ExtResource("1")]
+transform = Transform3D(-0.216982, 0.221375, -0.000433474, -0.213003, -0.20861, 0.0848511, 0.0603053, 0.0596923, 0.298141, -0.11002, 0.271473, -0.0337009)

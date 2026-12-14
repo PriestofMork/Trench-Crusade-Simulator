@@ -3,18 +3,18 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://davoestiea4qd"
-path="res://.godot/imported/Combat-Medic_Combat-Medic_basecolor.jpg-e99a2eafc1df5f7b112d597a26d1c9d0.ctex"
+path="res://.godot/imported/Combat-Medic_combat-medic_basecolor.jpg-35f14be8a10fdf1337e050a788534c4e.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "fd58c918e0f1fb0b67abae47df13666e"
+"md5": "f367e74c767e92274095b8706d393191"
 }
 
 [deps]
 
-source_file="res://assets/glbModels/rigged/Combat-Medic_Combat-Medic_basecolor.jpg"
-dest_files=["res://.godot/imported/Combat-Medic_Combat-Medic_basecolor.jpg-e99a2eafc1df5f7b112d597a26d1c9d0.ctex"]
+source_file="res://assets/glbModels/rigged/Combat-Medic_combat-medic_basecolor.jpg"
+dest_files=["res://.godot/imported/Combat-Medic_combat-medic_basecolor.jpg-35f14be8a10fdf1337e050a788534c4e.ctex"]
 
 [params]
 

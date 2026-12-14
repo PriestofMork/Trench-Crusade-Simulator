@@ -3,18 +3,18 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn1dy1d5x2b06"
-path="res://.godot/imported/Combat-Engineer_Combat-Engineer_basecolor.jpg-1d3587c9d79828c5393ff972955f206f.ctex"
+path="res://.godot/imported/Combat-Engineer_combat-engineer_basecolor.jpg-44ca18bc87a55fb4187b7b5edfee664b.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "ec593d63368ee08d946a97cf4a5d2584"
+"md5": "c682215614c0b9f9987a537c8945bf01"
 }
 
 [deps]
 
-source_file="res://assets/glbModels/rigged/Combat-Engineer_Combat-Engineer_basecolor.jpg"
-dest_files=["res://.godot/imported/Combat-Engineer_Combat-Engineer_basecolor.jpg-1d3587c9d79828c5393ff972955f206f.ctex"]
+source_file="res://assets/glbModels/rigged/Combat-Engineer_combat-engineer_basecolor.jpg"
+dest_files=["res://.godot/imported/Combat-Engineer_combat-engineer_basecolor.jpg-44ca18bc87a55fb4187b7b5edfee664b.ctex"]
 
 [params]
 

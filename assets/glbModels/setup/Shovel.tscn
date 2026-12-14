@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/glbModels/Armory/Shovel.glb" id="1"]
+
+[node name="Shovel" type="Node3D"]
+
+[node name="Shovel" type="Node3D" parent="." instance=ExtResource("1")]
+transform = Transform3D(0.557659, 0.0081462, -0.148407, 0.148407, -0.0621022, 0.55425, -0.00814619, -0.573717, -0.0621022, 0.0122812, 0.249119, 0.0870789)
