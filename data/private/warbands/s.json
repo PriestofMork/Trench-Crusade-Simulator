@@ -1,0 +1,86 @@
+{
+	"name": "s",
+	"faction": "heretic_legion",
+	"budget": {
+		"ducats": 1100,
+		"glory": 6
+	},
+	"models": [
+		{
+			"unit": "anointed_heavy_infantry",
+			"items": []
+		},
+		{
+			"unit": "heretic_priest",
+			"items": [
+				"sacrificial_blade",
+				"blasphemous_staff",
+				"reinforced_armour",
+				"submachine_gun"
+			]
+		},
+		{
+			"unit": "war_wolf_assault_beast",
+			"items": []
+		},
+		{
+			"unit": "artillery_witch",
+			"items": [
+				"standard_armour",
+				"trench_shield"
+			]
+		},
+		{
+			"unit": "death_commando",
+			"items": [
+				"tartarus_claws",
+				"gas_grenades",
+				"reinforced_armour"
+			]
+		},
+		{
+			"unit": "wretched",
+			"items": []
+		},
+		{
+			"unit": "heretic_trooper",
+			"items": [
+				"gas_grenades"
+			],
+			"upgrades": [
+				"legionnaire_ranged"
+			]
+		},
+		{
+			"unit": "heretic_trooper",
+			"items": [
+				"gas_grenades",
+				"trench_shield",
+				"standard_armour"
+			],
+			"upgrades": [
+				"legionnaire_ranged"
+			]
+		},
+		{
+			"unit": "heretic_trooper",
+			"items": [
+				"submachine_gun",
+				"bayonet"
+			]
+		},
+		{
+			"unit": "wretched",
+			"items": [
+				"shotgun",
+				"bayonet"
+			]
+		},
+		{
+			"unit": "heretic_trooper",
+			"items": [
+				"flamethrower"
+			]
+		}
+	]
+}
