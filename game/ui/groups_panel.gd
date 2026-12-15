@@ -22,7 +22,7 @@ var _key: String = ""
 
 func _init() -> void:
 	name = "GroupsPanel"
-	add_theme_stylebox_override("panel", UiStyle.panel(UiStyle.GOLD_COLOUR.darkened(0.3)))
+	theme_type_variation = "DecisionPanel"
 	custom_minimum_size = Vector2(560, 0)
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)

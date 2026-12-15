@@ -1,7 +1,7 @@
 class_name ConfirmPrompt
 extends PanelContainer
-## The one confirmation panel, at the bottom of the screen: a question with
-## Confirm (Enter) and Cancel (Esc). Each mode asks with its own kind
+## The one confirmation panel, just above the action bar (BattleUi places
+## it): a question with Confirm (Enter) and Cancel (Esc). Each mode asks with its own kind
 ## (&"move", &"charge", &"retreat", ...) and its own answers.
 
 ## What the panel asks about; &"" when it is closed.
@@ -13,34 +13,32 @@ var _on_cancel: Callable
 
 func _init() -> void:
 	name = "ConfirmMove"
-	add_theme_stylebox_override("panel", UiStyle.panel(Color(1.0, 0.55, 0.15)))
+	theme_type_variation = "ConfirmPanel"
 	var confirm_box: VBoxContainer = VBoxContainer.new()
 	add_child(confirm_box)
-	_label = UiStyle.rich(17)
+	_label = BattleTheme.rich(17)
 	_label.custom_minimum_size = Vector2(460, 0)
 	confirm_box.add_child(_label)
 	var confirm_row: HBoxContainer = HBoxContainer.new()
 	confirm_row.add_theme_constant_override("separation", 8)
+	confirm_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	confirm_box.add_child(confirm_row)
-	var confirm_button: Button = UiStyle.button("Confirm (Enter)", "ConfirmMoveButton")
+	var confirm_button: Button = BattleTheme.key_button("Confirm", "Enter", "ConfirmMoveButton")
+	confirm_button.custom_minimum_size = Vector2(150, 36)
 	confirm_button.pressed.connect(func() -> void: confirm())
 	confirm_row.add_child(confirm_button)
-	var cancel_button: Button = UiStyle.button("Cancel (Esc)", "CancelMoveButton")
+	var cancel_button: Button = BattleTheme.key_button("Cancel", "Esc", "CancelMoveButton")
+	cancel_button.custom_minimum_size = Vector2(150, 36)
 	cancel_button.pressed.connect(func() -> void: cancel())
 	confirm_row.add_child(cancel_button)
 	visible = false
-
-
-func _process(_delta: float) -> void:
-	var view: Vector2 = get_viewport_rect().size
-	size = Vector2(0.0, 0.0)
-	position = Vector2((view.x - size.x) / 2.0, view.y - size.y - 24.0)
 
 
 ## Opens the panel. `on_confirm` returns "" or why it could not be done.
 func ask(p_kind: StringName, text: String, on_confirm: Callable, on_cancel: Callable) -> void:
 	kind = p_kind
 	_label.text = text
+	size = Vector2.ZERO
 	_on_confirm = on_confirm
 	_on_cancel = on_cancel
 	visible = true

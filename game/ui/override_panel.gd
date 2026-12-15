@@ -20,7 +20,7 @@ var _refreshing: bool = false
 
 func _init() -> void:
 	name = "OverridePanel"
-	add_theme_stylebox_override("panel", UiStyle.panel(Color(0.6, 0.35, 0.8)))
+	theme_type_variation = "DebugPanel"
 	custom_minimum_size = Vector2(330, 0)
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)

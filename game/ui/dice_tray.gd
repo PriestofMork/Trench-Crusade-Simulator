@@ -6,6 +6,9 @@ extends PanelContainer
 ## and land on the values core already rolled, the kept ones highlighted,
 ## then the total and the outcome. It never rolls or decides anything.
 ## A click or a key while the dice tumble skips to the result.
+## Brief 026b: a few seconds after the result, or on a click, it shrinks to
+## one line ("Injury roll: 7, goes Down"); a click on that line opens it
+## again. Its Log button opens the last LOG_SIZE roll results and event lines.
 
 ## One count per option of the choice.
 signal choice_answered(amounts: Array[int])
@@ -14,8 +17,21 @@ const TUMBLE_SECONDS: float = 0.9
 const TUMBLE_STEP_SECONDS: float = 0.07
 const LAND_SECONDS: float = 0.3
 const OUTCOME_SECONDS: float = 0.35
+## How long a finished roll stays open before it shrinks to one line.
+const COLLAPSE_SECONDS: float = 4.0
+const LOG_SIZE: int = 30
 
 var _title: RichTextLabel
+var _summary: Label
+var _log_button: Button
+var _body: VBoxContainer
+var _log_scroll: ScrollContainer
+var _log_label: RichTextLabel
+var _log: PackedStringArray = PackedStringArray()
+## Shrunk to one line; seconds until it shrinks (-1: not counting).
+var _collapsed: bool = false
+var _collapse_in: float = -1.0
+var _logged_roll: bool = true
 var _breakdown: RichTextLabel
 var _prompt_box: VBoxContainer
 var _prompt_label: RichTextLabel
@@ -45,36 +61,68 @@ var _reason: String = ""
 
 func _init() -> void:
 	name = "DiceTray"
-	add_theme_stylebox_override("panel", UiStyle.panel(UiStyle.GOLD_COLOUR.darkened(0.4)))
-	custom_minimum_size = Vector2(400, 0)
+	custom_minimum_size = Vector2(380, 0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var box: VBoxContainer = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", 6)
 	add_child(box)
-	_title = UiStyle.rich(19)
-	box.add_child(_title)
-	_breakdown = UiStyle.rich(15)
-	box.add_child(_breakdown)
+	var head: HBoxContainer = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	box.add_child(head)
+	var titles: VBoxContainer = VBoxContainer.new()
+	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(titles)
+	_title = BattleTheme.rich(18)
+	titles.add_child(_title)
+	_summary = Label.new()
+	_summary.name = "Summary"
+	_summary.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_summary.clip_text = true
+	_summary.custom_minimum_size = Vector2(200, 0)
+	_summary.visible = false
+	titles.add_child(_summary)
+	_log_button = BattleTheme.button("Log", "LogButton", "SmallButton")
+	_log_button.toggle_mode = true
+	_log_button.tooltip_text = "The last %d rolls and events" % LOG_SIZE
+	_log_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_log_button.toggled.connect(func(on: bool) -> void: show_log(on))
+	head.add_child(_log_button)
+	_body = VBoxContainer.new()
+	_body.name = "Body"
+	_body.add_theme_constant_override("separation", 8)
+	box.add_child(_body)
+	_breakdown = BattleTheme.rich(15)
+	_body.add_child(_breakdown)
 	_prompt_box = VBoxContainer.new()
 	_prompt_box.name = "Prompt"
-	_prompt_label = UiStyle.rich(16)
+	_prompt_label = BattleTheme.rich(16)
 	_prompt_box.add_child(_prompt_label)
 	_prompt_buttons = HBoxContainer.new()
 	_prompt_buttons.name = "PromptButtons"
 	_prompt_box.add_child(_prompt_buttons)
-	box.add_child(_prompt_box)
+	_body.add_child(_prompt_box)
 	_dice_row = HFlowContainer.new()
 	_dice_row.alignment = FlowContainer.ALIGNMENT_CENTER
 	_dice_row.add_theme_constant_override("h_separation", 10)
 	_dice_row.add_theme_constant_override("v_separation", 8)
-	box.add_child(_dice_row)
-	_total = UiStyle.rich(18)
-	box.add_child(_total)
-	_outcome = UiStyle.rich(24)
-	box.add_child(_outcome)
-	_hint = UiStyle.label("Click or press a key to skip", 13, UiStyle.DIM_COLOUR)
+	_body.add_child(_dice_row)
+	_total = BattleTheme.rich(17)
+	_body.add_child(_total)
+	_outcome = BattleTheme.rich(22)
+	_body.add_child(_outcome)
+	_hint = BattleTheme.label("Click or press a key to skip", 13, UiStyle.DIM_COLOUR)
 	_hint.visible = false
-	box.add_child(_hint)
+	_body.add_child(_hint)
+	_log_scroll = ScrollContainer.new()
+	_log_scroll.name = "LogPanel"
+	_log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_log_scroll.custom_minimum_size = Vector2(0, 240)
+	_log_scroll.visible = false
+	box.add_child(_log_scroll)
+	_log_label = BattleTheme.rich(14)
+	_log_label.name = "LogText"
+	_log_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_log_scroll.add_child(_log_label)
 	visible = false
 
 
@@ -98,7 +146,8 @@ func begin(roll: ActiveRoll) -> void:
 	_outcome.text = ""
 	_hint.visible = false
 	_show_breakdown(roll.modifiers)
-	visible = true
+	_logged_roll = false
+	_expand()
 
 
 ## Why the next roll is made, shown with it (LEDGE_ROLL: a line saying why
@@ -127,7 +176,7 @@ func ask_choice(decision: PendingDecision) -> void:
 	if choice.options.size() <= 1:
 		for amount: int in range(0, choice.maximum + 1):
 			var text: String = "None" if amount == 0 else str(amount)
-			var button: Button = UiStyle.button(text, "Spend%d" % amount)
+			var button: Button = BattleTheme.button(text, "Spend%d" % amount)
 			button.custom_minimum_size = Vector2(52, 34)
 			button.pressed.connect(func() -> void: choice_answered.emit([amount] as Array[int]))
 			_prompt_buttons.add_child(button)
@@ -145,14 +194,14 @@ func ask_choice(decision: PendingDecision) -> void:
 			row.add_theme_constant_override("separation", 4)
 			# A fixed width and no wrapping: an autowrapping label in a row gets
 			# no width and wraps one letter per line, stretching the whole row.
-			var name_label: Label = UiStyle.label("%s:" % option.label, 15)
+			var name_label: Label = BattleTheme.label("%s:" % option.label, 15)
 			name_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 			name_label.custom_minimum_size = Vector2(90, 0)
 			name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			row.add_child(name_label)
 			var group: ButtonGroup = ButtonGroup.new()
 			for amount: int in range(0, option.maximum + 1):
-				var button: Button = UiStyle.button(str(amount), "Pick%d_%d" % [i, amount])
+				var button: Button = BattleTheme.button(str(amount), "Pick%d_%d" % [i, amount])
 				button.custom_minimum_size = Vector2(40, 32)
 				button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				button.toggle_mode = true
@@ -167,12 +216,12 @@ func ask_choice(decision: PendingDecision) -> void:
 				)
 				row.add_child(button)
 			rows.add_child(row)
-		var spend: Button = UiStyle.button("Spend these", "SpendPicked")
+		var spend: Button = BattleTheme.button("Spend these", "SpendPicked")
 		spend.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		spend.pressed.connect(func() -> void: choice_answered.emit(_picked.duplicate()))
 		rows.add_child(spend)
 	_prompt_box.visible = true
-	visible = true
+	_expand()
 
 
 ## Presses the prompt's button for `amount` (as a click would).
@@ -228,7 +277,9 @@ func show_notes(title: String, lines: PackedStringArray) -> void:
 	_total.text = ""
 	_outcome.text = ""
 	_hint.visible = false
-	visible = true
+	_expand()
+	_collapse_in = COLLAPSE_SECONDS
+	add_log("[b]%s[/b]: %s" % [title, "; ".join(lines)])
 
 
 ## One more line under the notes shown (show_notes()).
@@ -236,6 +287,7 @@ func add_note(text: String) -> void:
 	if _roll != null or _breakdown.text == "":
 		return
 	_breakdown.text += "\n" + text
+	add_log(text)
 
 
 ## The tray's text, for scripted checks.
@@ -279,7 +331,7 @@ func show_result(result: RollResult, on_done: Callable) -> void:
 		var face: DieFace = DieFace.new()
 		holder.add_child(face)
 		if roll_off:
-			var caption: Label = UiStyle.label(UiStyle.player_name(i).split(" (")[0], 13, UiStyle.player_colour(i))
+			var caption: Label = BattleTheme.label(UiStyle.player_name(i).split(" (")[0], 13, UiStyle.player_colour(i))
 			caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			holder.add_child(caption)
 		_dice_row.add_child(holder)
@@ -289,7 +341,7 @@ func show_result(result: RollResult, on_done: Callable) -> void:
 	_hint.visible = true
 	_elapsed = 0.0
 	_animating = true
-	visible = true
+	_expand()
 	_update_faces()
 
 
@@ -309,12 +361,92 @@ func skip() -> void:
 		_finish_animation(true)
 
 
+## The roll shown is over: the tray shrinks to its one line (it stays up,
+## for the Log, once there is anything to look back at).
 func close() -> void:
 	_finish_animation(true)
-	visible = false
+	_collapse()
+
+
+## Whether the tray is shrunk to one line.
+func is_collapsed() -> bool:
+	return _collapsed
+
+
+## Opens or closes the log of the last rolls and event lines.
+func show_log(on: bool) -> void:
+	_log_button.set_pressed_no_signal(on)
+	_log_scroll.visible = on
+	if on:
+		_log_label.text = "\n".join(_log)
+		_scroll_log_down.call_deferred()
+	visible = visible or on
+
+
+func is_log_open() -> bool:
+	return _log_scroll.visible
+
+
+## A line for the log (an event line or a roll's result; BBCode).
+func add_log(text: String) -> void:
+	if text == "":
+		return
+	_log.append(text)
+	while _log.size() > LOG_SIZE:
+		_log.remove_at(0)
+	if _log_scroll.visible:
+		_log_label.text = "\n".join(_log)
+		_scroll_log_down.call_deferred()
+	if not visible and not _animating:
+		_collapse()
+
+
+## The log's lines, oldest first (for scripted checks).
+func log_lines() -> PackedStringArray:
+	return _log
+
+
+func _scroll_log_down() -> void:
+	_log_scroll.scroll_vertical = int(_log_label.get_combined_minimum_size().y)
+
+
+func _expand() -> void:
+	_collapsed = false
+	_collapse_in = -1.0
+	_title.visible = true
+	_summary.visible = false
+	_body.visible = true
+	visible = true
+
+
+func _collapse() -> void:
+	if _prompt_box.visible:
+		return
+	_collapse_in = -1.0
+	_collapsed = true
+	_summary.text = summary()
+	_title.visible = false
+	_summary.visible = true
+	_body.visible = false
+	visible = _summary.text != "" or not _log.is_empty()
+	if _summary.text == "":
+		_summary.text = "Rolls and events"
+
+
+## The one line the tray shrinks to: the roll and its result.
+func summary() -> String:
+	if _result == null:
+		return _title.get_parsed_text()
+	if _result.request.kind == RollRequest.Kind.ROLL_OFF:
+		return "%s: %s, %s" % [_result.request.label, _total.get_parsed_text(), _outcome.get_parsed_text()]
+	return "%s: %d, %s" % [_result.request.label, _result.total, _outcome.get_parsed_text()]
 
 
 func _process(delta: float) -> void:
+	if _collapse_in > 0.0:
+		_collapse_in -= delta
+		if _collapse_in <= 0.0:
+			_collapse()
 	if not _animating:
 		return
 	_elapsed += delta
@@ -324,9 +456,18 @@ func _process(delta: float) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed and _animating:
+	if not (event is InputEventMouseButton and (event as InputEventMouseButton).pressed):
+		return
+	if (event as InputEventMouseButton).button_index != MOUSE_BUTTON_LEFT:
+		return
+	if _animating:
 		skip()
-		accept_event()
+	elif _collapsed and (_result != null or _breakdown.text != ""):
+		_expand()
+		_collapse_in = COLLAPSE_SECONDS
+	else:
+		_collapse()
+	accept_event()
 
 
 func _update_faces() -> void:
@@ -358,6 +499,7 @@ func _finish_animation(call_done: bool) -> void:
 	_update_faces()
 	_show_outcome()
 	_hint.visible = false
+	_collapse_in = COLLAPSE_SECONDS
 	var done: Callable = _on_done
 	_on_done = Callable()
 	if call_done and done.is_valid():
@@ -374,6 +516,7 @@ func _show_outcome() -> void:
 			_outcome.text = "[color=#%s]Draw: roll again[/color]" % UiStyle.GOLD_COLOUR.to_html(false)
 		else:
 			_outcome.text = "%s wins" % UiStyle.player_bb(_result.winner)
+		_log_roll()
 		return
 	var kept: PackedStringArray = PackedStringArray()
 	for value: int in _result.kept_dice():
@@ -400,6 +543,15 @@ func _show_outcome() -> void:
 	if _ended_activation:
 		text += "  [color=#%s]— activation ends[/color]" % UiStyle.BAD_COLOUR.to_html(false)
 	_outcome.text = text
+	_log_roll()
+
+
+## The roll's result goes into the log once, when its outcome is first shown.
+func _log_roll() -> void:
+	if _logged_roll or _animating:
+		return
+	_logged_roll = true
+	add_log("[b]%s[/b]" % summary())
 
 
 ## The base roll and every modifier line, with cancelled plus and minus dice
@@ -497,3 +649,4 @@ func show_waiting(text: String) -> void:
 	_clear_prompt()
 	_prompt_label.text = text
 	_prompt_box.visible = true
+	_expand()

@@ -1,9 +1,8 @@
 class_name MatchHud
 extends Control
-## The match on screen (brief 012; placeholder look, the designer will redo
-## it): the scenario and turn of the total, each player's VP and whether
-## their warband is Shaken, the objectives with who controls each, the
-## glorious deeds with who completed them; during deployment the models
+## The match on screen (brief 012; laid out again in brief 026b): the
+## right-hand scenario panel with the objectives and glorious deeds as
+## folding sections (the turn and VP are in the Hud's turn bar); during deployment the models
 ## still to place (a click picks one); and the prompts of the match's own
 ## decisions: the zone pick and the Shaken-or-flee choice. Reads core state
 ## and reports presses as signals; it never changes the state.
@@ -26,29 +25,39 @@ signal groups_confirmed(player: int, second: Array[int])
 signal reserve_activated(entry: int)
 signal end_turn_pressed
 
-var _panel: PanelContainer
+## The panels, for BattleUi's layout: the right-hand scenario panel, the
+## centre prompt (zone pick, morale), and the random scenario's panels.
+var panel: PanelContainer
+var prompt_panel: PanelContainer
+var scenario_view: ScenarioPanel
+var groups_view: GroupsPanel
+## The turn bar's owner, for the score in text() (set by main.gd).
+var hud: Hud = null
+## The dice tray (kept for older callers; BattleUi places both).
+var tray: Control = null
+
+var _scroll: ScrollContainer
 var _title: RichTextLabel
-var _score: RichTextLabel
 var _objectives: RichTextLabel
+var _deeds: RichTextLabel
+var _briefing: RichTextLabel
+var _folds: Dictionary[String, Button] = {}
+## Which sections are folded (remembered for the match).
+var _folded: Dictionary[String, bool] = {"Briefing": true}
 var _deploy_label: RichTextLabel
 var _deploy_box: VBoxContainer
-var _prompt_panel: PanelContainer
 var _prompt_label: RichTextLabel
 var _prompt_buttons: HBoxContainer
 var _prompt_key: String = ""
-## The dice tray: the panel sits under it, in the right-hand column (set by main.gd).
-var tray: Control = null
 var _deploy_key: String = ""
+var _state: GameState = null
 ## Online (brief 015): the player this screen belongs to (-1: hot seat).
 var local_player: int = -1:
 	set(value):
 		local_player = value
-		if _scenario_panel != null:
-			_scenario_panel.local_player = value
-			_groups_panel.local_player = value
-## Brief 026: the random scenario's panels, and the reinforcements.
-var _scenario_panel: ScenarioPanel
-var _groups_panel: GroupsPanel
+		if scenario_view != null:
+			scenario_view.local_player = value
+			groups_view.local_player = value
 var _reserve_label: RichTextLabel
 var _reserve_box: VBoxContainer
 var _reserve_key: String = ""
@@ -59,60 +68,62 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	_panel = PanelContainer.new()
-	_panel.name = "MatchPanel"
-	_panel.add_theme_stylebox_override("panel", UiStyle.panel(UiStyle.GOLD_COLOUR.darkened(0.5)))
-	_panel.custom_minimum_size = Vector2(420, 0)
-	add_child(_panel)
+	panel = PanelContainer.new()
+	panel.name = "MatchPanel"
+	panel.custom_minimum_size = Vector2(320, 0)
+	add_child(panel)
+	_scroll = ScrollContainer.new()
+	_scroll.name = "MatchScroll"
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(_scroll)
 	var box: VBoxContainer = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
-	_panel.add_child(box)
-	_title = UiStyle.rich(18)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 5)
+	_scroll.add_child(box)
+	_title = BattleTheme.rich(18)
 	_title.name = "MatchTitle"
 	box.add_child(_title)
-	_score = UiStyle.rich(16)
-	_score.name = "MatchScore"
-	box.add_child(_score)
-	_objectives = UiStyle.rich(14)
-	_objectives.name = "MatchObjectives"
-	_objectives.mouse_filter = Control.MOUSE_FILTER_PASS
-	box.add_child(_objectives)
-	_deploy_label = UiStyle.rich(15)
+	_deploy_label = BattleTheme.rich(15)
 	_deploy_label.name = "DeployLabel"
 	box.add_child(_deploy_label)
 	_deploy_box = VBoxContainer.new()
 	_deploy_box.name = "DeployList"
-	_deploy_box.add_theme_constant_override("separation", 4)
+	_deploy_box.add_theme_constant_override("separation", 3)
 	box.add_child(_deploy_box)
-	_reserve_label = UiStyle.rich(15)
+	_reserve_label = BattleTheme.rich(15)
 	_reserve_label.name = "ReserveLabel"
 	box.add_child(_reserve_label)
 	_reserve_box = VBoxContainer.new()
 	_reserve_box.name = "ReserveList"
-	_reserve_box.add_theme_constant_override("separation", 4)
+	_reserve_box.add_theme_constant_override("separation", 3)
 	box.add_child(_reserve_box)
+	_briefing = _section(box, "Briefing")
+	_objectives = _section(box, "Objectives")
+	_objectives.name = "MatchObjectives"
+	_deeds = _section(box, "Glorious deeds")
+	_deeds.name = "MatchDeeds"
 
-	_scenario_panel = ScenarioPanel.new()
-	_scenario_panel.visible = false
-	_scenario_panel.part_rolled.connect(func(part: String) -> void: part_rolled.emit(part))
-	_scenario_panel.part_picked.connect(func(part: String, value: String) -> void: part_picked.emit(part, value))
-	_scenario_panel.confirmed.connect(func(player: int) -> void: scenario_confirmed.emit(player))
-	add_child(_scenario_panel)
-	_groups_panel = GroupsPanel.new()
-	_groups_panel.visible = false
-	_groups_panel.groups_confirmed.connect(func(player: int, second: Array[int]) -> void: groups_confirmed.emit(player, second))
-	add_child(_groups_panel)
+	scenario_view = ScenarioPanel.new()
+	scenario_view.visible = false
+	scenario_view.part_rolled.connect(func(part: String) -> void: part_rolled.emit(part))
+	scenario_view.part_picked.connect(func(part: String, value: String) -> void: part_picked.emit(part, value))
+	scenario_view.confirmed.connect(func(player: int) -> void: scenario_confirmed.emit(player))
+	add_child(scenario_view)
+	groups_view = GroupsPanel.new()
+	groups_view.visible = false
+	groups_view.groups_confirmed.connect(func(player: int, second: Array[int]) -> void: groups_confirmed.emit(player, second))
+	add_child(groups_view)
 
-	_prompt_panel = PanelContainer.new()
-	_prompt_panel.name = "MatchPrompt"
-	_prompt_panel.add_theme_stylebox_override("panel", UiStyle.panel(UiStyle.GOLD_COLOUR.darkened(0.3)))
-	_prompt_panel.custom_minimum_size = Vector2(560, 0)
-	_prompt_panel.visible = false
-	add_child(_prompt_panel)
+	prompt_panel = PanelContainer.new()
+	prompt_panel.name = "MatchPrompt"
+	prompt_panel.theme_type_variation = "DecisionPanel"
+	prompt_panel.custom_minimum_size = Vector2(560, 0)
+	prompt_panel.visible = false
+	add_child(prompt_panel)
 	var prompt_box: VBoxContainer = VBoxContainer.new()
 	prompt_box.add_theme_constant_override("separation", 10)
-	_prompt_panel.add_child(prompt_box)
-	_prompt_label = UiStyle.rich(18)
+	prompt_panel.add_child(prompt_box)
+	_prompt_label = BattleTheme.rich(18)
 	prompt_box.add_child(_prompt_label)
 	_prompt_buttons = HBoxContainer.new()
 	_prompt_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -120,80 +131,98 @@ func _init() -> void:
 	prompt_box.add_child(_prompt_buttons)
 
 
-func _process(_delta: float) -> void:
-	var view: Vector2 = size
-	_panel.size.y = 0.0
-	# The right-hand column, under the dice tray (the left one holds the turn
-	# status and the selected model's panel).
-	var top: float = 16.0
-	if tray != null and tray.visible:
-		top = tray.position.y + tray.size.y + 10.0
-	_panel.position = Vector2(view.x - _panel.size.x - 16.0, top)
-	_prompt_panel.size.y = 0.0
-	_prompt_panel.position = Vector2((view.x - _prompt_panel.size.x) / 2.0, view.y * 0.38)
-	for centred: PanelContainer in [_scenario_panel, _groups_panel] as Array[PanelContainer]:
-		centred.size.y = 0.0
-		centred.position = Vector2((view.x - centred.size.x) / 2.0, 70.0)
+## A section that folds: a header button and its text under it.
+func _section(box: VBoxContainer, heading: String) -> RichTextLabel:
+	var fold: Button = BattleTheme.button("", "Fold_%s" % heading.replace(" ", ""), "RowButton")
+	fold.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	fold.add_theme_color_override("font_color", UiStyle.GOLD_COLOUR)
+	box.add_child(fold)
+	var text: RichTextLabel = BattleTheme.rich(14)
+	text.mouse_filter = Control.MOUSE_FILTER_PASS
+	box.add_child(text)
+	_folds[heading] = fold
+	fold.pressed.connect(func() -> void:
+		_folded[heading] = not _folded.get(heading, false)
+		_show_fold(heading, text)
+	)
+	_show_fold(heading, text)
+	return text
+
+
+func _show_fold(heading: String, text: RichTextLabel) -> void:
+	var folded: bool = _folded.get(heading, false)
+	_folds[heading].text = "%s %s" % ["▸" if folded else "▾", heading]
+	text.visible = not folded and text.text != ""
+	_folds[heading].visible = text.text != ""
+
+
+## Limits the panel's height (it sits between the dice tray and the action bar).
+func set_max_height(height: float) -> void:
+	var content: float = (_scroll.get_child(0) as Control).get_combined_minimum_size().y
+	_scroll.custom_minimum_size.y = clampf(content, 0.0, maxf(height - 22.0, 60.0))
+	panel.size = Vector2.ZERO
 
 
 ## Redraws everything from the state; `picked` is the entry the deploy mode
 ## would place.
 func refresh(state: GameState, picked: int = -1) -> void:
+	_state = state
 	var m: MatchState = state.match_state
 	visible = m != null
 	if m == null:
 		return
-	var t: TurnState = state.turn
-	var when: String = "Deployment"
-	if m.phase == MatchState.Phase.SCENARIO:
-		when = "rolling the scenario"
-	elif m.is_finished():
-		when = "Game over"
-	elif t.turn > 0:
-		when = "Turn %d of %d" % [t.turn, m.scenario.turns]
-	_title.text = "[b]%s[/b] — %s" % [m.scenario.name, when]
-	var lines: PackedStringArray = PackedStringArray()
-	for player: int in 2:
-		var line: String = "%s: [b]%d VP[/b]  (%s)" % [UiStyle.player_bb(player), m.vp[player], m.warbands[player].name]
-		if Morale.is_shaken(state, player):
-			line += "  [color=#%s]Shaken[/color]" % UiStyle.BAD_COLOUR.to_html(false)
-		lines.append(line)
-	_score.text = "\n".join(lines)
+	_title.text = "[b]%s[/b]" % m.scenario.name
+	var briefing: PackedStringArray = PackedStringArray()
+	for line: String in m.scenario.briefing:
+		briefing.append("[color=#%s]%s[/color]" % [UiStyle.DIM_COLOUR.to_html(false), line.replace("[", "(").replace("]", ")")])
+	_briefing.text = "\n".join(briefing)
 	_objectives.text = _objectives_text(state)
+	_deeds.text = _deeds_text(state)
+	_show_fold("Briefing", _briefing)
+	_show_fold("Objectives", _objectives)
+	_show_fold("Glorious deeds", _deeds)
 	_refresh_deployment(state, picked)
 	_refresh_prompt(state)
-	_scenario_panel.refresh(state)
-	_groups_panel.refresh(state)
+	scenario_view.refresh(state)
+	groups_view.refresh(state)
 	_refresh_reserves(state)
 
 
+## Each objective with who controls it (nothing written for nobody).
 func _objectives_text(state: GameState) -> String:
 	var m: MatchState = state.match_state
 	var lines: PackedStringArray = PackedStringArray()
-	if not m.objective_pieces.is_empty():
-		lines.append("[b]Objectives[/b]")
-		for i: int in m.objective_pieces.size():
-			var controller: int = Objectives.controller(state, m.objective_pieces[i]) if not m.is_deploying() else -1
-			lines.append("  %s: %s" % [m.scenario.objectives[i].name, UiStyle.player_bb(controller) if controller >= 0 else "nobody"])
-	# Brief 026: a random scenario's briefing and its objective markers.
-	for line: String in m.scenario.briefing:
-		lines.append("[color=#%s]%s[/color]" % [UiStyle.DIM_COLOUR.to_html(false), line.replace("[", "(").replace("]", ")")])
-	if not m.markers.is_empty():
-		lines.append("[b]Objective markers[/b]")
-		var playing: bool = m.phase == MatchState.Phase.PLAY or m.phase == MatchState.Phase.END_OF_TURN or m.is_finished()
-		for i: int in m.markers.size():
-			var holder: int = ObjectiveMarkers.controller(state, i) if playing else -1
-			lines.append("  Marker %d: %s" % [i + 1, UiStyle.player_bb(holder) if holder >= 0 else "nobody"])
+	for i: int in m.objective_pieces.size():
+		var controller: int = Objectives.controller(state, m.objective_pieces[i]) if not m.is_deploying() else -1
+		lines.append(_held(m.scenario.objectives[i].name, controller))
+	# Brief 026: a random scenario's objective markers.
+	var playing: bool = m.phase == MatchState.Phase.PLAY or m.phase == MatchState.Phase.END_OF_TURN or m.is_finished()
+	for i: int in m.markers.size():
+		lines.append(_held("Marker %d" % (i + 1), ObjectiveMarkers.controller(state, i) if playing else -1))
+	return "\n".join(lines)
+
+
+static func _held(what: String, controller: int) -> String:
+	if controller < 0:
+		return what
+	return "%s  [color=#%s]%s[/color]" % [what, UiStyle.player_colour(controller).to_html(false), UiStyle.player_name(controller)]
+
+
+## The deeds; a ✔ in a player's colour once that player has done it. The
+## name's hover text is its rule.
+func _deeds_text(state: GameState) -> String:
+	var m: MatchState = state.match_state
 	var deeds: Array[GloriousDeed] = m.scenario.deeds()
-	if not deeds.is_empty():
-		lines.append("[b]Glorious deeds[/b] (%d VP each at the end)" % deeds[0].vp)
-		for deed: GloriousDeed in deeds:
-			var ticks: PackedStringArray = PackedStringArray()
-			for player: int in 2:
-				var mark: String = "✔" if m.deed_done(deed.id, player) else "·"
-				ticks.append("[color=#%s]%s P%d[/color]" % [UiStyle.player_colour(player).to_html(false), mark, player + 1])
-			var meaning: String = deed.meaning.replace("\"", "″").replace("[", "(").replace("]", ")")
-			lines.append("  [hint=\"%s\"]%s[/hint]: %s" % [meaning, deed.label, "  ".join(ticks)])
+	if deeds.is_empty():
+		return ""
+	var lines: PackedStringArray = PackedStringArray(["[color=#%s]%d VP each at the end[/color]" % [UiStyle.DIM_COLOUR.to_html(false), deeds[0].vp]])
+	for deed: GloriousDeed in deeds:
+		var ticks: PackedStringArray = PackedStringArray()
+		for player: int in 2:
+			if m.deed_done(deed.id, player):
+				ticks.append("[color=#%s]✔ %s[/color]" % [UiStyle.player_colour(player).to_html(false), UiStyle.player_name(player).get_slice(" (", 0)])
+		var meaning: String = deed.meaning.replace("\"", "″").replace("[", "(").replace("]", ")")
+		lines.append("[hint=\"%s\"]%s[/hint]%s" % [meaning, deed.label, "  " + "  ".join(ticks) if not ticks.is_empty() else ""])
 	return "\n".join(lines)
 
 
@@ -238,10 +267,14 @@ func _refresh_deployment(state: GameState, picked: int) -> void:
 	for index: Variant in left:
 		var entry: int = int(index)
 		var text: String = m.warbands[player].entry_text(entry, state.rules.units, state.rules.items)
-		var button: Button = UiStyle.button(text, "Deploy_%d" % entry)
+		var button: Button = BattleTheme.button(text, "Deploy_%d" % entry)
 		button.toggle_mode = true
 		button.set_pressed_no_signal(entry == picked)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.clip_text = true
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		button.tooltip_text = button.text
+		button.custom_minimum_size.x = 280
 		button.add_theme_color_override("font_color", UiStyle.player_colour(player))
 		button.pressed.connect(func() -> void: entry_picked.emit(entry))
 		_deploy_box.add_child(button)
@@ -286,28 +319,32 @@ func _refresh_reserves(state: GameState) -> void:
 		return
 	if Reserves.can_bring_in(state, acting):
 		for entry: int in available:
-			var button: Button = UiStyle.button("Bring in: %s" % m.warbands[acting].entry_text(entry, state.rules.units, state.rules.items), "Reserve_%d" % entry)
+			var button: Button = BattleTheme.button("Bring in: %s" % m.warbands[acting].entry_text(entry, state.rules.units, state.rules.items), "Reserve_%d" % entry)
 			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.clip_text = true
+			button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			button.tooltip_text = button.text
+			button.custom_minimum_size.x = 280
 			button.add_theme_color_override("font_color", UiStyle.player_colour(acting))
 			button.disabled = not free
 			button.pressed.connect(func() -> void: reserve_activated.emit(entry))
 			_reserve_box.add_child(button)
 	if Reserves.can_bring_in(state, acting):
-		var end: Button = UiStyle.button("End turn (keep the rest back)", "EndTurnReserves")
+		var end: Button = BattleTheme.button("End turn (keep the rest back)", "EndTurnReserves")
 		end.disabled = end_error != ""
 		end.tooltip_text = end_error
 		end.pressed.connect(func() -> void: end_turn_pressed.emit())
 		_reserve_box.add_child(end)
 		if end_error != "" and free:
-			var why: Label = UiStyle.label(end_error, 13, UiStyle.DIM_COLOUR)
+			var why: Label = BattleTheme.label(end_error, 13, UiStyle.DIM_COLOUR)
 			why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			why.custom_minimum_size = Vector2(380, 0)
+			why.custom_minimum_size = Vector2(280, 0)
 			_reserve_box.add_child(why)
 
 
 ## The random scenario's panel (for scripted checks).
 func scenario_panel() -> ScenarioPanel:
-	return _scenario_panel
+	return scenario_view
 
 
 ## Brief 023: a deployable piece (the Field Shrine) waits to be set up.
@@ -328,7 +365,7 @@ func _refresh_deployable(state: GameState) -> void:
 	for child: Node in _deploy_box.get_children():
 		_deploy_box.remove_child(child)
 		child.queue_free()
-	var skip: Button = UiStyle.button("Skip (do not set it up)", "SkipDeployable")
+	var skip: Button = BattleTheme.button("Skip (do not set it up)", "SkipDeployable")
 	skip.pressed.connect(func() -> void: deployable_skipped.emit())
 	_deploy_box.add_child(skip)
 
@@ -340,14 +377,15 @@ func _refresh_prompt(state: GameState) -> void:
 	if pending != null and local_player >= 0 and not pending.is_for(local_player):
 		zone = false
 		morale = false
-	_prompt_panel.visible = zone or morale
-	if not _prompt_panel.visible:
+	prompt_panel.visible = zone or morale
+	if not prompt_panel.visible:
 		_prompt_key = ""
 		return
 	var key: String = "%s/%d" % [PendingDecision.Kind.keys()[pending.kind], pending.player]
 	if key == _prompt_key:
 		return
 	_prompt_key = key
+	prompt_panel.size = Vector2.ZERO
 	for child: Node in _prompt_buttons.get_children():
 		_prompt_buttons.remove_child(child)
 		child.queue_free()
@@ -356,7 +394,7 @@ func _refresh_prompt(state: GameState) -> void:
 		_prompt_label.text = "[center][b]Deployment zones[/b]\n%s: %s[/center]" % [UiStyle.player_bb(pending.player), pending.prompt]
 		var zones: Array[DeploymentZone] = state.match_state.scenario.zones
 		for i: int in zones.size():
-			var button: Button = UiStyle.button("Deploy %s" % zones[i].name, "Zone%d" % i)
+			var button: Button = BattleTheme.button("Deploy %s" % zones[i].name, "Zone%d" % i)
 			button.custom_minimum_size = Vector2(200, 38)
 			button.add_theme_color_override("font_color", colour)
 			var index: int = i
@@ -364,12 +402,12 @@ func _refresh_prompt(state: GameState) -> void:
 			_prompt_buttons.add_child(button)
 		return
 	_prompt_label.text = "[center][b]Morale[/b]\n%s: %s[/center]" % [UiStyle.player_bb(pending.player), pending.prompt]
-	var shaken: Button = UiStyle.button("Become Shaken", "MoraleShaken")
+	var shaken: Button = BattleTheme.button("Become Shaken", "MoraleShaken")
 	shaken.custom_minimum_size = Vector2(200, 38)
 	shaken.add_theme_color_override("font_color", colour)
 	shaken.pressed.connect(func() -> void: morale_chosen.emit(false))
 	_prompt_buttons.add_child(shaken)
-	var flee: Button = UiStyle.button("Flee (lose the game)", "MoraleFlee")
+	var flee: Button = BattleTheme.button("Flee (lose the game)", "MoraleFlee")
 	flee.custom_minimum_size = Vector2(200, 38)
 	flee.add_theme_color_override("font_color", UiStyle.BAD_COLOUR)
 	flee.pressed.connect(func() -> void: morale_chosen.emit(true))
@@ -378,9 +416,10 @@ func _refresh_prompt(state: GameState) -> void:
 
 ## The panel's text (for scripted checks).
 func text() -> String:
-	return "%s | %s | %s | %s" % [_title.get_parsed_text(), _score.get_parsed_text(), _objectives.get_parsed_text(), _deploy_label.get_parsed_text()]
+	var score: String = hud.score_text(_state) if hud != null and _state != null else ""
+	return "%s | %s | %s | %s" % [_title.get_parsed_text(), score, _objectives.get_parsed_text() + "\n" + _deeds.get_parsed_text(), _deploy_label.get_parsed_text()]
 
 
 ## The prompt's text, or "" when it is closed (for scripted checks).
 func prompt_text() -> String:
-	return _prompt_label.get_parsed_text() if _prompt_panel.visible else ""
+	return _prompt_label.get_parsed_text() if prompt_panel.visible else ""

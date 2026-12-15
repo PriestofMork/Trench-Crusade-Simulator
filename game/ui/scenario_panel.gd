@@ -23,8 +23,8 @@ var _key: String = ""
 
 func _init() -> void:
 	name = "ScenarioPanel"
-	add_theme_stylebox_override("panel", UiStyle.panel(UiStyle.GOLD_COLOUR.darkened(0.3)))
-	custom_minimum_size = Vector2(760, 0)
+	theme_type_variation = "DecisionPanel"
+	custom_minimum_size = Vector2(720, 0)
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
 	add_child(box)
