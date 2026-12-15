@@ -74,6 +74,7 @@ catch rule mistakes cheaply, not to prove every case.
 | `025-main-menu.md` | Done |
 | `026-random-scenarios.md` | Done |
 | `020e-pose-room.md` | Done |
+| `026b-battle-ui-pass.md` | In progress |
 
 ## Planned next (not yet written)
 
