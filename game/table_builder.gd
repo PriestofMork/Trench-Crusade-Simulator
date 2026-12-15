@@ -4,7 +4,7 @@ extends RefCounted
 ## the kit pieces' visual scenes, terrain and model views from the state, and
 ## the overlays and UI the session draws on.
 
-const TRAY_WIDTH: float = 420.0
+const TRAY_WIDTH: float = 380.0
 ## A kit piece with a mesh heavier than this (triangles) is drawn piece by
 ## piece instead, so each copy gets its own level of detail (a MultiMesh
 ## spread over the table is always "near").
@@ -188,8 +188,9 @@ static func build_views(
 
 
 ## The 3D overlays under `parent` and the UI layer ("Ui"), into the session.
-## Returns the layer.
-static func build_overlays(parent: Node3D, session: Session) -> CanvasLayer:
+## Returns the battle screen's panel root (BattleUi, brief 026b) in the
+## layer; the label by the cursor stays directly in the layer.
+static func build_overlays(parent: Node3D, session: Session) -> BattleUi:
 	session.indicator = MovementIndicator.new()
 	parent.add_child(session.indicator)
 	session.preview = PathPreview.new()
@@ -214,11 +215,17 @@ static func build_overlays(parent: Node3D, session: Session) -> CanvasLayer:
 	label.visible = false
 	layer.add_child(label)
 	session.distance_label = label
+	var ui: BattleUi = BattleUi.new()
+	layer.add_child(ui)
 	session.hud = Hud.new()
-	layer.add_child(session.hud)
+	ui.add_child(session.hud)
 	session.tray = DiceTray.new()
 	session.tray.custom_minimum_size = Vector2(TRAY_WIDTH, 0)
-	layer.add_child(session.tray)
+	ui.add_child(session.tray)
 	session.prompt = ConfirmPrompt.new()
-	layer.add_child(session.prompt)
-	return layer
+	ui.add_child(session.prompt)
+	ui.hud = session.hud
+	ui.tray = session.tray
+	ui.prompt = session.prompt
+	session.hud.message_logged.connect(session.tray.add_log)
+	return ui

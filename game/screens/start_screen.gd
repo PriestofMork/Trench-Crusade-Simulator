@@ -169,11 +169,34 @@ func _build_menu() -> void:
 	_page_buttons(_rules_page, [])
 	_options_page = _page("OptionsPage")
 	_options_page.add_child(MenuStyle.art_heading("options"))
+	_options_page.add_child(_interface_size_row())
 	_page_buttons(_options_page, [["Test table", "TestTableButton", open_test_table], ["Fitting room", "FittingRoomButton", open_fitting_room]])
 	_build = UiStyle.label("Build %s" % BuildInfo.id(), 14, MenuStyle.CREAM)
 	_build.name = "BuildLabel"
 	_build.autowrap_mode = TextServer.AUTOWRAP_OFF
 	add_child(_build)
+
+
+## Brief 026b: "Interface size" for the battle screen (Auto, 90% to 150%),
+## saved with the graphics settings.
+func _interface_size_row() -> HBoxContainer:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.name = "InterfaceSizeRow"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 12)
+	row.add_child(MenuStyle.heading("Interface size", 28))
+	var pick: OptionButton = OptionButton.new()
+	pick.name = "InterfaceSize"
+	pick.add_theme_font_size_override("font_size", 22)
+	var current: float = GraphicsSettings.interface_choice()
+	for value: float in GraphicsSettings.INTERFACE_SIZES:
+		pick.add_item("Auto" if value == 0.0 else "%d%%" % roundi(value * 100.0))
+		if is_equal_approx(value, current):
+			pick.select(pick.item_count - 1)
+	pick.tooltip_text = "Size of the battle screen's panels and text. Auto: 100%, larger on a high-DPI screen."
+	pick.item_selected.connect(func(index: int) -> void: GraphicsSettings.set_interface_choice(GraphicsSettings.INTERFACE_SIZES[index]))
+	row.add_child(pick)
+	return row
 
 
 func _page(node_name: String) -> VBoxContainer:
