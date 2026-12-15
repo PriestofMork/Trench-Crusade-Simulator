@@ -1,0 +1,1507 @@
+[
+    {
+        "id": "rel_md_up_azebskirmisher",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_azeb","md_azeb_mv_acolyte"],
+        "upgrade_id": "up_skirmisher",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_infiltrator10",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_azeb_mv_acolyte"],
+        "upgrade_id": "up_infiltrator",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 3,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_meleeboost5",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_azeb_mv_kavass"],
+        "upgrade_id": "up_meleemight",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_skirmisher"
+        ],
+        "warband_limit": 3,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_skirmisher_wisdom",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_azeb_mv_kavass"],
+        "upgrade_id": "up_skirmisher",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_meleemight"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_fierceandbrave5",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_lionofjabir"],
+        "upgrade_id": "up_fierceandbrave",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_artofassassination_hallucinogendisguise",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_artofassassination"],
+        "upgrade_id": "up_hallucinogendisguise",
+        "cost": 20,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_secretpaths","up_mirageoftime","up_thunderboltofalamut"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_artofassassination_thunderboltofalamut",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_artofassassination"],
+        "upgrade_id": "up_thunderboltofalamut",
+        "cost": 20,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_secretpaths","up_mirageoftime","up_hallucinogendisguise"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_artofassassination_mirageoftime",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_artofassassination"],
+        "upgrade_id": "up_mirageoftime",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_secretpaths","up_thunderboltofalamut","up_hallucinogendisguise"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_artofassassination_secretpaths",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_artofassassination"],
+        "upgrade_id": "up_secretpaths",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_mirageoftime","up_thunderboltofalamut","up_hallucinogendisguise"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_wings",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation"],
+        "upgrade_id": "up_alchemicalformulae_wings",
+        "cost": 30,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "rel_md_up_alchemicalformulae_humanhands",
+            "rel_md_up_alchemicalformulae_massive_size"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_elementalresistance",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_elementalresistance",
+        "cost": 40,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_massive_size",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_massive_size",
+        "cost": 30,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "rel_md_up_alchemicalformulae_wings"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_enslavedmind",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_enslavedmind",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_humanhands",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation"],
+        "upgrade_id": "up_alchemicalformulae_humanhands",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "rel_md_up_alchemicalformulae_wings"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_inhumanstrength",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_inhumanstrength",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_terrifyingappearance",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_terrifyingappearance",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_additionalarm",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_additionalarm",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_twoheads",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_twoheads",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_hypnoticeyes",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_hypnoticeyes",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_alchemicalformulae_hawkeyes"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_hawkeyes",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_hawkeyes",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_alchemicalformulae_hypnoticeyes"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_startlingspeed",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_startlingspeed",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_sealofsolomon",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_sealofsolomon",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_gargantuansize",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_gargantuansize",
+        "cost": 20,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_alchemicalformulae_wings"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[
+            "up_alchemicalformulae_humanhands",
+            "up_alchemicalformulae_massive_size",
+            "up_alchemicalformulae_inhumanstrength"
+        ]
+    },
+    {
+        "id": "rel_md_up_alchemicalformulae_regenerativetissue",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_takwincreation","md_takwincreation_golem"],
+        "upgrade_id": "up_alchemicalformulae_regenerativetissue",
+        "cost": 25,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[
+        ]
+    },
+    {
+        "id": "rel_factionrule_secrets_up_secrets_medicine",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_secretsofthehouseofwisdom"],
+        "upgrade_id": "up_secrets_medicine",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_secrets_cartographyandgeography","up_secrets_secretsoftakwin","up_secrets_chemistryandalchemy","up_secrets_philosophypoetrytheology"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[
+        ]
+    },
+    {
+        "id": "rel_factionrule_secrets_up_secrets_cartographyandgeography",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_secretsofthehouseofwisdom"],
+        "upgrade_id": "up_secrets_cartographyandgeography",
+        "cost": 20,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_secrets_medicine","up_secrets_secretsoftakwin","up_secrets_chemistryandalchemy","up_secrets_philosophypoetrytheology"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[
+        ]
+    },
+    {
+        "id": "rel_factionrule_secrets_up_secrets_secretsoftakwin",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_secretsofthehouseofwisdom"],
+        "upgrade_id": "up_secrets_secretsoftakwin",
+        "cost": 20,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_secrets_medicine","up_secrets_cartographyandgeography","up_secrets_chemistryandalchemy","up_secrets_philosophypoetrytheology"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[
+        ]
+    },
+    {
+        "id": "rel_factionrule_secrets_up_secrets_chemistryandalchemy",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_secretsofthehouseofwisdom"],
+        "upgrade_id": "up_secrets_chemistryandalchemy",
+        "cost": 25,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_secrets_medicine","up_secrets_cartographyandgeography","up_secrets_secretsoftakwin","up_secrets_philosophypoetrytheology"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[
+        ]
+    },
+    {
+        "id": "rel_factionrule_secrets_up_secrets_philosophypoetrytheology",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_secretsofthehouseofwisdom"],
+        "upgrade_id": "up_secrets_philosophypoetrytheology",
+        "cost": 20,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_secrets_medicine","up_secrets_cartographyandgeography","up_secrets_secretsoftakwin","up_secrets_chemistryandalchemy"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[
+        ]
+    },
+    {
+        "id": "rel_md_up_gunsblazing",
+        "source": "westfalia",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_furyofsainternest"],
+        "upgrade_id": "up_gunsblazing",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_trenchdog_fireteam",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_trenchdog","md_trenchdog_guarddog","md_trenchdog_mercydog","md_trenchdog_martyrdomdog","md_trenchdog_hellhound","md_trenchdog_attackdog"],
+        "upgrade_id": "up_trenchdog_fireteam",
+        "cost": 1,
+        "cost_type": 1,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_trenchdog_fireteam_brigade",
+        "source": "westfalia",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_trenchdogs"],
+        "upgrade_id": "up_trenchdog_fireteam",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 2,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_heretictrooper_hereticlegionnaire",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {
+            "faction_upgrade_count_special": {
+                "match": [
+                    {
+                        "type": "model",
+                        "value" : "md_heretictrooper",
+                        "modifier": "half"
+                    }
+                ]
+
+            }
+        },
+        "options": [],
+        "model_id_set": ["md_heretictrooper"],
+        "upgrade_id": "up_heretictrooper_hereticlegionnaire",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_unseenadvance_infiltrator",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_unseenadvance"],
+        "upgrade_id": "up_infiltrator",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 3,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_zealotstrength_castigator",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_castigator"],
+        "upgrade_id": "up_zealotstrength",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_resurrection",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {
+        },
+        "options": [],
+        "model_id_set": ["md_trenchpilgrim"],
+        "upgrade_id": "up_resurrection",
+        "cost": 45,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_zealotstrength_pilgrimbase",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_trenchpilgrim","md_trenchpilgrim_martyr"],
+        "upgrade_id": "up_zealotstrength",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_up_zealotstrength_pilgrimsacredaffliction",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_zealotstrength"],
+        "upgrade_id": "up_zealotstrength",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 3,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_rl_wrathofgod",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_wrathofgod"],
+        "upgrade_id": "up_wrathofgod",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_yeoman_infiltrator",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {
+            "faction_upgrade_count_special": {
+                "warband_limit": [
+                    {
+                        "worth": 1000,
+                        "exclude": [],
+                        "value" : 3
+                    }
+                ]
+            }},
+        "options": [],
+        "model_id_set": ["md_yeoman","md_yeoman_survivor"],
+        "upgrade_id": "up_infiltrator",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 2,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_yeoman_vanguard",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_flankingforces"],
+        "upgrade_id": "up_vanguard",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 4,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_mechanisedheavyinfantry_machinearmour",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["md_mechanisedheavyinfantry"],
+        "upgrade_id": "up_machinearmour",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_mechanisedheavyinfantry_highlandmachinearmour",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_celticmachinearmour"],
+        "upgrade_id": "up_highlandmachinearmour",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_swissguard",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_swissguard"],
+        "upgrade_id": "up_swissguard",
+        "cost": 0,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 4,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_swissguard_lieutenant",
+        "source": "core",
+        "tags": {},
+        "name": "Swiss Guard (Lieutenant)",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_swissguard_lieu"],
+        "upgrade_id": "up_swissguard",
+        "cost": 0,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_fianna",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_fianna"],
+        "upgrade_id": "up_fianna",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_berserker",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { 
+            "override_required_upgrade": {
+                "filters": [
+                    {
+                        "type": "id",
+                        "value": "md_lieutenant_eire"
+                    }
+                ]
+            }
+        },
+        "options": [],
+        "model_id_set": ["rl_berserker"],
+        "upgrade_id": "up_berserker",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 1,
+        "required_upgrades":["up_fianna"]
+    },
+    {
+        "id": "rel_factionrule_forwardpositions",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_forwardpositions"],
+        "upgrade_id": "up_infiltrator",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 2,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_rapidassault",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_rapidassault"],
+        "upgrade_id": "up_rapidassault",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_factionrule_chewa",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_chewa"],
+        "upgrade_id": "up_chewa",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_plagueknight_up_plagueknightcompanionofthefly_base",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_plagueknight","md_plagueknight_executor"],
+        "upgrade_id": "up_plagueknightcompanionofthefly_base",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_plagueknightrottencross",
+            "up_plagueknightalmoner",
+            "rel_md_plagueknight_up_plagueknightrankofbutcher"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_plagueknight_up_plagueknightrottencross",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_plagueknight","md_plagueknight_executor"],
+        "upgrade_id": "up_plagueknightrottencross",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_plagueknightcompanionofthefly_base",
+            "up_plagueknightalmoner",
+            "rel_md_plagueknight_up_plagueknightrankofbutcher"
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_plagueknight_up_plagueknightalmoner",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_plagueknight","md_plagueknight_executor"],
+        "upgrade_id": "up_plagueknightalmoner",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_plagueknightcompanionofthefly_base",
+            "up_plagueknightrottencross",
+            "rel_md_plagueknight_up_plagueknightrankofbutcher"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_plagueknight_up_plagueknightrankofbutcher_old",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": [],
+        "upgrade_id": "up_plagueknightrankofbutcher",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_plagueknightrankofthefeast",
+            "up_plagueknightrankofferocity"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_plagueknight_up_plagueknightrankofbutcher",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_plagueknight_butcherknight"],
+        "upgrade_id": "up_plagueknightrankbutcherking",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_plagueknightrankofthefeast",
+            "up_plagueknightrankofferocity"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_plagueknight_up_plagueknightrankofthefeast",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_plagueknight_butcherknight"],
+        "upgrade_id": "up_plagueknightrankofthefeast",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_plagueknightrankbutcherking",
+            "up_plagueknightrankofferocity"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_plagueknight_up_plagueknightrankofferocity",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_plagueknight_butcherknight"],
+        "upgrade_id": "up_plagueknightrankofferocity",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+            "up_plagueknightrankbutcherking",
+            "up_plagueknightrankofthefeast"
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_houndsoftheblackgrail_up_infectioushound",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_houndsoftheblackgrail","md_houndsoftheblackgrail_prowler"],
+        "upgrade_id": "up_infectioushound",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_heraldofbeelzebub_up_maddeningbuzz",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["md_heraldofbeelzebub"],
+        "upgrade_id": "up_maddeningbuzz",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_goeticpowersandspells_up_goetic_burninginferno",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_goeticpowersandspells_inferno"],
+        "upgrade_id": "up_goetic_burninginferno",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_goeticpowersandspells_up_goetic_slavemaster",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_goeticpowersandspells_slavemaster"],
+        "upgrade_id": "up_goetic_slavemaster",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_wrath_up_goetic_wrath_chargeofhatred",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_wrath"],
+        "upgrade_id": "up_goetic_wrath_chargeofhatred",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 3,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_wrath_up_goetic_wrath_lessermarkofcain",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_wrath"],
+        "upgrade_id": "up_goetic_wrath_lessermarkofcain",
+        "cost": 20,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_wrath_up_goetic_wrath_blindrage",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_wrath"],
+        "upgrade_id": "up_goetic_wrath_blindrage",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 3,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_envy_all_up_goetic_envy_whatisyoursismine",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_envy_all"],
+        "upgrade_id": "up_goetic_envy_whatisyoursismine",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_envy_captains_up_goetic_envy_enviouseyes",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_envy_captains"],
+        "upgrade_id": "up_goetic_envy_enviouseyes",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_envy_captains_up_goetic_envy_covetedposition",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_envy_captains"],
+        "upgrade_id": "up_goetic_envy_covetedposition",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_lust_captains_up_goetic_lust_forbiddenpleasures",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_lust_captains"],
+        "upgrade_id": "up_goetic_lust_forbiddenpleasures",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_lust_captains_up_goetic_lust_callofflesh",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_lust_captains"],
+        "upgrade_id": "up_goetic_lust_callofflesh",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_lust_all_up_goetic_lust_exquisitepain",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_lust_all"],
+        "upgrade_id": "up_goetic_lust_exquisitepain",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_pride_all_up_goetic_pride_prouddefiance",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_pride_all"],
+        "upgrade_id": "up_goetic_pride_prouddefiance",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_pride_captains_up_goetic_pride_tooproudtofall",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_pride_captains"],
+        "upgrade_id": "up_goetic_pride_tooproudtofall",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_pride_captains_up_goetic_pride_lightofsamael",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_pride_captains"],
+        "upgrade_id": "up_goetic_pride_lightofsamael",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_sloth_all_up_goetic_sloth_morpheanmind",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_sloth_all"],
+        "upgrade_id": "up_goetic_sloth_morpheanmind",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 2,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_sloth_all_up_goetic_sloth_charmofacedia",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_sloth_all"],
+        "upgrade_id": "up_goetic_sloth_charmofacedia",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_sloth_all_up_goetic_sloth_daemoniummeridianum",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_sloth_all"],
+        "upgrade_id": "up_goetic_sloth_daemoniummeridianum",
+        "cost": 20,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_gluttony_all_up_goetic_gluttony_bellyofthebeast",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_gluttony_all"],
+        "upgrade_id": "up_goetic_gluttony_bellyofthebeast",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_gluttony_all_up_goetic_gluttony_uncaringgluttony",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_gluttony_all"],
+        "upgrade_id": "up_goetic_gluttony_uncaringgluttony",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_gluttony_captains_up_goetic_gluttony_eateroftheflesh",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_gluttony_captains"],
+        "upgrade_id": "up_goetic_gluttony_eateroftheflesh",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_greed_all_up_goetic_greed_bodyofgold",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_greed_all"],
+        "upgrade_id": "up_goetic_greed_bodyofgold",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_greed_all_up_goetic_greed_blackheart",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_greed_all"],
+        "upgrade_id": "up_goetic_greed_blackheart",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 2,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_rl_sin_greed_all_up_goetic_greed_universalgreed",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": {},
+        "options": [],
+        "model_id_set": ["rl_sin_greed_all"],
+        "upgrade_id": "up_goetic_greed_universalgreed",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [ ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_md_yuzbasicaptain_jannisaryveteran",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["md_yuzbasicaptain"],
+        "upgrade_id": "up_jannisaryveteran",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_up_unholygut_gergorigula",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["md_gergorigula"],
+        "upgrade_id": "up_unholygut",
+        "cost": 40,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_up_strain_devouringjaws",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_strainofthegreathunger_elite"],
+        "upgrade_id": "up_strain_devouringjaws",
+        "cost": 2,
+        "cost_type": 1,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 1,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_up_strain_graspingmaw",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_strainofthegreathunger_all"],
+        "upgrade_id": "up_strain_graspingmaw",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_up_strain_lockjawbite",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_strainofthegreathunger_all"],
+        "upgrade_id": "up_strain_lockjawbite",
+        "cost": 15,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_up_strain_hellflyspawn",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_strainofthegreathunger_thralls"],
+        "upgrade_id": "up_strain_hellflyspawn",
+        "cost": 0,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_up_strain_papillalhide",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_strainofthegreathunger_hide"],
+        "upgrade_id": "up_strain_papillalhide",
+        "cost": 5,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_up_strain_rottencutters",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_strainofthegreathunger_cutters"],
+        "upgrade_id": "up_strain_rottencutters",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    },
+    {
+        "id": "rel_up_strain_unendingstarvation",
+        "source": "core",
+        "tags": {},
+        "name": "",
+        "contextdata": { },
+        "options": [],
+        "model_id_set": ["rl_strainofthegreathunger_starvation"],
+        "upgrade_id": "up_unendingstarvation",
+        "cost": 10,
+        "cost_type": 0,
+        "restricted_upgrades": [
+        ],
+        "warband_limit": 0,
+        "required_upgrades":[]
+    }
+]

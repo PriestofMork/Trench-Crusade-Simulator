@@ -1,0 +1,26 @@
+[
+    {
+        "id": "et_commonlocations",
+        "name": "Common Locations",
+        "source": "core",
+        "tags": {"url_custom":"common-locations", "battle_min": 1, "battle_max": 5},
+        "rarity": 1,
+        "contextdata": {}
+    },
+    {
+        "id": "et_rarelocations",
+        "name": "Rare Locations",
+        "source": "core",
+        "tags": {"url_custom":"rare-locations", "battle_min": 3},
+        "rarity": 5,
+        "contextdata": {}
+    },
+    {
+        "id": "et_legendarylocations",
+        "name": "Legendary Locations",
+        "source": "core",
+        "tags": {"url_custom":"legendary-locations", "battle_min": 10},
+        "rarity": 10,
+        "contextdata": {}
+    }
+]

@@ -1,0 +1,360 @@
+[
+    {
+        "id": "sv_attritionalbattle",
+        "source": "core",
+        "tags": {},
+        "forces": {
+            "even_match": true,
+            "description": []
+        },
+        "id_num_code": 1,
+        "banned_deployments": [],
+        "name": "Attritional Battle",
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if the opposing Warband flees. Otherwise, the player with the most Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [        
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Each player scores VPs for enemy models that were taken Out of Action equal to the model's Cost, divided by 10 if it has a Cost in 👑, or by 3 if it has a Cost in ☼ (rounding fractions up). Include the model's Battlekit, Glory Items, and any other upgrades in its Cost. If a model has items worth both 👑 and ☼, work out each separately. For example, a model that had a total Cost of 100 👑 and 6 ☼ would be worth 100/10 = 10 VPS, plus 6/3 = 2VPs, for a total of 12VPs."
+                    },   
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of the game each player scores 10 VP for each Glorious Deed they completed."
+                    }
+                ]
+            }
+        ]}
+    },
+    {
+        "id": "sv_breakthrough",
+        "source": "core",
+        "tags": {},
+        "name": "Breakthrough",
+        "id_num_code": 2,
+        "forces": {
+            "even_match": true,
+            "description": []
+        },
+        "banned_deployments": [],
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Each side has an extraction point. They are directly opposite each other, on the edge of the battlefield at the centre of the opponent's Deployment Zone. If a model finishes a move in contact with its extraction point, it is immediately removed from the battlefield. Models are also immediately extracted if they move into contact with an enemy model that is within 1\" of their extraction point. Note that you cannot choose for a model to not be extracted."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if the opposing Warband flees. Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [        
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Each player scores VPs for friendly models that were extracted equal to the model's Cost, divided by 10 if it has a Cost in 👑, or by 3 if it has a Cost in ☼ (rounding fractions up). Include the model's Battlekit, Glory Items, and any other upgrades in its Cost. If a model has items worth both 👑 and ☼, work out each separately. For example, a model that had a total Cost of 100 👑 and 6 ☼ would be worth 100/10 = 10 VPS, plus 6/3 = 2VPs, for a total of 12VPs."
+                    },     
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of the game each player scores 10 VP for each Glorious Deed they completed."
+                    }
+                ]
+            }
+        ]}
+    },
+    {
+        "id": "sv_overthetop",
+        "source": "core",
+        "tags": {},
+        "id_num_code": 3,
+        "name": "Over the top",
+        "forces": {
+            "even_match": true,
+            "description": []
+        },
+        "banned_deployments": ["sd_chanceencounter"],
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Before deploying any models, each player must set up 4 Trench sections that are at least 8\" long in their Deployment Zone."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if the opposing Warband flees. Otherwise, the player with the most Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "At the end of the game each player scores:"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [        
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "1 VP for each Trench section in their own Deployment Zone that has at least 1 friendly model in it and no enemy models in it."
+                    }, 
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "2 VPs for each Trench section in the enemy Deployment Zone that has at least 1 friendly model in it and no enemy models in it."
+                    }, 
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "1 VP for each Glorious Deed they completed."
+                    }
+                ]
+            }
+        ]}
+    },
+    {
+        "id": "sv_retrieve",
+        "source": "core",
+        "tags": {},
+        "id_num_code": 4,
+        "name": "Retrieve",
+        "forces": {
+            "even_match": true,
+            "description": []
+        },
+        "banned_deployments": [],
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Place a Relic Marker at the midpoint of the battlefield. In addition, everywhere within 6\" of the centre of the battlefield is covered by a dense unearthly fog. Models wholly within the fog are treated as being in cover, and movement within the fog is treated as if it were being made across difficult terrain. Infiltrators cannot use their special rules to set up within 12\" of the Relic Marker."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A model within 1\" of the Relic Markers takes a Pick Up Relic ACTION (you do not have to make a Success Roll). Put the Relic Marker in contact with the model's base to show it is carrying it. The only thing a model carrying the Relic can do is take Move or Retreat ACTIONS; it cannot do anything else or be moved in any other way (e.g. with teleportation, Puppet Master, Tormentor Chain, etc.). At the end of its Activation, you can say that a model that is carrying the relic can either keep it or hand it to a friendly model that is within 1\". When a model hands the relic on, place the Marker in contact with the other model's base. A model that is handed the relic is treated as having been Activated, even if it has not yet been Activated this turn.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If a model carrying the relic is taken Down or Out of Action, or is chosen as the target of a Melee Attack, it immediately drops the relic. When a model drops the relic, place it within 1\" of the model and not in contact with any other models."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If the model carrying the relic moves into contact with a battlefield edge, it escapes with the Objective Marker and the controlling player immediately wins the Battle."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if the opposing Warband flees or if a friendly model carrying the relic finishes a move in contact with the edge of the battlefield. Otherwise, the player with the most Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "At the end of the game each player scores:"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [        
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "10 VPs if a friendly model has the Relic Marker."
+                    }, 
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": " 1 VP for each Glorious Deed they completed."
+                    }
+                ]
+            }
+        ]}
+    },
+    {
+        "id": "sv_sabotage",
+        "source": "core",
+        "tags": {},
+        "id_num_code": 5,
+        "name": "Sabotage",
+        "forces": {
+            "even_match": false,
+            "description": []
+        },
+        "banned_deployments": [],
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "After the terrain has been set up, the players must set up 6 Objective Markers. The players roll-off, and then alternate setting up the Markers, one at a time, starting with the winner of the roll-off. Objective Markers must be set up more than 6\" from the edge of the battlefield or a Deployment Zone, and more than 6\" away from any other Markers. If this makes it impossible to set up all of the Markers, discard any that cannot be set up. The players then roll-off again. The winner is the attacker and the loser is the defender. All of the attacking models apart from Infiltrators that deploy using their special rules have Demo Charges and can take the following ACTIONS (no Success Rolls are necessary):",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [           
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [           
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Place Demo Charge ACTION: "
+                            },           
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model that has Demo Charges and is in contact with an Objective Marker can take an ACTION to place the Demo Charge on the Marker. Once it does so, it no longer has the Demo Charge but can now use the Detonate Demo Charge ACTION.",
+                                "glossary": [
+                                    {"val": "ACTION", "id": "kw_action"}
+                                ]
+                            }
+                        ]
+                    },        
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [           
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Detonate Demo Charge ACTION: "
+                            },           
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model that has set Demo Charges can take an ACTION to detonate the Demo Charge. It can take the ACTION at any time during the game, and can wait one or more Turns before it does so if desired (this gives the model a chance to move away so it does not get caught in the explosion). When it finally takes the ACTION, make an Injury Roll with the IGNORE ARMOUR Keyword for every model within 3\" of the Marker. The Marker is then removed. Note that if a model that has placed a Demo Charge is taken Out of Action, it will not be possible to detonate the Demo Charge.",
+                                "glossary": [
+                                    {"val": "ACTION", "id": "kw_action"}
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if the opposing Warband flees. Otherwise, the player with the most Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "At the end of the game the attacker scores:"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [        
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "5 VP for each Objective Marker that has been removed."
+                    },   
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "1 VP for each Glorious Deed they completed."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "At the end of the game the defenders scores:"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [        
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "5 VP for each Objective Marker that has not been removed."
+                    }, 
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "1 VP for each Glorious Deed they completed."
+                    }
+                ]
+            }
+        ]}
+    },
+    {
+        "id": "sv_takeandhold",
+        "source": "core",
+        "tags": {},
+        "id_num_code": 6,
+        "name": "Take and Hold",
+        "forces": {
+            "even_match": true,
+            "description": []
+        },
+        "banned_deployments": [],
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "After the terrain has been set up, the players must set up 6 Objective Markers. The players roll-off, and then alternate setting up the Markers, one at a time, starting with the winner of the roll-off. Objective Markers must be set up more than 6\" from the edge of the battlefield or a Deployment Zone, and more than 6\" away from any other Markers. If this makes it impossible to use all of the Markers, discard any that cannot be set up."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if the opposing Warband flees. Otherwise, the player with the most Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "At the end of the third Turn each player scores:"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [        
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "3 VP for each Objective Marker they control. A player controls an Objective Marker if there are more friendly models within 1\" of it than there are enemy models."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "At the end of the game each player scores:"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [        
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "5 VP for each Objective Marker they control. A player controls an Objective Marker if there are more friendly models within 1\" of it than there are enemy models."
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "1 VP for each Glorious Deed they completed."
+                    }
+                ]
+            }
+        ]}
+    }
+]

@@ -1,0 +1,4299 @@
+[
+    {
+        "id": "rel_fc_eq_jezzail",
+        "source": "core",
+        "tags": {},
+        "name": "Jezzail",
+        "contextdata": {},
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_jezzail",
+        "cost": 7,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_siegejezzail",
+        "source": "core",
+        "tags": {},
+        "name": "Siege Jezzail",
+        "contextdata": {},
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_siegejezzail",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_musket",
+        "source": "core",
+        "tags": {},
+        "name": "Musket",
+        "contextdata": {},
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_musket",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_infestedrifle",
+        "source": "core",
+        "tags": {},
+        "name": "Infested Rifle",
+        "contextdata": {},
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_infestedrifle",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_corruptionbelcher",
+        "source": "core",
+        "tags": {},
+        "name": "Corruption Belcher",
+        "contextdata": {},
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_corruptionbelcher",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_pistolrevolver",
+        "source": "core",
+        "tags": {},
+        "name": "Pistol",
+        "contextdata": {},
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_pistolrevolver",
+        "cost": 6,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_shotgun",
+        "source": "core",
+        "tags": {},
+        "name": "Shotgun",
+        "contextdata": {},
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut","fc_trenchpilgrim","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_shotgun",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_putridshotgun",
+        "source": "core",
+        "tags": {},
+        "name": "Putrid Shotgun",
+        "contextdata": {},
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger"],
+        "equipment_id": "eq_putridshotgun",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_putridshotgun_dirge",
+        "source": "core",
+        "tags": {},
+        "name": "Putrid Shotgun",
+        "contextdata": {},
+        "faction_id": ["fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_putridshotgun",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_alaybozan",
+        "source": "core",
+        "tags": {},
+        "name": "Alaybozan",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_sultanatesapper"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_alaybozan",
+        "cost": 9,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_sniperrifle",
+        "source": "core",
+        "tags": {},
+        "name": "Sniper Rifle",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_janissaries"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_sniperrifle",
+        "cost": 35,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_plagueblade",
+        "source": "core",
+        "tags": {},
+        "name": "Plague Blade",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger"],
+        "equipment_id": "eq_plagueblade",
+        "cost": 7,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_brokencrown",
+        "source": "core",
+        "tags": {},
+        "name": "Broken Crown",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_brokencrown",
+        "cost": 25,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_urnofbitterashes",
+        "source": "core",
+        "tags": {},
+        "name": "Broken Crown",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_urnofbitterashes",
+        "cost": 40,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_ophidianrifle",
+        "source": "core",
+        "tags": {},
+        "name": "Ophidian Rifle",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_ophidianrifle",
+        "cost": 25,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_blunderbuss",
+        "source": "core",
+        "tags": {},
+        "name": "Blunderbuss",
+        "contextdata": { 
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_blunderbuss",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_arquebus",
+        "source": "core",
+        "tags": {},
+        "name": "Arquebus",
+        "contextdata": { 
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_arquebus",
+        "cost": 8,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_plagueblade_dirge",
+        "source": "core",
+        "tags": {},
+        "name": "Plague Blade",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_plagueblade",
+        "cost": 7,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_beelzebubsaxe",
+        "source": "core",
+        "tags": {},
+        "name": "Beelzebub's Axe",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_cultoftheblackgrail"],
+        "equipment_id": "eq_beelzebubsaxe",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_sniperrifle_antioch",
+        "source": "core",
+        "tags": {},
+        "name": "Sniper Rifle",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_sniperrifle",
+        "cost": 35,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_sniperrifle_alba",
+        "source": "core",
+        "tags": {},
+        "name": "Sniper Rifle",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment"],
+        "equipment_id": "eq_sniperrifle",
+        "cost": 35,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_sniperrifle_glory",
+        "source": "core",
+        "tags": {},
+        "name": "Sniper Rifle",
+        "contextdata": {       
+        },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_sniperrifle",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_grenades",
+        "source": "core",
+        "tags": {},
+        "name": "Grenades",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_grenades",
+        "cost": 7,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_grenades_brigadedog",
+        "source": "core",
+        "tags": {},
+        "name": "Grenades",
+        "contextdata": {        
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_trenchdog"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "md_trenchdog_guarddog"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "md_trenchdog_mercydog"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "md_trenchdog_attackdog"
+                    }
+                ]
+            } 
+        },
+        "faction_id": ["fc_newantioch_fv_redbrigade"],
+        "equipment_id": "eq_grenades",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_incendiarygrenades",
+        "source": "core",
+        "tags": {   },
+        "name": "Incendiary Grenades",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_jabireanalchemist"
+                    }
+                ]
+            }  
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom"],
+        "equipment_id": "eq_incendiarygrenades",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_machinegun_one",
+        "source": "core",
+        "tags": {     },
+        "name": "Machine Gun",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_machinegun",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_machinegun_grail",
+        "source": "core",
+        "tags": {     },
+        "name": "Machine Gun",
+        "contextdata": {        
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_amalgam"
+                    }
+                ]
+            } 
+        },
+        "faction_id": ["fc_cultoftheblackgrail"],
+        "equipment_id": "eq_machinegun",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_machinegun_saintmethodius",
+        "source": "core",
+        "tags": {     },
+        "name": "Machine Gun",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_machinegun",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_machinegun_eire",
+        "source": "core",
+        "tags": {     },
+        "name": "Machine Gun",
+        "contextdata": {  
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_mechanisedheavyinfantry"
+                    }
+                ]
+            }  
+        },
+        "faction_id": ["fc_newantioch_fc_eirerangers"],
+        "equipment_id": "eq_machinegun",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_sarcophagusmine",
+        "source": "core",
+        "tags": {     },
+        "name": "Sarcophagus Mine",
+        "contextdata": {  
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_heretictrooper"
+                    }
+                ]
+            },
+            
+            "stash_equipment": {}
+        },
+        "faction_id": ["fc_hereticlegion_fv_trenchghosts"],
+        "equipment_id": "eq_sarcophagusmine",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_machinegun_glory",
+        "source": "core",
+        "tags": {     },
+        "name": "Machine Gun",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_cavalcadeofthetenthplague"],
+        "equipment_id": "eq_machinegun",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_flamethrower",
+        "source": "core",
+        "tags": {     },
+        "name": "Flamethrower",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_flamethrower",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_flamethrower_pilgrim",
+        "source": "core",
+        "tags": {     },
+        "name": "Flamethrower",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_flamethrower",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_flamethrower_unlimited",
+        "source": "core",
+        "tags": {     },
+        "name": "Flamethrower",
+        "contextdata": {  
+        },
+        "faction_id": [],
+        "equipment_id": "eq_flamethrower",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_flamethrower_court",
+        "source": "core",
+        "tags": {     },
+        "name": "Flamethrower",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_flamethrower",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_muradbombard",
+        "source": "core",
+        "tags": {   },
+        "name": "MURAD Bombard",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_brazenbull"
+                    }
+                ]
+            }  
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom"],
+        "equipment_id": "eq_muradbombard",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_flamecannon",
+        "source": "core",
+        "tags": {   },
+        "name": "Flame Cannon",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_brazenbull"
+                    }
+                ]
+            }  
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom"],
+        "equipment_id": "eq_flamecannon",
+        "cost": 60,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_knifedagger",
+        "source": "core",
+        "tags": {   },
+        "name": "Knife",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_knifedagger",
+        "cost": 1,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_bayonet",
+        "source": "core",
+        "tags": {   },
+        "name": "Bayonet",
+        "contextdata": {    
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "equipment_keyword",
+                        "value": "kw_bayonetlug"
+                    }
+                ]
+            }  
+        },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_bayonet",
+        "cost": 2,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_trenchclub",
+        "source": "core",
+        "tags": {   },
+        "name": "Trench Club",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_trenchclub",
+        "cost": 3,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_swordaxe",
+        "source": "core",
+        "tags": {   },
+        "name": "Sword/Axe",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_swordaxe",
+        "cost": 4,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_trenchpolearm",
+        "source": "core",
+        "tags": {   },
+        "name": "Polearm",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_trenchpolearm",
+        "cost": 7,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_trenchpolearm_grail",
+        "source": "core",
+        "tags": {   },
+        "name": "Polearm",
+        "contextdata": {       
+        },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_trenchpolearm",
+        "cost": 7,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_tortureinstrument",
+        "source": "core",
+        "tags": {   },
+        "name": "Torture Instrument",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_tortureinstrument",
+        "cost": 8,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_headtaker",
+        "source": "core",
+        "tags": {   },
+        "name": "Head Taker",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_headtaker",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_doublehandedbluntweapon",
+        "source": "core",
+        "tags": {   },
+        "name": "Great-Hammer/Maul",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_doublehandedbluntweapon",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_doublehandedbluntweapon_eire",
+        "source": "core",
+        "tags": {   },
+        "name": "Great-Hammer/Maul",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_mechanisedheavyinfantry"
+                    }
+                ]
+            }  
+        },
+        "faction_id": ["fc_newantioch_fc_eirerangers"],
+        "equipment_id": "eq_doublehandedbluntweapon",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_greatswordaxe",
+        "source": "core",
+        "tags": {   },
+        "name": "Great-Sword/Axe",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_greatswordaxe",
+        "cost": 12,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_greatswordaxe_alba",
+        "source": "core",
+        "tags": {   },
+        "name": "Great-Sword/Axe",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment"],
+        "equipment_id": "eq_greatswordaxe",
+        "cost": 7,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_greatswordaxe_eire",
+        "source": "core",
+        "tags": {   },
+        "name": "Great-Sword/Axe",
+        "contextdata": {   
+            "faction_eq_restriction": {
+                "banned": [
+                    {
+                        "res_type": "id",
+                        "value": "md_mechanisedheavyinfantry"
+                    }
+                ]
+            }   
+        },
+        "faction_id": ["fc_newantioch_fc_eirerangers"],
+        "equipment_id": "eq_greatswordaxe",
+        "cost": 12,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_halberdgun",
+        "source": "core",
+        "tags": {   },
+        "name": "Halberd-Gun",
+        "contextdata": {         
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_halberdgun",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_titanzulfiqar",
+        "source": "core",
+        "tags": {   },
+        "name": "Titan Zulfiqar",
+        "contextdata": {         
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_brazenbull"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate"],
+        "equipment_id": "eq_titanzulfiqar",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_assassinsdagger",
+        "source": "core",
+        "tags": {   },
+        "name": "Assassins Dagger",
+        "contextdata": {         
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_sultanateassassin"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_ironsultanate","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_assassinsdagger",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_standardarmour",
+        "source": "core",
+        "tags": {   },
+        "name": "Standard Armour",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_standardarmour",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_reinforcedarmour_sultanate",
+        "source": "core",
+        "tags": {},
+        "name": "Reinforced Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_janissaries"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_reinforcedarmour",
+        "cost": 40,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_reinforcedarmour_antioch",
+        "source": "core",
+        "tags": {},
+        "name": "Reinforced Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_mechanisedheavyinfantry"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_reinforcedarmour",
+        "cost": 40,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_reinforcedarmour_prussia",
+        "source": "core",
+        "tags": {},
+        "name": "Reinforced Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_mechanisedheavyinfantry"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "md_lieutenant"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia"],
+        "equipment_id": "eq_reinforcedarmour",
+        "cost": 40,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_machinearmour",
+        "source": "core",
+        "tags": {},
+        "name": "Machine Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_machinearmour",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_tanksplittersword",
+        "source": "core",
+        "tags": {},
+        "name": "Tank-Splitter Sword",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_newantioch_fc_stortruppenofthefreestateofprussia"],
+        "equipment_id": "eq_tanksplittersword",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_holysmoke",
+        "source": "core",
+        "tags": {},
+        "name": "Holy Smoke",
+        "contextdata": {           
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_trenchcleric"
+                    }
+                ]
+            }   
+        },
+        "faction_id": ["fc_newantioch_fc_stortruppenofthefreestateofprussia"],
+        "equipment_id": "eq_holysmoke",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_machinearmour_prussia",
+        "source": "core",
+        "tags": {},
+        "name": "Machine Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_lieutenant"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch_fc_stortruppenofthefreestateofprussia"],
+        "equipment_id": "eq_machinearmour",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_machinearmour_alba",
+        "source": "core",
+        "tags": {},
+        "name": "Highland Machine Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_lieutenant"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment"],
+        "equipment_id": "eq_highlandmachinearmour",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_alchemistarmour",
+        "source": "core",
+        "tags": {},
+        "name": "Alchemist Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_alchemistarmour",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_alchemistarmour_how",
+        "source": "core",
+        "tags": {},
+        "name": "Alchemist Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_ironsultanate_fv_houseofwisdom"],
+        "equipment_id": "eq_alchemistarmour",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_heavyballisticshield",
+        "source": "core",
+        "tags": {},
+        "name": "Heavy Ballistic Shield",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "equipment",
+                        "value": "eq_machinearmour"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_heavyballisticshield",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_trenchshield",
+        "source": "core",
+        "tags": {},
+        "name": "Trench Shield",
+        "contextdata": {   
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_trenchshield",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_combathelmet",
+        "source": "core",
+        "tags": {},
+        "name": "Combat Helmet",
+        "contextdata": {   
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_combathelmet",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_gasmask",
+        "source": "core",
+        "tags": {},
+        "name": "Gas Mask",
+        "contextdata": {   
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_gasmask",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_shovel",
+        "source": "core",
+        "tags": {},
+        "name": "Shovel",
+        "contextdata": {   
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_shovel",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_shovel_court",
+        "source": "core",
+        "tags": {},
+        "name": "Shovel",
+        "contextdata": {    
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_yokefiend"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "md_wretched_court"
+                    }
+                ]
+            }   
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_shovel",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_maridshovel",
+        "source": "core",
+        "tags": {},
+        "name": "Marid Shovel",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_brazenbull"
+                    }
+                ]
+            }  
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom"],
+        "equipment_id": "eq_maridshovel",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_mountaineerkit",
+        "source": "core",
+        "tags": {},
+        "name": "Mountaineer Kit",
+        "contextdata": {       
+        },
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_mountaineerkit",
+        "cost": 3,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_mountaineerkit_antioch",
+        "source": "core",
+        "tags": {},
+        "name": "Mountaineer Kit",
+        "contextdata": {       
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_mountaineerkit",
+        "cost": 3,
+        "costtype": 0,
+        "limit": 4
+    },
+    {
+        "id": "rel_fc_eq_mountaineerkit_pilgrim",
+        "source": "core",
+        "tags": {},
+        "name": "Mountaineer Kit",
+        "contextdata": {       
+        },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_mountaineerkit",
+        "cost": 3,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_medikit",
+        "source": "core",
+        "tags": {},
+        "name": "Medi-Kit",
+        "contextdata": {       
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_medikit",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_alchemicalammunition",
+        "source": "core",
+        "tags": {},
+        "name": "Alchemical Ammunition",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_alchemicalammunition",
+        "cost": 3,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_musicalinstrument_nonelite",
+        "source": "core",
+        "tags": {},
+        "name": "Musical Instrument",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "banned": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }        
+        },
+        "faction_id": [],
+        "equipment_id": "eq_musicalinstrument",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_cloakofalamut",
+        "source": "core",
+        "tags": {},
+        "name": "Cloak of Alamut",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }        
+        },
+        "faction_id": ["fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_cloakofalamut",
+        "cost": 25,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_blackgrailshield",
+        "source": "core",
+        "tags": {},
+        "name": "Black Grail Shield",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }        
+        },
+        "faction_id": ["fc_cultoftheblackgrail"],
+        "equipment_id": "eq_blackgrailshield",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_windamulet",
+        "source": "core",
+        "tags": {},
+        "name": "Wind Amulet",
+        "contextdata": {        
+        },
+        "faction_id": ["fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_windamulet",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_takwinanqabird",
+        "source": "core",
+        "tags": {},
+        "name": "Takwin Anqa Bird",
+        "contextdata": {          
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }       
+        },
+        "faction_id": ["fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut","fc_ironsultanate_fv_defendersoftheironwall"],
+        "equipment_id": "eq_takwinanqabird",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_troopflag",
+        "source": "core",
+        "tags": {},
+        "name": "Troop Flag",
+        "contextdata": {        
+        },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_courtofthesevenheadedserpent","fc_newantioch","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_troopflag",
+        "cost": 1,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_troopflag_grail",
+        "source": "core",
+        "tags": {},
+        "name": "Troop Flag",
+        "contextdata": {        
+        },
+        "faction_id": [],
+        "equipment_id": "eq_troopflag",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_binoculars",
+        "source": "core",
+        "tags": {},
+        "name": "Binoculars",
+        "contextdata": {           
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }      
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_binoculars",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_holyrelic",
+        "source": "core",
+        "tags": {},
+        "name": "Holy Relic",
+        "contextdata": {           
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }      
+        },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_holyrelic",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_goldenkhanjar",
+        "source": "core",
+        "tags": {},
+        "name": "Golden Khanjar",
+        "contextdata": {           
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_sultanateassassin"
+                    }
+                ]
+            }      
+        },
+        "faction_id": ["fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_goldenkhanjar",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_bowofalamut",
+        "source": "core",
+        "tags": {},
+        "name": "Bow of Alamut",
+        "contextdata": {           
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_sultanateassassin"
+                    }
+                ]
+            }      
+        },
+        "faction_id": ["fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_bowofalamut",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_hashashinleaf",
+        "source": "core",
+        "tags": {},
+        "name": "Hashashin Leaf",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_hashashinleaf",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 4
+    },
+    {
+        "id": "rel_fc_eq_sniperscope",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Sniper Scope",
+        "contextdata": {     
+            
+        "faction_eq_restriction": {
+            "permitted": [
+                {
+                    "res_type": "equipment_tag",
+                    "value": "rifle"
+                }
+            ]
+        }  
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_sniperscope",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_kilij",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Kilij",
+        "contextdata": {         
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }   
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_kilij",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_rocketpropelledgrenade_sultanate",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Rocket-Propelled Grenade",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_rocketpropelledgrenade",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_salvagegolem",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Salvage Golem",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_salvagegolem",
+        "cost": 4,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_rocketpropelledgrenade_one",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Rocket-Propelled Grenade",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_cultoftheblackgrail_fv_thegreathunger","fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_rocketpropelledgrenade",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_armourpiercingbullets",
+        "source": "core",
+        "tags": {
+        },
+        "name": "Armour Piercing Bullets",
+        "contextdata": {      
+        },
+        "faction_id": ["fc_newantioch_fc_eirerangers"],
+        "equipment_id": "eq_armourpiercingbullets",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_masterworksjezzail",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Masterworks Jezzail",
+        "contextdata": {         
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }   
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_masterworksjezzail",
+        "cost": 4,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_damascusarmour",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Damascus Armour",
+        "contextdata": {         
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }   
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_damascusarmour",
+        "cost": 5,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_knighthood",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Knighthood",
+        "contextdata": {         
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }   
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_knighthood",
+        "cost": 4,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_smokescreen",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Smokescreen",
+        "contextdata": {         
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_smokescreen",
+        "cost": 5,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_fieldhospital",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Field Hospital",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom"],
+        "equipment_id": "eq_fieldhospital",
+        "cost": 10,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_resurrectionengine",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Resurrection Engine",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_resurrectionengine",
+        "cost": 11,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_sultanategrandcannon",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Sultanate Grand Cannon",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_brazenbull"
+                    }
+                ]
+            } 
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom"],
+        "equipment_id": "eq_sultanategrandcannon",
+        "cost": 10,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_exlixerofalkhidr",
+        "source": "core",
+        "tags": {
+        },
+        "name": "Elixer of Alkhidr",
+        "contextdata": {  
+                  
+            "faction_eq_restriction": {
+                "banned": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_artificial"
+                    }
+                ]
+            } 
+        },
+        "faction_id": ["fc_ironsultanate_fv_houseofwisdom"],
+        "equipment_id": "eq_exlixerofalkhidr",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_fireshield",
+        "source": "core",
+        "tags": {
+        },
+        "name": "Fire Shield",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_ironsultanate_fv_houseofwisdom"],
+        "equipment_id": "eq_fireshield",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_ironcapriote",
+        "source": "core",
+        "tags": {
+        },
+        "name": "Iron Capirote",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague"],
+        "equipment_id": "eq_ironcapriote",
+        "cost": 7,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_molotovcocktail", 
+        "source": "core",
+        "tags": { 
+        },
+        "name": "Molotov Cocktail",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_newantioch_fv_redbrigade","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_molotovcocktail",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_heavyshotgun",
+        "source": "core",
+        "tags": {
+        },
+        "name": "Heavy Shotgun",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_heavyshotgun",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_heavyshotgun_erie",
+        "source": "core",
+        "tags": {
+        },
+        "name": "Heavy Shotgun",
+        "contextdata": {   
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_mechanisedheavyinfantry"
+                    }
+                ]
+            } 
+        },
+        "faction_id": ["fc_newantioch_fc_eirerangers"],
+        "equipment_id": "eq_heavyshotgun",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_ironwallkalkan",
+        "source": "core",
+        "tags": {   
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_brazenbull"
+                    }
+                ]
+            } 
+        },
+        "name": "Iron Wall Kalkan",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall"],
+        "equipment_id": "eq_ironwallkalkan",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_bannerofdesertwind",
+        "source": "core",
+        "tags": {
+        },
+        "name": "Banner of Desert Wind",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall"],
+        "equipment_id": "eq_bannerofdesertwind",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_sultanategrandcannon_defenders",
+        "source": "core",
+        "tags": {   
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_brazenbull"
+                    }
+                ]
+            } 
+        },
+        "name": "Sultanate Grand Cannon",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall"],
+        "equipment_id": "eq_sultanategrandcannondefenders",
+        "cost": 60,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_explosivecharges",
+        "source": "core",
+        "tags": {   
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_sultanatesapper"
+                    }
+                ]
+            } 
+        },
+        "name": "Explosive Charges",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall"],
+        "equipment_id": "eq_explosivecharges",
+        "cost": 35,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_anqaguard",
+        "source": "core",
+        "tags": {   
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_sultanatesapper"
+                    }
+                ]
+            } 
+        },
+        "name": "Anqa Guard",
+        "contextdata": {  
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall"],
+        "equipment_id": "eq_anqaguard",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_boltactionrifle",
+        "source": "core",
+        "tags": {},
+        "name": "Bolt-Action Rifle",
+        "contextdata": {},
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_boltactionrifle",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_semiautomaticrifle",
+        "source": "core",
+        "tags": {},
+        "name": "Semi-Automatic Rifle",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_semiautomaticrifle",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_automaticpistol",
+        "source": "core",
+        "tags": {},
+        "name": "Automatic Pistol",
+        "contextdata": {},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_automaticpistol",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_automaticpistol_antioch",
+        "source": "core",
+        "tags": {},
+        "name": "Automatic Pistol",
+        "contextdata": {       
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }   },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_automaticpistol",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_automaticpistol_prussia",
+        "source": "core",
+        "tags": {},
+        "name": "Automatic Pistol",
+        "contextdata": {      },
+        "faction_id": ["fc_newantioch_fc_stortruppenofthefreestateofprussia"],
+        "equipment_id": "eq_automaticpistol",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_silenecedpistol",
+        "source": "core",
+        "tags": {},
+        "name": "Silenced Pistol",
+        "contextdata": {           
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }},
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_silenecedpistol",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_automaticrifle",
+        "source": "core",
+        "tags": {},
+        "name": "Automatic Rifle",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_automaticrifle",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_automaticrifle_saintmethodius",
+        "source": "core",
+        "tags": {},
+        "name": "Automatic Rifle",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_automaticrifle",
+        "cost": 40,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_gasgrenades",
+        "source": "core",
+        "tags": {},
+        "name": "Gas Grenades",
+        "contextdata": {},
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_gasgrenades",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_parasitegrenades",
+        "source": "core",
+        "tags": {},
+        "name": "Parasite Grenades",
+        "contextdata": {},
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_cultoftheblackgrail_fv_thegreathunger"],
+        "equipment_id": "eq_parasitegrenades",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_incendiarygrenades_unrestricted",
+        "source": "core",
+        "tags": {},
+        "name": "Indenciary Grenades",
+        "contextdata": {},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_incendiarygrenades",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_incendiarygrenades_antioch",
+        "source": "core",
+        "tags": {},
+        "name": "Indenciary Grenades",
+        "contextdata": {},
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_incendiarygrenades",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_serpentassaultgun",
+        "source": "core",
+        "tags": {},
+        "name": "Serpent Assault Gun",
+        "contextdata": {},
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_serpentassaultgun",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_submachinegun",
+        "source": "core",
+        "tags": {},
+        "name": "Submachine Gun",
+        "contextdata": {},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts"],
+        "equipment_id": "eq_submachinegun",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_submachinegun_antioch",
+        "source": "core",
+        "tags": {},
+        "name": "Submachine Gun",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_submachinegun",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_submachinegun_alba",
+        "source": "core",
+        "tags": {},
+        "name": "Submachine Gun",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment"],
+        "equipment_id": "eq_submachinegun",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_submachinegun_prussia",
+        "source": "core",
+        "tags": {},
+        "name": "Submachine Gun",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch_fc_stortruppenofthefreestateofprussia"],
+        "equipment_id": "eq_submachinegun",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 4
+    },
+    {
+        "id": "rel_fc_eq_submachinegun_saintmethodius",
+        "source": "core",
+        "tags": {},
+        "name": "Submachine Gun",
+        "contextdata": {},
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_submachinegun",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_automaticshotgun",
+        "source": "core",
+        "tags": {},
+        "name": "Automatic Shotgun",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_automaticshotgun",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_automaticshotgun_antioch",
+        "source": "core",
+        "tags": {},
+        "name": "Automatic Shotgun",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_automaticshotgun",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_automaticshotgun_alba",
+        "source": "core",
+        "tags": {},
+        "name": "Automatic Shotgun",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment"],
+        "equipment_id": "eq_automaticshotgun",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_grenadelauncher",
+        "source": "core",
+        "tags": {},
+        "name": "Grenade Launcher",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_papalstatesinterventionforce","fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_grenadelauncher",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_grenadelauncher_alba",
+        "source": "core",
+        "tags": {},
+        "name": "Grenade Launcher",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment"],
+        "equipment_id": "eq_grenadelauncher",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_grenadelauncher_eire",
+        "source": "core",
+        "tags": {},
+        "name": "Grenade Launcher",
+        "contextdata": {  
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_mechanisedheavyinfantry"
+                    }
+                ]
+            }  },
+        "faction_id": ["fc_newantioch_fc_eirerangers"],
+        "equipment_id": "eq_grenadelauncher",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_gasgrenadelauncher",
+        "source": "core",
+        "tags": {},
+        "name": "Gas Grenade Launcher",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion_fv_knightsofavarice"],
+        "equipment_id": "eq_gasgrenadelauncher",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_heavyflamethrower",
+        "source": "core",
+        "tags": {},
+        "name": "Heavy Flamethrower",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_heavyflamethrower",
+        "cost": 55,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_heavyflamethrower_court",
+        "source": "core",
+        "tags": {},
+        "name": "Heavy Flamethrower",
+        "contextdata": {},
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_heavyflamethrower",
+        "cost": 55,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_heavyflamethrower_antioch",
+        "source": "core",
+        "tags": {},
+        "name": "Heavy Flamethrower",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_heavyflamethrower",
+        "cost": 55,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_heavyflamethrower_erie",
+        "source": "core",
+        "tags": {},
+        "name": "Heavy Flamethrower",
+        "contextdata": {
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_mechanisedheavyinfantry"
+                    }
+                ]
+            } },
+        "faction_id": ["fc_newantioch_fc_eirerangers"],
+        "equipment_id": "eq_heavyflamethrower",
+        "cost": 55,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_satchelcharge",
+        "source": "core",
+        "tags": {},
+        "name": "Satchel Charge",
+        "contextdata": {},
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_satchelcharge",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_satchelcharge_eire",
+        "source": "core",
+        "tags": {},
+        "name": "Satchel Charge",
+        "contextdata": {
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_mechanisedheavyinfantry"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "md_combatengineer"
+                    }
+                ]
+            }},
+        "faction_id": ["fc_newantioch_fc_eirerangers"],
+        "equipment_id": "eq_satchelcharge",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 4
+    },
+    {
+        "id": "rel_fc_eq_antimaterialrifle",
+        "source": "core",
+        "tags": {},
+        "name": "Anti Material Rifle",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_antimaterialrifle",
+        "cost": 3,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_sacrificialknife",
+        "source": "core",
+        "tags": {},
+        "name": "Sacrificial Blade",
+        "contextdata": {       
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }},
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_sacrificialknife",
+        "cost": 23,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_visceracannon",
+        "source": "core",
+        "tags": {},
+        "name": "Viscera Cannon",
+        "contextdata": {       
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }},
+        "faction_id": ["fc_cultoftheblackgrail"],
+        "equipment_id": "eq_visceracannon",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_visceracannon_dirge",
+        "source": "core",
+        "tags": {},
+        "name": "Viscera Cannon",
+        "contextdata": {     },
+        "faction_id": ["fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_visceracannon",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_hellblade",
+        "source": "core",
+        "tags": {},
+        "name": "Hellblade",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_hellblade",
+        "cost": 1,
+        "costtype": 1,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_hellblade_court",
+        "source": "core",
+        "tags": {},
+        "name": "Hellblade",
+        "contextdata": {},
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_hellblade",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_malebranchesword",
+        "source": "core",
+        "tags": {},
+        "name": "Malebranche Sword",
+        "contextdata": {},
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_malebranchesword",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_tartarusclaws",
+        "source": "core",
+        "tags": {},
+        "name": "Tartarus Claws",
+        "contextdata": {       
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_deathcommando"
+                    }
+                ]
+            }},
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_tartarusclaws",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_blasphemousstaff",
+        "source": "core",
+        "tags": {},
+        "name": "Blasphemous Staff",
+        "contextdata": {       
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }},
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty", "fc_hereticlegion_fv_knightsofavarice"],
+        "equipment_id": "eq_blasphemousstaff",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_reinforcedarmour_heretic",
+        "source": "core",
+        "tags": {},
+        "name": "Reinforced Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_annointedheavyinfantry"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_reinforcedarmour",
+        "cost": 40,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_compoundeyeshelmet",
+        "source": "core",
+        "tags": {},
+        "name": "Compound Eyes Helmet",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_heraldofbeelzebub"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_compoundeyeshelmet",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_graildevotee",
+        "source": "core",
+        "tags": {},
+        "name": "Grail Devotee",
+            "contextdata": {            
+            
+            "equipment_self_limit": {
+                "maximum": [
+                    {
+                        "res_type": "self_rel",
+                        "value": "",
+                        "limit": 1
+                    }
+                ]
+            },
+            "faction_equipment_count_group": {
+                "filter": [
+                    {
+                        "id": ["rel_fc_eq_graildevotee","rel_fc_eq_graildevotee_glory"]
+                    }
+                ],
+                "number": 4
+            },
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_heraldofbeelzebub"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_graildevotee",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_graildevotee_glory",
+        "source": "core",
+        "tags": {},
+        "name": "Grail Devotee",
+            "contextdata": {            
+                
+            "equipment_self_limit": {
+                "maximum": [
+                    {
+                        "res_type": "self_rel",
+                        "value": "",
+                        "limit": 1
+                    }
+                ]
+            },
+            "faction_equipment_count_group": {
+                "filter": [
+                    {
+                        "id": ["rel_fc_eq_graildevotee_glory","rel_fc_eq_graildevotee_glory"]
+                    }
+                ],
+                "number": 4
+            },
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_heraldofbeelzebub"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_graildevotee",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_reinforcedarmour_elite",
+        "source": "core",
+        "tags": {},
+        "name": "Reinforced Armour",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_reinforcedarmour",
+        "cost": 40,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_hellboundsoulcontract",
+        "source": "core",
+        "tags": {},
+        "name": "Hellbound Soul Contract",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_heretictrooper"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_hellboundsoulcontract",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_unholytrinket",
+        "source": "core",
+        "tags": {},
+        "name": "Unholy Trinket",
+        "contextdata": {         
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_unholytrinket",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_unholyrelic",
+        "source": "core",
+        "tags": {},
+        "name": "Unholy Relic",
+        "contextdata": {         
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_unholyrelic",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_unholyrelic_grail",
+        "source": "core",
+        "tags": {},
+        "name": "Unholy Relic",
+        "contextdata": {              
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }      
+        },
+        "faction_id": [],
+        "equipment_id": "eq_unholyrelic",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_incendiaryammunition",
+        "source": "core",
+        "tags": {},
+        "name": "Incendiary Ammunition",
+        "contextdata": {         
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_incendiaryammunition",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_infernalbrandmark",
+        "source": "core",
+        "tags": {},
+        "name": "Infernal Brand Mark",
+        "contextdata": {         
+        },
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_infernalbrandmark",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_musicalinstrument",
+        "source": "core",
+        "tags": {},
+        "name": "Musical Instrument",
+        "contextdata": {         
+        },
+        "faction_id": ["fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fv_papalstatesinterventionforce","fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_musicalinstrument",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_tormentorchain",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Tormentor Chain",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_tormentorchain",
+        "cost": 3,
+        "costtype": 1,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_demonicauragrenade",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Demonic Aura Grenade",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_demonicauragrenade",
+        "cost": 3,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_themarkofcain",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Mark of Cain",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_themarkofcain",
+        "cost": 4,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_battlefieldtitle",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Battlefield Title",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_battlefieldtitle",
+        "cost": 5,
+        "costtype": 1,
+        "limit": 1 
+    },
+    {
+        "id": "rel_fc_eq_bookofbattleprayers",
+        "source": "core",
+        "tags": {"exploration_only": true},
+        "name": "Book of Battle Prayers",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_bookofbattleprayers",
+        "cost": 7,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_ducalwingedarmour",
+        "source": "core",
+        "tags": {"exploration_only": true},
+        "name": "Ducal Winged Armour",
+        "contextdata": {     
+                    
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "equipment",
+                        "value": "eq_knighthood"
+                    },
+                    {
+                        "res_type": "equipment",
+                        "value": "eq_battlefieldtitle"
+                    }
+                ]
+            } 
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_ducalwingedarmour",
+        "cost": 8,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_greatbannerofnewantioch",
+        "source": "core",
+        "tags": {"exploration_only": true},
+        "name": "Great Banner of New Antioch",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_greatbannerofnewantioch",
+        "cost": 12,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_executionersaxe",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Executioner's Axe",
+        "contextdata": {   
+        },
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_executionersaxe",
+        "cost": 6,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_armourofcobar",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Armour of Cobar",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_trenchghosts","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_armourofcobar",
+        "cost": 8,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_submachinegun_navalraidingparty",
+        "source": "core",
+        "tags": {},
+        "name": "Submachine Gun",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_submachinegun",
+        "cost": 25,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_tankpalanquin",
+        "source": "core",
+        "tags": {},
+        "name": "Tank Palanquin",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_hereticpriest"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_hereticlegion_fv_trenchghosts"],
+        "equipment_id": "eq_tankpalanquin",
+        "cost": 60,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_tarnishedarmour",
+        "source": "core",
+        "tags": {},
+        "name": "Tarnished Armour",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion_fv_knightsofavarice"],
+        "equipment_id": "eq_tarnishedarmour",
+        "cost": 25,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_standardofmammon",
+        "source": "core",
+        "tags": {},
+        "name": "Standard of Mammon",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion_fv_knightsofavarice"],
+        "equipment_id": "eq_standardofmammon",
+        "cost": 25,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_goldencalfaltar",
+        "source": "core",
+        "tags": {},
+        "name": "Golden Calf Altar",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion_fv_knightsofavarice"],
+        "equipment_id": "eq_goldencalfaltar",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_coinhammer",
+        "source": "core",
+        "tags": {},
+        "name": "Coin Hammer",
+        "contextdata": {},
+        "faction_id": ["fc_hereticlegion_fv_knightsofavarice"],
+        "equipment_id": "eq_coinhammer",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_warcross",
+        "source": "core",
+        "tags": {},
+        "name": "War Cross",
+        "contextdata": {},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_warcross",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_puntgun",
+        "source": "core",
+        "tags": {},
+        "name": "Punt Gun",
+        "contextdata": {},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague"],
+        "equipment_id": "eq_puntgun",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_puntgun_sacredaffliction",
+        "source": "core",
+        "tags": {},
+        "name": "Punt Gun",
+        "contextdata": {},
+        "faction_id": ["fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_puntgun",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_scourgewhipflail",
+        "source": "core",
+        "tags": {},
+        "name": "Scourge / Whip / Flail",
+        "contextdata": {},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_scourgewhipflail",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_antitankhammer",
+        "source": "core",
+        "tags": {},
+        "name": "Anti-Tank Hammer",
+        "contextdata": {   
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague"],
+        "equipment_id": "eq_antitankhammer",
+        "cost": 35,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_antitankhammer_sacredaffliction",
+        "source": "core",
+        "tags": {},
+        "name": "Anti-Tank Hammer",
+        "contextdata": {    },
+        "faction_id": ["fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_antitankhammer",
+        "cost": 35,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_misericordia",
+        "source": "core",
+        "tags": {},
+        "name": "Misericordia",
+        "contextdata": {    },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_misericordia",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_holyiconshield",
+        "source": "core",
+        "tags": {},
+        "name": "Holy-Icon Shield",
+        "contextdata": {   
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague"],
+        "equipment_id": "eq_holyiconshield",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_holyiconshield_sacredaffliction",
+        "source": "core",
+        "tags": {},
+        "name": "Holy-Icon Shield",
+        "contextdata": {    },
+        "faction_id": ["fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_holyiconshield",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_holyiconarmour_sacredaffliction",
+        "source": "core",
+        "tags": {},
+        "name": "Holy-Icon Armour",
+        "contextdata": {    },
+        "faction_id": ["fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_holyiconarmour",
+        "cost": 30,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_blessedicon",
+        "source": "core",
+        "tags": {},
+        "name": "Blessed Icon",
+        "contextdata": {   },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_blessedicon",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_fieldshrine",
+        "source": "core",
+        "tags": {},
+        "name": "Field Shrine",
+        "contextdata": {   },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_fieldshrine",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_martyrdompills",
+        "source": "core",
+        "tags": {},
+        "name": "Martyrdom Pills",
+        "contextdata": {   },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_martyrdompills",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_martyrdompills_antioch",
+        "source": "core",
+        "tags": {},
+        "name": "Martyrdom Pills",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }  },
+        "faction_id": ["fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_martyrdompills",
+        "cost": 1,
+        "costtype": 1,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_holygrenade",
+        "source": "core",
+        "tags": {"exploration_only": true},
+        "name": "Holy Grenade",
+        "contextdata": {   },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_holygrenade",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_donkeysjawbone",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Donkey's Jawbone",
+        "contextdata": {   
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_donkeysjawbone",
+        "cost": 4,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_hornofjoshua",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Horn of Joshua",
+        "contextdata": {    },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_hornofjoshua",
+        "cost": 9,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_trenchdog",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Trench Dog",
+        "contextdata": {
+        "faction_equipment_count_group": {
+            "filter": [
+                {
+                    "id": ["rel_fc_eq_trenchdog","rel_fc_eq_trenchdog_guarddog","rel_fc_eq_trenchdog_mercydog","rel_fc_eq_trenchdog_martyrdomdog","rel_fc_eq_trenchdog_hellhound"]
+                }
+            ],
+            "number": 1
+        }},
+        "faction_id": ["fc_newantioch_fv_redbrigade","fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_newantioch","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_trenchdog",
+        "cost": 1,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_trenchdog_guarddog",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Trench Dog (Guard Dog)",
+        "contextdata": {
+        "faction_equipment_count_group": {
+            "filter": [
+                {
+                    "id": ["rel_fc_eq_trenchdog","rel_fc_eq_trenchdog_guarddog","rel_fc_eq_trenchdog_mercydog","rel_fc_eq_trenchdog_martyrdomdog","rel_fc_eq_trenchdog_hellhound"]
+                }
+            ],
+            "number": 1
+        }},
+        "faction_id": ["fc_newantioch_fv_redbrigade","fc_newantioch","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_hereticnavalraidingparty","fc_ironsultanate_fv_defendersoftheironwall","fc_ironsultanate","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_fidaiofalamut"],
+        "equipment_id": "eq_trenchdog_guarddog",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_trenchdog_mercydog",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Trench Dog (Mercy Dog)",
+        "contextdata": {
+        "faction_equipment_count_group": {
+            "filter": [
+                {
+                    "id": ["rel_fc_eq_trenchdog","rel_fc_eq_trenchdog_guarddog","rel_fc_eq_trenchdog_mercydog","rel_fc_eq_trenchdog_martyrdomdog","rel_fc_eq_trenchdog_hellhound"]
+                }
+            ],
+            "number": 1
+        }},
+        "faction_id": ["fc_newantioch_fv_redbrigade","fc_newantioch","fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_trenchdog_mercydog",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_trenchdog_martyrdomdog",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Trench Dog (Martyrdom Dog)",
+        "contextdata": {
+        "faction_equipment_count_group": {
+            "filter": [
+                {
+                    "id": ["rel_fc_eq_trenchdog","rel_fc_eq_trenchdog_guarddog","rel_fc_eq_trenchdog_mercydog","rel_fc_eq_trenchdog_martyrdomdog","rel_fc_eq_trenchdog_hellhound"]
+                }
+            ],
+            "number": 1
+        }},
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_trenchdog_martyrdomdog",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_trenchdog_hellhound",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Trench Dog (Hellhound)",
+        "contextdata": {
+        "faction_equipment_count_group": {
+            "filter": [
+                {
+                    "id": ["rel_fc_eq_trenchdog","rel_fc_eq_trenchdog_guarddog","rel_fc_eq_trenchdog_mercydog","rel_fc_eq_trenchdog_martyrdomdog","rel_fc_eq_trenchdog_hellhound"]
+                }
+            ],
+            "number": 1
+        }},
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_hereticlegion","fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion_fv_hereticnavalraidingparty"],
+        "equipment_id": "eq_trenchdog_hellhound",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_martyrdomdevice",
+        "source": "core",
+        "tags": {},
+        "name": "Martyrdom Device",
+        "contextdata": {            
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_ecclesiasticprisoner"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_trenchpilgrim","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"],
+        "equipment_id": "eq_martyrdomdevice",
+        "cost": 35,
+        "costtype": 0,
+        "limit": 4
+    },
+    {
+        "id": "rel_fc_eq_sacrificiallamb",
+        "source": "core",
+        "tags": {},
+        "name": "Sacrificial Lamb",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_cavalcadeofthetenthplague"],
+        "equipment_id": "eq_sacrificiallamb",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_catherinewheel",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Catherine Wheel",
+        "contextdata": {       
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_catherinewheel",
+        "cost": 0,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_heavyflamethrower",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Heavy Flamethrower",
+        "contextdata": {   
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            },
+            "override_stats": {        
+                "stats": {
+                    "hands_ranged": 1
+                }
+            }   
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_heavyflamethrower",
+        "cost": 45,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_antimaterialrifle",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Anti-Materiel Rifle",
+        "contextdata": {  
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            },
+            "override_stats": {        
+                "stats": {
+                    "hands_ranged": 1
+                }
+            }   
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_antimaterialrifle",
+        "cost": 40,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_puntgun",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Punt Gun",
+        "contextdata": {  
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            },
+            "override_stats": {        
+                "stats": {
+                    "hands_ranged": 1
+                }
+            }   
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_puntgun",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_trenchmortar",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Trench Mortar",
+        "contextdata": {  
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            },
+            "override_stats": {        
+                "stats": {
+                    "hands_ranged": 1
+                }
+            }   
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_trenchmortar",
+        "cost": 40,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_autocannon",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Autocannon",
+        "contextdata": {  
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            },
+            "override_stats": {        
+                "stats": {
+                    "hands_ranged": 1
+                }
+            }   
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_autocannon",
+        "cost": 55,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_gascenser",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Gas Censer",
+        "contextdata": {  
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            },
+            "override_stats": {        
+                "stats": {
+                    "hands_ranged": 1
+                }
+            }   
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_gascenser",
+        "cost": 50,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_gasfilter",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Gas Filter",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_gasfilter",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_holydieselengine",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Holy Diesel Engine",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_holydieselengine",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_sacredgeometry",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Sacred Geometry",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_sacredgeometry",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_methodius_eq_grandanchorite",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Grand Anchorite",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_grandanchorite",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_methodius_eq_pistonlegs",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Piston Legs",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_pistonlegs",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_methodius_eq_hallowedanchorite",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Hallowed Anchorite",
+        "contextdata": {
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            } 
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_hallowedanchorite",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_methodius_eq_wrathfulcherubface",
+        "source": "core",
+        "tags": {"methodius": true},
+        "name": "Wrathful Cherub Face",
+        "contextdata": { 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_anchoriteshrine_saintmethodius"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"],
+        "equipment_id": "eq_wrathfulcherubface",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_papalstates_eq_supremepontiffcrucifix",
+        "source": "core",
+        "tags": {},
+        "name": "Supreme Pontiff Crucifix",
+        "contextdata": { 
+        },
+        "faction_id": ["fc_newantioch_fv_papalstatesinterventionforce"],
+        "equipment_id": "eq_supremepontiffcrucifix",
+        "cost": 3,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_carnyx",
+        "source": "core",
+        "tags": {},
+        "name": "Carnyx",
+        "contextdata": {        
+        },
+        "faction_id": ["fc_newantioch_fc_eirerangers"],
+        "equipment_id": "eq_carnyx",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_musicalinstrument_bagpipes",
+        "source": "core",
+        "tags": {},
+        "name": "Musical Instrument",
+        "contextdata": {      
+        },
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment"],
+        "equipment_id": "eq_bagpipes",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_lochaberaxe",
+        "source": "core",
+        "tags": {},
+        "name": "Lochaber Axe",
+        "contextdata": {      
+        },
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment"],
+        "equipment_id": "eq_lochaberaxe",
+        "cost": 20,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_dumdumbullets",
+        "source": "core",
+        "tags": {},
+        "name": "Dum-Dum Bullets",
+        "contextdata": {      
+        },
+        "faction_id": ["fc_newantioch_fv_kingdomofalbaassaultdetatchment"],
+        "equipment_id": "eq_dumdumbullets",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_shotel",
+        "source": "core",
+        "tags": {},
+        "name": "Shotel",
+        "contextdata": {                 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "upgrade",
+                        "value": "up_chewa"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch_fv_expeditionaryforcedofabyssinia"],
+        "equipment_id": "eq_shotel",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_holywateroflalibela",
+        "source": "core",
+        "tags": {},
+        "name": "Holy Water of Lalibela",
+        "contextdata": {     
+        },
+        "faction_id": ["fc_newantioch_fv_expeditionaryforcedofabyssinia"],
+        "equipment_id": "eq_holywateroflalibela",
+        "cost": 3,
+        "costtype": 0,
+        "limit": 5
+    },
+    {
+        "id": "rel_fc_eq_anfarro",
+        "source": "core",
+        "tags": {},
+        "name": "Anfarro (Warrior's Crown)",
+        "contextdata": {                 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "upgrade",
+                        "value": "up_chewa"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch_fv_expeditionaryforcedofabyssinia"],
+        "equipment_id": "eq_anfarro",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 6
+    },
+    {
+        "id": "rel_fc_eq_tabot",
+        "source": "core",
+        "tags": {},
+        "name": "Tabot",
+        "contextdata": {                 
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_trenchcleric_ethiopia"
+                    }
+                ]
+            }
+        },
+        "faction_id": ["fc_newantioch_fv_expeditionaryforcedofabyssinia"],
+        "equipment_id": "eq_tabot",
+        "cost": 4,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_cupoffilth",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Cup of Filth",
+        "contextdata": {    },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_cupoffilth",
+        "cost": 4,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_cupoffilth_hag",
+        "source": "core",
+        "tags": {
+            },
+        "name": "Cup of Filth",
+        "contextdata": {             
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_matagothag"
+                    }
+                ]
+            }   },
+        "faction_id": ["fc_cultoftheblackgrail_fv_thegreathunger"],
+        "equipment_id": "eq_cupoffilth",
+        "cost": 4,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_foetidpalaquin",
+        "source": "core",
+        "tags": {
+            },
+        "name": "Foetid Palaquin",
+        "contextdata": {             
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_matagothag"
+                    }
+                ]
+            }   },
+        "faction_id": ["fc_cultoftheblackgrail_fv_thegreathunger"],
+        "equipment_id": "eq_foetidpalaquin",
+        "cost": 4,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_locustspitter",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Locust Spitter",
+        "contextdata": {    },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_cultoftheblackgrail_fv_thegreathunger"],
+        "equipment_id": "eq_locustspitter",
+        "cost": 6,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_armourofthefly",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Armour of the Fly",
+        "contextdata": {               
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }  },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_armourofthefly",
+        "cost": 7,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_beelzebubsembrace",
+        "source": "core",
+        "tags": {
+            "exploration_only": true},
+        "name": "Beelzebub's Embrace",
+        "contextdata": {               
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }  },
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_thegreathunger","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon"],
+        "equipment_id": "eq_beelzebubsembrace",
+        "cost": 12,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_crownofhellfire",
+        "source": "core",
+        "tags": {},
+        "name": "Crown of Hellfire",
+        "contextdata": {               
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "md_pitlocust"
+                    }
+                ]
+            }          
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_crownofhellfire",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 0
+    },
+    {
+        "id": "rel_fc_eq_restrainingmuzzle",
+        "source": "core",
+        "tags": {},
+        "name": "Restraining Muzzle",
+        "contextdata": {               
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_yokefiend"
+                    }
+                ]
+            }          
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_restrainingmuzzle",
+        "cost": 10,
+        "costtype": 0,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_restrainingmuzzle_glory",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Restraining Muzzle",
+        "contextdata": {               
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_yokefiend"
+                    }
+                ]
+            }          
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_restrainingmuzzle",
+        "cost": 1,
+        "costtype": 1,
+        "limit": 3
+    },
+    {
+        "id": "rel_fc_eq_cruelhelmet",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Cruel Helmet",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_wretched_court"
+                    }
+                ]
+            }     
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_cruelhelmet",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_bestialskincloak",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Beastial Skin Cloak",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }     
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_bestialskincloak",
+        "cost": 6,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_koraktorthegreattomeofhell",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Koraktor, The Great Tome of Hell",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_sorcerer"
+                    }
+                ]
+            }     
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_koraktorthegreattomeofhell",
+        "cost": 8,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_lordshipofthisworld",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Lordship of this World",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "id",
+                        "value": "md_sorcerer"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "md_praetor"
+                    }
+                ]
+            }     
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_lordshipofthisworld",
+        "cost": 9,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_pieceofsilver",
+        "source": "core",
+        "tags": {
+            "exploration_only": true
+        },
+        "name": "Piece of Silver",
+        "contextdata": {      
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }     
+        },
+        "faction_id": ["fc_courtofthesevenheadedserpent"],
+        "equipment_id": "eq_pieceofsilver",
+        "cost": 12,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_redbanner",
+        "source": "westfalia",
+        "tags": {},
+        "name": "Red Banner",
+        "contextdata": {        
+        },
+        "faction_id": ["fc_newantioch_fv_redbrigade"],
+        "equipment_id": "eq_redbanner",
+        "cost": 2,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_bloodcloak",
+        "source": "westfalia",
+        "tags": {},
+        "name": "Blood Cloak",
+        "contextdata": {        
+        },
+        "faction_id": ["fc_newantioch_fv_redbrigade"],
+        "equipment_id": "eq_bloodcloak",
+        "cost": 5,
+        "costtype": 0,
+        "limit": 4
+    },
+    {
+        "id": "rel_fc_eq_saintsreliquary",
+        "source": "core",
+        "tags": {},
+        "name": "Saints Reliquary",
+        "contextdata": {           
+            "faction_eq_restriction": {
+                "permitted": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_elite"
+                    }
+                ]
+            }   
+        },
+        "faction_id": [],
+        "equipment_id": "eq_saintsreliquary",
+        "cost": 0,
+        "costtype": 1,
+        "limit": 1
+    },{
+        "id": "rel_fc_eq_faithfulskull",
+        "source": "core",
+        "tags": {},
+        "name": "Saint's Skull of the Faithful",
+        "contextdata": {          
+        },
+        "faction_id": [],
+        "equipment_id": "eq_faithfulskull",
+        "cost": 0,
+        "costtype": 1,
+        "limit": 1
+    },{
+        "id": "rel_fc_eq_hellskull",
+        "source": "core",
+        "tags": {},
+        "name": "Saint's Skull of Hell",
+        "contextdata": {          
+        },
+        "faction_id": [],
+        "equipment_id": "eq_hellskull",
+        "cost": 0,
+        "costtype": 1,
+        "limit": 1
+    },{
+        "id": "rel_fc_eq_samsonshair",
+        "source": "core",
+        "tags": {},
+        "name": "Lock of Samson's Hair",
+        "contextdata": {          
+        },
+        "faction_id": [],
+        "equipment_id": "eq_lockofsamsonshair",
+        "cost": 0,
+        "costtype": 1,
+        "limit": 1
+    },
+    {
+        "id": "rel_fc_eq_blackspotrifle",
+        "source": "creature_caster",
+        "tags": {},
+        "name": "Black Spot Rifle",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_cultoftheblackgrail_fv_thegreathunger"],
+        "equipment_id": "eq_blackspotrifle",
+        "cost": 25,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_butcherbayonet",
+        "source": "creature_caster",
+        "tags": {},
+        "name": "Butcher Bayonet",
+        "contextdata": {         
+            "faction_eq_restriction": { 
+                "permitted": [
+                    {
+                        "res_type": "equipment_keyword",
+                        "value": "kw_bayonetlug"
+                    }
+                ]
+            } 
+        },
+        "faction_id": ["fc_cultoftheblackgrail_fv_thegreathunger"],
+        "equipment_id": "eq_butcherbayonet",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 2
+    },
+    {
+        "id": "rel_fc_eq_pestilentfang",
+        "source": "creature_caster",
+        "tags": {},
+        "name": "Pestilent Fang",
+        "contextdata": {    
+        },
+        "faction_id": ["fc_cultoftheblackgrail_fv_thegreathunger"],
+        "equipment_id": "eq_pestilentfang",
+        "cost": 15,
+        "costtype": 0,
+        "limit": 2
+    }
+]

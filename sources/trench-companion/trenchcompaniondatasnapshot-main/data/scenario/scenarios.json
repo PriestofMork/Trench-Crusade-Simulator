@@ -1,0 +1,2103 @@
+[
+    {
+        "id": "sc_claimnomansland",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"claim-no-mans-land"},
+        "name": "Claim No Man's Land",
+        "img_link": "73528" ,
+        "description":  [{
+                        "tags": {"desc_type" : "default"},
+                        "content": "Battle for control over a stretch of land and drive away your foes."
+                    }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "No special restrictions apply to the models the players can include in their Forces in this scenario."
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario uses the No Man’s Land battlefield archetype."
+                }
+            ],
+            "extra_features":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Objective Markers"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The Markers shown on the map represent important objectives. When you set up the terrain pieces for this scenario, you must place the first five terrain pieces so that they are covering the locations where the Objective Markers will be set up. In addition, you must use Ruined Building terrain pieces if you have them available. The Objective Markers are set up after all of the terrain. Place each Objective Marker anywhere on the terrain piece that covers its starting position; the whole of the terrain piece is treated as the Objective for this scenario , and cannot be destroyed or removed for any reason."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Controlling Objectives"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "A player controls an Objective terrain piece if there are more friendly models on, in, or within 1\" of the terrain piece than there are enemy models. If one player has any models on the terrain piece and their opponent does not, then the player with models on the terrain piece controls it even if their opponent has more models within 1\" of the Objective."
+                }
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 0,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators must deploy normally (they cannot use their special deployment rules)."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another until they have none left. Once the players have set up their models, deployment ends and the game begins."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 4,
+            "max": 4,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "This scenario lasts four Turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield, or if the opposing Warband flees (typically due to failing a Morale Check). Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of each Turn, each player scores 2 VPs for each Objective they control."
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of the game each player scores 1 VP for each Glorious Deed they completed."
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_sniper","gd_lordofwar","gd_castthemdown","gd_bloodletting","gd_holdyourground","gd_suicidalbravery","gd_resistandbite"],
+            "optional_deeds": []
+        },
+        "special_rules": [ ]
+    },
+    {
+        "id": "sc_relichunt",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"relic-hunt"},
+        "name": "Relic Hunt",
+        "img_link": "73535",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Find and secure sacred relics for the glory of your Patron."
+            }
+        ],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "No special restrictions apply to the models the players can include in their Forces in this scenario."
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario uses the No Man’s Land battlefield archetype."
+                }
+            ],
+            "extra_features":  []
+         },
+        "infiltrators": { 
+            "allowed": 0,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators must deploy normally (they cannot use their special deployment rules)."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Each player may deploy a maximum of six models. Models mounted on bases 40mm or larger count as 2 models for this purpose. Any models that cannot be deployed are available as reinforcements. Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 4,
+            "max": 4,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The battle lasts for four turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield after any reinforcements have been deployed. Otherwise, the player with more Victory Points at the end of the game wins."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "During turns 1 to 3 each player scores 1 VP for each Reliquary claimed by a model from their Warband, up to a maximum of 4 VPs per turn (they can claim more Reliquaries to deny the enemy the chance of claiming them)."
+                    },                 
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "During turn 4 each player scores 2 VPs for each Reliquary that is claimed by a model from their Warband."
+                    },                 
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of the game each player scores 1 VP for each Glorious Deed they completed." 
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_sniper","gd_castthemdown","gd_bloodsacrifice","gd_resistandbite","gd_relichunter","gd_protecttherelic"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_tothedeath","sr_reliquarymarkers","sr_reinforcement" ]
+    },
+    {
+        "id": "sc_huntforheroes",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"hunt-for-heroes"},
+        "name": "Hunt for Heroes",
+        "img_link": "73534",
+        "description":  [{
+                        "tags": {"desc_type" : "default"},
+                        "content": "Hunt down the enemy leaders while protecting your own."
+                    }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "In this scenario, both players must include as many ELITE models from their Warband as possible.",
+                    "glossary": [{"val": "ELITE", "id": "kw_elite"}]
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario uses the No Man’s Land battlefield archetype."
+                }
+            ],
+            "extra_features":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Objective Markers"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The Markers shown on the map with a white cross represent important objectives. When you set up the terrain pieces for this scenario, you must place the first four terrain pieces so that they are covering the locations where the Objective Markers will be set up. In addition, you must use Ruined Building terrain pieces if you have them available. The Objective Markers are set up after all of the terrain. Place the Objective Marker anywhere on the terrain piece that covers its starting position; the whole of the terrain piece is treated as the Objective for this scenario. A player controls an Objective terrain piece if there are more friendly models on, in, or within 1\" of the terrain piece than there are enemy models."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Defence Works Markers"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The Markers shown on the map that have a G or an M represent defence works that have built-in weaponry - “G” has a Gun Battery, and “M” has a Machine Gun Emplacement. After you have set up any Objective terrain pieces, you must place the next four terrain pieces so that they are on top of where a Defence Works Marker will be set up. In addition, you must use Ruined Building terrain pieces if you have them available."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The Defence Works Markers are set up after all of the terrain. Place the Marker anywhere on the terrain piece that covers its starting position. Defence Work Markers have the following special rules:"
+                },
+                {
+                    "tags": {"desc_type" : "list"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "bold"},
+                                    "content": "Gun Battery Marker: "
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "A Gun Battery Marker is treated as if it were a Sultanate Grand Cannon stationary gun battery that can be used by any model."
+                                },
+                                {
+                                    "tags": {"desc_type" : "equipmentslim"},
+                                    "content": "eq_sultanategrandcannon"
+                                }
+                            ]
+                        },
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "bold"},
+                                    "content": "Machine Gun Emplacement Marker: "
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "A model that is within 1\" of a Machine Gun Emplacement can make a Ranged Attack as if it were armed with a Machine Gun from the standard Battlekit List. A Machine Gun Emplacement cannot be used if the Marker is within 1\" of an enemy model. Each Machine Gun Emplacement can be used once per Turn."
+                                },
+                                {
+                                    "tags": {"desc_type" : "equipmentslim"},
+                                    "content": "eq_machinegun"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 1,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules. However, if they deploy using their special deployment rules, they cannot deploy within 8\" of an Objective."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Marks and Assets"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "After the deployment, each player must secretly write down up to three enemy models with the ELITE Keyword as Marks, and one friendly model that has the ELITE Keyword as an Asset. Taking out enemy Marks and keeping the friendly Asset alive will score additional Victory Points at the end of the game.",
+                    "glossary": [{"val": "ELITE", "id": "kw_elite"}]
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 5,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "This scenario lasts five Turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield or if the opposing Warband flees (typically due to failing a Morale Check). Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of each Turn, each player scores 1 VP for each Objective that is within 1\" of one or more of their models and 1 VP for each Objective they control."
+                    },              
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "*At the end of the game each player scores:",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "list"},
+                                "content": "",
+                                "subcontent": [ 
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "1 VP for each Glorious Deed they completed."
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "2 VPs for each enemy Mark that was taken Out of Action."
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "3 VPs if the friendly Asset was not taken Out of Action."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_killtheirleaders","gd_deathfromabove","gd_highriskhighreward","gd_sharpshooter","gd_dangerousfall"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_unforseeneventsheroes"]
+    },
+    {
+        "id": "sc_trenchwarfare",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"trench-warfare"},
+        "name": "Trench Warfare",
+        "img_link": "73526",
+        "description":  [
+{
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Assault the trenches to win glory for yourself or mount a defence against an enemy attack."
+                }
+
+        ],
+        "forces": {
+            "even_match": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Before picking their Forces, the players must decide who is the attacker and who is the defender in this scenario. In a campaign, the player with the most models in their Warband (ignoring their Threshold Values or Field Strength) is the attacker, and their opponent is the defender. If both players have the same number of models, and in one-off games, the players roll-off and the winner must decide who will be the attacker and who will be the defender. The defender must halve the number of 👑  they can spend on their Warband in this scenario."
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario uses the No Man’s Land battlefield archetype. When setting up the terrain for this scenario, do not set up any terrain in either Deployment Zone."
+                }
+            ],
+            "extra_features":  [ ]
+         },
+        "infiltrators": { 
+            "allowed": 2,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules. Attacking models that use special deployment rules must deploy within 12\" of their Deployment Zone."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. Before deploying any models, the defender must set up their trench lines and Mine Markers as described below. The players then alternate deploying their models one at a time, starting with the attacker. Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Defending Trench Lines"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The defender must set up three Trench sections that are at least 8\" long at the locations shown on the map. They can add additional Trench sections of any size."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Mine Markers"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "After the defender sets up their Trenches, they can set up 12 Mine Markers within the Mine Placement Area. After setting the Mine Markers up, the defender must secretly write down which 4 of the Mine Markers are duds. All of the other Mine Markers are live and have the MINED Keyword and the following special rule.",
+                    "glossary": [{"val": "MINED", "id": "kw_mined"}]
+                },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Slaughter Mines: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "As soon as a model moves within 3” of a Mine Marker, temporarily halt its move. The defender must then reveal if the Mine Marker is a dud. If it is, nothing happens. If it is a live mine, it detonates in the same way as if the model had moved into contact with a Marker with the MINED Keyword. The Mine Marker is removed, and the moving model can then continue its move as long as it wasn’t taken Down or Out of Action. Models with the FLYING Keyword only trigger a Mine Marker if they finish a move in contact with it (they can fly across it without setting it off ).",
+                                "glossary": [{"val": "FLYING", "id": "kw_flying"},{"val": "MINED", "id": "kw_mined"}]
+                            }
+                        ]
+                    }
+                ]
+            }
+            ]
+        },
+        "battle_length": { 
+            "min": 4,
+            "max": 5,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "At the end of the fourth Turn, the attacker rolls a D6. On a 1 or 2, the game ends immediately. On a 3 or more, the game will end at the end of the fifth Turn."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield or if the opposing Warband flees (typically due to failing a Morale Check). Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of each Turn, the defender scores 1 VP for each Trench section that is at least 6\" long and has one or more defending models in it. If there are no attacking models in the Trench section, the defender scores 2 VPs instead of 1."
+                    },                
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of each Turn, the attacker scores 2 VPs for each trench section that is at least 6\" long and has one or more attacking models in it. If there are no defending models in the trench section, the attacker scores 3 VPs instead of 2."
+                    },                
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of the game each player scores 1 VP for each Glorious Deed they completed."
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_survivetotellthetale","gd_intothetrenches","gd_headshot","gd_goodhunting","gd_victoryordeath","gd_holdyourground"],
+            "optional_deeds": []
+        },
+        "special_rules": []
+    },
+    {
+        "id": "sc_greatwar",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"great-war"},
+        "name": "Great War",
+        "img_link": "73533",
+        "description":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The order for general assault has been given. The skirmishes are over. It is time to wipe out your hated enemy once and for all. The Great War begins."
+                }
+
+        ],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "No special restrictions apply to the models the players can include in their Forces in this scenario."
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario can use any battlefield archetype (the player setting up the terrain decides which one to use)."
+                }
+            ],
+            "extra_features":  [
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 1,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 5,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The battle lasts for five turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield. Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                     {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Victory Points"
+                    }       
+                ]
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "Each player scores VPs for enemy models that were taken Out of Action equal to the model’s Cost, divided by 10 if it has a Cost in 👑, or by 3 if it has a Cost in ☼ (rounding fractions up). Include the model’s Battlekit, Glory Items, and any other upgrades in its Cost. If a model has items worth both 👑  and ☼, work out each separately. For example, a model that had a total Cost of 100 👑  and 6 ☼ would be worth 100/10 = 10 VPS, plus 6/3 = 2VPs, for a total of 12VPs."
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "There are no Glorious Deeds in this scenario, just victory or death!"
+                }
+            ],
+            "deeds": [],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_tothedeath"]
+    },
+    {
+        "id": "sc_supplyraid",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"supply-raid"},
+        "name": "Supply Raid",
+        "img_link": "73536",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Raid enemy supplies or defend your caches from an assault."
+            }
+        ],
+        "forces": {
+            "even_match": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Before picking their Forces, the players must decide who is the attacker and who is the defender in this scenario. The player with the most models in their Warband (ignoring their Threshold Values or Field Strength) is the attacker in this scenario, and their opponent is the defender. If both players have the same number of models, they roll-off and the winner can decide who will be the attacker and who will be the defender."
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario uses the No Man’s Land or Decimated Ruins battlefield archetype (the player setting up the terrain decides)."
+                }
+            ],
+            "extra_features":  [
+                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Supply Cache Markers"
+                        }       
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "After the terrain has been set up, the players must set up 6 Supply Cache Markers. The players alternate setting up the Markers, one at a time, starting with the defender. Supply Cache Markers must be set up more than 6” from the edge of the battlefield, more than 6” away from any other Markers and more than 1” from Impassable terrain. Only one Marker can be placed in the defender’s Deployment Zone, and none can be placed within 12\" of the attacker’s Deployment Zone."
+                },
+                {
+                    "tags": {"desc_type" : "list"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "bold"},
+                                    "content": "Destroying Supply Caches: "
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "A player can choose a Supply Cache Marker as the target for a Ranged Attack with the HEAVY keyword, or a Melee Attack of any type. If the attack is a Success or a Critical Success, the Supply Cache Marker is destroyed (remove it from the battlefield).",
+                                    "glossary": [{"val": "HEAVY", "id": "kw_heavy"}]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 1,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. Before deploying any models, the players must set up 6 Supply Cache Markers as described above. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). The defender may deploy a maximum of 6 models. The attacker may deploy a maximum of 6+D3 models. Any models that cannot be deployed are available as reinforcements. Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 4,
+            "max": 4,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "This scenario lasts four Turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield after any reinforcements have been deployed or if the opposing Warband flees (typically due to failing a Morale Check). Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of the game the attacker scores 1 VP for each Supply Cache Marker that has been destroyed."
+                    },                 
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of the game the defender scores 2 VPs for each Supply Cache Marker that has not been destroyed."
+                    },                 
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of the game each player scores 1 VP for each enemy model taken Out of Action and 1 VP for each Glorious Deed they completed."
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_daringraid","gd_rampage","gd_holdyourground","gd_stopthemintheirtracks","gd_victoryordeath","gd_savethesupplies"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_reinforcement" ]
+    },
+    {
+        "id": "sc_armouredtrain",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"armoured-train"},
+        "name": "Armoured Train",
+        "img_link": "73527",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A derailed armoured train, laden with loot and ammunition, is being fought over by the two warbands."
+            }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "If this game is being played as part of a campaign, both players have a Field Strength of 15 models."
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario uses the No Man’s Land battlefield archetype and requires a Battlefield that is 48\" by 48\"."
+                }
+            ],
+            "standard_terrain": true,
+            "extra_features":  [
+                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "The Train"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "When you set up the terrain for this battle, you must first set up the wagons from an armoured train. The wagons are located on a raised embankment that has a bridge in the middle."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The dimensions of the Wagons are shown on the map. Each Wagon has ladders on both sides that allow models to Climb up the sides without having to take a Risky Success Roll and doors at the centre of each side that can be unlocked to reach the supplies inside. The top of each Wagon is flat and treated as open terrain."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Two of the wagons are located on raised embankments that measure 12\" by 19\". The sides of the embankments are roughly 5\" high and are difficult terrain. The central wagon is located on a bridge that joins the two embankments together. Models can move under the bridge from the sides and onto the bridge from each end, where it connects to the raised embankments."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Gun Battery Markers"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "After setting up the weapons, place a Gun Battery Marker on the top of the central wagon, as shown on the map. It has the following special rule:"
+                },
+                {
+                    "tags": {"desc_type" : "list"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "bold"},
+                                    "content": "Gun Battery Marker: "
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "A Gun Battery Marker is treated as if it were a Sultanate Grand Cannon stationary gun battery that can be used by any model."
+                                },
+                                {
+                                    "tags": {"desc_type" : "equipmentslim"},
+                                    "content": "eq_sultanategrandcannon"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 0,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators must deploy normally (they cannot use their special deployment rules)."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 5,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "This scenario lasts five Turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on  battlefield or if the opposing Warband flees (typically due to failing a Morale Check). Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the end of the game each player scores:",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "list"},
+                                "content": "",
+                                "subcontent": [                    
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "1 VP for each Glorious Deed they completed."
+                                    },               
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "1 VP for each crate a friendly model drew supplies from."
+                                    },               
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "2 VPs for each crate a friendly model destroyed."
+                                    },               
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "3 VPs for each crate that a friendly model escaped with."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_nostoneleftunturned","gd_supplyrun","gd_kingofthehill_train","gd_overtheenemyline","gd_meatgrinder"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_trainwagons"]
+    },
+    {
+        "id": "sc_frombelow",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"from-below"},
+        "name": "From Below",
+        "img_link": "73532",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Conquer a pock-marked battlefield, but be careful not to rouse the beast that slumbers beneath."
+            }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "No special restrictions apply to the models the players can include in their Forces in this scenario."
+                
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario can use any battlefield archetype (the player setting up the terrain decides which one to use)."
+                }
+            ],
+            "standard_terrain": true,
+            "extra_features":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Ichor Pit Markers",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "The 3 central Markers inside circles shown on the map represent Ichor Pits. Place the Ichor Pit Markers at the locations shown on the map before setting up any terrain. Terrain pieces cannot be set up within 1\" of an Ichor Pit Marker."
+                        }       
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": ""
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Artillery Shell Markers"
+                        }       
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The 4 remaining Markers shown on the map represent Artillery Shells. After setting up any terrain, place the Artillery Shell Markers at the locations shown on the map."
+                }
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 2,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules. However, if they deploy using their special deployment rules, they cannot deploy within 6\" of a Marker."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). In this scenario, the players can only deploy half the models from their Force (rounding fractions up). Any remaining models are not used and are placed to one side. Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 4,
+            "max": 5,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The game ends if the Beast awakens. In addition, at the end of the fourth Turn, the attacker rolls a D6. On a 1 or 2, the game ends immediately. On a 3 or more, the game will end at the end of the fifth Turn, provided the Beast fails to awaken before then."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield, or if the opposing Warband flees (typically due to failing a Morale Check). The game ends immediately in a draw if the Beast awakens. Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                    
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of the game each player scores 1 VP for each Ichor Vial that they extracted and 1 VP for each Glorious Deed they completed during the game."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_bloodlust","gd_forscience","gd_ichorfrenzy","gd_risktaker","gd_sadisticwretch","gd_vialthief"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_ichorpitmarkers","sr_artilleryshellmarkers","sr_thebeast"]
+    },
+    {
+        "id": "sc_fieldsofglory",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"fields-of-glory"},
+        "name": "Fields of Glory",
+        "img_link": "73531",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Show your might and bravery. Fight to the glorious death and let your legend live on."
+            }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "No special restrictions apply to the models the players can include in their Forces in this scenario."
+                
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario uses the Trench Lines battlefield archetype."
+                }
+            ],
+            "standard_terrain": true,
+            "extra_features":  []
+         },
+        "infiltrators": { 
+            "allowed": 1,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 4,
+            "max": 4,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "This scenario lasts four Turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield, or if the opposing Warband flees (typically due to failing a Morale Check). Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                    
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of the game each player scores:",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "list"},
+                                        "content": "",
+                                        "subcontent": [                    
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": "1 VP for each Glorious Deed they completed."
+                                            },               
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": "1 extra VP for each of the following Glorious Deeds they completed: Elite Hunter, Personal Revenge, and Risk It All."
+                                            },               
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": "2 extra VPs if they completed the Trench Raider Glorious Deed."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_deathfromabove","gd_elitehunter","gd_noescape","gd_personalrevenge","gd_reaper","gd_riskitall","gd_therealkiller","gd_trenchraider"],
+            "optional_deeds": []
+        },
+        "special_rules": []
+    },
+    {
+        "id": "sc_dontbreathe",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"dont-breathe"},
+        "name": "Don't Breathe",
+        "img_link": "73529",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Beware of poison gas as you assault enemy bunkers or drive back the attackers with the power of mustard gas!"
+            }],
+        "forces": {
+            "even_match": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Before picking their Forces, the players must decide who is the attacker and who is the defender in this scenario. The player with the most models in their Warband (ignoring their Threshold Values or Field Strength) is the attacker in this scenario and their opponent is the defender. If both players have the same number of models, they roll-off and the winner decides who will be the attacker and who will be the defender."
+                 
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario uses the No Man’s Land battlefield archetype and requires a battlefield that is 48\" by 48\". When setting up the terrain for this scenario, do not set up any terrain in either Deployment Zone."
+                }
+            ],
+            "standard_terrain": true,
+            "extra_features":  [
+              
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 2,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules. Attacking models that deploy using their special deployment rules cannot deploy within 8\" of a Bunker Marker."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. Before any models are deployed, the defender must set up their trench lines, Bunkers, and Gas Mine Markers as described below. The players then alternate deploying their models one at a time, starting with the attacker. The players alternate deploying their models one at a time, starting with the attacker. The defender may deploy a maximum of 6 models. The attacker may deploy a maximum of 6+D3 models. Any models that cannot be deployed are available as reinforcements (see below). Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Defending Trench Lines"
+                        }       
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The defender must set up six Trench sections that are at least 8\" long at the locations shown on the map. They can add additional Trench sections of any size if they wish to, but all must be set up wholly within their Deployment Zone and more than 3\" from the centre of where any of the Bunker Markers will be placed."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Bunker Markers"
+                        }       
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The Bunker Markers represent heavily armoured entrenchments. After the Defender has set up their Trenches, they must set up four terrain pieces on top of where a Bunker Marker will be set up. They must use Intact Building terrain pieces if available (if they run out of Buildings, they can use whatever terrain pieces they wish). Place each Bunker Marker anywhere on the terrain piece that covers its starting position; the whole of the terrain piece is treated as the Bunker in this scenario."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Gas Mine Markers"
+                        }       
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "After the defender sets up their Trenches, they can set up 12 Gas Mine Markers. At least 8 of the Gas Mine Markers must be placed wholly within the Gas Mine Placement Area. Up to 4 can be placed wholly within the defender’s Deployment Zone. After setting the Gas Mine Markers up, the defender must secretly write down which 4 of the Gas Mine Markers are duds. All of the other Gas Mine Markers are live and have the MINED Keyword and the following special rules.",
+                    "glossary": [{"val": "MINED", "id": "kw_mined"}]
+                },
+                {
+                    "tags": {"desc_type" : "list"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "bold"},
+                                    "content": "Choking Mines: "
+                                }  ,
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "As soon as a model moves within 3” of a Gas Mine Marker, temporarily halt its move. The defender must then reveal if the Gas Mine Marker is a dud. If it is, nothing happens. If it is a live mine, it detonates in the same way as if the model had moved into contact with a Marker with the MINED Keyword. The Gas Mine Marker is then removed and replaced with a Gas Cloud Marker. The moving model can then carry on with its move as long as it wasn’t taken Down or Out of Action. Models with the FLYING Keyword only trigger a Gas Mine Marker if they finish a move in contact with it (they can fly across it without setting it off ).",
+                                    "glossary": [
+                                        {"val": "MINED", "id": "kw_mined"},
+                                        {"val": "FLYING", "id": "kw_flying"}]
+                                }       
+                            ]
+                        },
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "bold"},
+                                    "content": "Gas Cloud Markers: "
+                                }  ,
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "Place 1 BLOOD MARKER next to each model that is within 6\" of the centre of a Gas Cloud Marker when it is set up. In addition, place 1 BLOOD MARKER next to a model that is within 6\" of the centre of a Gas Cloud Marker when the model is Activated.",
+                                    "glossary": [{"val": "BLOOD MARKER", "id": "kw_bloodmarker"}]
+                                }       
+                            ]
+                        },
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "bold"},
+                                    "content": "Detonating Gas Cloud Markers: "
+                                }  ,
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "A model can choose a Gas Cloud Marker as the target for an attack with a weapon that has the BLAST or FIRE Keyword. If the attack is a Success or a Critical Success, the Gas Cloud Marker explodes. A Gas Cloud Marker will also explode if it is caught in the radius of an attack with the BLAST Keyword.",
+                                    "glossary": [{"val": "BLAST", "id": "kw_blast"},{"val": "FIRE", "id": "kw_fire"}]
+                                }       
+                            ]
+                        },
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "bold"},
+                                    "content": "Gas Cloud Explosions: "
+                                }  ,
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "When a Gas Cloud Marker explodes, make an Injury Roll for each model within 3\" of the Marker as if they had been hit by a weapon with the +2 INJURY DICE and FIRE Keywords. If the model is not taken Out of Action by the Injury Roll, it is blown away D3\" in a straight line directly away from the centre of the Marker. The model stops if it is blown into another model, Impassable terrain, or terrain it cannot cross without having to Climb. The Gas Cloud Marker is then removed from the battlefield.",
+                                    "glossary": [{"val": "+2 INJURY DICE", "id": "kw_plusdice"},{"val": "FIRE", "id": "kw_fire"}]
+                                }       
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 6,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "At the end of the fifth Turn, the attacker rolls a D6. On a 1 or 2, the game ends immediately. On a 3 or more, the game will end at the end of the sixth Turn."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield, or if the opposing Warband flees (typically due to failing a Morale Check). Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                    
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of each Turn, the defender scores 1 VP for each Trench section that is at least 8\" long and has one or more defending models in it. If there are no attacking models in the Trench section, the defender scores 2 VPs instead of 1."
+                            },               
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of each Turn, the attacker scores:",
+                                "subcontent": [
+                                     {
+                                        "tags": {"desc_type" : "list"},
+                                        "content": "",
+                                        "subcontent": [                 
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": "2 VPs for each trench section that is at least 6\" long and has one or more of your models in it. If no defending models are in the trench section, the attacker scores 3 VPs instead of 2."
+                                            },               
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": "2 VPs for each Bunker that was destroyed by a Demo Charge that Turn."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },               
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of the game each player scores 1 VP for each Glorious Deed they completed and 4 VP for each Bunker they control. A player controls a Bunker if there are more friendly models within 1\" of it than there are enemy models."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_burningsight","gd_combustive","gd_deepbreaths","gd_ironlungs","gd_poisonousrage"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_reinforcement","sr_destroyingbunkers"]
+    },
+    {
+        "id": "sc_thehighground",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"the-high-ground"},
+        "name": "The High Ground",
+        "img_link": "73537",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Capture the high ground at all costs. Every casualty is worth it to claim this crucial tactical location."
+            }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "No special restrictions apply to the models the players can include in their Forces in this scenario."
+                
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the terrain for the game. This scenario uses the No Man’s Land or Decimated Ruins battlefield archetype (the player setting up the terrain decides which one to use) and requires a battlefield that is at least 36\" by 36\"."
+                }
+            ],
+            "standard_terrain": true,
+            "extra_features":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Objective Markers"
+                        }       
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The Markers shown on the map show high ground that the Warbands have been ordered to capture. When you set up the terrain pieces for this scenario, you must place the first five terrain pieces so that they are covering the locations where the Objective Markers will be set up, and at least 3” away from each other. In addition, you must use terrain pieces that are at least 6” tall. The terrain piece covering the central Objective Marker must be the tallest terrain piece available. The Objective Markers are set up after all of the terrain. Place each Objective Marker anywhere on the terrain piece that covers its starting position; the whole of the terrain piece is treated as the Objective for this scenario, and cannot be destroyed or removed for any reason."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Controlling Objectives"
+                        }       
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "A player controls an Objective terrain piece if there are more friendly models on, in, or within 1\" of the terrain piece than there are enemy models. If one player has any models on the terrain piece and their opponent does not, then the player with models on the terrain piece controls it even if their opponent has more models within 1\" of the Objective."
+                }
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 2,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules. However, if they deploy using their special deployment rules, they cannot deploy within 3\" of an Objective."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone. If a player runs out of models to set up, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 5,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "This scenario lasts five Turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield, or if the opposing Warband flees (typically due to failing a Morale Check). Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                    
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Each player scores 1 VP each time a friendly model takes an enemy model Out of Action with a Melee Attack that has the Diving Charge modifier."
+                            },               
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of each Turn, each player scores 2 VPs for each Objective they control."
+                            },               
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of the game each player scores:",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "list"},
+                                        "content": "",
+                                        "subcontent": [                    
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": "1 VP for each Glorious Deed they completed."
+                                            },               
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": "3 VPs if they control the opponent’s Top Priority Objective."
+                                            },               
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": "3 VPs if they control their Top Priority Objective."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_kingofthehill","gd_victoryordeath","gd_deathfromabove","gd_downwithyou","gd_backtothemud"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_toppriorityobjective"]
+    },
+    {
+        "id": "sc_dragonhunt",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"dragon-hunt"},
+        "name": "Dragon Hunt",
+        "img_link": "73530",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "For the glory of your Patron, hunt and defeat a monstrous creature, be it a possessed tank or a hellish beast."
+            }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players will additionally need a Dragon model and 6 Peasant models. The rules and Warband Entries for these models can be found below."
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off and the winner sets up the Dragon, the terrain and the Peasants for the game. This scenario uses the No Man’s Land or Trench Lines battlefield archetype (the player setting up the terrain decides which one to use)."
+                }
+            ],
+            "standard_terrain": true,
+            "extra_features":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "The Dragon & The Peasants"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The Dragon model is set up before setting up the terrain for this battle and the 6 Peasant models are set up after the terrain has been set up. Deploy the Dragon so that it covers the midpoint of the battlefield. Deploy the Peasants anywhere on the battlefield that is more than 8\" from the Dragon, and more than 6\" from any other Peasant or either side’s Deployment Zone."
+                }
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 2,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules. However, if they deploy using their special deployment rules, they cannot deploy within 8\" of the Dragon or 1\" of a Peasant."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent’s. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone. If a player runs out of models, the other player sets up all their remaining models, one after another, until they have none left. Once the players have set up their models, deployment ends, and the game begins."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 4,
+            "max": 5,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "At the end of the fourth Turn, the attacker rolls a D6. On a 1 or 2, the game ends immediately. On a 3 or more, the game will end at the end of the fifth Turn."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if there are no enemy models on the battlefield or if the opposing Warband flees (typically due to failing a Morale Check). The game ends immediately in a draw if The Dragon leaves the battlefield. Otherwise, the player with more Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                    
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "2 VPs if an attack made by a friendly model takes a Peasant Out of Action."
+                            },             
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "3 VPs if an attack made by a friendly model takes the Dragon Down (including when its Undying or Defiant abilities change the result to a Down result)."
+                            },             
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "6 VPs if an attack made by a friendly model takes the Dragon Out of Action (unless its Undying or Defiant abilities change the result to a Down result)."
+                            },             
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of the game each player scores 1 VP for each Glorious Deed they completed."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Players score one Glory Point for every model that completes any of the following Glorious Deeds. Glory Points for these can only be gained once – whichever player completes them first gets the Glory Points!"
+                }
+            ],
+            "deeds": ["gd_dragonslayer","gd_genocidal","gd_opportunist","gd_offmyback","gd_firewithfire"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_neutralmodels","sr_thedragon","sr_thepeasants"]
+    },
+    {
+        "id": "sc_thelooters",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"the-looters", "multiplayer": true},
+        "name": "The Looters",
+        "img_link": "311871",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Scattered crates laden with supplies litter the centre of the battlefield, and Warbands clash to capture as much of the loot as possible."
+            }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "No special restrictions apply to the models the players can include in their Forces in this scenario."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [                        
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Multiplayer Scenario: "
+                        },
+                        {
+                            "tags": {"desc_type" : "paragraph"},
+                            "content": "The Looters is a multiplayer scenario that can be played by three to eight players."
+                        }
+                    ]
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players make a draw, and the winner sets up the terrain for the game. This scenario uses the No Man’s Land battlefield archetype and requires a battlefield that is 48” by 48”."
+                }
+            ],
+            "standard_terrain": true,
+            "extra_features":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Supply Crate Markers"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "After the terrain has been set up, the players must set up 2 Supply Crate Markers. The player who won the draw sets up 2 Markers first, then the player who came second sets up 2 Markers, and so on. Supply Crate Markers must be set up wholly within 12” of the centre of the battlefield and more than 1” away from any other Markers or Impassable terrain. In addition to these restrictions, each player must place the second Marker they set up more than 12” from the first Marker they set up. If it is impossible to set up a Supply Crate for any reason, then it is discarded and is not used."
+                }
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 0,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators must deploy normally (they cannot use their special deployment rules)."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "First the players must divide their Warbands into two groups, one called the vanguard and the other called the reserve. There must be at least 1 model in each group, and there cannot be more models in the vanguard than there are in the reserve."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players then make a draw. The winner of the draw chooses which Deployment Zone will be theirs and then deploys their vanguard so all the models are wholly within the Deployment Zone. Then the player who came second in the draw chooses a Deployment Zone and deploys their vanguard, and so on. When all the players have deployed, the first Turn of the game can start."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "The Vanguard: "
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Models from the vanguard are placed off the battlefield. They cannot attack or be attacked and cannot use any Abilities, Battlekit, or Skills until they are deployed. Vanguard models that have not yet been deployed are considered part of the Warband for the purposes of Morale Checks."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 4,
+            "max": 4,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "This scenario lasts four Turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if all the opposing Warbands have fled (typically due to failing a Morale Check). Otherwise, the player with the most Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "At the end of the game, each player scores:",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                    
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "1 VP for each Glorious Deed they completed."
+                            },                
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "1 VP for each crate a friendly model drew supplies from."
+                            },                
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "2 VPs for each crate a friendly model destroyed."
+                            },                
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "3 VPs for each crate a friendly model escaped with."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_lordofwar","gd_rampage","gd_reaper","gd_sniper","gd_suicidalbravery","gd_supplyrun","gd_protectthesupplies"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_thedeathzone","sr_supplycrateslooters","sr_reinforcementlooters"]
+    },
+    {
+        "id": "sc_brothersinarms",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"brothers-in-arms", "multiplayer": true},
+        "name": "Brothers in Arms",
+        "img_link": "311870",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Two pairs of allied Warbands battle for control of an important stretch of No Man’s Land."
+            }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "No special restrictions apply to the models the players can include in their Forces in this scenario."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [                        
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Multiplayer Scenario: "
+                        },
+                        {
+                            "tags": {"desc_type" : "paragraph"},
+                            "content": "Brothers in Arms is a multiplayer scenario that can be played by four players."
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Battle Teams: "
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "After the players have picked their Forces, they must split into two Battle Teams, each comprising two of the Warbands. At the end of the game, the players from the Battle Team that has the most Victory Points are the joint winners of the game, and their opponents are the joint losers."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players can either agree which Warbands will be in each Battle Team, or they can make a draw, and the Warbands for the player who wins and the player who comes second will go in one of the Battle Teams, while the players who come third and fourth go into the other Battle Team."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Models belonging to the same Battle Team are treated as friendly models, while models belonging to the opposing Battle Team are enemy models. The only exception to this is that Abilities, Battlekit, and Skills that can be used to affect a friendly model can only be used on models that belong to the same Warband; they cannot be used to affect models from the other Warband on their Battle Team."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Alignment (optional): "
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Before the game starts, the players can agree that Battle Teams can only be formed between Warbands that have the same alignment."
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players make a draw, and the winner sets up the terrain for the game. This scenario uses the No Man’s Land battlefield archetype and requires a battlefield that is 48” by 48”."
+                }
+            ],
+            "standard_terrain": true,
+            "extra_features":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Objective Markers"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The Markers shown on the map represent important objectives. One Objective Marker is located at the centre of the battlefield and one is located at the centre of each of the four quarters of the battlefield, as shown on the map. When you set up the terrain pieces for this scenario, you must place the first 5 terrain pieces so that they are covering the locations where the Objective Markers will be set up. In addition, you must use Ruined Building terrain pieces if you have them available. The Objective Markers are set up after all the terrain. Place each Objective Marker anywhere on the terrain piece that covers its starting position; the whole of the terrain piece is treated as the Objective for this scenario."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Controlling Objectives"
+                        }
+                    ]
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "A Battle Team controls an Objective terrain piece if there are more friendly models than enemy models on, in, or within 1” of the terrain piece. If one Battle Team has any models on the terrain piece and the other Battle Teams does not, then the Battle Team with models on the terrain piece controls it even if the other Battle Team has more models within 1” of the Objective."
+                }
+            ]
+         },
+        "infiltrators": { 
+            "allowed": 1,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players make a draw. The winner of the draw chooses which half of the battlefield their Battle Team will deploy in. The opposing Battle Team will deploy on the opposite pair of Deployment Zones."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The player who won the draw then picks which of the two Deployment Zones in their half of the battlefield will be theirs and deploys their Warband so that all the models are wholly within the Deployment Zone. Then the player who came second in the draw chooses an empty Deployment Zone in their half of the battlefield and deploys their Warband, and so on. When all the players have deployed, the first Turn of the game can start."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 4,
+            "max": 4,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "This scenario lasts four Turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Battle Team wins this scenario immediately if both opposing Warbands have fled (typically due to failing a Morale Check). Otherwise, the players from the Battle Team with more Victory Points at the end of the game are the winners."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                    
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of each Turn, each Battle Team scores 2 VPs for each Objective they control."
+                            },                
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "At the end of the game, each Battle Team scores 1 VP for each Glorious Deed they completed."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_bloodletting","gd_castthemdown","gd_holdyourground","gd_lordofwar","gd_resistandbite","gd_sniper","gd_suicidalbravery"],
+            "optional_deeds": []
+        },
+        "special_rules": []
+    },
+    {
+        "id": "sc_allianceandbetrayal",
+        "source": "core",
+        "tags": {"desc_type" : "paragraph","url_custom":"alliance-and-betrayal", "multiplayer": true},
+        "name": "Alliance & Betrayal",
+        "img_link": "311869",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Several Warbands converge on the same battlefield. Alliances are quickly formed and then broken as the Warbands try to dominate the heart of the battlefield."
+            }],
+        "forces": {
+            "even_match": true,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "No special restrictions apply to the models the players can include in their Forces in this scenario."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [                        
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Multiplayer Scenario: "
+                        },
+                        {
+                            "tags": {"desc_type" : "paragraph"},
+                            "content": "Alliance & Betrayal is a multiplayer scenario that can be played by three or four players."
+                        }
+                    ]
+                }
+            ]
+        },
+        "battlefield": {
+            "field_size":  [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players make a draw, and the winner sets up the terrain for the game. This scenario uses the Decimated Ruins battlefield archetype and requires a battlefield that is 48” by 48”. Impassable terrain cannot be set up within 6” of the centre of the battlefield."
+                }
+            ],
+            "standard_terrain": true,
+            "extra_features":  []
+         },
+        "infiltrators": { 
+            "allowed": 0,
+            "description": [                
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators must deploy normally (they cannot use their special deployment rules)."
+                }
+            ]
+        },
+        "deployment": {
+            "staggered": false,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players make a draw. The winner of the draw chooses which Deployment Zone will be theirs and places the Ace they were given face-up beside it so that everyone knows the player's card suit. They then deploy their Warband so that all the models are wholly within the Deployment Zone. Then the player who came second chooses a Deployment Zone, reveals their card suit and deploys their Warband, and so on. When all the players have deployed, the first Turn of the game can start."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 5,
+            "description": [                            
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "This scenario lasts five Turns."
+                }
+            ]
+        },
+        "victory_conditions":{ "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player wins this scenario immediately if all the opposing Warbands have fled (typically due to failing a Morale Check). Otherwise, the player with the most Victory Points at the end of the game is the winner."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "At the end of each Turn, each player scores:",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                    
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "1 VP if they are in a joint alliance (see Alliance Period)."
+                            },               
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "1 VP for each attack made by a friendly model that took an enemy model Out of Action"
+                            },               
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "2 VPs if they have any models within 6” of the centre of the battlefield."
+                            },               
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "3 VPs if they have more models within 3” of the centre of the battlefield than any other players (in addition to the points for having any model within 6” of the centre of the battlefield)."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "At the end of the game, each player scores 1 VP for each Glorious Deed they completed."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Victory Point Bribes"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "In this scenario, players can give 1 or more of the Victory Points they have scored so far to another player. They can do this at any time and for any reason, but once the points have been transferred to another player, they do not have to be returned if the other player fails to deliver on any deals that have been made. Victory Points that are used as bribes in this way are removed from the player's score and added to the score of the player who they gave them to. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "infobox-1-0"},
+                        "content": "",
+                        "subcontent": [
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "You may want to keep track of Victory Points using poker chips or paper money from a game like Monopoly, so that players can easily hand over a bribe to another player."
+                        }
+                        ]
+                    }
+                ]
+            }
+        ]},
+        "glorious_deeds": { 
+            "description": [],
+            "deeds": ["gd_backstabber","gd_capture","gd_deathfromabove","gd_lordofwar","gd_noescape","gd_reaper","gd_sniper","gd_suicidalbravery","gd_trickster"],
+            "optional_deeds": []
+        },
+        "special_rules": ["sr_carddecks","sr_betrayalcards","sr_allianceperiod","sr_thebetrayaltable"]
+    }
+]

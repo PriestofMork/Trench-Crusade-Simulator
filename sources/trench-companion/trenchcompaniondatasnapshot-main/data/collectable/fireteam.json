@@ -1,0 +1,109 @@
+[
+    {
+        "id": "ft_standard",
+        "name": "Fireteam",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {"is_fireteam": {}},
+        "description": [],
+        "options": [
+            {
+                "ref_id" : "ot_fireteammember_a",
+                "name" : "",
+                "description" : [],
+                "self_ask": true,
+                "category" : "contextobject",
+                "option_context" : {"is_fireteam":{}},
+                "dyna_only": true,
+                "parent_level": 5,
+                "question_name": "getFireteamOptionsFromWarband"
+            },
+            {
+                "ref_id" : "ot_fireteammember_b",
+                "name" : "",
+                "description" : [],
+                "self_ask": true,
+                "category" : "contextobject",
+                "option_context" : {"is_fireteam":{}},
+                "dyna_only": true,
+                "parent_level": 5,
+                "question_name": "getFireteamOptionsFromWarband"
+            }
+        ]
+    },
+    {
+        "id": "ft_model",
+        "name": "Model Fireteam",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {"is_model_fireteam": {}},
+        "description": [],
+        "options": [
+            {
+                "ref_id" : "ot_fireteammember_a",
+                "name" : "",
+                "description" : [],
+                "category" : "contextobject",
+                "self_ask": true,
+                "option_context" : {"basic_option_default":{}},
+                "dyna_only": true,
+                "parent_level": 1,
+                "autoselect": true,
+                "question_name": "getSingleFireteamMember"
+            },
+            {
+                "ref_id" : "ot_fireteammember_b",
+                "name" : "",
+                "description" : [],
+                "category" : "contextobject",
+                "self_ask": true,
+                "option_context" : {"basic_option_default":{}},
+                "dyna_only": true,
+                "parent_level": 1,
+                "question_name": "getFireteamOptionsFromWarbandModel"
+            }
+        ]
+    },
+    {
+        "id": "ft_antioch",
+        "name": "New Antioch Fireteam",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {"is_fireteam": {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If a model from a Fireteam hits a target that had been hit by an attack made by the other member of their Fireteam earlier in the same Turn, then you can spend 3 BLOOD MARKERS to convert the Injury Roll for the second attack to a Bloodbath Roll, even if the target is not Down.",
+                "glossary": [
+                    {"val": "FIRETEAM", "id": "kw_fireteam"},
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_fireteammember_a",
+                "name" : "",
+                "description" : [],
+                "category" : "contextobject",
+                "option_context" : {"is_fireteam":{}},
+                "self_ask": true,
+                "dyna_only": true,
+                "parent_level": 5,
+                "question_name": "getFireteamOptionsFromWarband"
+            },
+            {
+                "ref_id" : "ot_fireteammember_b",
+                "name" : "",
+                "description" : [],
+                "category" : "contextobject",
+                "option_context" : {"is_fireteam":{}},
+                "self_ask": true,
+                "dyna_only": true,
+                "parent_level": 5,
+                "question_name": "getFireteamOptionsFromWarband"
+            }
+        ]
+    }
+]

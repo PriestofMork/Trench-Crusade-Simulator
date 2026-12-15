@@ -1,0 +1,119 @@
+[
+    {
+        "id": "pt_sublimegate",
+        "name": "Sublime Gate",
+        "source": "core",
+        "tags": {"url_custom":"sublime-gate" },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Your Patron is one of the high-ranking nobles of the Sultanate such as an emir, pasha, vizier or even the Sultan himself. Such Patrons bestow martial prowess, access to exotic weapons, armour, superior training and of course, the favour of the Sultan."
+            }
+        ]
+    },
+    {
+        "id": "pt_temporallord",
+        "name": "Temporal Lord",
+        "source": "core",
+        "tags": { "url_custom":"temporal-lord"},
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Your Patron is a powerful noble, perhaps a merchant prince, a high-ranking military officer, a minister, or even the mighty Duke of New Antioch himself. Such Patrons can help your warband’s specialist training and procurement of expensive weapons."
+            }
+        ]
+    },
+    {
+        "id": "pt_warriorsaint",
+        "name": "Warrior Saint",
+        "source": "core",
+        "tags": {"url_custom":"warrior-saint" },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Your Patron is a mighty saint of soldiers and warriors such as Saint George the Dragonslayer, Saint John the Warrior, Saint Jeanne d’Arc, or even Saint Michael the Taxiarch himself. Such Patrons offer great power in personal combat and divine protection on the battlefield."
+            }
+        ]
+    },
+    {
+        "id": "pt_learnedsaint",
+        "name": "Learned Saint",
+        "source": "core",
+        "tags": {"url_custom":"learned-saint" },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Your Patron is a great teacher, such as Saint Patrick, Saint Thomas Aquinas or Saint Methodius. Such Patrons illuminate the paths of planning, science, strategy and organisational skills."
+            }
+        ]
+    },
+    {
+        "id": "pt_infernalnoble",
+        "name": "Infernal Noble",
+        "source": "core",
+        "tags": { "url_custom":"infernal-noble"},
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Your Patron is one of the Fallen, a mighty devil noble such as Baal, Balam, Zepar, Astaroth or Gusion. Such Patrons bestow magical powers, reward evil deeds and enhance the power of sins."
+            }
+        ]
+    },
+    {
+        "id": "pt_orderofthefly",
+        "name": "The Order of the Fly",
+        "source": "core",
+        "tags": { "url_custom":"the-order-of-the-fly"},
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Your Patron is a powerful infernal noble of the Order of the Fly, such as Enlil, Prince Vassago or even Beelzebub the Lord of the Flies himself. Through you, these putrid and mighty devils unleash a tidal wave of corruption upon the mortal world."
+            }
+        ]
+    },
+    {
+        "id": "pt_mammon",
+        "name": "Mammon",
+        "source": "core",
+        "tags": {"url_custom":"mammon" },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Your Patron is Mammon, the Prince of Greed, the Treasurer of Hell, and the King of Fools. He appears as a golden-skinned king on an opulent throne, with black scorch marks tarnishing his splendour. He is the most popular Patron amongst mortals."
+            }
+        ]
+    },
+    {
+        "id": "pt_antipopeofavignon",
+        "name": "Anti-Pope of Avignon",
+        "source": "core",
+        "tags": {"url_custom":"anti-pope-of-avignon" },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Your Patron is the Antipope of Avignon, the high priest of the Cult of the Black Grail. Whereas most strains of the Black Grail infect the body, the variant spread by Missionaries of Beelzebub targets the mind above all. This is why Apostles of the Fly are disturbingly effective at winning new converts to their cause despite the obvious ruin that follows devotion to the Lord of the Flies."
+            }
+        ]
+    },
+    {
+        "id": "pt_saintnicholas",
+        "name": "Saint Nicholas",
+        "source": "core",
+        "tags": {"url_custom":"saint-nicholas" },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Your Patron is Saint Nicholas of Myra, patron saint of sailors and renowned figure of generosity and charity. As a Patron, Saint Nicholas’s legendary charitable nature extends outwards, offering your warband alms, helping them to cross stormy seas, allowing them to revel in the feast of his name and even offer your opponent an unexpected kindness. However, said opponents should not forget that Saint Nicholas was not beyond admonishing the heretic, with his very hand if needed."
+            }
+        ]
+    }
+]

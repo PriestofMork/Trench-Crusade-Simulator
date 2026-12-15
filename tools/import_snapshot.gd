@@ -4,7 +4,7 @@ extends SceneTree
 ## output is private: data/private/ is gitignored and must stay so.
 ##
 ##   Godot_v4.7.2-stable_win64_console.exe --headless --path . -s tools/import_snapshot.gd -- \
-##       --snapshot="C:/path/to/trenchcompaniondatasnapshot-main/data" --faction=fc_newantioch
+##       --snapshot="res://sources/trench-companion/trenchcompaniondatasnapshot-main/data" --faction=fc_newantioch
 ##
 ## Optional --out=res://data/private (the default; anything outside
 ## data/private/ in the project is refused). Prints the import report and

@@ -1,0 +1,3133 @@
+[
+    {
+        "id": "el_moonshinestash",
+        "name": "Moonshine Stash",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a hidden stash of strong distilled alcohol, its origin uncertain and unsafe. Choose one of the following options:"
+            }
+        ],
+        "location_value": 4,
+        "options": [{
+            "ref_id" : "ot_moonshinestash",
+            "name" : "",
+            "tags" : {"base_loc": true},
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "single": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_moonshinestash"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        }]
+    },
+    {
+        "id": "el_moonshinestash_distribute",
+        "name": "Distribute",
+        "source": "core",
+        "tags": {
+            "location_option": "el_moonshinestash"
+        },
+        "contextdata": {
+            "add_as_modifier": {},
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_trenchpilgrim","fc_newantioch"]
+                    }
+                ]
+            },
+            "activated": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "From: Moonshine Stash"
+            },       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Add +2 DICE to Morale Checks in your next game.",
+                "glossary": [{"val": "+2 DICE", "id": "kw_plusdice"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_moonshinestash_destroy",
+        "name": "Destroy",
+        "source": "core",
+        "tags": {
+            "location_option": "el_moonshinestash"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_ironsultanate","fc_trenchpilgrim","fc_newantioch"]
+                    }
+                ]
+            },
+            "add_as_modifier": {},
+            "warband_general_hook": {},
+            "warband_wide": {}, 
+            "location_ban_selected": {},
+            "warband_attatch": {
+                "restriction": [ 
+                    { "rest_type": "elite", "value": true }
+                ] },
+            "gain_experience": {
+                "gains": 1
+            }
+        },
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "From: Moonshine Stash"
+            },        
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Up to two models in your Warband with the ELITE Keyword earn +1 Experience Point each. If this entitles the model to an Advancement Roll, make the roll immediately.",
+                "glossary": [{"val": "ELITE", "id": "kw_elite"}]
+            },        
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "On selection, a model will immediately gain +1 experience."
+            }
+        ],
+        "options": [ {
+            "ref_id" : "ot_moonshinestash_a",
+            "name" : "",
+            "description" : [],
+            "category" : "contextobject",
+            "self_ask": true,
+            "option_context" : {"basic_option_default":{}},
+            "dyna_only": true,
+            "parent_level": 100,
+            "hide": true,
+            "single": true,
+            "question_name": "getMemberOptionsFromWarband"
+        },{
+            "ref_id" : "ot_moonshinestash_b",
+            "name" : "",
+            "description" : [],
+            "category" : "contextobject",
+            "self_ask": true,
+            "option_context" : {"basic_option_default":{}},
+            "dyna_only": true,
+            "parent_level": 100,
+            "hide": true,
+            "single": true,
+            "question_name": "getMemberOptionsFromWarband"
+        } ]
+    },
+    {
+        "id": "el_moonshinestash_sell",
+        "name": "Sell",
+        "source": "core",
+        "tags": {
+            "location_option": "el_moonshinestash"
+        },
+        "contextdata": {
+            "gain_ducats": {
+                "count": 30
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add 30 👑 to your Strongbox."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_heavyweaponscache",
+        "name": "Heavy Weapons Cache",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a hidden weapons cache. Choose one of the following options:"
+            }
+        ],
+        "location_value": 5,
+        "options": [{
+            "ref_id" : "ot_heavyweaponscache",
+            "name" : "",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "tags" : {"base_loc": true},
+            "single": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_heavyweaponscache"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_heavyweaponscache_surplus",
+        "name": "Surplus",
+        "source": "core",
+        "tags": {
+            "location_option": "el_heavyweaponscache"
+        },
+        "contextdata": {
+            "consumable": {
+                "gain_new_item": {
+                    "count": 1,
+                    "obey_restriction": true,
+                    "obey_faction": true,
+                    "limitations": {
+                        "category": ["ranged","melee","grenade","armour","shield","equipment"],
+                        "keyword": ["kw_heavy"]
+                    }
+                }
+            }
+
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Choose one piece of Battlekit with the HEAVY Keyword from your Warband’s Armoury Tables and add it to your Arsenal.",
+                "glossary": [{"val": "HEAVY", "id": "kw_heavy"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_heavyweaponscache_specialise",
+        "name": "Specialise",
+        "source": "core",
+        "tags": {
+            "location_option": "el_heavyweaponscache"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "consumable": {
+                "single_exploration_glory_item_free": {
+                    "cost": 5
+                }
+            }
+
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Choose one Glory Item with a Cost of up to 5 ☼, and add it to your Arsenal"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_trenchshrine",
+        "name": "Trench Shrine",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a crude shrine erected by the soldiers of the Great War. Some are made from artillery shells or melted cannons, while a flag of the Sultanate can be used to indicate a place of prayer. Choose one of the following options:"
+            }
+        ],
+        "location_value": 6,
+        "options": [{
+            "ref_id" : "ot_trenchshrine",
+            "name" : "",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "single": true,
+            "strictness" : "strict",
+            "tags" : {"base_loc": true},
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_trenchshrine"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_trenchshrine_standard",
+        "name": "Standard",
+        "source": "core",
+        "tags": {
+            "location_option": "el_trenchshrine"
+        },
+        "contextdata": {
+            "gain_all_from_list_find": {
+                "obey_faction": true,
+                "obey_restriction": true,
+                "id": ["eq_troopflag"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_troopflag"
+            },        
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " to your Warband’s Arsenal."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_trenchshrine_standard_grail",
+        "name": "Standard",
+        "source": "core",
+        "tags": {"defunct": true},
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_cultoftheblackgrail"]
+                    }
+                ]
+            },
+            "gain_all_from_list": {
+                "obey_faction": true,
+                "obey_restriction": true,
+                "id": ["rel_fc_eq_troopflag_grail"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_troopflag"
+            },        
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " to your Warband’s roster for free. You cannot exceed your Warband’s LIMIT on Troop Flags in this way.",
+                "glossary": [{"val": "LIMIT", "id": "kw_limit"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_trenchshrine_shrine",
+        "name": "Shrine",
+        "source": "core",
+        "tags": {
+            "location_option": "el_trenchshrine"
+        },
+        "contextdata": {
+            "gain_all_from_list": {
+                "count": 1,
+                "id": ["rel_fc_eq_fieldshrine"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_fieldshrine"
+            },        
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " to your Warband’s Arsenal."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_trenchshrine_return",
+        "name": "Return",
+        "source": "core",
+        "tags": {
+            "location_option": "el_trenchshrine"
+        },
+        "contextdata": {
+            "gain_glory": {
+                "count": 2
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains +2 ☼."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_ruinedhouse",
+        "name": "Ruined House",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This house has been obliterated by heavy weaponry, its inhabitants ripped apart. Choose one of the following options:"
+            }
+        ],
+        "location_value": 8,
+        "options": [{
+            "ref_id" : "ot_ruinedhouse",
+            "name" : "",
+            "tags" : {"base_loc": true},
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "single": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_ruinedhouse"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_ruinedhouse_rummage",
+        "name": "Rummage",
+        "source": "core",
+        "tags": {
+            "location_option": "el_ruinedhouse"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "consumable": {
+                "spend_money": {
+                    "type": 0,
+                    "count": 30,
+                    "obey_restriction": true,
+                    "obey_faction": true
+                }
+            }
+
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Choose one or more pieces of Equipment from your Warband’s Armoury Tables that are worth a total of up to 30 👑 , and add them to your Arsenal."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_ruinedhouse_relic",
+        "name": "Relic",
+        "source": "core",
+        "tags": {
+            "location_option": "el_ruinedhouse"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "consumable": {
+                "single_exploration_glory_item_free": {
+                    "cost": 7
+                }
+            }
+
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Choose one Glory Item worth up to 7 ☼ and add it to your Arsenal."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_survivor",
+        "name": "Survivor",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {"location_rule_option": {},
+                "exploration_option": {}
+                },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a soldier staggering in No Man’s Land; a deserter, perhaps, or a squaddie whose comrades were wiped out by one of the horrors roaming the battlefields of the Great War. It is time to put them to work. Add the model listed below for your Faction to your Warband."
+            }
+        ],
+        "location_value": 9,
+        "options": [{
+            "ref_id" : "ot_survivor",
+            "name" : "",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "tags" : {"hide_info": true},
+            "single": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_survivor"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        }]
+    },
+    {
+        "id": "el_survivor_yeoman",
+        "name": "Survivor Yeoman",
+        "source": "core",
+        "tags": {
+            "location_option": "el_survivor"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_newantioch"]
+                    }
+                ]
+            },
+            "gain_new_model_from_list": {
+                "count": 1,
+                "id": ["rel_fc_md_yeoman_survivor"]
+            }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "modelslim"},
+                "content": "md_yeoman_survivor"
+            },         
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ", except they do not have a Ranged weapon."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_survivor_trenchpilgrims",
+        "name": "Ecclesiastic Prisoner",
+        "source": "core",
+        "tags": {
+            "location_option": "el_survivor"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_trenchpilgrim"]
+                    }
+                ]
+            },
+            "gain_new_model_from_list": {
+                "count": 1,
+                "id": ["rel_fc_md_ecclesiasticprisoner_explore"]
+            }
+        },
+        "description": [             
+            {
+                "tags": {"desc_type" : "modelslim"},
+                "content": "md_ecclesiasticprisoner"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_survivor_ironsultanate",
+        "name": "Azeb",
+        "source": "core",
+        "tags": {
+            "location_option": "el_survivor"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_ironsultanate"]
+                    }
+                ]
+            },
+            "gain_new_model_from_list": {
+                "count": 1,
+                "id": ["rel_fc_md_azeb_explore"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "modelslim"},
+                "content": "md_azeb"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_survivor_hereticlegion",
+        "name": "Heretic Wretched",
+        "source": "core",
+        "tags": {
+            "location_option": "el_survivor"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_hereticlegion"]
+                    }
+                ]
+            },
+            "gain_new_model_from_list": {
+                "count": 1,
+                "id": ["rel_fc_md_wretched_explore"]
+            }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "modelslim"},
+                "content": "md_wretched"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_survivor_court",
+        "name": "Court Wretched",
+        "source": "core",
+        "tags": {
+            "location_option": "el_survivor"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_courtofthesevenheadedserpent"]
+                    }
+                ]
+            },
+            "gain_new_model_from_list": {
+                "count": 1,
+                "id": ["rel_fc_md_wretched_court_explore"]
+            }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "modelslim"},
+                "content": "md_wretched_court"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_survivor_blackgrail",
+        "name": "Grail Thrall",
+        "source": "core",
+        "tags": {
+            "location_option": "el_survivor"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_cultoftheblackgrail"]
+                    }
+                ]
+            },
+            "gain_new_model_from_list": {
+                "count": 1,
+                "id": ["rel_fc_md_grailthrall_explore"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "modelslim"},
+                "content": "md_grailthrall"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_fallensoldier",
+        "name": "Fallen Soldier",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "consumable": {
+                "gain_new_item_from_list": {
+                    "count": 1,
+                    "obey_faction": true,
+                    "required": false,
+                    "id": ["eq_medikit","eq_mountaineerkit","eq_shovel"]
+                },
+                "gain_new_item": {
+                    "count": 1,
+                    "obey_restriction": true,
+                    "obey_faction": true,
+                    "limitations": {
+                        "category": ["ranged"],
+                        "cost": [{
+                                "type": 0,
+                                "value": 15,
+                                "subval" : "max"
+                            }]
+                    }
+                }
+            },
+            "gain_all_from_list_find": {
+                "id": ["eq_combathelmet","eq_standardarmour"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find the body of a fallen soldier. Choose one Ranged Weapon from your Warband’s Armoury Tables worth up to 15 👑 , and add it to your Arsenal along with a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_combathelmet"
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " and suit of"
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_standardarmour"
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ". Then roll a D6. On a 4+, you can add one of the following to your Arsenal: a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_medikit"
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ", a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_mountaineerkit"
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ", or a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_shovel"
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "."
+            }
+        ],
+        "location_value": 10,
+        "options": [ ]
+    },
+    {
+        "id": "el_trenchmerchant",
+        "name": "Trench Merchant",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You establish contact with a Trench Merchant. Choose one of the following options:"
+            }
+        ],
+        "location_value": 11,
+        "options": [{
+            "ref_id" : "ot_trenchmerchant",
+            "name" : "",
+            "description" : [],
+            "single": true,
+            "category" : "type",
+            "type" : "text",
+            "tags" : {"base_loc": true},
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_trenchmerchant"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_trenchmerchant_report",
+        "name": "Report",
+        "source": "core",
+        "tags": {
+            "location_option": "el_trenchmerchant"
+        },
+        "contextdata": {
+            "gain_glory": {
+                "count": 2
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains 2 ☼."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_trenchmerchant_trade",
+        "name": "Trade",
+        "source": "core",
+        "tags": {
+            "location_option": "el_trenchmerchant"
+        },
+        "contextdata": {
+            "add_location_modifier": {
+                "id": ["el_trenchmerchant_trade_mod"]
+            },
+            "set_exploration_purchase_cap": {
+                "cost": 5
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "From now on, in the Quartermaster Step, you can purchase Glory Items costing 5 ☼ or less."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_trenchmerchant_trade_mod",
+        "name": "Trench Merchant Trade",
+        "source": "core",
+        "tags": {
+            "modifier": true
+        },
+        "contextdata": {
+            "set_exploration_purchase_cap": {
+                "cost": 5
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "From now on, in the Quartermaster Step, you can purchase Glory Items costing 5 ☼ or less."
+            }
+        ],
+        "options": [  ]
+    },
+    {
+        "id": "el_mapanddocumentbag",
+        "name": "Map and Document Bag",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "get_exploration_skills": { "add_skill": ["es_reroll"] }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Marked with carefully concealed signs, you find a hidden satchel containing maps and intelligence. Your Warband gains the "
+            },
+            {
+                "tags": {"desc_type" : "skillslim"},
+                "content": "es_reroll"
+            },      
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " Exploration Skill."
+            }
+        ],
+        "location_value": 14,
+        "options": [  ]
+    },
+    {
+        "id": "el_snipersnest",
+        "name": "Sniper's Lair",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find the well-camouflaged position of a sniper. Add the Battlekit listed below for your Faction to your Arsenal. If there are any items you are not allowed to add to your Arsenal for any reason, add their Cost in 👑  to your Strongbox instead.",
+                "glossary": [{"val": "LIMIT", "id": "kw_limit"}]
+            }
+        ],
+        "location_value": 16,
+        "options": [{
+            "ref_id" : "ot_snipersnest",
+            "name" : "",
+            "description" : [],
+            "category" : "type",
+            "tags" : {"hide_info": true, "base_loc": true},
+            "type" : "text",
+            "single": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_snipersnest"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        }]
+    },
+    {
+        "id": "el_snipersnest_antioch",
+        "name": "New Antioch",
+        "source": "core",
+        "tags": {
+            "location_option": "el_snipersnest"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_newantioch"]
+                    }
+                ]
+            },
+            "consumable": {
+                "gain_new_item_from_list": {
+                    "count": 1,
+                    "obey_faction": true,
+                    "obey_restriction": true,
+                    "alternate_value": true,
+                    "id": ["eq_sniperrifle", "eq_sniperscope"]
+                }
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_sniperrifle"
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " or "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_sniperscope"
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_snipersnest_pilgrim",
+        "name": "Trench Pilgrims",
+        "source": "core",
+        "tags": {
+            "location_option": "el_snipersnest"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_trenchpilgrim"]
+                    }
+                ]
+            },
+            "gain_all_from_list": {
+                "obey_faction": true,
+                "obey_restriction": true,
+                "alternate_value": true,
+                "id": ["rel_fc_eq_sniperrifle_glory"]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_sniperrifle"
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_snipersnest_ironsultanate",
+        "name": "Iron Sultanate",
+        "source": "core",
+        "tags": {
+            "location_option": "el_snipersnest"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_ironsultanate"]
+                    }
+                ]
+            },
+            "gain_all_from_list": {
+                "obey_faction": true,
+                "obey_restriction": true,
+                "alternate_value": true,
+                "id": ["rel_fc_eq_siegejezzail","rel_fc_eq_alchemicalammunition","rel_fc_eq_cloakofalamut"]
+            }
+        },
+        "description": [     
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_siegejezzail"
+            },       
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ", "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_alchemicalammunition"
+            },       
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ", and a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_cloakofalamut"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_snipersnest_hereticlegion",
+        "name": "Heretic Legions",
+        "source": "core",
+        "tags": {
+            "location_option": "el_snipersnest"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_hereticlegion"]
+                    }
+                ]
+            },
+            "gain_all_from_list": {
+                "obey_faction": true,
+                "obey_restriction": true,
+                "alternate_value": true,
+                "id": ["rel_fc_eq_automaticrifle"]
+            }
+        },
+        "description": [         
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_automaticrifle"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_snipersnest_blackgrail",
+        "name": "Black Grail",
+        "source": "core",
+        "tags": {
+            "location_option": "el_snipersnest"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_cultoftheblackgrail"]
+                    }
+                ]
+            },
+            "gain_all_from_list": {
+                "obey_faction": true,
+                "obey_restriction": true,
+                "alternate_value": true,
+                "id": ["rel_fc_eq_fieldshrine","rel_fc_eq_corruptionbelcher"]
+            }
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_corruptionbelcher"
+            }    ,       
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " and "
+            } ,  
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_fieldshrine"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_snipersnest_court",
+        "name": "The Court",
+        "source": "core",
+        "tags": {
+            "location_option": "el_snipersnest"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_courtofthesevenheadedserpent"]
+                    }
+                ]
+            },
+            "gain_all_from_list": {
+                "obey_faction": true,
+                "obey_restriction": true,
+                "alternate_value": true,
+                "id": ["rel_fc_eq_ophidianrifle"]
+            }
+        },
+        "description": [    
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_ophidianrifle"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_fallenknight",
+        "name": "Fallen Knight",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a fallen hero of past ages. Perhaps a baron from New Antioch, a great Faris of the Sultanate, or a Plague Knight of Beelzebub. Choose one of the following options:"
+            }
+        ],
+        "location_value": 18,
+        "options": [{
+            "ref_id" : "ot_fallenknight",
+            "name" : "",
+            "description" : [],
+            "category" : "type",
+            "tags" : {"base_loc": true},
+            "type" : "text",
+            "single": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_fallenknight"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_fallenknight_loot",
+        "name": "Loot",
+        "source": "core",
+        "tags": {
+            "location_option": "el_fallenknight"
+        },
+        "contextdata": {
+            "consumable": {
+                "gain_new_item_from_list": {
+                    "count": 1,
+                    "id": ["eq_swordaxe","eq_trenchpolearm"]
+                }
+            },
+            "gain_all_from_list_find": {
+                "id": ["eq_combathelmet","eq_trenchshield","eq_reinforcedarmour"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add a suit of "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_reinforcedarmour"
+            },         
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ", a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_trenchshield"
+            },         
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ", a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_combathelmet"
+            },         
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ", and either a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_swordaxe"
+            },         
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " or "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_trenchpolearm"
+            },         
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " to your Warband’s Arsenal."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_fallenknight_memorialise",
+        "name": "Memorialise",
+        "source": "core",
+        "tags": {
+            "location_option": "el_fallenknight"
+        },
+        "contextdata": {
+            "gain_glory": {
+                "count": 2
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains 2 ☼."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_warbandstrongbox",
+        "name": "Warband Strongbox",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_commonlocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find the hidden strongbox of a Warband lost in the Great War. Choose one of the following options:"
+            }
+        ],
+        "location_value": 20,
+        "options": [{
+            "ref_id" : "ot_warbandstrongbox",
+            "name" : "",
+            "single": true,
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "tags" : {"base_loc": true},
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_warbandstrongbox"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_warbandstrongbox_trove",
+        "name": "Trove",
+        "source": "core",
+        "tags": {
+            "location_option": "el_warbandstrongbox"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "consumable": {
+                "spend_money": {
+                    "type": 0,
+                    "count": 120,
+                    "obey_restriction": true,
+                    "obey_faction": true
+                }
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Choose one or more pieces of Battlekit from your Warband’s Armoury Tables that are worth a total of up to 120 👑 , and add them to your Arsenal."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_warbandstrongbox_panoply",
+        "name": "Panoply",
+        "source": "core",
+        "tags": {
+            "location_option": "el_warbandstrongbox"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "consumable": {
+                "spend_money": {
+                    "type": 1,
+                    "count": 9,
+                    "discount": 1,
+                    "discount_limit": [
+                        {
+                            "res_type": "category",
+                            "value": ["melee","grenade","ranged"]
+                        }
+                    ],
+                    "obey_restriction": true,
+                    "obey_faction": true,
+                    "count_cost": false,
+                    "exploration": true
+                }
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " Choose one or more Glory Items worth a total of up to 9 ☼, and add them to your Arsenal. In addition, when you are choosing the items, reduce the Cost of any Weapons by 1 ☼ to a minimum of 1 ☼ ."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_angelicinstrument",
+        "name": "Angelic Instrument",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations"
+        },
+        "contextdata": {
+            "gain_replaced_item": {
+                "treat_as": "eq_musicalinstrument",
+                "auto_replace": true,
+                "id": "eq_angelicinstrument"
+            },
+            "location_rule_option": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Exploring the battlefield you discover an otherworldly instrument alongside the shattered remains of a lesser angel — fallen or divine. Add an "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_angelicinstrument"
+            },        
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " to your Warband’s Arsenal. It counts as a Musical Instrument except its Effect has a range of 8\" instead of 4\". If your Warband already has a Musical Instrument, you can replace it with the Angelic Instrument, but you do not get any 👑  for the instrument that was thrown away."
+            }
+        ],
+        "location_value": 5,
+        "options": [  ]
+    },
+    {
+        "id": "el_abandonedpropheticradiostation",
+        "name": "Abandoned Prophetic Radio Station",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "get_exploration_skills": { "add_skill": ["es_extradice"] }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a hastily-abandoned Synod of Strategic Prophecy station, with scribbled predictions and prophecies scattered amongst the disarray. Your Warband gains the "
+            },
+            {
+                "tags": {"desc_type" : "skillslim"},
+                "content": "es_extradice"
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " Exploration Skill."
+            }
+        ],
+        "location_value": 9,
+        "options": [  ]
+    },
+    {
+        "id": "el_potofmanna",
+        "name": "Pot of Manna",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "add_to_warband": {},
+            "add_location_modifier": {
+                "id": ["el_potofmanna_mod"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a cup blessed by God that provides endless nourishment. Add 10 👑  to the amount of loot you receive each Exploration Step (including this one)."
+            }
+        ],
+        "location_value": 11,
+        "options": [  ]
+    },
+    {
+        "id": "el_potofmanna_mod",
+        "name": "Pot of Manna",
+        "source": "core",
+        "tags": {            
+            "modifier": true
+        },
+        "contextdata": {
+            "location_rule_option": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add 10 👑  to the amount of loot you receive each Exploration Step (including this one)."
+            }
+        ],
+        "options": [  ]
+    },
+    {
+        "id": "el_ransackedalchemistworkshop",
+        "name": "Ransacked Alchemical Workshop",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations",
+            "unforced": true
+        },
+        "contextdata": {
+            "add_location_modifier": {
+                "id": ["el_ransackedalchemistworkshop_mod"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Amidst the rubble, you find a few intact life-giving potions. Add Curative Fluids to your Warband’s Arsenal. Once, in any future Quartermaster Step, you can use the Curative Fluids to remove 1 Battle Scar (but not the effects of any Trauma) from a model in your Warband. Remove the Curative Fluids from your Warband Roster after they are used."
+            }
+        ],
+        "location_value": 12,
+        "options": [ ]
+    },
+    {
+        "id": "el_ransackedalchemistworkshop_mod",
+        "name": "Curative Fluids",
+        "source": "core",
+        "tags": {
+            "modifier": true
+        },
+        "contextdata": {
+            "scar_heal": {
+                "count": 1
+            },
+            "warband_general_hook": {},
+            "warband_wide": {}, 
+            "warband_attatch": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Once, in any future Quartermaster Step, you can use the Curative Fluids to remove 1 Battle Scar (but not the effects of any Trauma) from a model in your Warband. Remove the Curative Fluids from your Warband Roster after they are used"
+            }
+        ],
+        "options": [ {
+            "ref_id" : "ot_ransackedalchemistworkshop_a",
+            "name" : "",
+            "description" : [],
+            "category" : "contextobject",
+            "self_ask": true,
+            "option_context" : {"basic_option_default":{}},
+            "dyna_only": true,
+            "parent_level": 3,
+            "hide": true,
+            "single": true,
+            "question_name": "getMemberOptionsFromWarband"
+        } ]
+    },
+    {
+        "id": "el_blackmarket",
+        "name": "Black Market",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "add_location_modifier": {
+                "id": ["el_blackmarket_mod"]
+            },
+            "set_exploration_purchase_cap": {
+                "cost": 8
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You discover a major underground trading post in No Man’s Land. From now on, in the Quartermaster Step, you can purchase Glory Items costing 8 ☼ or less."
+            }
+        ],
+        "location_value": 15,
+        "options": [  ]
+    },
+    {
+        "id": "el_blackmarket_mod",
+        "name": "Black Network Contact",
+        "source": "core",
+        "tags": {
+            "modifier": true
+        },
+        "contextdata": {
+            "set_exploration_purchase_cap": {
+                "cost": 8
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "From now on, in the Quartermaster Step, you can purchase Glory Items costing 8 ☼ or less."
+            }
+        ],
+        "options": [  ]
+    },
+    {
+        "id": "el_bookofgolems",
+        "name": "Book of Golems",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "gain_new_model_from_list": {
+                "count": 1,
+                "id": ["rel_fc_md_takwincreation_golem"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a Rabbinic manual on creating Golems. Studying it allows you to create a "
+            },       
+            {
+                "tags": {"desc_type" : "modelslim"},
+                "content": "md_takwincreation_golem"
+            },      
+            {
+                "tags": {"desc_type" : "default"},
+                "content": ". Add Takwin Homunculus from The House of Wisdom Variant Warband in the Iron Sultanate Faction List to your Warband. It has the Human Hands Alchemical Formula, plus Alchemical Formulas worth a total of up to 50 👑  for free (you do not have to pay for the Formulas that you choose). The Golem has the GOLEM Keyword, and replaces the SULTANATE Keyword with your Faction's Keyword. You can purchase Battlekit for it in the Quartermaster Step, using your own Armoury Tables instead of the ones in the Iron Sultanate Faction List. The model is treated as an Ally that can never be Promoted or receive additional Alchemical Formulas.",
+                "glossary": [
+                    {"val": "SULTANATE", "id": "kw_sultanat"},
+                    {"val": "GOLEM", "id": "kw_golem"}
+                ]
+            }
+        ],
+        "location_value": 17,
+        "options": [  ]
+    },
+    {
+        "id": "el_ruinedchurchmasjidsynagogue",
+        "name": "Ruined Church/Masjid/Synagogue",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a great shrine, temple or other religious building of faith. Upon its altar rests an object of great power waiting for you. Choose one of the following options:"
+            }
+        ],
+        "location_value": 19,
+        "options": [{
+            "ref_id" : "ot_ruinedchurchmasjidsynagogue",
+            "name" : "",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "single": true,
+            "strictness" : "strict",
+            "tags" : {"base_loc": true},
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_ruinedchurchmasjidsynagogue"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_ruinedchurchmasjidsynagogue_report",
+        "name": "Report",
+        "source": "core",
+        "tags": {
+            "location_option": "el_ruinedchurchmasjidsynagogue"
+        },
+        "contextdata": {
+            "gain_glory": {
+                "count": 4
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains +4 ☼."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_ruinedchurchmasjidsynagogue_purchase",
+        "name": "Purchase",
+        "source": "core",
+        "tags": {
+            "location_option": "el_ruinedchurchmasjidsynagogue"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "consumable": {
+                "single_exploration_glory_item_free": {
+                    "cost": 10
+                }
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Choose one Glory Item worth up to 10 ☼, and add it to your Arsenal."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_stashofdrugsanderotica",
+        "name": "Stash of Drugs & Erotica",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "You find a motherlode of forbidden objects and chemicals, highly sought after and in demand. Choose one of the following options:"
+            },      
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Trench Pilgrims must select the Confiscate option."
+            }
+        ],
+        "location_value": 21,
+        "options": [{
+            "ref_id" : "ot_stashofdrugsanderotica",
+            "name" : "",
+            "single": true,
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "tags" : {"base_loc": true},
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_stashofdrugsanderotica"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_stashofdrugsanderotica_confiscate",
+        "name": "Confiscate",
+        "source": "core",
+        "tags": {
+            "location_option": "el_stashofdrugsanderotica"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_trenchpilgrim","fc_newantioch","fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_hereticlegion","fc_ironsultanate"]
+                    }
+                ]
+            },
+            "gain_glory": {
+                "count": 4
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains +4 ☼."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_stashofdrugsanderotica_sell",
+        "name": "Sell",
+        "source": "core",
+        "tags": {
+            "location_option": "el_stashofdrugsanderotica"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_newantioch","fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_hereticlegion","fc_ironsultanate"]
+                    }
+                ]
+            },
+            "location_rule_option": {},
+            "gain_ducats": {
+                "count": 120
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains 120 👑 ."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_stashofdrugsanderotica_indulge",
+        "name": "Indulge in Drugs & Erotica",
+        "source": "core",
+        "tags": {
+            "location_option": "el_stashofdrugsanderotica"
+        },
+        "contextdata": {
+            "add_as_modifier": {},
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_newantioch","fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_hereticlegion","fc_ironsultanate"]
+                    }
+                ]
+            }
+        },
+        "description": [       
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to Morale Checks for your Warband for the rest of the campaign.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_saintsreliquary",
+        "name": "Saint's Reliquary",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "gain_all_from_list": {
+                "id": ["rel_fc_eq_saintsreliquary"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You discover the well-hidden reliquary of a fallen saint. Add a "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_saintsreliquary"
+            },            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " to your Warband’s Arsenal. It is a piece of Equipment that can be given to any model that has the ELITE Keyword. A model that has a Saintly Relic gains the TOUGH Keyword, but loses the INFILTRATOR Keyword if it has it, and the opposing player can ignore the Cover and Defended Obstacle modifiers for attacks that target the model.",
+                "glossary": [
+                    {"val": "TOUGH", "id": "kw_tough"},
+                    {"val": "ELITE", "id": "kw_elite"},
+                    {"val": "INFILTRATOR", "id": "kw_infiltrator"}
+                ]
+            }
+        ],
+        "location_value": 23,
+        "options": [ ]
+    },
+    {
+        "id": "el_highrankingcaptain",
+        "name": "High-Ranking Captive",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You capture a high-ranking enemy – an officer of New Antioch, a Sultanate sheik, a shard of a fallen Black Grail Hegemon, a Pilgrim Prophet, a Mammonite merchant, or some other important personage. Choose one of the following options"
+            }
+        ],
+        "location_value": 25,
+        "options": [{
+            "ref_id" : "ot_highrankingcaptain",
+            "name" : "",
+            "description" : [],
+            "single": true,
+            "category" : "type",
+            "tags" : {"base_loc": true},
+            "type" : "text",
+            "hide": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_highrankingcaptain"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_highrankingcaptain_execute",
+        "name": "Execute",
+        "source": "core",
+        "tags": {
+            "location_option": "el_highrankingcaptain"
+        },
+        "contextdata": {
+            "gain_glory": {
+                "count": 4
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains +4 ☼"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_highrankingcaptain_ransom",
+        "name": "Ransom",
+        "source": "core",
+        "tags": {
+            "location_option": "el_highrankingcaptain"
+        },
+        "contextdata": {
+            "gain_ducats": {
+                "count": 100
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains 100 👑 ."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_highrankingcaptain_indenture",
+        "name": "Indenture",
+        "source": "core",
+        "tags": {
+            "location_option": "el_highrankingcaptain"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "get_exploration_skills": { "add_skill": ["es_setdice"] }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You keep the captive as a guide. Your Warband gains the "
+            },
+            {
+                "tags": {"desc_type" : "skillslim"},
+                "content": "es_setdice"
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " Exploration Skill."
+            }
+        ],
+        "options": [  ]
+    },
+    {
+        "id": "el_highrankingcaptain_imprison",
+        "name": "Imprison",
+        "source": "core",
+        "tags": {
+            "location_option": "el_highrankingcaptain"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "consumable": {
+                "single_exploration_glory_item_free": {
+                    "cost": 8
+                }
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Choose one Glory Item with a Cost of up to 8 ☼, and add it to your Arsenal."
+            }
+        ],
+        "options": [  ]
+    },
+    {
+        "id": "el_abandonedressurectionmachine",
+        "name": "Abandoned Ressurection Machine",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_rarelocations",
+            "unforced": true
+        },
+        "contextdata": {
+            "add_location_modifier": {
+                "id": ["el_abandonedressurectionmachine_mod"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find remnants of machines that were once used as part of the Meta-Christ Programme. Most of them are broken, torn apart by some immense force, but one of them works and can be dismantled. Add a Salvaged Resurrection Machine to your Warband’s Arsenal. In any future Quartermaster Step, you can use the Salvaged Resurrection Machine to remove 1 Battle Scar and its corresponding Trauma from a model in your Warband. Remove the Salvaged Resurrection Machine from your Warband Roster after it is used."
+            }
+        ],
+        "location_value": 32,
+        "options": []
+    },
+    {
+        "id": "el_abandonedressurectionmachine_mod",
+        "name": "Salvaged Resurrection Machine",
+        "source": "core",
+        "tags": {
+            "modifier": true
+        },
+        "contextdata": {
+            "actviated": {},
+            "scar_heal_selected": {},
+            "warband_general_hook": {},
+            "warband_wide": {}, 
+            "warband_attatch": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "In any future Quartermaster Step, you can use the Salvaged Resurrection Machine to remove 1 Battle Scar and its corresponding Trauma from a model in your Warband. Remove the Salvaged Resurrection Machine from your Warband Roster after it is used."
+            }
+        ],
+        "options": [{
+            "ref_id" : "ot_abandonedressurectionmachine_a",
+            "name" : "",
+            "tags": {"unrequired_selection": true},
+            "description" : [],
+            "category" : "contextobject",
+            "self_ask": true,
+            "option_context" : {"basic_option_default":{}},
+            "dyna_only": true,
+            "parent_level": 3,
+            "hide": true,
+            "single": true,
+            "question_name": "getInjuryOptionsFromWarband"
+        }  ]
+    },
+    {
+        "id": "el_battlefieldofcorpses",
+        "name": "Battlefield of Corpses",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "consumable": {
+                "spend_money": {
+                    "type": 0,
+                    "count": 100,
+                    "limit": 2,
+                    "obey_faction": true,
+                    "include_self": true
+                }
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You come across a scene of terrible slaughter. The remains of humans from various nations and Hellish creatures, fallen in battles over the past 800 years, lie torn and scattered across the horizon, while the trenches that criss-cross this scene are filled with blood. Choose up to 2 pieces of Battlekit from your Warband’s Armoury Tables worth up to 100 👑  in total, and add them to your Arsenal."
+            }
+        ],
+        "location_value": 6,
+        "options": []
+    },
+    {
+        "id": "el_esotericlibrary",
+        "name": "Esoteric Library",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a concealed collection of works on Goetic Magic, blood sacrifice rites, and grimoires on the summoning of demons. Choose one of the following options:"
+            }
+        ],
+        "location_value": 8,
+        "options": [{
+            "ref_id" : "ot_esotericlibrary",
+            "name" : "",
+            "description" : [],
+            "single": true,
+            "category" : "type",
+            "type" : "text",
+            "tags" : {"base_loc": true},
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_esotericlibrary"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_esotericlibrary_sell",
+        "name": "Sell",
+        "source": "core",
+        "tags": {
+            "location_option": "el_esotericlibrary"
+        },
+        "contextdata": {
+            "gain_ducats": {
+                "dice": 6,
+                "mod": 10
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains 6D6 x 10 👑 ."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_esotericlibrary_burn",
+        "name": "Burn",
+        "source": "core",
+        "tags": {
+            "location_option": "el_esotericlibrary"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_trenchpilgrim","fc_newantioch","fc_ironsultanate"]
+                    }
+                ]
+            },
+            "gain_glory": {
+                "count": 3,
+                "dice3": 1
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains 3+D3 ☼."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_esotericlibrary_study",
+        "name": "Study Esoteric Library",
+        "source": "core",
+        "tags": {
+            "location_option": "el_esotericlibrary"
+        },
+        "contextdata": {
+            "add_as_modifier": {},
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_courtofthesevenheadedserpent","fc_hereticlegion"]
+                    }
+                ]
+            },
+            "add_to_warband": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the start of each game, after deployment, you can pick 1 model (friend or foe). Place 1 BLOOD MARKER next to the model that you pick.",
+                "glossary": [{"val": "BLOOD MARKER", "id": "kw_bloodmarker"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_esotericlibrary_plague",
+        "name": "Plague Esoteric Library",
+        "source": "core",
+        "tags": {
+            "location_option": "el_esotericlibrary"
+        },
+        "contextdata": {
+            "add_as_modifier": {},
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_cultoftheblackgrail"]
+                    }
+                ]
+            },
+            "add_to_warband": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Black Grail Warband may unleash a Plague from the books. At the start of each game, after deployment, you can place 1 INFECTION MARKER next to 1 model of your choice (friend or foe).",
+                "glossary": [{"val": "INFECTION MARKER", "id": "kw_infectionmarker"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_hiddenpassages",
+        "name": "Hidden Passages",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "get_exploration_skills": { "add_skill": ["es_duplicate"] }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You uncover a hidden entrance to a vast underground network, perhaps dug by the Heretics to infiltrate the Great Iron Wall, or by refugees living in No Man’s Land. This allows you to explore the area you are in far more efficiently. Your Warband gains the "
+            },
+            {
+                "tags": {"desc_type" : "skillslim"},
+                "content": "es_duplicate"
+            },            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " Exploration Skill."
+            }
+        ],
+        "location_value": 10,
+        "options": [  ]
+    },
+    {
+        "id": "el_jabireanalchemicalbooks",
+        "name": "Jabierean Alchemical Books",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find one of the fabled books of the Jabirean Corpus, filled with the most wondrous secrets of the nature of the universe. Choose one of the following options:"
+            }
+        ],
+        "location_value": 12,
+        "options": [{
+            "ref_id" : "ot_jabireanalchemicalbooks",
+            "name" : "",
+            "description" : [],
+            "category" : "type",
+            "single": true,
+            "tags" : {"base_loc": true},
+            "type" : "text",
+            "hide": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_jabireanalchemicalbooks"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_jabireanalchemicalbooks_sellducats",
+        "name": "Sell for Ducats",
+        "source": "core",
+        "tags": {
+            "location_option": "el_jabireanalchemicalbooks"
+        },
+        "contextdata": {
+            "gain_ducats": {
+                "count": 150
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains 150 👑."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_jabireanalchemicalbooks_sellglory",
+        "name": "Sell for Glory",
+        "source": "core",
+        "tags": {
+            "location_option": "el_jabireanalchemicalbooks"
+        },
+        "contextdata": {
+            "gain_glory": {
+                "count": 5
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Warband gains 5 ☼."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_jabireanalchemicalbooks_keep",
+        "name": "Keep Alchemical Books",
+        "source": "core",
+        "tags": {
+            "location_option": "el_jabireanalchemicalbooks"
+        },
+        "contextdata": {
+            "add_as_modifier": {},
+            "location_rule_option": {},
+            "faction_choose_equipment": {
+                "ids": [
+                    "rel_fc_eq_fireshield"
+                ]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "From now on,in your Quartermaster Step, you can purchase "
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_fireshield"
+            },           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " from the House of Wisdom Armoury Tables & Battlekit section."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_jabireanalchemicalbooks_study",
+        "name": "Study Alchemical Books",
+        "source": "core",
+        "tags": {
+            "location_option": "el_jabireanalchemicalbooks"
+        },
+        "contextdata": {
+            "add_location_modifier": {
+                "id": ["el_jabireanalchemicalbooks_study_mod"]
+            },
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_ironsultanate_fv_houseofwisdom"]
+                    }
+                ]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Alchemical Formulae now cost your Warband 5 👑  less than they used to, to a minimum Cost of 5 👑 ."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_jabireanalchemicalbooks_study_mod",
+        "name": "Study Alchemical Books",
+        "source": "core",
+        "tags": {
+            "modifier": true
+        },
+        "contextdata": {
+            "purchase_modifier_upgrade": {
+                "mod": [
+                    {
+                        "cost": -5,
+                        "requirements": [
+                            {
+                                "tag": "takwin"
+                            }
+                        ],
+                        "min": 5
+                    }
+                ]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Alchemical Formulae now cost your Warband 5 👑  less than they used to, to a minimum Cost of 5 👑 ."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_blacknetworkcontact",
+        "name": "Black Network Contact",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "set_exploration_purchase_cap": {
+                "cost": 12
+            },
+            "add_location_modifier": {
+                "id": ["el_blacknetworkcontact_mod"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You make contact with one of the legendary Merchant Princes of the Black Network. From now on, in the Quartermaster Step, you can purchase Glory Items costing 12 ☼ or less."
+            }
+        ],
+        "location_value": 14,
+        "options": [  ]
+    },
+    {
+        "id": "el_blacknetworkcontact_mod",
+        "name": "Black Network Contact",
+        "source": "core",
+        "tags": {
+            "modifier": true
+        },
+        "contextdata": {
+            "set_exploration_purchase_cap": {
+                "cost": 12
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You make contact with one of the legendary Merchant Princes of the Black Network. From now on, in the Quartermaster Step, you can purchase Glory Items costing 12 ☼ or less."
+            }
+        ],
+        "options": [  ]
+    },
+    {
+        "id": "el_treasureoftheholies",
+        "name": "Treasure of the Holies",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {
+            "location_rule_option": {},
+            "gain_victory": {
+                "dice3": 1
+            },
+            "consumable": {
+                "post_save": true,
+                "single_exploration_glory_item_free": {
+                    "cost": 999999
+                },
+                "relaxed_requirement": true
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a legendary feretory, be it the Tabernacle of the Hebrews, an altar to the Morning Star himself, a shrine founded by Saint Peter or a place where the Prophet visited. On its altar lies a treasure chest containing an object of great power waiting for you. You score D3 Campaign Victory Points and can add one Glory Item to your Arsenal for free. If you prefer you can take the treasure chest with you and choose the Glory Item in any future Quartermaster Step."
+            }
+        ],
+        "location_value": 16,
+        "options": [  ]
+    },
+    {
+        "id": "el_skullofasaint",
+        "name": "Skull of a Saint",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find the skull of a saint martyred in ages past. The power of communion lingers in its holy remains. Choose one of the following options:"
+            }
+        ],
+        "location_value": 18,
+        "options": [{
+            "ref_id" : "ot_skullofasaint",
+            "name" : "",
+            "description" : [],
+            "single": true,
+            "category" : "type",
+            "type" : "text",
+            "tags" : {"base_loc": true},
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_skullofasaint"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_skullofasaint_faithful",
+        "name": "Faithful Skull",
+        "source": "core",
+        "tags": {
+            "location_option": "el_skullofasaint"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_ironsultanate","fc_newantioch","fc_trenchpilgrim"]
+                    }
+                ]
+            },
+            "gain_all_from_list": {
+                "id": ["rel_fc_eq_faithfulskull"]
+            }
+        },
+        "description": [               
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "A saint guides your troops before battle. Add a  "
+                    },
+                    {
+                        "tags": {"desc_type" : "equipmentslim"},
+                        "content": "eq_faithfulskull"
+                    },          
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": " to your Warband’s Arsenal. It is a piece of Equipment with the HELD Keyword and can be given to any model. A model with the Skull Relic gains the INFILTRATORS Keyword"
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_skullofasaint_hell",
+        "name": "Hell Skull",
+        "source": "core",
+        "tags": {
+            "location_option": "el_skullofasaint"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_courtofthesevenheadedserpent","fc_cultoftheblackgrail","fc_hereticlegion"]
+                    }
+                ]
+            },
+            "gain_all_from_list": {
+                "id": ["rel_fc_eq_hellskull"]
+            }
+        },
+        "description": [             
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "The skull screams as you mount it on a pole to mock God and paint it with blasphemous names. Add a  "
+                    },
+                    {
+                        "tags": {"desc_type" : "equipmentslim"},
+                        "content": "eq_hellskull"
+                    },           
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": " to your Warband’s Arsenal. It is a piece of Equipment with the HELD Keyword and can be given to any model. Add +2 DICE to your Morale Checks while the model is on the Battlefield and is not Down or Out of Action. In addition, you gain 1 ☼ at the end of any game in which the model is on the Battlefield and is not Down or Out of Action"
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_lockofsamsonshair",
+        "name": "Lock of Samson's Hair",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {"location_rule_option": {},
+        "gain_all_from_list": {
+            "id": ["rel_fc_eq_samsonshair"]
+        }},
+        "description": [                 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "", 
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "You discover a lock of the legendary Samson’s hair, imbued with the essence of the strongest warrior to ever live. Add a "
+                    },
+                    {
+                        "tags": {"desc_type" : "equipmentslim"},
+                        "content": "eq_lockofsamsonshair"
+                    },         
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": " to your Warband’s Arsenal. It is a piece of Equipment that can be given to any model. A model with a Lock of Samson’s Hair gains the STRONG Keyword. In addition add +1 INJURY DICE to rolls for Melee Attacks made by a model with a Lock of Samson’s Hair. "
+                    }
+                ]
+            }
+        ],
+        "location_value": 20,
+        "options": [ ]
+    },
+    {
+        "id": "el_patronsvisit",
+        "name": "Patron's Visit",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations",
+            "unforced": true
+        },
+        "contextdata": {
+            "glory_victory_exchange": {
+                "max": 10
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your Patron or their representative makes a surprise visit to your Warband. If you wish, you can immediately exchange up to 10 ☼ for an equal number of Campaign Victory Points."
+            }
+        ],
+        "location_value": 23,
+        "options": [ ]
+    },
+    {
+        "id": "el_sampleofholydna",
+        "name": "Sample of Holy DNA",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations",
+            "unforced": true
+        },
+        "contextdata": {
+            "add_location_modifier": {
+                "id": ["el_sampleofholydna_mod"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You find a sample of Holy DNA. Pick 1 model in your Warband and note on your Warband Roster that they have been treated with Holy DNA. From then on, when you Activate the model, before you carry out any ACTIONS you can remove 1 BLOOD MARKER or INFECTION MARKER from the model and replace it with a BLESSING MARKER.",
+                "glossary": [
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "BLESSING MARKER", "id": "kw_blessingmarker"}
+                ]
+            }
+        ],
+        "location_value": 26,
+        "options": [ ]
+    },
+    {
+        "id": "el_sampleofholydna_mod",
+        "name": "Sample of Holy DNA",
+        "source": "core",
+        "tags": {
+            "modifier": true
+        },
+        "contextdata": {
+            "warband_general_hook": {},
+            "warband_wide": {}, 
+            "warband_attatch": {
+                "apply_to_attatch": {
+                "true_add_to_model": {  
+                    "list": [
+                            {
+                                "id": "ab_holydna"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you Activate the model, before you carry out any ACTIONS you can remove 1 BLOOD MARKER or INFECTION MARKER from the model and replace it with a BLESSING MARKER.",
+                "glossary": [
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "BLESSING MARKER", "id": "kw_blessingmarker"}
+                ]
+            }
+        ],
+        "options": [ {
+                "ref_id" : "ot_sampleofholydna_a",
+                "name" : "",
+                "description" : [],
+                "category" : "contextobject",
+                "self_ask": true,
+                "option_context" : {"basic_option_default":{}},
+                "dyna_only": true,
+                "parent_level": 3,
+                "hide": true,
+                "single": true,
+                "question_name": "getMemberOptionsFromWarband"
+            } ]
+    },
+    {
+        "id": "el_golgothatektites",
+        "name": "Golgotha Tektites",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {"location_rule_option": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Golgotha Tektites are used to forge the armour of the mighty Paladins. "
+            }
+        ],
+        "location_value": 30,
+        "options": [{
+            "ref_id" : "ot_golgothatektites",
+            "name" : "",
+            "description" : [],
+            "single": true,
+            "category" : "type",
+            "type" : "text",
+            "tags" : {"base_loc": true},
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "explorationlocation",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "location_option",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "el_golgothatektites"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ]
+    },
+    {
+        "id": "el_golgothatektites_apply",
+        "name": "Apply Golgotha Tektites",
+        "source": "core",
+        "tags": {
+            "location_option": "el_golgothatektites"
+        },
+        "contextdata": {
+            "warband_general_hook": {},
+            "warband_wide": {}, 
+            "add_as_modifier": {},
+            "warband_attatch": {
+                "restriction_eq": [ 
+                    { "rest_type": "category", "value": "armour" }
+                ],
+                "apply_to_attatch": {
+                "true_add_to_model": {  
+                    "list": [
+                            {
+                                "id": "ab_golgothatektites"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Pick up to two suits of your Warband’s Armour and note on your Warband Roster that they have been treated with Golgotha Tektites. Suits of Armour treated with Golgotha Tektites gain the NEGATE FIRE, NEGATE GAS, and NEGATE SHRAPNEL Keywords unless they have them already. ",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "GAS", "id": "kw_gas"},
+                    {"val": "FIRE", "id": "kw_fire"},
+                    {"val": "SHRAPNEL", "id": "kw_shrapnel"}
+                ]
+            }
+        ],
+        "options": [{
+            "ref_id" : "ot_golgothatektites_apply_a",
+            "name" : "",
+            "description" : [],
+            "category" : "contextobject",
+            "self_ask": true,
+            "option_context" : {"basic_option_default":{}},
+            "dyna_only": true,
+            "parent_level": 3,
+            "hide": true,
+            "single": true,
+            "question_name": "getEquipmentOptionsFromWarband"
+        },{
+            "ref_id" : "ot_golgothatektites_apply_b",
+            "name" : "",
+            "description" : [],
+            "category" : "contextobject",
+            "self_ask": true,
+            "option_context" : {"basic_option_default":{}},
+            "dyna_only": true,
+            "parent_level": 3,
+            "hide": true,
+            "single": true,
+            "question_name": "getEquipmentOptionsFromWarband"
+        }]
+    },
+    {
+        "id": "el_golgothatektites_turnin",
+        "name": "Turn In",
+        "source": "core",
+        "tags": {
+            "location_option": "el_golgothatektites"
+        },
+        "contextdata": {
+            "validate_location": {
+                "allowed": [
+                    {
+                        "type": "faction",
+                        "value": ["fc_newantioch"]
+                    }
+                ]
+            },
+            "gain_glory": {
+                
+                "count": 15
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "You can hand the Golgotha Tektites over to the Church instead of treating suits of Armour with them. If you do so, you gain +15 ☼"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "el_fruitfromthetreeofgoodandevilknowledge",
+        "name": "Fruit from the Tree of Good and Evil Knowledge",
+        "source": "core",
+        "tags": {
+            "exploration_table": "et_legendarylocations"
+        },
+        "contextdata": {
+            "add_location_modifier": {
+                "id": ["el_fruitfromthetreeofgoodandevilknowledge_mod"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Amongst the bones of giant humans unearthed by the ravages of war you discover a golden-hued fruit wrapped in spun cloth. Pick 1 model in your Warband. The model you pick eats the fruit you discovered. They gain the DEMONIC Keyword and you can give them one Skill of your choice. You can choose a Skill from any of the Skill Tables, or any Patron Skill (it does not have to be one from your own Patron), or any Exploration Skill.",
+                "glossary": [
+                    {"val": "DEMONIC", "id": "kw_demonic"}
+                ]
+            }
+        ],
+        "location_value": 36,
+        "options": [ ]
+    },
+    {
+        "id": "el_fruitfromthetreeofgoodandevilknowledge_mod",
+        "name": "Fruit from the Tree of Good and Evil Knowledge",
+        "source": "core",
+        "tags": {
+            "modifier": true
+        },
+        "contextdata": {
+            "warband_general_hook": {},
+            "warband_wide": {}, 
+            "give_skill": {
+                "id": ["sk_fruitfromthetreeofgoodandevil"]
+            },
+            "warband_attatch": { }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Amongst the bones of giant humans unearthed by the ravages of war you discover a golden-hued fruit wrapped in spun cloth. Pick 1 model in your Warband. The model you pick eats the fruit you discovered. They gain the DEMONIC Keyword and you can give them one Skill of your choice. You can choose a Skill from any of the Skill Tables, or any Patron Skill (it does not have to be one from your own Patron), or any Exploration Skill",
+                "glossary": [
+                    {"val": "DEMONIC", "id": "kw_demonic"}
+                ]
+            }
+        ],
+        "options": [{
+            "ref_id" : "ot_fruitfromthetreeofgoodandevilknowledge_a",
+            "name" : "",
+            "description" : [],
+            "category" : "contextobject",
+            "self_ask": true,
+            "option_context" : {"basic_option_default":{}},
+            "dyna_only": true,
+            "parent_level": 3,
+            "hide": true,
+            "single": true,
+            "question_name": "getMemberOptionsFromWarband"
+        } ]
+    }
+]

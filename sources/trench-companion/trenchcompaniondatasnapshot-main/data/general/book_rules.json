@@ -1,0 +1,2648 @@
+[
+    {
+        "id": "br_startingacampaign",
+        "source": "core",
+        "tags": {"url_custom":"starting-a-campaign"},
+        "contextdata": { },
+        "name": "Starting A Campaign",
+        "item_index": 0,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "These rules govern playing a series of linked games with your friends. At least 2 players are required to complete a campaign, but the more players you can muster, the better! You can also play games against players who are not part of the campaign. Rules on how to do this are explained here."
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Beginning The Campaign"
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the beginning of a campaign, each player must first recruit a starting Warband. Once they have recruited their Warband, they must pick a Patron for it."
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Patrons",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Select a Patron for your Warband from this list. Your choice determines which skill you may select if you roll a Patron Skill result on any of the Skill Tables."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "rulesbanner", "url": "/compendium/campaigns/patrons"},
+                                "content": "List of Patrons",
+                                "subcontent": [
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+    {
+        "id": "br_campaignsintroduction",
+        "source": "core",
+        "tags": {
+          "order": "campaign_games",
+          "url_custom": "campaign-games"
+        },
+        "contextdata": { },
+        "name": "Campaign Games",
+        "item_index": 1,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Once you have picked your Warband’s Patron, you are ready to start the campaign! A campaign is played by linking together the individual games that you play. You can play a campaign game against any of the other players that are taking part; all you need to do is arrange a time and place for the game, get together, and then select the scenario you are going to play, and then play the game using the normal rules. After the game you carry out a Campaign Phase where you find out the fate of models that were taken Out of Action, see if any models have gained new Skills, explore the region where the campaign is taking place, and use any loot you have captured to recruit more models for your Warband."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Once you have played 11 campaign games in total you can play no more until all the other players have played 11 games as well. Once all of the players have played 11 games, they must each play a final 12th game against one of the other players, using The Great War scenario. After all of the players have played 12 games in total, the winner of the campaign can be determined as described below."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "If the campaign has an odd number of players, then one of the players will need to play an extra 13th game against the odd player. The player who plays the extra game can choose to use the result of the 12th game or the result of the 13th game (not both!) when they work out their Campaign Victory Points."
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Winning The Campaign",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "In a campaign you score Campaign Victory Points for each game that you play:"
+                            }
+                        ]
+                    },              
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                            
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "The winner of the game scores +15 Campaign Victory Points"
+                                },
+                                {
+                                    "tags": {"desc_type" : "paragraph"},
+                                    "content": "The loser of the game scores +7 Campaign Victory Points"
+                                },
+                                {
+                                    "tags": {"desc_type" : "paragraph"},
+                                    "content": "In a draw, both players score +10 Campaign Victory Points"
+                                }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Keep track of the Campaign Victory Points you have scored on your Warband Roster. At the end of the campaign, the player with the most Campaign Victory Points is the winner. In the case of a tie, all tied players are joint winners."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Latecomers To Campaign",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Players may want to join a campaign that is already in progress. This is fine; the latecomer’s Warband can be recruited using the Warband Threshold Value of the player who has played the most games in the campaign, and the latecomer also receives 4 Experience points for each game that the top player has played. These Experience points can be divided between ELITE models as the latecomer sees fit.",
+                                "glossary": [{"val": "ELITE", "id": "kw_elite"}]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "If you wish you can increase or lower the number of games that must be played before you reach the Final Battle Scenario; for example you might want to lower the number of games to 4 or 5, which will give you the chance to finish a campaign over the course of a single weekend, or increase it to 23 and say that each player must play 2 games a month, with the final battle taking place after a year of play!"
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+    {
+        "id": "br_selectingscenario",
+        "source": "core",
+        "tags": {
+          "order": "campaign_games",
+          "url_custom": "selecting-a-scenario"
+        },
+        "contextdata": { },
+        "name": "Selecting A Scenario",
+        "item_index": 2,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "To determine which scenario you will use for a campaign game, count up how many games you have played in the campaign thus far, and then roll on the appropriate Campaign Scenario table below to pick the scenario that will be used. If one player has played more games than the other, then the greater number is used to decide which table to roll on."
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Pick & Choose Option",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Some scenarios require special terrain pieces or a large table, which the players may not always have available. Because of this, after randomly generating a scenario to play, if both players agree they can swap the scenario they rolled for another one from the same table."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Scenario List Table",
+                "description":  [
+                    
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Early Campaign (Battles 1-3)"
+                            },
+                            {
+                                "tags": {"desc_type" : "headed_table"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_headrow"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_headitem"},
+                                                "content": "Battle Number"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_headitem"},
+                                                "content": "Scenario"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item_wrap"},
+                                                "content": "1"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/claim-no-mans-land"},
+                                                        "content": "Claim No Man's Land"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item_wrap"},
+                                                "content": "2"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/hunt-for-heroes"},
+                                                        "content": "Hunt for Heroes"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item_wrap"},
+                                                "content": "3"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/the-high-ground"},
+                                                        "content": "The High Ground"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item_wrap"},
+                                                "content": "4"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/relic-hunt"},
+                                                        "content": "Relic Hunt"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item_wrap"},
+                                                "content": "5"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/supply-raid"},
+                                                        "content": "Supply Raid"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item_wrap"},
+                                                "content": "6"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "The player who has played fewer games chooses one of the Scenarios listed above. If tied, roll-off and the winner chooses."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Mid Campaign (Battles 4-8)"
+                            },
+                            {
+                                "tags": {"desc_type" : "headed_table"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_headrow"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_headitem"},
+                                                "content": "Battle Number"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_headitem"},
+                                                "content": "Scenario"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "1"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/hunt-for-heroes"},
+                                                        "content": "Hunt for Heroes"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "2"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/armoured-train"},
+                                                        "content": "Armoured Train"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "3"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/trench-warfare"},
+                                                        "content": "Trench Warfare"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "4"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/claim-no-mans-land"},
+                                                        "content": "Claim No Man's Land"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "5"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/dragon-hunt"},
+                                                        "content": "Dragon Hunt"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "6"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "The player who has played fewer games chooses one of the Scenarios listed above. If tied, roll-off and the winner chooses."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Endgame (Battles 9-11)"
+                            },
+                            {
+                                "tags": {"desc_type" : "headed_table"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_headrow"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_headitem"},
+                                                "content": "Battle Number"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_headitem"},
+                                                "content": "Scenario"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "1"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/trench-warfare"},
+                                                        "content": "Trench Warfare"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "2"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/dragon-hunt"},
+                                                        "content": "Dragon Hunt"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "3"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/from-below"},
+                                                        "content": "From Below"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "4"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/fields-of-glory"},
+                                                        "content": "Fields of Glory"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "5"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/dont-breathe"},
+                                                        "content": "Don't Breathe"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "6"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "The player who has played fewer games chooses one of the Scenarios listed above. If tied, roll-off and the winner chooses."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Final Battle"
+                            },
+                            {
+                                "tags": {"desc_type" : "headed_table"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_headrow"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_headitem"},
+                                                "content": "Battle Number"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_headitem"},
+                                                "content": "Scenario"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_row"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "12"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "table_item"},
+                                                "content": "",
+                                                "subcontent": [
+                                                    {
+                                                        "tags": {"desc_type" : "link", "url": "/compendium/scenarios/great-war"},
+                                                        "content": "The Great War"
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+    {
+        "id": "br_campaignforces",
+        "source": "core",
+        "tags": {
+          "order": "campaign_games",
+          "url_custom": "campaign-forces"
+        },
+        "contextdata": { },
+        "name": "Campaign Forces",
+        "item_index": 3,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "The models you use in a campaign game are called a Force. Sometimes you will use all of the models in your Warband as your Force, but sometimes the Threshold Value and Field Strength of your Warband will mean you cannot use all of the models you have available."
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Warband Threshold Value & Field Strength",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "As you play the campaign, word of your Warband’s deeds on the battlefield spreads and attracts the attention of your superiors who will allocate more troops and resources to your disposal, and make greater reinforcements available to you. This is represented by your Warband’s Threshold Value and Field Strength. Note that when your Warband’s Threshold Value and Field Strength rises, you are not automatically granted any additional troops or equipment. You must either call for Reinforcements or recruit more models for your Warband."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Threshold Values: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Your Warband’s Threshold Value is shown on the Warband Threshold Table below, and increases after each game that you play. The total Cost of all the models you use for a Force (including Battlekit, upgrades that are paid for in 👑, and any discounts they receive to their Cost) must be less than or equal to your Warband’s Threshold Value."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Field Strength: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Your Warband’s Field Strength is shown on the Warband Threshold Table below, and increases after each game that you play. When you play a Campaign game, the number of models you include in your Force cannot be greater than your Warband’s Field Strength. If a Scenario limits the number of models that can be used by one or both sides, and the limit is less than your Field Strength, then limit from the Scenario takes precedence over Field Strength and is used instead of it. When you’re working out the number of models in your Warband, only include models that have a Warband Entry; models that represent pieces of Battlekit or a Glory Item are not included."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Your Warband’s Threshold Value and/or its Field Strength may mean that you cannot take all of the models that are on your Warband Roster. When this is the case any models you do not use will have to sit the game out; they will not earn any experience and cannot influence the game in any way."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Warband Threshold Table",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "headed_table"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_headrow"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_headitem"},
+                                        "content": "Game"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_headitem"},
+                                        "content": "Threshold Value"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_headitem"},
+                                        "content": "Field Strength"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "700"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "10"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "2"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "800"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "11"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "3"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "900"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "12"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "4"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1000"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "13"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "5"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1100"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "14"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "6"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1200"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "15"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "7"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1300"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "16"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "8"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1400"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "17"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "9"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1500"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "18"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "10"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1600"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "19"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "11"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1700"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "20"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "12"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "1800"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "22"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+    {
+        "id": "br_gloriousdeeds",
+        "source": "core",
+        "tags": {
+          "order": "campaign_games",
+          "url_custom": "glorious-deeds"
+        },
+        "contextdata": { },
+        "name": "Glorious Deeds",
+        "item_index": 4,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Every Trench Crusade scenario includes a list of Glorious Deeds that can be carried out by a model during the game. In a Campaign, you should keep track of which of your models have carried out any Glorious Deeds in each game. Each Glorious Deed can only be carried out once per game, but can be carried out several times in different games over the course of a campaign."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Carrying out a Glorious Deed does 4 things:"
+                    }
+                ]
+            },                   
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [                            
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "You receive 1 Victory Point towards deciding which side wins the game."
+                        },
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "Models with the ELITE Keyword that carry out any Glorious Deeds receive 1 Experience Point.",
+                            "glossary": [{"val":"ELITE","id":"kw_elite"}]
+                        },
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "You gain 1 ☼"
+                        },
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "You can add 1 D6 to your Promotion Pool after the game for each Glorious Deed that was carried out."
+                        }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Glory Points",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Each time you carry out a Glorious Deed in a Campaign, your Warband gains 1 ☼. The more ☼ your Warband has, the greater its reputation and fame. Record the ☼ your Warband gains in the ☼ box on your Warband Roster."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "You can spend ☼ in the Quartermaster Step of the Campaign Phase to purchase Battlekit or models from your Faction List that have a Cost in ☼ rather than 👑. You can also spend☼ in the Quartermaster step to purchase Glory Items for your Warband (▶ see Purchase Glory Items) or recruit Mercenaries for your Warband (▶ see Mercenaries in Warbands of Trench Crusade)."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Adjust the number of ☼ you have on your Warband Roster to reflect how many points you spent. For example, if you had 5 ☼ on your roster and spent 3, you must adjust the number of ☼ on your roster to show that you only have 2 ☼ left."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Note that you do not have to spend all of your ☼ in the Quartermaster Step, and can hold onto some or all of your ☼ if you wish to. Doing this will allow you to save them up, so you can purchase an especially expensive and valuable item or model in a future Campaign Phase."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "One-Off Games",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Glory Points are usually earned as part of a Campaign and spent in the Quartermaster Step. However, if you and your opponent have decided to play a one-off game, you can agree to allow the use of ☼ when you create the Warband for the one-off game."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "If you do so, the ☼ can be used in the same way as they would in the Quartermaster step, and can be spent to include Battlekit or models that have a Cost in ☼, or to include Mercenaries."
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+    {
+        "id": "br_campaignphases",
+        "source": "core",
+        "tags": {
+          "order": "campaign_phases",
+          "url_custom": "campaign-phase"
+        },
+        "contextdata": { },
+        "name": "Campaign Phase",
+        "item_index": 5,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "When you finish a Campaign game, you and your opponent must carry out a Campaign Phase. During the Campaign Phase you will find out what happened to any models from your Warband that were taken Out of Action during the game and if any models have earned Promotions or learned new Skills. You also get the chance to explore the territory near the Battlefield in search of loot, buy new Battlekit, and recruit new models into your Warband."
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "To carry out a Campaign Phase you must go through the following Campaign Phase Steps in the order that they appear below:"
+                            }
+                        ]
+                    },                   
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                            
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "",
+                                    "subcontent": [
+                                        {
+                                            "tags": {"desc_type" : "bold"},
+                                            "content": "Trauma Step: "
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "default"},
+                                            "content": "Check to see what has happened to any models that were taken Out of Action during the game."
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "rulesbanner", "url": "/compendium/campaigns/campaign-rules/trauma-step"},
+                                            "content": "Trauma Step",
+                                            "subcontent": [
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "",
+                                    "subcontent": [
+                                        {
+                                            "tags": {"desc_type" : "bold"},
+                                            "content": "Promotions & Experience Step: "
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "default"},
+                                            "content": "Promote models, record Experience Points and check to see if any models in your Warband have learnt new Skilla."
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "rulesbanner", "url": "/compendium/campaigns/campaign-rules/promotions-step"},
+                                            "content": "Promotions Step",
+                                            "subcontent": [
+                                            ]
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "rulesbanner", "url": "/compendium/campaigns/campaign-rules/experience-step"},
+                                            "content": "Experience Step",
+                                            "subcontent": [
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "",
+                                    "subcontent": [
+                                        {
+                                            "tags": {"desc_type" : "bold"},
+                                            "content": "Reinforcements Step (Optional): "
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "default"},
+                                            "content": "If your Warband has suffered heavy losses, you can call for reinforcements. However, if you do so you will not be able to Explore or visit the Quartermaster, so it is not a decision to be taken lightly."
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "rulesbanner", "url": "/compendium/campaigns/campaign-rules/reinforments-step"},
+                                            "content": "Reinforcements Step",
+                                            "subcontent": [
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "",
+                                    "subcontent": [
+                                        {
+                                            "tags": {"desc_type" : "bold"},
+                                            "content": "Exploration Step: "
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "default"},
+                                            "content": "Roll to see what your Warband discovers in the area they are currently occupying."
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "rulesbanner", "url": "/compendium/campaigns/campaign-rules/exploration-step"},
+                                            "content": "Exploration Step",
+                                            "subcontent": [
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "",
+                                    "subcontent": [
+                                        {
+                                            "tags": {"desc_type" : "bold"},
+                                            "content": "Quartermaster Step: "
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "default"},
+                                            "content": "You can add new recruits to your Warband, hire Mercenaries, and sell, purchase and reallocate the Battlekit for your Warband."
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "rulesbanner", "url": "/compendium/campaigns/campaign-rules/quartermaster-step"},
+                                            "content": "Quartermaster Step",
+                                            "subcontent": [
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "",
+                                    "subcontent": [
+                                        {
+                                            "tags": {"desc_type" : "bold"},
+                                            "content": "Roster Step: "
+                                        },
+                                        {
+                                            "tags": {"desc_type" : "default"},
+                                            "content": "Update your Warband Roster. You are now ready for the next game!"
+                                        }
+                                    ]
+                                }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Disbanding A Warband",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "You may disband your Warband at the end of any game and start again with a completely new one. Start your new Warband as if you were a latecomer to the Campaign"
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+    {
+        "id": "br_trauma",
+        "source": "core",
+        "tags": {
+          "order": "campaign_phases",
+          "url_custom": "trauma-step"
+        },
+        "contextdata": {},
+        "name": "Trauma Step",
+        "item_index": 6,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "In this step of the Campaign Phase you must find out what happened to models that were taken Out of Action during the game. If the model is ELITE this determines what Injuries they sustained. For other models this determines whether or not they die from their wounds. If injuries result in a model being removed from your Warband Roster, all of its Battlekit is lost unless stated otherwise.",
+                        "glossary": [
+                            {"val": "ELITE", "id": "kw_elite"}
+                        ]
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Troops",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Troops are any models in your Warband that do not have the ELITE Keyword. You must make a Survival Roll for each Troop model from your Warband that was taken Out of Action during a game by rolling a D6. On a roll of 1-2, they are dead or very badly wounded, and you must remove them from your Warband Roster. On a roll of 3 or more, they survived the battle and can fight on as normal.",
+                                "glossary": [
+                                    {"val": "ELITE", "id": "kw_elite"}
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Elite Models",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "After rolling for any Troops, you must make a D66 roll for any ELITE models from your Warband that were taken Out of Action during the game. A D66 roll is made by rolling two D6s, one after the other, counting the first roll as tens and the second roll as units. For example, if you rolled a 3 followed by a 4, the D66 roll would be 34. Look up the D66 roll on the Trauma Table to see what Injury the model has suffered (if any).",
+                                "glossary": [
+                                    {"val": "ELITE", "id": "kw_elite"}
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Models Killed In Action",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "When a model is killed all its Battlekit is lost in the ruinous tumult of the battlefield. It is not possible to reallocate fallen warriors’ Battlekit once they die."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Battle Scars",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Unless stated otherwise, each time an ELITE model is taken Out of Action, they receive a Battle Scar. Mark the number of Battle Scars a model has received on your Warband Roster.",
+                                "glossary": [
+                                    {"val": "ELITE", "id": "kw_elite"}
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Unfit For Duty",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "When a model receives their third Battle Scar, the cumulative effect of their injuries makes them unfit for further combat duty and they are sent back home. Remove the model from your Warband Roster. You can add their Battlekit and Glory Items to the Arsenal on your Warband Roster, unless it has a rule that says it cannot be removed from the model.",
+                                "glossary": [
+                                    {"val": "ELITE", "id": "kw_elite"}
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Recording Injuries & Battle Scars",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "You must record the Injuries and Battle Scars suffered by the models in your Warband on your Warband Roster. Unless stated otherwise a model can only suffer each type of Injury once. If a model receives the same Injury a second time, make the D66 roll for the model again until you roll a result on the Trauma Table that can be used."
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+    {
+        "id": "br_promotions",
+        "source": "core",
+        "tags": {
+          "order": "campaign_phases",
+          "url_custom": "promotions-step"
+        },
+        "contextdata": {},
+        "name": "Promotions Step",
+        "item_index": 7,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "In a campaign you can Promote the Troops in your Warband up to ELITE status, by using the following rules. Troops are any models in your Warband that do not have the ELITE Keyword.",
+                        "glossary": [
+                            {"val": "ELITE", "id": "kw_elite"}
+                        ]
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "The Promotion Pool",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "To see how many Troop models you are allowed to Promote, you must first create a Promotion Dice Pool. The Promotion Dice are assigned to Troop models in your Warband, and if at least one of them rolls a 6, then the model is Promoted and gains the ELITE Keyword.",
+                                "glossary": [
+                                    {"val": "ELITE", "id": "kw_elite"}
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Your Promotion Dice Pool is made up of 1D6, plus 1D6 for each Glorious Deed that was carried out during the game by any model from your Warband. Note that the Glorious Deeds can have been carried out by any model in your Warband, not just Troops models. In addition, some Skills and Glory Items allow you to add more dice to the Promotion Dice Pool."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Assign Promotion Dice",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "After you have filled the Promotion Dice Pool, you must assign the dice in the pool to the Troop models in your Warband that can be Promoted. You cannot assign a 3rd dice to the same model until all Troop models in your Warband have at least 2 dice each, or assign a 4th dice until all Troop models have at least 3 dice each, and so on. Any Promotion Dice not assigned are lost."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Roll Promotion Dice",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Next you must roll the Promotion Dice you have assigned to your models. Roll the dice you assigned to a model one at a time, in any order that you choose. As soon as one of the dice rolls a “6”, stop rolling for that model, and Promote the model you were rolling for as described next. Then roll for the next model you assigned Promotion Dice to, and so on. If you roll all of the dice without a model being Promoted, then make a note on your Roster of how many dice you have rolled in a row without getting a Promotion. Once the total reaches 5 dice, then the next roll (the 6th one), is automatically considered to be a 6."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Promoting A Troop",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "When a Troop model receives a Promotion, they immediately gain the ELITE Keyword and they are considered to be an Elite model from then on, including for the rest of the Promotions and Experience Step. Cross out their old entry on your Warband Roster and write a new one for them in the Elite Models section. They begin with 0 Experience Points, but will gain at least 1 due to surviving the game after which they were Promoted.",
+                                "glossary": [
+                                    {"val": "ELITE", "id": "kw_elite"}
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Maximum Elites",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Ignore the Promotion step completely if there are already 6 or more models with the ELITE Keyword in your Warband at the start of the Promotions & Experience Phase, and stop rolling for Promotions when a successful Promotion Roll means that you have 6 models with the ELITE Keyword in your Warband.",
+                                "glossary": [
+                                    {"val": "ELITE", "id": "kw_elite"}
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Units Which Cannot Be Promoted",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "Not all of the models in your Warband can be Promoted. This could be due to their inherent limitations, being machines, lack of access to training and/or necessary equipment, and so on. The following models cannot be Promoted to ELITE status."
+                    },
+                    {
+                        "tags": {"desc_type" : "headless_table"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "NEW ANTIOCH"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "-"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "IRON SULTANATE"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "-"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "HERETIC LEGION"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "The Wretched, War Wolf Assault Beast"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "BLACK GRAIL"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "Grail Thralls, Fly Thralls, Amalgam, Grail Hounds"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "TRENCH PILGRIMS"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "Ecclesiastic Prisoners, Anchorite Shrine"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "THE COURT"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "Yoke Fiends, The Wretched"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                 ],
+                "content": [ ]
+            },
+            {
+                "title": "Limited Potential",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "Some models have a limited capacity to gain Experience and learn new Skills. They might be too bestial, have limited intelligence or their utmost potential might be supernaturally limited. The following models cannot have more than 7 Experience Points."
+                    },
+                    {
+                        "tags": {"desc_type" : "headless_table"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "NEW ANTIOCH"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "-"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "IRON SULTANATE"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "Brazen Bull, Lions of Jabir, Homunculi (House of Wisdom)"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "HERETIC LEGION"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "Artillery Witch"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "BLACK GRAIL"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "-"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "TRENCH PILGRIMS"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "Communicant"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "bold"},
+                                                "content": "THE COURT"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "Desecrated Saint, Pit Locust"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                 ],
+                "content": [ ]
+            }
+        ]
+    },
+    {
+        "id": "br_experience",
+        "source": "core",
+        "tags": {
+          "order": "campaign_phases",
+          "url_custom": "experience-step"
+        },
+        "contextdata": { },
+        "name": "Experience Step",
+        "item_index": 8,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "After making any Promotions, each ELITE model that took part in a game and survived will gain 1 Experience Point, even if they were taken Out of Action. Any ELITE model that performed at least one Glorious Deed gains a second Experience Point (no matter how many Glorious Deeds they carried out).",
+                        "glossary": [
+                            {"val": "ELITE", "id": "kw_elite"}
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Record the Experience Points the ELITE models in your Warband have earned on your Roster Sheet, by checking off one Experience box per point, from left to right, starting with the top row; when you reach a box that is a circle, you can make an Advancement Roll for the model.",
+                        "glossary": [
+                            {"val": "ELITE", "id": "kw_elite"}
+                        ]
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Advancement Rolls",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "To make an Advancement Roll for a model, you must do the following things:"
+                            }
+                        ]
+                    },                   
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [  
+                                                     
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "Pick two of the Skill Tables to roll on."
+                                },                          
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "Roll 2D6 for each of the tables, and look up the roll to see which Skills are available for the model to learn.",
+                                    "subcontent": [
+                                        {
+                                            "tags": {"desc_type" : "list"},
+                                            "content": "",
+                                            "subcontent": [                            
+                                                    {
+                                                        "tags": {"desc_type" : "default"},
+                                                        "content": "If you roll a Skill that the model already has, use the next lowest Skill from the table that the model does not have instead. If the model has all of the lower Skills from the table, use the next highest one."
+                                                    },                         
+                                                    {
+                                                        "tags": {"desc_type" : "default"},
+                                                        "content": "If a Patron skill is rolled, use one of the Patron skills for the Patron you picked for your Warband."
+                                                    }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "Pick one of the two Skills for the model to learn and record it for the model on your Warband Roster."
+                                }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Skill Tables",
+                "description": [
+                    {
+                        "tags": {"desc_type" : "rulesbanner", "url": "/compendium/campaigns/skills"},
+                        "content": "Available Skills",
+                        "subcontent": [
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "br_reinforcements",
+        "source": "core",
+        "tags": {
+          "order": "campaign_phases",
+          "url_custom": "reinforments-step"
+        },
+        "contextdata": { },
+        "name": "Reinforcements Step",
+        "item_index": 9,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "In the Reinforcements Step you have the option to Call for Reinforcements if you feel that the losses you have suffered have left you with too few models to field a viable Force in your next game."
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Reinforcements Sequence",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Calling for Reinforcements is not to be taken lightly. When you do so, you must work through the following Exploration Sequence:"
+                            }
+                        ]
+                    },                   
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Discard any Battlekit that you have in the Arsenal on your Warband Roster. It is abandoned when you fall back."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Reduce the number of 👑  in your Strongbox to zero. They are used to pay for favors to ensure that the reinforcements you receive are of the best quality."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Once you’ve done this, calculate the total Cost of all the models in your Warband (including their Battlekit and any other upgrades that are paid for in 👑 )."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": " Subtract the Total Cost of your Warband from the Threshold Value of the next game you will play. The difference is the number of 👑  you can spend to recruit new models to your Warband. For example, if the Total Cost of your Warband was 635, and the Threshold Value for the next game was 1,000, you can spend up to 365 👑  on the reinforcements for your Warband. Reinforcement models are recruited in the same ways as the starting models in your Warband, and can have any Battlekit that they are allowed to take and you can afford to pay for, and can be used to create new Fireteams."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Any 👑  you do not spend on reinforcements are lost, and you cannot add any Battlekit to your Warbands Arsenal (both will start the next game empty)."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "If you Call for Reinforcements, you must forego the Exploration Step and Quartermaster Step completely. Go directly to the Roster Step."
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+    {
+        "id": "br_exploration",
+        "source": "core",
+        "tags": {
+          "order": "campaign_phases",
+          "url_custom":"exploration-step"
+        },
+        "contextdata": {
+          "url_custom":"campaign-exploration"
+        },
+        "name": "Exploration Step",
+        "item_index": 10,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "In this step you get the chance to explore the territory over which the campaign is taking place. Doing so gives you the chance to make important discoveries and collect valuable loot."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "In order to Explore, you must work through the following Exploration Sequence:"
+                    }
+                ]
+            },                   
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Determine the number of Exploration Dice you receive."
+                            },                        
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Roll the Exploration Dice."
+                            },                        
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Use Allies, Equipment, and Exploration Skills to modify the Exploration Roll."
+                            },                        
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Consult the Exploration Table to see what you have discovered."
+                            },                        
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Collect loot equal to 10 times your Exploration Roll in 👑."
+                            }
+                        ]
+                    }
+        ],
+        "sections": [
+            {
+                "title": "Determine Exploration Dice",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "The number of Exploration Dice you receive depends on the number of games you have played in the campaign so far, as shown below."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "headed_table"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_headrow"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_headitem"},
+                                        "content": "Games Played"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_headitem"},
+                                        "content": "Exploration Dice"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "1-2"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "3 Exploration Dice"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "3-5"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "4 Exploration Dice"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "6-9"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "5 Exploration Dice"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "10+"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "6 Exploration Dice"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Roll Exploration Dice",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Next you need to roll all of the Exploration Dice you received and add them altogether. If you wish, you can re-roll one of the Exploration Dice, and if you won the game that was just played you are allowed to reroll another Exploration Dice (you can’t re-roll the same Exploration Dice twice)."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "For example, it is your third game so you roll 4 Exploration Dice getting 5, 3, 1, 1; you won the game so you can re-roll the two 1s, getting a 4 and a 5, giving you an Exploration Roll of (5+5+4+3) = 17!"
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Modify Exploration Roll",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "After making your Exploration Roll, you can use any Mercenaries, pieces of Battlekit and Exploration Skills that you have to modify the roll. The rules for each of these things will explain if you can use them to modify an Exploration Roll and how they effect it."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Consult Exploration Table",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "After you have modified the Exploration Roll, consult the appropriate Exploration Table to see if you have made a discovery. The Exploration Table you must use is determined by the number of games you have played in the campaign so far, as shown on the following table. If you roll a number that is not included on the Exploration Table, then you discover nothing (but you still use the roll to determine how much Loot you collect as described below). Record the Locations you discover in the War Journal on your Warband Roster. You can discover a Location only once during the Campaign; if you discover it again, treat the roll as a Pillaged result instead (i.e. you discover nothing). Note that the same Location can be discovered by more than one player in the Campaign, but not more than once by the same player."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "headed_table"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_headrow"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_headitem"},
+                                        "content": "Games Played"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_headitem"},
+                                        "content": "Possible Locations"
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "1-2"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "link", "url": "/compendium/campaigns/exploration-locations/common-locations"},
+                                                "content": "Common Exploration Locations"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "3-5"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "link", "url": "/compendium/campaigns/exploration-locations/common-locations"},
+                                                "content": "Common "
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": " or "
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "link", "url": "/compendium/campaigns/exploration-locations/rare-locations"},
+                                                "content": "Rare Exploration Locations"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "6-9"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "link", "url": "/compendium/campaigns/exploration-locations/rare-locations"},
+                                                "content": "Rare Exploration Locations"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_row"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "table_item_wrap"},
+                                        "content": "10+"
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "table_item"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "link", "url": "/compendium/campaigns/exploration-locations/rare-locations"},
+                                                "content": "Rare"
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "default"},
+                                                "content": " or "
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "link", "url": "/compendium/campaigns/exploration-locations/legendary-locations"},
+                                                "content": "Legendary Exploration Locations"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Discoveries",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "When you look up your roll on the Exploration Table, you will often discover pieces of Battlekit and Glory Items that you can add to the Arsenal on your Warband Roster. Things that you discover like this are always “free” and do not cost you any 👑  or ☼. You can distribute them to models in your Warband in the following Quartermaster Step if you wish to do so, or choose to sell them or keep them in the Arsenal for later use."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Note that any stipulations still apply to Battlekit or Glory Items that are discovered, unless stated otherwise. For example, you could not take a piece of Equipment with a Limit of 0-1 if your Warband already had one, and you could not take a Glory Item that Warbands from your Faction cannot use. Also note that if a discovery allows you to take Battlekit that is worth a certain number of 👑 , you cannot take anything that has a cost in ☼, or vice-versa."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Collecting Loot",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "You can now collect Loot from the battlefield by scavenging, foraging, selling broken weapons and armour to traders, receiving the regular pay from their Patron, hunting, and so on. The value of the Loot you find is equal to your Exploration Roll times 10 in 👑 . Add the loot to your Strongbox."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "For example, if your Exploration Roll was 12, you would add 120 👑  to your Strongbox from Looting."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Exploration Skills",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "During a campaign, your Warband may gain one or more of the following Exploration Skills, either by hiring allies, making useful discoveries, or having the right piece of Equipment. Record the Exploration Skills you have gained on your Warband Roster. You can have multiples of any of the Exploration Skills on the list (found alongside other skill lists in the compendium)."
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+    {
+        "id": "br_quartermaster",
+        "source": "core",
+        "tags": {
+          "order": "campaign_phases",
+          "url_custom": "quartermaster-step"
+        },
+        "contextdata": { },
+        "name": "Quartermaster Step",
+        "item_index": 11,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "In the Quartermaster Step you can recruit new models for your Warband, purchase and sell Battlekit and Glory Items, and allocate Battlekit and Glory Items to the models in your Warband. Each of these activities is described below. You can carry them out in any order you like, and can swap back and forth between the activities as you wish. For example, you could recruit a new model, purchase them some Battlekit, then sell some Battlekit, and then recruit another model and so on."
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Retire Injured Models",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "You can retire any model in your Warband that has 2 Battle Scars. If you decide to do so, remove the model from your Warband Roster. You can sell or reallocate their Battlekit or Glory Items before you retire them if you wish, or allow them to retire with their Battlekit in honour of the service they have performed."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Hire New Recruits",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "You can recruit models to your Warband in the Quartermaster Step in the same way as you did when you first created it. Any restrictions that applied to recruiting a model for your Starting Warband also apply when you hire a new recruit. For example, if the model’s Warband Entry says that only 0-1 can be included in a Warband, and you already have 1 of those models in your Warband, then you could not hire another one as a new recruit. However, if your Warband used to have 1 of the models but it has subsequently been removed from your Warband Roster for any reason, then you could hire a new recruit to replace them."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Purchase Battlekit",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "If you have any 👑  in your Strongbox, you can spend them to purchase new Battlekit from your Warband’s Armoury Tables that has a Cost in 👑 . Likewise, if you have any ☼, you can spend them to purchase new Battlekit for your Warband’s Armoury Tables that has a Cost in ☼. Add any Battlekit that you purchase to your Arsenal, or allocate it to a model as described below."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Any stipulations that applied to purchasing the Battlekit for your Starting Warband will also apply when you purchase it in the Quartermaster Step. For example, if the Battlekit had a Limit of 2, and your Warband already has 2 such items in its Arsenal and/or equipped by a model, then you could not purchase any more. However, if your Warband used to have 2 of the Battlekit and one has subsequently been removed from your Warband Roster for any reason, then you could purchase a replacement."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Battlekit that can only be taken by certain models can be purchased and added to your Arsenal, but can only be equipped by a model that is allowed to have it. For example, you can purchase a piece of Battlekit that has the “ELITE only” rule and add it to your Arsenal, but you could only allocate it to a model that has the ELITE Keyword.",
+                                "glossary": [{"val": "ELITE", "id": "kw_elite"}]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Sell Battlekit",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "If you wish you can sell Battlekit or Glory Items. If you do so, you receive half the Cost of the item you were selling, rounding any fractions up. Add the 👑  or ☼ that you receive to your Roster Sheet. Note that some pieces of Battlekit or Glory Items state that they cannot be removed from a model, in which case you cannot sell them."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Purchase Glory Items",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "If you have any ☼, you can spend them to purchase Glory Items. Add any Glory Items that you purchase to your Arsenal (you can Allocate it to a model as described below)."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Allocate Battlekit & Glory Items",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Battlekit or Glory Items in your Arsenal can be allocated to any model that is allowed to have them, and you can reallocate Battlekit or Glory Items from one model in your Warband to another model, or from a model to your Arsenal"
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model cannot be allocated or reallocated any Battlekit or Glory Item that it isn’t allowed to have, or that exceeds the limits on what it can carry. For example, you could not allocate a piece of Battlekit that had the ELITE Only rule to a model that did not have the ELITE Keyword, and you could not reallocate a 2-Handed Weapon to a model that already has one unless the model has a special rule that would allow it to take it. Note that some pieces of Battlekit or Glory Items state that they cannot be removed from a model, in which case you cannot reallocate them.",
+                                "glossary": [{"val": "ELITE", "id": "kw_elite"}]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Create New Fireteams",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "You can create new Fireteams in the Quartermaster Step if you have models in your Warband that are eligible to form a Fireteam and are not already in an existing Fireteam. If one model in a Fireteam is removed from your Warband Roster for any reason, the remaining member of the Fireteam can be used to create a new Fireteam in the Quartermaster Step",
+                                "glossary": [{"val": "Fireteams", "id": "kw_fireteam"}]
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Roster Step",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "The final thing you need to do is to make sure that your Warband Roster is up to date, and includes all of the updates and changes that happened during the Campaign Phase. Once that is done, you are ready to play your next campaign game. Good luck!"
+                            }
+                        ]
+                    }
+                 ]
+            }
+        ]
+    },
+  {
+        "id": "br_gloryitemscampaign",
+        "source": "core",
+        "tags": {
+          "order": "campaign_phases",
+          "url_custom": "glory-items"
+        },
+        "contextdata": {},
+        "name": "Glory Items",
+        "item_index": 12,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Glory Items are pieces of Battlekit. They are similar in many ways to the Battlekit that can only be purchased with ☼ that are found in the Armoury Tables of a Faction List. However, Glory Items can only be purchased during a campaign and if the Warband has made a discovery from an Exploration Table that allows them to take a Glory Item for free or purchase it in the Quartermaster Step. For example, the Trench Merchant discovery on the Common Exploration Locations Table allows a Warband to purchase Glory Items costing 5 ☼ or less."
+                    }
+                ]
+            }
+        ],
+        "sections": [
+            {
+                "title": "Glory Item Tables",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "The Glory Items that can be taken for a Warband can be found in the Glory Item Table for the Warband’s Faction in the Compendium. Each Glory Item Table includes all of the Glory Items that can be purchased for Warband’s that belong to the Faction and their Cost in ☼. Any special rules in brackets after the Cost of the Glory Item work in exactly the same way as they do for the Battlekit in the Faction’s Armoury Table."
+                            }
+                        ]
+                    }
+                 ]
+            },
+            {
+                "title": "Glory Items",
+                "description":  [
+                    {
+                        "tags": {"desc_type" : "rulesbanner", "url": "/compendium/warbands"},
+                        "content": "See Faction Armoury for Glory Items",
+                        "subcontent": [
+                        ]
+                    }
+                 ]
+            }
+        ]
+    }
+]

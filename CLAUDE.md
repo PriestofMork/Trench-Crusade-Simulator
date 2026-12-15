@@ -30,6 +30,7 @@ assets/   models, textures, terrain
 tools/    import and conversion scripts
 tests/    GUT tests, mirroring core/
 docs/     design, rules, task briefs (ignored by the Godot importer)
+sources/  originals: model downloads, the Trench Companion data snapshot (ignored by Godot)
 ```
 
 ## Hard rules

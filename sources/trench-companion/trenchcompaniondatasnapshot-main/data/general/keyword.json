@@ -1,0 +1,1186 @@
+[
+    {
+        "id": "kw_plusdice",
+        "source": "core",
+        "tags": {
+            "category": "dice",
+            "positive": true,
+            "modifier": true,
+            "type": "effect"
+        },
+        "name": "+DICE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Modifier for ACTION rolls. For each +DICE, add one dice to the dice pool of the 2D6 roll you are about to make. +1 DICE thus makes the roll a total of 3D6.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Then roll all the dice and pick the two highest. If two +DICE are added, roll 4D6 and pick the two highest, and so on."
+            }
+        ]
+    },
+    {
+        "id": "kw_injurymodifier",
+        "source": "core",
+        "tags": {
+            "category": "injury",
+            "positive": true,
+            "modifier": true,
+            "type": "effect"
+        },
+        "name": "+/- INJURY MODIFIER",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Modifiers that are applied to the result of an Injury Roll. If the Keyword applies to a Weapon, the modifier is only added to Injury Rolls for Attacks made with it."
+            }
+        ]
+    },
+    {
+        "id": "kw_injurydice",
+        "source": "core",
+        "tags": {
+            "category": "injury",
+            "positive": true,
+            "modifier": true,
+            "type": "effect"
+        },
+        "name": "+/- INJURY DICE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Dice that are added to Injury Rolls. If the Keyword applies to a Weapon, the dice are only added to Injury Rolls for Attacks made with it."
+            }
+        ]
+    },
+    {
+        "id": "kw_minusdice",
+        "source": "core",
+        "tags": {
+            "category": "dice",
+            "negative": true,
+            "modifier": true,
+            "type": "effect"
+        },
+        "name": "-DICE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Modifier for ACTION rolls. For each -DICE, add one dice to the dice pool of the 2D6 roll you are about to make. Thus -1 DICE makes the roll a total of 3D6.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Then roll all the dice and pick the two lowest. If two -DICE are added, roll 4D6 and pick the two lowest, and so on."
+            }
+        ]
+    },
+    {
+        "id": "kw_action",
+        "source": "core",
+        "tags": {
+            "category": "action",
+            "type": "tag"
+        },
+        "name": "ACTION",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "An activity a model can carry out when it is Activated. Common ACTIONS include Move, Dash, Shoot and Fight."
+            }
+        ]
+    },
+    {
+        "id": "kw_armourpiercing",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type": "effect"
+        },
+        "name": "ARMOUR PIERCING",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Weapon with this Keyword reduces the target’s total -INJURY MODIFIER from its Armour Characteristic, and/or any Armour or Shields it has by 1, to a minimum of 0. For example, if a target had Standard Armour and a Trench Shield, the -INJURY MODIFIER would be lowered from -2 to -1.",
+                "glossary": [{"val": "-INJURY MODIFIER", "id": "kw_injurymodifier"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_artificial",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"tag"
+        },
+        "name": "ARTIFICIAL",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model is not of natural biological origin but is instead constructed from non-organic elements."
+            }
+        ]
+    },
+    {
+        "id": "kw_assault",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "equipment": "weapon",
+            "type": "effect"
+        },
+        "name": "ASSAULT",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Ranged Attacks made with Weapons that have this Keyword do not prevent a model from taking a Charge or Fight ACTION during the same Activation."
+            }
+        ]
+    },
+    {
+        "id": "kw_automatic",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "equipment": "weapon",
+            "type":"effect"
+        },
+        "name": "AUTOMATIC (X)",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you take a Shoot ACTION and choose a Weapon with this Keyword to make a Ranged Attack, you can make a number of Ranged Attacks with this Weapon equal to X, one after another. The attacks can target different enemy models if desired, as long as they are all within 6” of each other. Resolve each attack one at a time using steps 2 to 6 of the Ranged Attack Sequence. Any BLOOD MARKERS or BLESSING MARKERS that are spent only modify the Injury Roll for the Ranged Attack they are spent on.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "BLESSING MARKERS", "id": "kw_blessingmarker"},
+                    {"val": "ACTION", "id": "kw_action"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_shieldcombo",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "equipment": "weapon",
+            "type":"effect"
+        },
+        "name": "SHIELD COMBO",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "For the purposes of wielding a 2-handed weapon with the ‘Shield Combo’ indicator, the Trench Shield does not take a hand to wield but still functions as normal."
+            }
+        ]
+    },
+    {
+        "id": "kw_blackgrail",
+        "source": "core",
+        "tags": {
+            "category": "faction",
+            "faction": "fc_cultoftheblackgrail",
+            "type": "tag"
+        },
+        "name": "BLACK GRAIL",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model is part of the Cult of the Black Grail Faction."
+            }
+        ]
+    },
+    {
+        "id": "kw_blast",
+        "source": "core",
+        "tags": {
+            "category": "area",
+             
+            "type":"effect"
+        },
+        "name": "BLAST (X)",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Ranged Weapon with BLAST (X”) has a blast radius in inches equal to X (including vertically). When you make an attack with the Weapon, you must pick a target for the attack. The target can either be an enemy model or a visible point on the battlefield or on a terrain piece; whichever you choose must be within the attacking model’s Line of Sight and the Weapon’s range."
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If the Success Roll for the attack is a Failure, the attack misses and nothing happens unless the weapon also has the SCATTER Keyword.",
+                "glossary": [{"val": "SCATTER", "id": "kw_scatter"}]
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If the Success Roll for the attack is a Success or Critical Success, every model that has a Line of Sight to the target of the attack and which is within the Weapon’s blast radius is hit. In addition, friendly models that are within 1” of an enemy model that was hit by the blast radius are also hit. Measure the blast radius from the centre of the target model’s base, or the centre of the visible point you picked, to the closest point on the other model’s base. Make an Injury Roll for every model that was hit. If you roll a Critical Success, only add the extra INJURY DICE to the roll for a model if it was chosen as the target of the attack.",
+                "glossary": [{"val": "INJURY DICE", "id": "kw_plusdice"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_goetic",
+        "source": "core",
+        "tags": {
+            "category": "trait",
+            "type":"tag"
+        },
+        "name": "GOETIC (X)",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Goetic Spells are marked with the Keyword GOETIC (x) where the number in brackets indicates how many BLOOD MARKERS will have to be spent to trigger the effect of the Spell. If multiple numbers or a range of numbers are listed in the brackets, any one of those numbers can be chosen. These BLOOD MARKERS can be taken from any model currently taking part in the battle, be they friendly or enemy models. However, they must come from models that do not have the Keyword DEMONIC or BLACK GRAIL.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "DEMONIC", "id": "kw_demonic"},
+                    {"val": "BLACK GRAIL", "id": "kw_blackgrail"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "BLOOD MARKERS used this way are removed from the game and the described effect of the Goetic Spell or ability then takes effect as described – no ACTION roll is needed, unless outlined in the spell. Despite not requiring an ACTION roll, Goetic Spells are ACTIONS and, as with other ACTIONS, spells can only be used by the model once per Activation. Some Goetic Powers are not marked with the Keyword GOETIC (x). These powers are typically passive abilities.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ]
+    },
+    {
+        "id": "kw_blessed",
+        "source": "core",
+        "tags": {
+            "category": "marker",
+            "positive": true,
+            "type":"effect"
+        },
+        "name": "BLESSED (X)",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you deploy a model with this Keyword for the first time in a game, place a number of BLESSING MARKERS beside the model equal to X.",
+                "glossary": [{"val": "BLESSING MARKERS", "id": "kw_blessingmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_blessingmarker",
+        "source": "core",
+        "tags": {
+            "category": "marker",
+            "positive": true,
+            "type":"tag"
+        },
+        "name": "BLESSING MARKER",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model is under the influence of a supernatural or chemical enhancement that provides temporary benefits. Each marker can be converted into +1 DICE for any ACTION the model takes, or into -1 DICE when rolling injuries for this model.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"},{"val": "+1 DICE", "id": "kw_plusdice"}, {"val": "-1 DICE", "id": "kw_minusdice"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_bloodmarker",
+        "source": "core",
+        "tags": {
+            "category": "marker",
+            "negative": true,
+            "type":"tag"
+        },
+        "name": "BLOOD MARKER",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "BLOOD MARKERS are placed on models that suffer an injury. Each can be converted into -1 DICE for any ACTION the wounded model takes or into +1 DICE when rolling injuries for this model.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"},{"val": "+1 DICE", "id": "kw_plusdice"}, {"val": "-1 DICE", "id": "kw_minusdice"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_infectionmarker",
+        "source": "core",
+        "tags": {
+            "category": "marker",
+            "negative": true,
+            "type":"tag"
+        },
+        "name": "INFECTION MARKER",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model is under the influence of a supernatural or chemical malady that provides temporary effects. INFECTION MARKERS can be used to modify dice rolls exactly like BLOOD MARKERS (i.e. ACTION rolls and injury rolls and used in Bloodbaths). A model may have up to six INFECTION MARKERS and six BLOOD MARKERS at the same time. If a model activates with one or more INFECTION MARKERS, it gains +1 INFECTION MARKER to the maximum of 6.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"},{"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_consumable",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "CONSUMABLE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "In a Campaign, Battlekit with this Keyword is lost at the end of a game in which it is used."    
+            }
+        ]
+    },
+    {
+        "id": "kw_cover",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "COVER",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Keyword has the Cover or Defended Obstacle attack modifiers."    
+            }
+        ]
+    },
+    {
+        "id": "kw_critical",
+        "source": "core",
+        "tags": {
+            "category": "action",
+            "type":"effect"
+        },
+        "name": "CRITICAL",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +2 INJURY DICE instead of +1 INJURY DICE when a Critical Success is rolled for an attack made by a Weapon with this Keyword.",
+                "glossary": [{"val": "+2 INJURY DICE", "id": "kw_plusdice"},{"val": "+1 INJURY DICE", "id": "kw_plusdice"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_cumbersome",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "CUMBERSOME",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Weapons with this Keyword require two hands to use, even if the model has the STRONG Keyword. However, they can still be used alongside a Shield with the Shield Combo stipulation.",
+                "glossary": [{"val": "STRONG", "id": "kw_strong"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_demonic",
+        "source": "core",
+        "tags": {
+            "category": "model",
+
+            "type":"effect"
+        },
+        "name": "DEMONIC",
+        "contextdata": {"option_search_viable" : {},
+            "keyword_modify_keywords": {
+                "negate": ["kw_fire"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "model with this Keyword has the NEGATE FIRE Keyword.",
+                "glossary": [{"val": "NEGATE FIRE", "id": "kw_negate_kw_fire"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_elite",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"tag"
+        },
+        "name": "ELITE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The most senior and heroic models in a Warband."
+            }
+        ]
+    },
+    {
+        "id": "kw_fear",
+        "source": "core",
+        "tags": {
+            "category": "trait",
+            "type":"effect"
+        },
+        "name": "FEAR",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -1 DICE to a Melee Attack that targets a model with this Keyword. Models that cause FEAR are immune to FEAR themselves.",
+                "glossary": [{"val": "-1 DICE", "id": "kw_minusdice"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_fire",
+        "source": "core",
+        "tags": {
+            "category": "element",
+            "type":"effect"
+        },
+        "name": "FIRE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "After making the Injury Roll for a Weapon with this Keyword, place 1 extra BLOOD MARKER next to the target model even if the result is No Effect.",
+                "glossary": [{"val": "BLOOD MARKER", "id": "kw_bloodmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_fireteam",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"effect"
+        },
+        "name": "FIRETEAM",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default" },
+                "content": "A model with this Keyword is part of a group of 2 models, both of which must have the FIRETEAM Keyword. You can create Fireteams when you recruit a Warband, and in the Quartermaster Step. Record which models are in Fireteams in your Warband on your Warband Roster. "
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can Activate friendly models that are part of the same Fireteam simultaneously. If you do so, you can take their ACTIONS in any order you wish, and you can switch between the two models freely. However, if the Activation of either member of the Fireteam ends during a simultaneous Activation, it immediately ends for the other model too. A model cannot be in more than 1 Fireteam.",
+                "glossary": [{"val": "Risky Success", "id": "kw_riskyaction"},{"val": "ACTIONS", "id": "kw_action"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_flamethrower",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "FLAMETHROWER",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When a Weapon with this Keyword is used to make a Ranged Attack it is automatically a Success. Do not make a Success Roll for the attack. Note that this means that the attack cannot achieve a Critical Success."
+            }
+        ]
+    },
+    {
+        "id": "kw_gas",
+        "source": "core",
+        "tags": {
+            "category": "element",
+            "type":"effect"
+        },
+        "name": "GAS",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "After making the Injury Roll for a Weapon with this Keyword, place 1 extra BLOOD MARKER next to the target model even if the result is No Effect.",
+                "glossary": [{"val": "BLOOD MARKER", "id": "kw_bloodmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_grenade",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "GRENADE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Grenade-type weapons do not count towards the number of ranged weapons a model can carry and do not have to be held in your hand at all times. A model armed with grenades can use them as many times as they wish."
+            }
+        ]
+    },
+    {
+        "id": "kw_heavy",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "HEAVY",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model cannot be equipped with more than one piece of Battlekit with this Keyword and it does not receive a Charge Bonus when it makes a charge move. In addition, if a Ranged Weapon or Grenade has this Keyword, you cannot use the Weapon or Grenade to make a Ranged Attack and take a Move, Charge or Retreat, or Dash ACTION with the attacking model as part of the same Activation.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ]
+    },
+    {
+        "id": "kw_heretic",
+        "source": "core",
+        "tags": {
+            "category": "faction",
+            "faction": "fc_hereticlegion",
+            "type":"tag"
+        },
+        "name": "HERETIC",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model is a member of the Heretic Legions faction."
+            }
+        ]
+    },
+    {
+        "id": "kw_held",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "HELD",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A piece of Battlekit with this Keyword requires one hand to carry and cannot be put down. Because of this, a model that has this Keyword can only be equipped with or use either a 1-Handed Weapon or a Shield. It cannot be equipped with or use any 2-Handed Weapons, or both a Weapon and a Shield (even if the Shield has the Shield Combo rule). It may still carry Grenades."
+            }
+        ]
+    },
+    {
+        "id": "kw_ignorearmour",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "IGNORE ARMOUR",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Ignore -INJURY DICE and -INJURY MODIFIERS for a target’s Armour Characteristic, and for any Armour or Shield pieces of Battlekit that it has, for attacks that have this Keyword.",
+                "glossary": [
+                    {"val": "-INJURY DICE", "id": "kw_minusdice"},
+                    {"val": "-INJURY MODIFIERS", "id": "kw_injurymodifier"}
+                ]
+            }
+        ]
+    },
+    {
+        "id": "kw_infiltrator",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"effect"
+        },
+        "name": "INFILTRATOR",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When a model with this Keyword is deployed for the first time in a game, it can be set up anywhere on the battlefield as long as it is out of line of sight of all enemies and is at least 8\" away from the closest enemy. INFILTRATORS are deployed after models that do not have this Keyword. Any INFILTRATORS that cannot be deployed in this way are instead deployed normally in their deployment zone."
+            }
+        ]
+    },
+    {
+        "id": "kw_antioch",
+        "source": "core",
+        "tags": {
+            "category": "faction",
+            "faction": "fc_newantioch",
+            "type":"tag"
+        },
+        "name": "NEW ANTIOCH",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model is part of the Principality of New Antioch Faction."
+            }
+        ]
+    },
+    {
+        "id": "kw_pilgrim",
+        "source": "core",
+        "tags": {
+            "category": "faction",
+            "faction": "fc_trenchpilgrim",
+            "type":"tag"
+        },
+        "name": "PILGRIM",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model is part of the Trench Pilgrim Faction."
+            }
+        ]
+    },
+    {
+        "id": "kw_pistol",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "PISTOL",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A pistol can be used as a Melee Weapon or a Ranged Weapon, and can be used as both in the same Activation. When it is used as a Ranged Weapon it has the Range shown on its Profile and uses the attacking model’s ranged Characteristic. When used as a Melee Weapon it uses the attacking model’s Ranged or Melee Characteristic and can be used as an Off-Hand Weapon if desired."
+            }
+        ]
+    },
+    {
+        "id": "kw_reload",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "RELOAD",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " If a model makes an attack with a Weapon that has this Keyword then its Activation ends after the ACTION that allowed the attack is completed.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_scatter",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "SCATTER",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Some Weapons with the BLAST Keyword also have the SCATTER Keyword. When you make an attack with the Weapon, pick a target and carry out the attack as described in the rules for BLAST. However, if the Success Roll for the attack was a Failure, the attack will scatter instead of missing. To see where it scatters to, subtract the Success Roll from 7. For example, if the Success Roll was 4, then the target point would scatter (7–4=) 3”. Your opponent must move the attack exactly that many inches in a direction of their choice, to a point on the battlefield, on a terrain piece, or on the base of a model. There must be Line of Sight between the point that is chosen and the original target for the attack. If this is impossible for any reason, then treat the attack as a miss. Then, determine who is hit as described in the rules for BLAST.",
+                "glossary": [{"val": "BLAST", "id": "kw_blast"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_shotgun",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type":"effect"
+        },
+        "name": "SHOTGUN",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -1 INJURY DICE to rolls for attacks made at Long Range with a Weapon that has this Keyword instead of the usual Long Range modifier (-1 DICE).",
+                "glossary": [{"val": "-1 DICE", "id": "kw_minusdice"},{"val": "-1 INJURY DICE", "id": "kw_minusdice"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_limit",
+        "source": "core",
+        "tags": {
+            "category": "list",
+            "type":"tag"
+        },
+        "name": "LIMIT (X)",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can only purchase as many of this piece of equipment/weapon/armour as indicated by the number in parenthesis for your warband. If you find more via looting/exploration, you can break this limit."
+            }
+        ]
+    },
+    {
+        "id": "kw_riskyaction",
+        "source": "core",
+        "tags": {
+            "category": "action",
+            "type":"effect"
+        },
+        "name": "RISKY",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " If you must make a Success Roll for a model that is using a piece of Battlekit that has this Keyword, then the Success Roll becomes a Risky Success Roll (the model’s Activation or ACTION will end if the Risky Success Roll is a Failure). For example, the Success Roll for an attack made with a Weapon that has the RISKY Keyword would become a Risky Success Roll. This Effect is ignored if the Success Roll is already a Risky Success Roll.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_shrapnel",
+        "source": "core",
+        "tags": {
+            "category": "element",
+            "type":"effect"
+        },
+        "name": "SHRAPNEL",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "After making the Injury Roll for a Weapon with this Keyword, place 1 extra BLOOD MARKER next to the target model even if the result is No Effect.",
+                "glossary": [{"val": "BLOOD MARKER", "id": "kw_bloodmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_skirmisher",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"effect"
+        },
+        "name": "SKIRMISHER",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [             
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If an enemy selects a model with this Keyword as the target of a Charge, you can choose to evade with your model before the Charge is made, as long as your model is not within 1” of an enemy. When a model evades, roll a D3 and move the model that many inches. It must finish this move more than 1” away from all enemy models. If this move results in there being an interposing model between the evading model and the model that is making the charge, then the charging model must choose the interposing model as the target for its charge."
+            }
+        ]
+    },
+    {
+        "id": "kw_strong",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"effect"
+        },
+        "name": "STRONG",
+        "contextdata": {
+            "option_search_viable" : {},
+            "keyword_modify_keywords": {
+                "negate": ["kw_heavy"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Keyword has the NEGATE HEAVY Keyword. In addition, it can equip and use one 2-Handed Melee Weapon as if it were a 1-Handed Melee Weapon.",
+                "glossary": [{"val": "NEGATE HEAVY", "id": "kw_negate_kw_heavy"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_sultanate",
+        "source": "core",
+        "tags": {
+            "category": "faction",
+            "faction": "fc_ironsultanate",
+            "type":"tag"
+        },
+        "name": "SULTANATE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model is part of the Sultanate of the Iron Wall Faction."
+            }
+        ]
+    },
+    {
+        "id": "kw_tough",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"effect"
+        },
+        "name": "TOUGH",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The first time a model with this Keyword suffers an Out of Action result on the Injury Table, it is treated as a Down result instead."
+            }
+        ]
+    },
+    {
+        "id": "kw_bayonetlug",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "type": "effect"
+        },
+        "name": "BAYONET LUG",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Bayonets can only be attached to weapons fitted with a ‘Bayonet lug’."
+            }
+        ]
+    },
+    {
+        "id": "kw_golem",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"effect"
+        },
+        "name": "GOLEM",
+        "contextdata": {"option_search_viable" : {},
+            "keyword_modify_keywords": {
+                "negate": ["kw_gas","kw_fear"],
+                "banned": ["kw_tough"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Keyword treats an Out of Action result from the Injury Roll Table as a Down result unless the result was caused by a Bloodbath Roll. In addition, you cannot remove BLOOD MARKERS from a friendly model with this Keyword (the opposing player can use them normally). Finally, a model with this Keyword has the NEGATE FEAR and NEGATE GAS Keywords, but cannot have the TOUGH Keyword.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "NEGATE GAS", "id": "kw_negate_kw_fear"},
+                    {"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"}
+                ]
+            }
+        ]
+    },
+    {
+        "id": "kw_thecourt",
+        "source": "core",
+        "tags": {
+            "category": "faction",
+            "faction": "fc_courtofthesevenheadedserpent",
+            "type":"tag"
+        },
+        "name": "THE COURT",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model is part of The Court of the Seven Headed Serpent faction."
+            }
+        ]
+    },
+    {
+        "id": "kw_leader",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"effect"
+        },
+        "name": "LEADER",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to Morale Checks if your Warband has at least 1 model with this Keyword on the battlefield that is not Down or Out of Action.",
+                "glossary": [{"val": "+1 DICE", "id": "kw_plusdice"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_block",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "positive": true,
+            "type":"effect"
+        },
+        "name": "BLOCK",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -1 DICE for Melee Attacks targeting that model if the attacker made a Charge ACTION before making the attack this turn.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"},{"val": "-1 DICE", "id": "kw_minusdice"}]
+            }   
+        ]
+    },
+    {
+        "id": "kw_negate",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "positive": true,
+            "type":"effect"
+        },
+        "name": "NEGATE X",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A model with the NEGATE Keyword is not affected by the specified Keyword’s Effect."
+            }   ,
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "For example, a model with NEGATE SHRAPNEL ignores the Effect of the SHRAPNEL Keyword.",
+                "glossary": [{"val": "SHRAPNEL", "id": "kw_shrapnel"}]
+            }   
+        ]
+    },
+    {
+        "id": "kw_ignoremodifier",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "positive": true,
+            "type":"effect"
+        },
+        "name": "IGNORE X",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Ignore the Success Roll or Injury Roll modifier that is specified. For example, the Success Roll for an attack made with a Ranged Weapon that had the IGNORE COVER Keyword would not be affected by the -1 DICE modifier for a target that is in Cover.",
+                "glossary": [{"val": "-1 DICE", "id": "kw_minusdice"}]
+            }   
+        ]
+    },
+    {
+        "id": "kw_impervious",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "positive": true,
+            "type":"effect"
+        },
+        "name": "IMPERVIOUS",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The ARMOUR PIERCING and IGNORE ARMOUR Effects do not affect any -INJURY DICE and -INJURY MODIFIERS that apply to Battlekit that has this Keyword. Any other Battlekit the target model has is affected normally.",
+                "glossary": [{"val": "ARMOUR PIERCING", "id": "kw_armourpiercing"},{"val": "IGNORE ARMOUR", "id": "kw_ignorearmour"},{"val": "-INJURY DICE", "id": "kw_injurydice"},{"val": "-INJURY MODIFIERS", "id": "kw_injurymodifier"}]
+            }   
+        ]
+    },
+    {
+        "id": "kw_cleave",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "equipment": "weapon",
+            "type":"effect"
+        },
+        "name": "CLEAVE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you take a Fight ACTION with a Weapon that has this Keyword, you can make a number of Melee Attacks with this weapon equal to the value, one after another. The attacks can target different enemy models, as long as they are all within 1” of the model taking the Fight ACTION. Resolve each attack one at a time, using steps 2 to 4 of the Melee Attack Sequence. Any BLOOD MARKERS that are spent only modify the Injury Roll for the attack they are spent on, and do not modify Injury Rolls for subsequent attacks.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"},{"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_difficultterrain",
+        "source": "core",
+        "tags": {
+            "category": "terrain",
+            "type":"effect"
+        },
+        "name": "DIFFICULT TERRAIN",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Every 1” a model is moved across terrain with this Keyword counts as 2”."
+            }
+        ]
+    },
+    {
+        "id": "kw_dangerousterrain",
+        "source": "core",
+        "tags": {
+            "category": "terrain",
+            "type":"effect"
+        },
+        "name": "DANGEROUS TERRAIN",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If you Activate a model that is in terrain with this Keyword, or if you move a model into terrain with this Keyword during a move, you must take a Risky Success Roll for the model. If the roll is a Success or Critical Success, you can carry on with the model's move, and you do not have to take any more Risky Success Rolls for the model if it moves into any more terrain with this Keyword as part of that move. If the roll is a Failure, you must make an Injury Roll for the model and its Activation ends. Sometimes DANGEROUS TERRAIN will have one or more Keywords in brackets directly after it. Any Injury Rolls caused by the DANGEROUS TERRAIN rule have those Keywords. For example, if a terrain piece had the DANGEROUS TERRAIN (FIRE) Keywords, then any Injury Rolls caused by it would count as having the FIRE Keyword.",
+                "glossary": [{"val": "Risky Success", "id": "kw_riskyaction"},{"val": "FIRE", "id": "kw_fire"}]
+            }
+        ]
+    },
+    {
+        "id": "kw_impassableterrain",
+        "source": "core",
+        "tags": {
+            "category": "terrain",
+            "type":"effect"
+        },
+        "name": "IMPASSABLE TERRAIN",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Models cannot be moved onto or across terrain with this Keyword."
+            }
+        ]
+    },
+    {
+        "id": "kw_deadly",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "equipment": "weapon",
+            "type":"effect"
+        },
+        "name": "DEADLY",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you make an Injury Roll for an attack made with a weapon with this Keyword, roll 3D6 and add all 3 dice together. Any +INJURY DICE or -INJURY DICE are added to the roll normally, except that you pick the 3 highest or lowest dice in the roll instead of the 2 highest or lowest.",
+                "glossary": [
+                    {"val": "-INJURY DICE", "id": "kw_injurydice"},
+                    {"val": "+INJURY DICE", "id": "kw_injurydice"}]
+            }   
+        ]
+    },
+    {
+        "id": "kw_ammunition",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "equipment": "weapon",
+            "type":"effect"
+        },
+        "name": "AMMUNITION (KEYWORD)",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If a model has a piece of Battlekit with this Keyword, it will use it in the next game that it takes part in. When the model is deployed, say which Ranged Weapon the Battlekit will be used for. It gains the (KEYWORD) until the end of the game. The Ranged Weapon you choose cannot already have the BLAST, FIRE, GAS, or SHRAPNEL Keywords, and cannot have more than one type of AMMUNITION.",
+                "glossary": [
+                    {"val": "BLAST", "id": "kw_blast"},
+                    {"val": "FIRE", "id": "kw_fire"},
+                    {"val": "GAS", "id": "kw_gas"},
+                    {"val": "SHRAPNEL", "id": "kw_shrapnel"}]
+            }   
+        ]
+    },
+    {
+        "id": "kw_deployable",
+        "source": "core",
+        "tags": {
+            "category": "equipment",
+            "equipment": "all",
+            "type":"effect"
+        },
+        "name": "DEPLOYABLE",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Battlekit that is represented by a model or terrain piece that can be set up during the game."
+            }   
+        ]
+    },
+    {
+        "id": "kw_flying",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"effect"
+        },
+        "name": "FLYING",
+        "contextdata": {"option_search_viable" : {},
+           
+            "set_stat": { "upgrades" : [
+                {"stat": "movetype", "value": 1}
+                ]}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you make a move, retreat move or charge move with a model with this Keyword, you can measure the path on which it travels ‘through the air’. It must end the move on the battlefield or on a terrain piece. You must still take a Risky Success Roll for the model if it is Activated or ends its move on Dangerous terrain, and it cannot end its move on Impassable terrain. In addition do not make an Injury Roll if a model with this Keyword Falls."
+            }   
+        ]
+    },
+    {
+        "id": "kw_mined",
+        "source": "core",
+        "tags": {
+            "category": "terrain",
+            "type":"effect"
+        },
+        "name": "MINED",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When a model moves into contact with a Marker or terrain piece with the MINED Keyword, the mine will detonate unless the model has the NEGATE MINED Keyword. Make an Injury Roll with the SHRAPNEL Keyword for the model that detonated the mine, and then the Marker or terrain piece loses the MINED Keyword. If the model that detonated the mine wasn't taken Down or Out of Action, it can then continue its move. Models with the FLYING Keyword only detonate a mine if they finish a move in contact with a MINED Marker or terrain piece (they can fly across it without setting it off ).",
+                "glossary": [
+                    {"val": "NEGATE MINED", "id": "kw_negate_kw_mined"},
+                    {"val": "FLYING", "id": "kw_flying"},
+                    {"val": "SHRAPNEL", "id": "kw_shrapnel"}]
+            }   
+        ]
+    },
+    {
+        "id": "kw_regenerate",
+        "source": "core",
+        "tags": {
+            "category": "model",
+            "type":"effect"
+        },
+        "name": "REGENERATE (X)",
+        "contextdata": {"option_search_viable" : {}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you Activate a model with this Keyword, before carrying out any ACTIONS, you can remove up to X BLOOD MARKERS from the model.",
+                "glossary": [
+                    {"val": "ACTIONS", "id": "kw_action"},
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}]
+            }   
+        ]
+    }
+]

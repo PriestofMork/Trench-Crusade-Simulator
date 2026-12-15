@@ -1,0 +1,252 @@
+[
+    {
+        "id": "sd_standarddeployment",
+        "source": "core",
+        "tags": {},
+        "id_num_code": 1,
+        "name": "Standard Deployment",
+        "img_link": "217721",
+        "deployment": {
+            "description": [
+                {
+                    "tags": {"desc_type" : "default"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent's. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 6,
+            "description": [
+                {
+                    "tags": {"desc_type" : "default"},
+                    "content": "Roll a D6 at the end of the fifth Turn. On a 1 or 2, the game ends immediately. On a 3 or more, the game will end at the end of the sixth Turn."
+                }
+            ]
+        },
+        "special_rules": [ ],
+        "description": [],
+        "infiltrators": { 
+            "allowed": 1,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules."
+                }
+            ]
+        }
+    },
+    {
+        "id": "sd_flankattack",
+        "source": "core",
+        "tags": {},
+        "id_num_code": 2,
+        "name": "Flank Attack",
+        "img_link": "217725",
+        "deployment": {
+            "description": [
+                {
+                    "tags": {"desc_type" : "default"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent's. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 6,
+            "description": [
+                {
+                    "tags": {"desc_type" : "default"},
+                    "content": "Roll a D6 at the end of the fifth Turn. On a 1 or 2, the game ends immediately. On a 3 or more, the game will end at the end of the sixth Turn."
+                }
+            ]
+        },
+        "special_rules": [ ],
+        "description": [],
+        "infiltrators": { 
+            "allowed": 1,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules."
+                }
+            ]
+        }
+    },
+    {
+        "id": "sd_tunnels",
+        "source": "core",
+        "tags": {},
+        "name": "Tunnels",
+        "id_num_code": 3,
+        "img_link": "217727",
+        "deployment": {
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent's. The winner must then set up a Tunnel Marker in the loser's half of the battlefield and more than 6\" from the loser's Deployment Zone. The loser must then set up a Tunnel Marker in the winner's half of the battlefield and more than 6\" from the winner's Deployment Zone."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players must then split their Warbands into two groups with an equal number of models. If a player has an odd number of models in their Warband, the extra model must go in the first group. The first group is the starting group, and the second group is their reinforcements."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players then alternate deploying their models in their starting group one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone. Infiltrators can deploy normally or by using their special deployment rules, but must be set up more than 8\" from the opposing player's Tunnel Marker."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Starting from the first Turn, the players can Activate the models from their reinforcements group, as well as the models that were deployed at the start of the battle (the reinforcements and previously deployed models can be Activated in any order). When they Activate a reinforcement, they must deploy it within 6\" of their Tunnel Marker and more than 1\" from any enemy models, even if it is an Infiltrator. The player can then carry out the rest of the model's Activation normally except that the model cannot Dash. Both players can choose to hold back reinforcements if they wish to, but any that are not deployed by the end of the third Turn are treated as having been taken Out of Action (the tunnels have collapsed!)."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 6,
+            "description": [
+                {
+                    "tags": {"desc_type" : "default"},
+                    "content": "Roll a D6 at the end of the fifth Turn. On a 1 or 2, the game ends immediately. On a 3 or more, the game will end at the end of the sixth Turn."
+                }
+            ]
+        },
+        "special_rules": [ ],
+        "description": [],
+        "infiltrators": { 
+            "allowed": 2,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules, but must be set up more than 8\" from the opposing player's Tunnel Marker."
+                }
+            ]
+        }
+    },
+    {
+        "id": "sd_fogofwar",
+        "source": "core",
+        "tags": {},
+        "id_num_code": 4,
+        "name": "Fog of War",
+        "img_link": "217729",
+        "deployment": {
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses whether the West or East Deployment Zone will be theirs. The players must then split their Warbands into two groups of models. The first group is the starting group, and the second group is their reinforcements. There must be more models in the starting group, and any models mounted on bases of 40mm or larger must be part of the starting group."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players then alternate deploying their models in their starting group one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone. Infiltrators that are part of the starting group can deploy normally or by using their special deployment rules."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "In the first Turn, the players must Activate the models from their reinforcements group, as well as the models that were deployed at the start of the battle (the reinforcements and previously deployed models can be Activated in any order). When they Activate a reinforcement, they must roll a D6 and refer to the Deployment Zone chart below to see where the model is deployed. The model must be deployed wholly within the Deployment Zone and in contact with the edge of the battlefield, and more than 1\" away from any enemy models, even if it is an Infiltrator. The player can then carry out the rest of the model's Activation normally. Note that both players must Activate all of the models in their reinforcement group and they cannot choose to hold any back."
+                },
+                {
+                    "tags": {"desc_type" : "alert"},
+                    "content": "If you are playing a game with the Breakthrough Victory Condition, then reinforcements cannot be set up within 12\" of their extraction point."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 5,
+            "max": 6,
+            "description": [
+                {
+                    "tags": {"desc_type" : "default"},
+                    "content": "Roll a D6 at the end of the fifth Turn. On a 1 or 2, the game ends immediately. On a 3 or more, the game will end at the end of the sixth Turn."
+                }
+            ]
+        },
+        "special_rules": [ ],
+        "description": [],
+        "infiltrators": { 
+            "allowed": 1,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules."
+                }
+            ]
+        }
+    },
+    {
+        "id": "sd_chanceencounter",
+        "source": "core",
+        "tags": {},
+        "name": "Chance Encounter",
+        "img_link": "217733",
+        "id_num_code": 5,
+        "deployment": {
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent's. The players must then split their Warbands into two groups with an equal number of models. If a player has an odd number of models in their Warband, the extra model must go in the second group. The first group is the player's Turn 1 reinforcements, and the second group is their Turn 2 reinforcements. Infiltrators must deploy normally (they cannot use their special deployment rules)."
+                },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "In the first Turn, the players can only Activate the models from their Turn 1 reinforcements group. When they Activate a model, they must deploy it wholly within their Deployment Zone, in contact with the edge of the battlefield, and more than 1\" from any enemy models, even if it is an Infiltrator. The player can then carry out the rest of the model's Activation normally. Note that both players must Activate all of the models in their reinforcement group and they cannot choose to hold any back. In the second Turn the players must Activate models from their Turn 2 reinforcements group in the same way, and they can also Activate the models they deployed during Turn 1 (the reinforcements and previously deployed models can be Activated in any order)."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 6,
+            "max": 6,
+            "description": [
+                {
+                    "tags": {"desc_type" : "default"},
+                    "content": "The game ends at the end of the sixth Turn."
+                }
+            ]
+        },
+        "special_rules": [ ],
+        "description": [],
+        "infiltrators": { 
+            "allowed": 0,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators must deploy normally (they cannot use their special deployment rules)."
+                }
+            ]
+        }
+    },
+    {
+        "id": "sd_longdistancebattle",
+        "source": "core",
+        "tags": {},
+        "name": "Long-Distance Battle",
+        "img_link": "217734",
+        "id_num_code": 6,
+        "deployment": {
+            "description": [
+                {
+                    "tags": {"desc_type" : "default"},
+                    "content": "The players roll-off. The winner of the roll-off chooses which Deployment Zone will be theirs. The other Deployment Zone is their opponent's. The players then alternate deploying their models one at a time, starting with the player who has more models in their Warband (roll-off if both players have the same number of models). Models must be set up wholly within their own Deployment Zone."
+                }
+            ]
+        },
+        "battle_length": { 
+            "min": 6,
+            "max": 6,
+            "description": [
+                {
+                    "tags": {"desc_type" : "default"},
+                    "content": "The game ends at the end of the sixth Turn."
+                }
+            ]
+        },
+        "special_rules": [ ],
+        "description": [],
+        "infiltrators": { 
+            "allowed": 1,
+            "description": [
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "Infiltrators can deploy normally or by using their special deployment rules."
+                }
+            ]
+        }
+    }
+]

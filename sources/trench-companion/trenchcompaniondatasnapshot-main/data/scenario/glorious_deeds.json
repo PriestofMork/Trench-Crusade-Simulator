@@ -1,0 +1,1154 @@
+[
+    {
+        "id": "gd_sniper",
+        "source": "core",
+        "id_num_code": 0,
+        "tags": { },
+        "contextdata": { },
+        "name": "Sniper",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes an enemy ELITE model Out of Action with a Ranged Weapon Attack that has the Long Range and Cover modifiers.",
+            "glossary": [{"val": "ELITE", "id": "kw_elite"},{"val": "Cover", "id": "gl_cover"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_lordofwar",
+        "source": "core",
+        "tags": { },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Lord of War",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes two enemy models Out of Action with Melee Attacks in a single Turn."
+            }
+        ]
+    },
+    {
+        "id": "gd_bloodletting",
+        "source": "core",
+        "tags": { "random_gen_group": 3 },
+        "contextdata": { },
+        "id_num_code": 1,
+        "name": "Bloodletting",
+        "description":  [
+            {
+            "tags": {},
+            "content": "An attack made by a friendly model results in the sixth BLOOD MARKER being placed beside an enemy model.",
+            "glossary": [{"val": "BLOOD MARKER", "id": "kw_bloodmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_holdyourground",
+        "source": "core",
+        "tags": { },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Hold Your Ground",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A Warband is the first to pass a Morale Check in this game. You receive a Victory Point for achieving this Glorious Deed. In a campaign game you can award 1 Experience Point to 1 ELITE model from the Warband that has the LEADER Keyword if you have one available, and you receive Glory Points and an extra D6 for your Promotion Pool as you would normally.",
+            "glossary": [
+                {"val": "ELITE", "id": "kw_elite"},
+                {"val": "LEADER", "id": "kw_leader"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_suicidalbravery",
+        "source": "core",
+        "tags": { },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Suicidal Bravery",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model successfully charges two models with the same charge move."
+            }
+        ]
+    },
+    {
+        "id": "gd_resistandbite",
+        "source": "core",
+        "tags": { },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Resist and Bite",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model that began its Activation Down takes an enemy model Out of Action in the same Activation."
+            }
+        ]
+    },
+    {
+        "id": "gd_reaper",
+        "source": "core",
+        "tags": { "random_gen_group": 3 },
+        "contextdata": { },
+        "id_num_code": 2,
+        "name": "Reaper",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes three enemy models Out of Action."
+            }
+        ]
+    },
+    {
+        "id": "gd_sharpshooter",
+        "source": "core",
+        "tags": { "random_gen_group": 3 },
+        "contextdata": { },
+        "id_num_code": 3,
+        "name": "Sharpshooter",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes an enemy model Out of Action with a Ranged Weapon Attack that has the Long Range and Cover modifiers. Attacks with the BLAST Keyword or that automatically hit without requiring a Success Roll cannot complete this Glorious Deed.",
+            "glossary": [{"val": "Cover", "id": "gl_cover"},{"val": "ELITE", "id": "kw_elite"},{"val": "BLAST", "id": "kw_blast"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_feignedretreat",
+        "source": "core",
+        "tags": { "random_gen_group": 3 },
+        "contextdata": { },
+        "id_num_code": 4,
+        "name": "Feigned Retreat",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes a Retreat ACTION and then hits an enemy model it was within 1\" of at the start of the Activation with a ranged attack later in the same Activation.",
+            "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_fickleluck",
+        "source": "core",
+        "tags": { "random_gen_group": 3 },
+        "contextdata": { },
+        "id_num_code": 5,
+        "name": "Fickle Luck",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A Warband spends 2 or more BLOOD MARKERS to penalise a Success Roll for an enemy model.",
+            "glossary": [
+                {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_headhunter",
+        "source": "core",
+        "tags": { "random_gen_group": 3 },
+        "contextdata": { },
+        "id_num_code": 6,
+        "name": "Head Hunter",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes two enemy models Out of Action with Ranged Attacks during the game."
+            }
+        ]
+    },
+    {
+        "id": "gd_riskitall",
+        "source": "core",
+        "tags": { "random_gen_group": 1 },
+        "contextdata": { },
+        "id_num_code": 1,
+        "name": "Risk It All",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes two Risky Success Rolls in the same Activation, and both are a Success or Critical Success.",
+            "glossary": [
+                {"val": "Risky Success", "id": "kw_riskyaction"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_dangerousfall",
+        "source": "core",
+        "tags": { },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Dangerous Fall",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes an enemy model to Fall into a crater."
+            
+            }
+        ]
+    },
+    {
+        "id": "gd_risktaker",
+        "source": "core",
+        "tags": { },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Risk Taker",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes an explosion that takes 2 or more enemy models Out of Action."
+            
+            }
+        ]
+    },
+    {
+        "id": "gd_livedangerously",
+        "source": "core",
+        "tags": { "random_gen_group": 1 },
+        "contextdata": { },
+        "id_num_code": 2,
+        "name": "Live Dangerously",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes two Retreat ACTIONS during the game.",
+            "glossary": [
+                {"val": "ACTIONS", "id": "kw_action"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_killerinstinct",
+        "source": "core",
+        "tags": { "random_gen_group": 1 },
+        "contextdata": { },
+        "id_num_code": 3,
+        "name": "Killer Instinct",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes two enemy models Out of Action with Melee Attacks during the game."
+            }
+        ]
+    },
+    {
+        "id": "gd_noescape",
+        "source": "core",
+        "tags": { "random_gen_group": 1 },
+        "contextdata": { },
+        "id_num_code": 4,
+        "name": "No Escape",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model successfully charges an enemy model that it did not have a Line of Sight to at the start of its activation."
+            }
+        ]
+    },
+    {
+        "id": "gd_castthemdown",
+        "source": "core",
+        "tags": { "random_gen_group": 1 },
+        "contextdata": { },
+        "id_num_code": 5,
+        "name": "Cast Them Down",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes an enemy model to Fall from a height of at least 3\" (e.g. by taking the enemy model Down near a ledge, or by forcing it off a ledge in some way)."
+            }
+        ]
+    },
+    {
+        "id": "gd_showofmercy",
+        "source": "core",
+        "tags": { "random_gen_group": 1 },
+        "contextdata": { },
+        "id_num_code": 6,
+        "name": "Show of Mercy",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes a Retreat ACTION when it is within 1\" of an enemy model that is Down.",
+            "glossary": [
+                {"val": "ACTION", "id": "kw_action"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_victorious",
+        "source": "core",
+        "tags": { "random_gen_group": 2 },
+        "contextdata": { },
+        "id_num_code": 1,
+        "name": "Victorious",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Win the game. "
+            }
+        ]
+    },
+    {
+        "id": "gd_bloodsacrifice",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Blood Sacrifice",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes three enemy models to be taken Out of Action during the game."
+            }
+        ]
+    },
+    {
+        "id": "gd_sadisticwretch",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Sadistic Wretch",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes an enemy model to be taken Out of Action by causing it to move into an Ichor Pit."
+            }
+        ]
+    },
+    {
+        "id": "gd_vialthief",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Vial Theif",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model steals an Ichor Vial from an enemy model and then manages to extract it."
+            }
+        ]
+    },
+    {
+        "id": "gd_resistandbite",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Resist and Bite",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Take out an enemy with a model that is Down.",
+            "glossary": [{"val": "Down", "id": "gl_down"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_relichunter",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Relic Hunter",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model claims two different Reliquaries during the game."
+            }
+        ]
+    },
+    {
+        "id": "gd_protecttherelic",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Protect the Relic",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes an enemy model that is within 1\" of a Reliquary Marker to be taken Out of Action"
+            }
+        ]
+    },
+    {
+        "id": "gd_therealkiller",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "The Real Killer",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes an enemy model that is on Dangerous or Difficult terrain Out of Action."
+            }
+        ]
+    },
+    {
+        "id": "gd_killtheirleaders",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Kill Their Leaders",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Take all of the enemy Marks Out of Action. To claim this deed, the player must first reveal which enemy models were their Marks. The model that took the last Mark Out of Action is credited with completing this Glorious Deed.",
+            "glossary": [{"val": "ELITES", "id": "kw_elite"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_deathfromabove",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Death From Above",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes an enemy model Out of Action with a Melee Attack with the Diving Charge modifier."
+            }
+        ]
+    },
+    {
+        "id": "gd_downwithyou",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Down With You",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model that is on an Objective takes an enemy model that is on a different, taller, Objective Out of Action with a Ranged Attack."
+            }
+        ]
+    },
+    {
+        "id": "gd_backtothemud",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Back To The Mud",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes an enemy model that is on an Objective to Fall and the Fall results in it being taken Out of Action."
+            }
+        ]
+    },
+    {
+        "id": "gd_kingofthehill",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "King of the Hill",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A model has been on all five Objectives."
+            }
+        ]
+    },
+    {
+        "id": "gd_highriskhighreward",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "High Risk, High Reward",
+        "description":  [
+            {
+            "tags": {},
+            "content": "An Asset takes an enemy Mark Out of Action. To claim this deed, the player must first reveal that their model was an Asset and that the enemy model was a Mark.",
+            "glossary": [{"val": "ELITES", "id": "kw_elite"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_elitehunter",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Elite Hunter",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes two enemy models with the ELITE Keyword Out of Action.",
+            "glossary": [{"val": "ELITE", "id": "kw_elite"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_survivetotellthetale",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Survive to Tell the Tale",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model that has two Injury Rolls made for it that are caused by mine explosions and is not taken Out of Action by either of the explosions."
+            }
+        ]
+    },
+    {
+        "id": "gd_intothetrenches",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Into the Trenches",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model successfully charges an enemy model in a trench section and then takes the enemy model Out of Action with a melee attack."
+            }
+        ]
+    },
+    {
+        "id": "gd_trenchraider",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Trench Raider",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A Warband captures a Trench section that is at least 6\" long and is wholly within 8\" of the enemy Deployment Zone. A Warband captures a trench section if there are 1 or more friendly models in the Trench and no enemy models are within 1\" of it."
+            }
+        ]
+    },
+    {
+        "id": "gd_burningsight",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Burning Sight",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes a Gas Cloud Marker that is more than 14\" away from it to explode, and the explosion takes one or more enemy models Out of Action."
+            }
+        ]
+    },
+    {
+        "id": "gd_combustive",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Combustive",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes a Gas Cloud Marker to explode, and the explosion takes two or more enemy models Out of Action."
+            }
+        ]
+    },
+    {
+        "id": "gd_deepbreaths",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Deep Breaths",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes an enemy model to be taken Out of Action by causing it to move within 6” of the centre of a Gas Cloud Marker."
+            }
+        ]
+    },
+    {
+        "id": "gd_ironlungs",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Iron Lungs",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A Warband controls a Bunker that is within 6\" of the centre of a Gas Cloud Marker at the end of two consecutive Turns. A Warband controls a Bunker if there are more friendly models within 1\" of it than there are enemy models."
+            }
+        ]
+    },
+    {
+        "id": "gd_poisonousrage",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Poisonous Rage",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model that is within 6\" of the centre of a Gas Cloud makes a Melee Attack that takes an enemy model Out of Action."
+            }
+        ]
+    },
+    {
+        "id": "gd_headshot",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Headshot",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model that retreated earlier in its Activation takes one of the enemy models it retreated from Out of Action.",
+            "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_bloodlust",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Bloodlust",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model that has been poisoned uses a Bloodbath Roll to take an enemy model that has been poisoned Out of Action. You can convert an Injury Roll into a Bloodbath Roll by spending BLOOD MARKERS.",
+            "glossary": [{"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_forscience",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "For Science",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model extracts 3 Ichor Vials."
+            }
+        ]
+    },
+    {
+        "id": "gd_ichorfrenzy",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Ichor Frenzy",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model extracts an Ichor Vial when it is wholly within the enemy Deployment Zone."
+            }
+        ]
+    },
+    {
+        "id": "gd_goodhunting",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Good Hunting",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes an enemy model Out of Action with a Ranged Attack that has the Long Range modifier."
+            }
+        ]
+    },
+    {
+        "id": "gd_throwthemback",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Throw Them Back",
+        "description":  [
+            {
+            "tags": {},
+            "content": "As a Defender, take an enemy in a trench Out of Action when there were no defenders in the trench before you activated the model that takes the enemy out."
+            }
+        ]
+    },
+    {
+        "id": "gd_victoryordeath",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Victory or Death",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A Warband wins the game. This Glorious Deed is only used in campaign games and is determined after the result of the game has been decided. You do not receieve any Victory Points for acheiving this Glorious Deed, but you can award 1 Experience Point to 1 ELITE model from the Warband that has the LEADER Keyword if you have one available, and you receive Glory Points and an extra D6 for your Promotion Pool as you would normally.",
+                "glossary": [
+                {"val": "ELITE", "id": "kw_elite"},
+                {"val": "LEADER", "id": "kw_leader"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_daringraid",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Daring Raid",
+        "description":  [
+            {
+            "tags": {},
+            "content": "The Attacker completes this Glorious Deed if a friendly model destroys a Supply Cache Marker."
+            }
+        ]
+    },
+    {
+        "id": "gd_rampage",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Rampage",
+        "description":  [
+            {
+            "tags": {},
+            "content": "The Attacker completes this Glorious Deed if a friendly model destroys a second Supply Cache Marker."
+            }
+        ]
+    },
+    {
+        "id": "gd_stopthemintheirtracks",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Stop Them!",
+        "description":  [
+            {
+            "tags": {},
+            "content": "The Defender completes this Glorious Deed if a friendly model takes an enemy Out of Action if the enemy is fully or partially within their own Deployment Zone."
+            }
+        ]
+    },
+    {
+        "id": "gd_savethesupplies",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Save the Supplies",
+        "description":  [
+            {
+            "tags": {},
+            "content": "The Defender completes this Glorious Deed if there are four or more Supply Cache Markers that have not been destroyed at the end of the game."
+            }
+        ]
+    },
+    {
+        "id": "gd_nostoneleftunturned",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "No Stone Left Unturned",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model unlocks two different wagons."
+            }
+        ]
+    },
+    {
+        "id": "gd_notonmywatch",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Not on My Watch",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Take out an enemy operating the Gun Turret with a ranged attack at Long Range."
+            }
+        ]
+    },
+    {
+        "id": "gd_supplyrun",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Supply Run",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Two friendly models escape with a crate. The model that escaped with the second crate is credited with completing this Glorious Deed."
+            }
+        ]
+    },
+    {
+        "id": "gd_meatgrinder",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Meat Grinder",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes 3 enemy models Out of Action during the game using Ranged Attacks made with the Gun Battery."
+            }
+        ]
+    },
+    {
+        "id": "gd_kingofthehill_train",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "King of the Hill",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model ends 3 consecutive Turns on top of an embankment or the bridge and within 3\" of a wagon.",
+            "glossary": [{"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_overtheenemyline",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Over the Enemy Line",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model escapes with a crate when it is wholly within the enemy Deployment Zone."
+            }
+        ]
+    },
+    {
+        "id": "gd_theshoreisours",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "The Shore is Ours",
+        "description":  [
+            {
+            "tags": {},
+            "content": "As the Attacker, win the game by taking control of the Main Structure Objective Building for two full consecutive turns. Your last activated model to have entered the Main Structure (and that was not taken Out of Action) gains the Glory Point."
+            }
+        ]
+    },
+    {
+        "id": "gd_theheadofthesnake",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "The Head of the Snake",
+        "description":  [
+            {
+            "tags": {},
+            "content": "As the Defender, take half of the Attacker’s ELITE models Out of Action (rounded down) with the same model.",
+            "glossary": [{"val": "ELITE", "id": "kw_elite"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_battlefieldlegend",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Battlefield Legend",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Take at least two enemy models Out of Action with the same model during the battle with any ACTIONS the model has, without suffering any BLOOD MARKER. If the model suffers a BLOOD MARKER but reduces it back to zero, the count resets and the model is now eligible to score this deed again if they meet the necessary requirements stated above.",
+            "glossary": [
+                {"val": "ACTIONS", "id": "kw_action"},
+                {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_bloodcloud",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Blood Cloud",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Take at least three enemy models Out of Action with one of your models using a weapon with the Keyword BLAST.",
+            "glossary": [{"val": "BLAST", "id": "kw_blast"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_coldbloodedkiller",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Cold-Blooded Killer",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Use 2+ BLOOD MARKERS on a Melee Attack of one of your models to take an enemy ELITE model Out of Action in a single Activation.",
+            "glossary": [
+                {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                {"val": "ELITE", "id": "kw_elite"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_ghostofshores",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Ghost of Shores",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Take an enemy ELITE model Out of Action with one of your models with the Keywords INFILTRATOR or SKIRMISHER.",
+            "glossary": [
+                {"val": "ELITE", "id": "kw_elite"},
+                {"val": "INFILTRATOR", "id": "kw_infiltrator"},
+                {"val": "SKIRMISHER", "id": "kw_skirmisher"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_ratcatcher",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Rat Catcher",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Disperse a Swarm of Rats that has taken another model Out of Action, with a model armed with a weapon with the Keyword FIRE.",
+            "glossary": [{"val": "FIRE", "id": "kw_fire"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_personalrevenge",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Personal Revenge",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model uses a Bloodbath Roll to take an enemy model Out of Action if the enemy model had taken a friendly model Out of Action earlier in the game."
+            }
+        ]
+    },
+    {
+        "id": "gd_bloodybeast",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Bloody Beast",
+        "description":  [
+            {
+            "tags": {},
+            "content": "Take the Beast Out of Action with a model that has at least 2+ BLOOD MARKERS at the start of its Activation.",
+            "glossary": [{"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}]
+            }
+        ]
+    },
+    {
+        "id": "gd_dragonslayer",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": {
+            "override_points": {
+                "value": 2
+            }
+         },
+        "name": "Dragon Slayer",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model on top of the Dragon takes the Dragon Out of Action with a Melee Attack (unless its Undying or Defiant abilities change the result to a Down result). You receive 2 ☼ for completing this Glorious Deed."
+            }
+        ]
+    },
+    {
+        "id": "gd_genocidal",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Genocidal",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A model takes 3 Peasants Out of Action."
+            }
+        ]
+    },
+    {
+        "id": "gd_opportunist",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Opportunist",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A model is within 3\" of a Peasant when the Peasant is trampled by the Dragon."
+            }
+        ]
+    },
+    {
+        "id": "gd_offmyback",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Off My Back",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes a model that is on top of the Dragon Down, and the model then Falls off the Dragon."
+            }
+        ]
+    },
+    {
+        "id": "gd_firewithfire",
+        "source": "core",
+        "id_num_code": 0,
+        "tags": {  },
+        "contextdata": { },
+        "name": "Fire With Fire",
+        "description":  [
+            {
+            "tags": {},
+            "content": "An attack made by a friendly model that has the FIRE, GAS and/or SHRAPNEL Keyword causes 2 BLOOD MARKERS to be placed next to the Dragon.",
+            "glossary": [
+                {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                {"val": "FIRE", "id": "kw_fire"},
+                {"val": "GAS", "id": "kw_gas"},
+                {"val": "SHRAPNEL", "id": "kw_shrapnel"}
+            ]
+            }
+        ]
+    },
+    {
+        "id": "gd_battlefieldvivisection",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Gather Knowledge",
+        "description":  [
+            {
+            "tags": {},
+            "content": "You complete this Glorious Deed if 3 or more enemy models are taken Out of Action while they are within 1” of a friendly Combat Biologist."
+            }
+        ]
+    },
+    {
+        "id": "gd_protectthesupplies",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Protect the Supplies",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model causes an enemy model that is carrying or within 1” of a Supply Crate Marker to be taken Out of Action."
+            }
+        ]
+    },
+    {
+        "id": "gd_backstabber",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Backstabber",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes an enemy model Out of Action and the enemy model is currently allied with the attacking model's Warband."
+            }
+        ]
+    },
+    {
+        "id": "gd_capture",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Capture",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model starts and ends a Turn standing at the centre of the battlefield."
+            }
+        ]
+    },
+    {
+        "id": "gd_trickster",
+        "source": "core",
+        "tags": {  },
+        "id_num_code": 0,
+        "contextdata": { },
+        "name": "Trickster",
+        "description":  [
+            {
+            "tags": {},
+            "content": "A friendly model takes an enemy model Out of Action and a Betrayal Card was used to influence the outcome of the attack."
+            }
+        ]
+    }
+]

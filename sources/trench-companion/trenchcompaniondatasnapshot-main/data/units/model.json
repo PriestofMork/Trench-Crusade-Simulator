@@ -1,0 +1,3236 @@
+[
+    {
+        "id": "md_janissaries",
+        "name": "Janissary",
+        "source": "core",
+        "tags": {},
+        "contextdata": {},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Janissary can have any Battlekit from the Iron Sultanate Armoury Tables.",
+                "glossary": [{"val": "Iron Sultanate", "id": "kw_sultanate"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "The Janissaries are the Sultanate’s elite warriors, raised from childhood in the arts of war. Captured during raids upon the desolate northern and eastern marches beyond the Iron Wall, they are subjected to rigorous martial training and indoctrination from an early age. On the battlefield, Janissaries excel at devastating countercharges, crushing the enemy’s elite formations and acting as the bodyguard for highranking individuals."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 1,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_sultanate","kw_strong"],
+        "abilities" : ["ab_countercharge"]
+    },
+    {
+        "id": "md_azeb",
+        "name": "Azeb",
+        "source": "core",
+        "tags": {},
+        "contextdata": {},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "An Azeb can have any Battlekit from the Iron Sultanate Armoury Tables.",
+                "glossary": [{"val": "Iron Sultanate", "id": "kw_sultanate"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Azebs are soldiers recruited from the multitude of provinces of the sultanate, where one house in every twenty is required to equip and provide a warrior to serve the prince of Those Who Believe. They are often used by their superiors as light skirmishers to harass and tie down the enemy while heavier troops close in for the kill."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": -1,
+            "ranged": 0,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_sultanate"],
+        "abilities" : []
+    },
+    {
+        "id": "md_sultanatesapper",
+        "name": "Sultanate Sapper",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "keyword_ignore": {"value": ["kw_mined"]}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Sappers are equipped with shovels. This equipment can never be removed. They can be equipped with any weapon, armour and equipment from the Iron Sultanate Armoury.",
+                "glossary": [{"val": "Iron Sultanate", "id": "kw_sultanate"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "The Sultan’s Sappers are valued specialists, holding the great cannons of the Iron Wall no matter what their enemies throw at them. They are easily identified by the terrible burns all over their bodies as their mighty artillery is prone to overheating."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 0,
+            "ranged": 1,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_sultanate"],
+        "abilities" : ["ab_minesetting","ab_demine","ab_forwardpositions","ab_fortify","ab_detonatingmines"]
+    },
+    {
+        "id": "md_brazenbull",
+        "name": "Brazen Bull",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "model_equipment_restriction": {
+                "required": [
+                    {
+                        "category": "ranged",
+                        "res_type": "keyword",
+                        "value": "kw_heavy"
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "keyword",
+                        "value": "kw_heavy"
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "keyword",
+                        "value": "kw_heavy"
+                    }
+                ],
+                "removed": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_shovel"
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_exlixerofalkhidr"
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Brazen Bull can have Battlekit from the Iron Sultanate Armoury Tables. It may only have Weapons that have the HEAVY Keyword, and may not have a Shovel unless it is a Marid Shovel. No restrictions apply to any other Types of Battlekit.",
+                "glossary": [
+                    {"val": "HEAVY", "id": "kw_heavy"}
+                ]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A Brazen Bull is a monstrous being of immense power and vitality, capable of tearing even the bastard child of a demon clean in half. The Sultan’s armourers equip the Bulls with heavy artillery that even the superhuman Janissaries cannot lift, let alone use in battle: flame cannons, volley guns and holy blades blessed by the Word of the Great Protector."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": 0,
+            "armour": 0,
+            "movetype": 0,
+            "potential": 1,
+            "base": [60]
+        },
+        "keywords" : ["kw_sultanate","kw_strong","kw_tough","kw_fear","kw_artificial"],
+        "abilities" : ["ab_artificialbody","ab_trample"]
+    },
+    {
+        "id": "md_lionofjabir",
+        "name": "Lion of Jabir",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "unarmed_penalty_remove": { },
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_windamulet"
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Lion of Jabir can have Armour and/or a Wind Amulet from the Iron Sultanate Armoury Tables. They cannot have Shields or any other Battlekit. Any number of Lions of Jabir can have the FEAR Keyword at a cost of +5 👑  each."
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Named after the deadly hunters of the plains, the Lions of Jabir can take many forms, not all of them leonine. Each one is a unique masterwork, and they are grown according to the skills and artistry of the Jabirean scientist that created them. The speed and ferocity of the Lions is nearly unmatched, and some even have strange powers granted by their alchemical birth."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 8,
+            "melee": 1,
+            "armour": 0,
+            "movetype": 0,
+            "potential": 1,
+            "base": [50]
+        },
+        "keywords" : ["kw_sultanate","kw_artificial"],
+        "abilities" : ["ab_artificialbody","ab_pin","ab_agilelion","ab_teethandclaws"]
+    },
+    {
+        "id": "md_jabireanalchemist",
+        "name": "Jabirean Alchemist",
+        "source": "core",
+        "tags": {},
+        "contextdata": {},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Jabirean Alchemist can have any Battlekit from the Iron Sultanate Armoury Tables",
+                "glossary": [{"val": "Iron Sultanate", "id": "kw_sultanate"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "The Jabirean Alchemist is a master of esoteric powers, able to control fire, ice, metal and liquid, capable of creating intricate mechanical devices and artificial life as well as weapons of calamitous potency. In exchange for the freedom to practise their arts, the Alchemists supply the Sultanate with the peerless Jabirean Battle Lions, and serve on the front lines, where their devastating alchemical compounds melt the flesh from the bones of the Unbelievers, or dissolve through even the toughest enemy armour."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 2,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_sultanate","kw_elite"],
+        "abilities" : ["ab_masteryoftheelements","ab_elementalchange"]
+    },
+    {
+        "id": "md_yuzbasicaptain",
+        "name": "Yüzbaşı Captain",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "keyword_ignore": {"value": ["kw_fear"]}
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Yüzbaşı can have any Battlekit from the Iron Sultanate Armoury Tables",
+                "glossary": [{"val": "Iron Sultanate", "id": "kw_sultanate"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Military expeditions over the Great Iron Wall into No Man’s Land carry many risks, and their commanders are field officers known as Yüzbaşı. They are expected to lead from the front and their selection is solely on merit, with no consideration given to family pedigree or wealth. Yüzbaşı are selected from amongst the very best soldiers of the Sultanate, and their bodies are hardened against injury by the Jabirean arts."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": 2,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_sultanate","kw_elite", "kw_tough","kw_leader"],
+        "abilities" : ["ab_mubarizun"]
+    },
+    {
+        "id": "md_sultanateassassin",
+        "name": "Sultanate Assassin",
+        "source": "core",
+        "tags": {},
+        "contextdata": {},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Sultanate Assassin can have any Battlekit from the Iron Sultanate Armoury",
+                "glossary": [{"val": "Iron Sultanate", "id": "kw_sultanate"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Assassins are a legendary order of mystic warriors, whispered about the world over for their secrecy and ruthlessness. Assassins are able to bend space and time using the sacred rituals and powerful hallucinogens discovered by magi of the order. With this esoteric power they prowl behind enemy lines, hunting their targets with merciless efficiency. They can seemingly appear in two places simultaneously, strike a foe with startling speed and then travel back into time to a moment a few heartbeats before, safe from any retaliation."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": 1,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_sultanate","kw_elite", "kw_infiltrator"],
+        "abilities" : ["ab_timeslip","ab_temporalassassin"]
+    },
+    {
+        "id": "md_mamlukfaris",
+        "name": "Mamluk Faris",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "add_ignore_mods": {"modifiers": ["off-hand_weapon"]} },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Mamluk Faris always has Reinforced Armour, a Combat Helmet, and a a Jezzail with Alchemical Ammunition from the Iron Sultanate Faction List. In addition, a Mamluk Faris always has either a Greatsword, or a Polearm and a Trench Shield, or a Pistol and a Sword/Axe. Decide which Battlekit the Mamluk Faris has upon recruitment, and you can swap the loadout in each Quartermaster Step. The Mamluk Faris has an Armour Characteristic of -3 if it has a Trench Shield and an Armour Characteristic of -2 if it does not."
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Mamluks are an echo of a bygone age, the final remnants of the warrior-elite that once ruled a great empire in Northern Africa. They suffered grievous losses in the earliest stages of the Great War when the legions of demon Zalambuer emerged from the Hellgate. The Fatimids led their Mamluk forces in a desperate campaign to reclaim the Levant, but of their fate there is no tale. They did not return victorious, and instead the slaves of Jahannam swept through Sinai like an evil wind, razing Alexandria and Cairo to the ground. The surviving Mamluks fought bitterly to protect their homes, but to no avail. Too proud to abandon their ancestral soil to darkness, some among the last Mamluks refused the call to migrate beyond the Iron Wall. Instead, they dispersed across the lands they once ruled, determined to fight on, waging a hidden war that has raged ever since."
+            },  
+            {"tags": {"desc_type" : "gap"}},
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "To this day, the Mamluk knights play a deadly game of shadow and steel. They strike with ambushes and sudden raids along the Aegyptian front, harassing Mammon’s legions, making their living as swords for hire, waging an endless war against the Heretics, and composing poems of lamentation in memory of their lost and devastated homelands. Generations of unbroken warfare have hardened the Mamluks into peerless warriors, as parents pass on the ancient secrets of furūsīyah, a code of horsemanship, martial skill, and bravery, to their children."
+            },  
+            {"tags": {"desc_type" : "gap"}},  
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Too few in number to wage open war, the Mamluks instead fight alongside any of the Peoples of the Book, making their living by offering their swords to the highest bidder, as long as such a leader promises to fight the forces of Shay ān. They respect noble character and martial prowess above all, and often form bonds by sharing their way of the sword with an ally they respect. Only a handful of the legendary automaton heavy warhorses of the Mamluks remain, and they are rarely risked in open combat. Most are reserved to defend their last few hidden abodes, deep within the vast deserts beyond the Nile Delta. A few of these tireless steeds transport Mamluk warriors into advanced positions where they can disrupt the enemy’s plans and launch surprise attacks on exposed hostile units."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 1,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0,
+            "mercenary": true
+        },
+        "keywords" : [],
+        "abilities" : ["ab_swornbretheren","ab_martialprowess","ab_automatondestrier"]
+    },
+    {
+        "id": "md_takwincreation",
+        "name": "Takwin Homunculus",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "unarmed_penalty_remove": {},
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Takwin Homunculus cannot have any Battlekit but can have Alchemical Formulas."
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Takwin Homunculi can take almost any shape and their sizes can range from a tiny imp to a towering colossus of 15 feet tall or more, depending on the skills and needs of the Alchemist that created them. Often their existence is a harsh one, even death does not release them from servitude as they can simply be repaired and re-animated. Some with sufficient intelligence take a philosophical stance and find fulfilment in their service to a greater cause."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 0,
+            "ranged": 0,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 1
+        },
+        "keywords" : ["kw_sultanate","kw_artificial"],
+        "abilities" : ["ab_artificialbody","ab_recreation","ab_pummellingblows"]
+    },
+    {
+        "id": "md_scriptureguardian",
+        "name": "Scripture Guardian",
+        "source": "core",
+        "tags": {},
+        "contextdata": {     
+            "mercenary_add_equipment": {},
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "restricted",
+                        "value": ""
+                    }
+                ]
+            },
+            
+            "validate_final_unit_equipment": {
+                "requirements": [
+                    {
+                        "hands_melee": 2,
+                        "value": true
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Scripture Guardian always has Reinforced Armour and a Combat Helmet. In addition, it must have either two 1-Handed Melee Weapons or one 2-Handed Melee Weapon. You must purchase the Melee Weapons from your Faction Armoury Tables at their normal Cost, and you must obey any stipulation that apply to the weapons you choose (e.g. ELITE Only, Limit: 1 etc). The weapons you choose cannot be removed or lost over the course of the campaign for any reason.",
+                "glossary": [{"val": "ELITE", "id": "kw_elite"},{"val": "LIMIT", "id": "kw_limit"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "The origins of the Scripture Guardians remain shrouded in mystery, though rumours suggest they were created by the great masters of Kabbalah. Accounts of their existence began circulating in the early days of the Great War as the destruction of Jerusalem unearthed tombs and sacred resting places. Those who had once been interned in peace now wander the unhappy land, endlessly reciting the sacred writings entrusted to them in death. On rare occasions, expeditions into No Man’s Land have encountered such creatures, and by placing a holy text of their faith into its hands, they have transformed the Scripture Guardian into a powerful ally, bound to the will of those who align with the holy (or desecrated) scroll or tome it holds."
+            },  
+            {"tags": {"desc_type" : "gap"}},  
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Capable of speaking and reading the One True Language, the Scripture Guardian can unleash the powers it calls upon against anyone its master commands. It carries out its purpose with the single-mindedness of an automaton, devoid of thought or empathy. When spoken by the Guardian, the words are imbued with the primordial power of Creation, and capable of unmaking anything in their path. The longer the Guardian concentrates on its target, the greater the power it channels."
+            }
+        ],
+        "team": "none",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "base": [40],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0,
+            "mercenary": true
+        },
+        "keywords" : ["kw_golem"],
+        "abilities" : ["ab_slow","ab_vengefulscripture"]
+    },
+    {
+        "id": "md_trenchdog",
+        "name": "Trench Dog",
+        "source": "core",
+        "tags": {"dog": true},
+        "contextdata": {
+            "unarmed_penalty_remove": {},
+            
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Trench Dog cannot have any Battlekit. At an additional cost the dog gains an ability to form a FIRETEAM with any 1 model in your Warband.",
+                "glossary": [{"val": "ELITE", "id": "kw_elite"},{"val": "FIRETEAM", "id": "kw_fireteam"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A great many animals serve in the trenches alongside the soldiers. Wardogs are by far the most common, but tame ocelots, barbary apes, small bears, and other unusual pets abound, while the forces of Hell keep Hellhounds and other infernal beasts as pets."
+            },   
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "These loyal canines can be trained to serve in multiple roles: as mercy dogs for on rescuing wounded soldiers, fierce guard dogs, or as messengers."
+            }
+        ],
+        "team": "none",
+        "stats" : {            
+            "movement": 8,
+            "melee": 0,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 3
+        },
+        "keywords" : [],
+        "abilities" : ["ab_fourpaws","ab_packloyalty"]
+    },
+    {
+        "id": "md_deathcommando",
+        "name": "Death Commando",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "model_equipment_restriction": {
+                "required": [
+                    {
+                        "category": "ranged",
+                        "res_type": "id",
+                        "value": "eq_silenecedpistol"
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "id",
+                        "value": "eq_tormentorchain"
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "id",
+                        "value": "eq_gasgrenades"
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Death Commando can have Battlekit from the Heretic Legions Armoury Tables. The only Ranged Weapons they can have are Silenced Pistols and Tormentor Chains, and the only Grenades they can have are Gas Grenades. No restrictions apply to any other Types of Battlekit.",
+                "glossary": [{"val": "Heretic Legion", "id": "kw_heretic"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "These terrifying infiltrators are silent killers, equipped with stealth generators that hide them from the Eyes of God. They have been known to eliminate entire enemy squads single-handedly."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": 1,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_elite","kw_infiltrator","kw_heretic"],
+        "abilities" : ["ab_hide","ab_stealthgenerator"]
+    },
+    {
+        "id": "md_annointedheavyinfantry",
+        "name": "Anointed Heavy Infantry",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "An Anointed Heavy Infantry always has Reinforced Armour and an Infernal Brand. This Battlekit cannot be removed or lost throughout the campaign for any reason. The Injury Modifier for the Armour is already included in the model’s Profile above. They can also have any Battlekit from the Heretic Legions Armoury Tables.",
+                "glossary": [{"val": "Heretic Legion", "id": "kw_heretic"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Heavily armed and armoured assault troops. Their skin is burned and blistering from their ordained pilgrimages to Hell and back."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 1,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_heretic","kw_strong"],
+        "abilities" : []
+    },
+    {
+        "id": "md_heretictrooper",
+        "name": "Heretic Trooper",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Heretic Trooper or Heretic Legionnaire can have any Battlekit from the Heretic Legions Armoury Tables.", 
+                "glossary": [{"val": "Heretic Legion", "id": "kw_heretic"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "These soldiers make up the bulk of the Heretic forces. Heretic Legionnaires have witnessed the Gate of Hell and survived; they are damned for all eternity."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 0,
+            "ranged": 0,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_heretic"],
+        "abilities" : ["ab_hereticlegionnaire"]
+    },
+    {
+        "id": "md_hereticpriest",
+        "name": "Heretic Priest",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Heretic Priest can have any Battlekit from the Heretic Legions Armoury Tables.",
+                "glossary": [{"val": "Heretic Legion", "id": "kw_heretic"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "These fallen Priests wield unholy magics, summoning petrifying demons and creatures through their Goetic spells. Often pledged to a demon lord in Hell, such as Pazuzu or Guison, the profane gospels they recite strike fear into Church forces, causing ears to bleed and eyeballs to burst in their sockets."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": 2,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_elite","kw_heretic","kw_tough","kw_leader"],
+        "abilities" : ["ab_puppetmaster"]
+    },
+    {
+        "id": "md_heretichorister",
+        "name": "Heretic Chorister",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Chorister can have any Battlekit from the Heretic Legions Armoury Tables.",
+                "glossary": [{"val": "Heretic Legion", "id": "kw_heretic"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Choristers sacrifice themselves upon black altars, and if worthy, rise after nine days, finishing their own beheading as their severed heads begin to sing. Their hymns conjure visions of Hell, sapping the strength and resolve of all who hear, the Chorister’s cold blood forming diabolic symbols in rhythm with their unholy chorus. Those who hear their song find their minds flooded with visions from the Pits of Hell, weakening both their resolve and strength, as the dreadful music eats away at their very soul."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": -2,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_elite","kw_heretic","kw_fear"],
+        "abilities" : ["ab_unholyhymns"]
+    },
+    {
+        "id": "md_warwolfassaultbeast",
+        "name": "War Wolf Assault Beast",
+        "source": "core",
+        "tags": {},
+        "contextdata": {    
+            "keyword_ignore": {"value": ["kw_difficultterrain"]},        
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A War Wolf always has a Chainsaw Mouth and Shredding Claws. These weapons are part of the War Wolf and cannot be removed or lost throughout the campaign for any reason. It cannot have any other Battlekit."
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "This abomination charges through miles of barbed wire, clearing a path for the Heretic infantry. Its uniquely formed head is designed to cut cleanly through it. War Wolves wear unique armour forged in the factories of Hell, as seen by the maker’s marks stamped upon it."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 8,
+            "melee": 2,
+            "base": [50],
+            "armour": -3,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : ["kw_fear","kw_heretic","kw_tough","kw_artificial"],
+        "abilities" : ["ab_lopingdash","ab_assaultbeast"]
+    },
+    {
+        "id": "md_artillerywitch",
+        "name": "Artillery Witch",
+        "source": "core",
+        "tags": {},
+        "contextdata": {  
+        
+            "keyword_ignore": {"value": ["kw_gas","kw_fear"]},          
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "An Artillery Witch always has Infernal Bombs, and can have Battlekit from the Heretic Legions Armoury Tables except for Ranged Weapons or Grenades.",
+                "glossary": [{"val": "Heretic Legion", "id": "kw_heretic"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Artillery Witches stalk the battlefields, hurling ordnance assembled in the death factories of Hell’s Third Circle. They are completely mute, and no one has ever seen their faces, leading some to question if they are even alive. Rumours suggest that they too, were manufactured in Hell. They can call forth an endless number of Infernal bombs from a portal to Hell that they manifest at will, summoning them to their hands from a gate of midnight blackness."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": -1,
+            "ranged": 0,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 1
+        },
+        "keywords" : ["kw_heretic","kw_artificial"],
+        "abilities" : ["ab_levitate","ab_abioticlife","ab_artillerywitchbattery"]
+    },
+    {
+        "id": "md_wretched",
+        "name": "Wretched",
+        "source": "core",
+        "tags": {},
+        "contextdata": {            
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "res_type": "ducat",
+                        "value": 10,
+                        "param": "maximum"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "eq_lockofsamsonshair"
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Wretched can have any Battlekit from the Heretic Legions Armoury Tables that costs up to 10 👑. A Wretched must have at least 1 Weapon (they cannot be sent into battle completely unarmed).",
+                "glossary": [{"val": "Heretic Armoury", "id": "kw_heretic"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Many unfortunates fall into the hands of Heretic warbands, captured in raids, purchased from the slave markets, or seized by watchful patrols. Such Wretched are branded with cursed flesh-eating tattoos as a safeguard against escape and heavily drugged to degrade and dull their will, while still leaving their aggression intact."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": -1,
+            "ranged": -1,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : ["kw_heretic"],
+        "abilities" : ["ab_lawofhell","ab_darkblessing","ab_chattel"]
+    },
+    {
+        "id": "md_sineater",
+        "name": "Sin Eater",
+        "source": "core",
+        "tags": {},
+        "contextdata": {    
+            
+            "modify_equipment_block": {}  
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Sin Eater always has Reinforced Armour, a Combat Helmet, and a Tenderiser Maul."
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Sin Eaters were once mortal men and women, but their overwhelming greed, combined with the corrupting influence of the Hellgate, turned them into an abominable form that matches their inner foulness. Sin Eaters are among the few creatures outside Beelzebub’s followers that he deems worthy as their boundless gluttony mirrors his essence."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "base": [50],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0,
+            "mercenary": true
+        },
+        "keywords" : ["kw_demonic","kw_fear","kw_tough","kw_strong"],
+        "abilities" : ["ab_devourtheguilty"]
+    },
+    {
+        "id": "md_goeticwarlock",
+        "name": "Goetic Warlock",
+        "source": "core",
+        "tags": {},
+        "contextdata": {              
+            "modify_equipment_block": {}  
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Goetic Warlock always has Reinforced Armour."
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Goetic Warlocks are nightmarish creations forged in the death factories of the Third Circle of Hell. Captured priests, prophets, vicars, rectors, and monks are tortured in fiendish machines that burn away their flesh with hellfire, encasing their still-living skeletons in infernal suits of armour, and stamping them with Goetic runes. The process is so agonising that the victims, driven by desperation, willingly enter into demonic pacts, seeking an end to their unbearable suffering. Thus, a new Goetic Warlock is born, now a ruthless predator, driven to hunt the very mortals they once swore to protect."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The mere gaze of a Warlock induces necrosis. In close quarters, they clasp their enemies in a merciless embrace. Drawing on Goetic power, they portal to a secluded location, where they can savour the prolonged destruction of their victim, slowly shredding them into pieces. They revel in the grotesque act of skinning their victims alive, transforming the remains into repulsive vellum for dark grimoires and profane religious texts. Some even wear the faces of their victims to power their illusionary spells, confounding their enemies."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Due to the rarity of the victims required to create Goetic Warlocks, these abominations are reserved for the most renowned Heretic commanders, with the greatest need and the most influential connections in the twisted web of Heretic politics. Mammon, the mighty devil of Greed, offers his personal battalion of Warlocks to the highest bidder."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 1,
+            "base": [40],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0,
+            "mercenary": true
+        },
+        "keywords" : ["kw_demonic","kw_fear","kw_artificial"],
+        "abilities" : ["ab_goeticportal","ab_barbedembrace","ab_ironclawedhands","ab_goeticgaze"]
+    },
+    {
+        "id": "md_warprophet",
+        "name": "War Prophet",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "keyword_mod": {"mods": [{"type": "remove", "value": "kw_tough"}]}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A War Prophet can have any Battlekit from the Trench Pilgrims Armoury Tables.",
+                "glossary": [{"val": "Trench Pilgrims", "id": "kw_pilgrim"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A charismatic leader and powerful fighter of the Pilgrim group. They are driven by visions of Armageddon, and their preaching and prophecies drive the pilgrimage from one battlefield to the next, as they seek to thwart the forces of Satan and find martyrdom in combat. They are equipped with loudspeakers, allowing them to blare out holy sermons and dire prophecies at 100 decibels to inspire the faithful."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": 2,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_pilgrim","kw_elite", "kw_leader"],
+        "abilities" : ["ab_loudspeakers","ab_layingonhands","ab_mementomori"]
+    },
+    {
+        "id": "md_castigator",
+        "name": "Castigator",
+        "source": "core",
+        "tags": {},
+        "contextdata": {},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Castigator can have any Battlekit from the Trench Pilgrims Armoury Tables.",
+                "glossary": [{"val": "Trench Pilgrims", "id": "kw_pilgrim"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Tasked with instilling the fear of God in the troops, this orthodox officer keeps the warriors on the path of righteousness and punishes those who transgress. They are protected by their unwavering faith as well as by the saints they revere."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 1,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_pilgrim","kw_elite"],
+        "abilities" : ["ab_enforcedorthodoxy","ab_whipofgod"]
+    },
+    {
+        "id": "md_communicant",
+        "name": "Communicant",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "regenerate_mod": {"value": 1}},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Communicant has a Communicant Cross. The Communicant can also have any Battlekit from the Trench Pilgrims Armoury Tables.",
+                "glossary": [{"val": "Trench Pilgrims", "id": "kw_pilgrim"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Communicants are devotees who consumed the flesh of a Meta-Christ and drank its blood. Strengthened by the divine essence, they grow to enormous size, and the wounds they suffer close miraculously. They see more clearly blind, so blessed crosses are nailed through their eyes."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": -3,
+            "base": [40],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 1
+        },
+        "keywords" : ["kw_pilgrim","kw_elite","kw_strong","kw_tough"],
+        "abilities" : ["ab_bodyguard_pilgrim"]
+    },
+    {
+        "id": "md_crimsoncommunicant",
+        "name": "Crimson Communicant",
+        "source": "westfalia",
+        "tags": {},
+        "contextdata": {},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Crimson Communicant can have any Battlekit from the New Antioch Armoury Tables. In addition, they always carry an Atonement Bell (see below).",
+                "glossary": [{"val": "New Antioch", "id": "kw_antioch"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Wracked with an aching sense of loss and despair, the Crimson Communicants find solace to their pain in the company of the grim Red Brigade. Numb to lesser physical sensations, they actively seek grevious wounds on the battlefield to forget their mental anguish. As a parting gift when leaving the Mendelist monastery, they are each gifted an Atonement Bell."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": -1,
+            "base": [40],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 1
+        },
+        "keywords" : ["kw_antioch","kw_elite","kw_strong","kw_tough"],
+        "abilities" : ["ab_strengththroughpain"]
+    },
+    {
+        "id": "md_trenchpilgrim",
+        "name": "Trench Pilgrim",
+        "source": "core",
+        "tags": {},
+        "contextdata": {},
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Trench Pilgrim can have any Battlekit from the Trench Pilgrims Armoury Tables.",
+                "glossary": [{"val": "Trench Pilgrims", "id": "kw_pilgrim"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A holy warrior of the trenches. They consider it their religious duty to make pilgrimages to the sacred battlefields to fight the Heretic Legions. Pilgrims wear the iron capirote to insulate their minds from the horrors of war."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 0,
+            "ranged": 0,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_pilgrim"],
+        "abilities" : []
+    },
+    {
+        "id": "md_ecclesiasticprisoner",
+        "name": "Ecclesiastic Prisoner",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_martyrdomdevice"
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "An Ecclesiastic Prisoner always has an Iron Capirote. Up to 4 Ecclesiastic Prisoners can have a Martyrdom Device for 35 👑. They cannot have any other Battlekit.",
+                "glossary": [
+                    {"val": "Trench Pilgrims", "id": "kw_pilgrim"}
+                ]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Bound in chains, their minds consumed by a desperate resolve, Ecclesiastic Prisoners surge forward, driven by the hope that their sacrificial charge will somehow cleanse their tarnished souls."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": -1,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : ["kw_pilgrim"],
+        "abilities" : ["ab_awaited","ab_maddash","ab_feebleflailing"]
+    },
+    {
+        "id": "md_stigmaticnun",
+        "name": "Stigmatic Nun",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "regenerate_mod": {"value": 1},
+            "model_equipment_restriction": {
+                "required": [
+                    {
+                        "category": "ranged",
+                        "res_type": "id",
+                        "value": "eq_pistolrevolver"
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "id",
+                        "value": "eq_automaticpistol"
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "id",
+                        "value": "eq_warcross"
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Stigmatic Nun can have Battlekit from the Trench Pilgrims Armoury Tables. The only Ranged Weapons they can have are Automatic Pistols and Pistols, and the only Grenades they can have are Warcrosses. No restrictions apply to any other Types of Battlekit.",
+                "glossary": [{"val": "Trench Pilgrims", "id": "kw_pilgrim"}]
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Blessed with stigmata and unshakeable faith, these swordmaster nuns are the vanguard of any assault by the holy armies."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 8,
+            "melee": 1,
+            "ranged": 1,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_pilgrim"],
+        "abilities" : ["ab_agile","ab_blessedstigmata"]
+    },
+    {
+        "id": "md_anchoriteshrine",
+        "name": "Anchorite Shrine",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "ignore_element": {"element": ["kw_shrapnel"]},
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_sacrificiallamb"
+                    }
+                    
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "An Anchorite Shrine has a Bonebreaker Mace and a Catherine Wheel. These Weapons are built into the Anchorite Shrine and cannot be removed or lost throughout the campaign for any reason. It cannot have any other Battlekit."
+            }
+        ],
+        "lore": [      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A colossal suit of machine armour fuelled by diesel and faith, the Anchorite Shrine stands as a grim symbol of humanity’s despair. Within its spiked, blood-stained interior, the pilot-monk endures a terrible form of penance, his anguished prayers and chants echoing across the battlefield. This grotesque amalgamation of suffering and devotion instills fear in the heart of the Heretic, as the Anchorite, a malevolent weapon draped in holy iconography and weeping gore, emerges to unleash a symphony of slaughter, where the wretched union of man and machine heralds the demise of all who oppose the Almighty."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "base": [60],
+            "armour": -3,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : ["kw_pilgrim","kw_fear","kw_tough","kw_strong"],
+        "abilities" : ["ab_brokenonthewheel","ab_symphonyofslaughter"]
+    },
+    {
+        "id": "md_combatmedic",
+        "name": "Combat Medic",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "keyword_ignore": {"value": ["kw_fear"]}
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Combat Medic always has Standard Armour, a Gas Mask, a Medi-kit, and a Misericordia (▶ see Battlekit in the Trench Crusade Digital Rulebook). The Injury Modifier for the Armour is included in the model’s Profile above. They can also have any Battlekit from the New Antioch Armoury Tables, apart from Armour."
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "New Antioch Combat Medics are highly-trained specialist troops. Many are devout followers of Saint Michael, the Archangel, revered as both a warrior-saint and the protector of medics, whom they believe steadies their hands and guides their blades. Combat Medics serve a brutal dual duty. They must deliver emergency battlefield treatment aimed at returning soldiers to the fight as swiftly as possible, while also standing shoulder to shoulder with them on the front lines. Their misericordia knives are equally useful for on-the-spot surgery and the rapid dispatch of fallen enemies."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 0,
+            "ranged": 0,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_antioch"],
+        "abilities" : ["ab_finishthefallen","ab_expertmedic"]
+    },
+    {
+        "id": "md_witchburner",
+        "name": "Witchburner",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "keyword_ignore": {"value": ["kw_fear"]},
+            "modify_equipment_block": {}  
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Witchburners always has Reinforced Armour, a Combat Helmet, and a Gavel of Justice."
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The Witchburners are the field officers of the Inquisition. They are tasked with hunting down and punishing witches, warlocks and heretics that cannot be brought to face justice by conventional means."
+                    }
+                ]
+            },   
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "On the battlefield they have the power to channel divine retribution on those deemed to have transgressed against God, causing sinners to burst into flames with mere words of condemnation. Since none are sinless, none are safe from their words of condemnation."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 0,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0,
+            "mercenary": true
+        },
+        "keywords" : ["kw_elite"],
+        "abilities" : ["ab_divinejudgement","ab_dignifiedconduct"]
+    },
+    {
+        "id": "md_communicantantitankhunter",
+        "name": "Communicant Anti-Tank Hunter",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "modify_equipment_block": {} ,
+            
+            "regenerate_mod": {"value": 1} 
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Communicant Anti-Tank Hunter always has an Anti-Materiel Rifle and a Combat Helmet."
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Communicants are forged through the experimental rite of chemical communion, in which Mendelist monks bond blood and flesh harvested from a Meta-Christ to the recipient’s genome. Only the most devout and pious of the Church are granted the honour of communion. Those who endure the ritual transcend their mortal biology and are granted immense size and resilience, making them formidable assets on the battlefield. Their divinely-enhanced strength allows them to wield massive anti-materiel guns as if they were no heavier than a standard-issue firearm. The process is far from perfected, however, with a high possibility of unpredictable side effects. Some unlucky subjects lose the ability to speak, others lose their higher brain functions, as they are distracted by the Heavenly choir only they can hear, and cannot function without exact commands from their handlers."
+                    }
+                ]
+            },   
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The Church, ever needing funds to sustain its military operations, frequently allocates Communicants to the highest bidders. Their services are in constant demand as they possess the ability to incapacitate enemy fighting vehicles, heavily armoured troops, and strongpoints with a single shot."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 1,
+            "base": [40],
+            "armour": -1,
+            "movetype": 0,
+            "potential": 0,
+            "mercenary": true
+        },
+        "keywords" : ["kw_tough","kw_strong"],
+        "abilities" : ["ab_ironfists"]
+    },
+    {
+        "id": "md_mendelistammomonk",
+        "name": "Mendelist Ammo Monk",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "modify_equipment_block": {}  
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Mendelist Ammo Monk only has a Gas Mask. Note that a Mendelist Ammo Monk has no weapons and therefore cannot attack."
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The Order of Mendelist Monks is entrusted with the design of divinely enhanced items and the creation of the Communicants, devotees who have undergone chemical communion."
+                    }
+                ]
+            },   
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The Brotherhood of Blessed Munitions is a subsect of the Order whose duty is to supply the Faithful with ammunition infused with the chemically altered blood of a Meta-Christ. These concoctions are highly unstable, dangerous to handle, and the secrets behind their formulas are fiercely guarded."
+                    }
+                ]
+            },   
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "On the battlefield, the monks brave enemy fire and infernal terrors, unwavering in their holy duty to deliver ammunition and unleash the wrath of the Lord upon the Heretics. Their patron, Saint Barbara, is believed to raise those who fall in battle to everlasting glory."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": -1,
+            "ranged": -1,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0,
+            "mercenary": true
+        },
+        "keywords" : [],
+        "abilities" : ["ab_faithfulfollowers","ab_theammunitionsacrement"]
+    },
+    {
+        "id": "md_observer",
+        "name": "Observer",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "modify_equipment_block": {}  
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "An Observer always has Standard Armour, a Combat Helmet, a Gas Mask, a Medi-kit, and a Polearm."
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "This order of warrior monks lives in absolute solitude, honing their minds and bodies to become living weapons of the Hand of God. Once a soldier joins the order, they rarely leave the Temple of the Word, the sole exception being when they are summoned to the battlefield, where their unique abilities can decisively shift the balance in favour of the Faithful. The slightest disturbance in their prayers or training could sever their connection to the Lord of all Creation. Thus, the days and nights of the Observers are spent in secluded, cloistered cells, when not practicing their rigorous martial and mental disciplines."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 8,
+            "melee": 2,
+            "ranged": 1,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0,
+            "mercenary": true
+        },
+        "keywords" : [],
+        "abilities" : ["ab_lightningspeed","ab_temporalfuge","ab_eyeofgod","ab_voiceofgod"]
+    },
+    {
+        "id": "md_mechanisedheavyinfantry",
+        "name": "Mechanized Heavy Infantry",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Mechanized Heavy Infantry model always has either Reinforced Armour at cost of 85 👑 , or Machine Armour at a cost of 95 👑 . Their Armour cannot be removed or lost throughout the campaign for any reason. The Injury Modifier for the Armour is included in the model’s Profile above. They can have any Battlekit from the New Antioch Armoury Tables, apart from Armour.",
+                "glossary": [
+                    {"val": "New Antioch", "id": "kw_antioch"},
+                    {"val": "ELITE", "id": "kw_elite"},
+                    {"val": "LIMIT", "id": "kw_limit"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Well-armoured, imposing soldiers, the Mechanized Heavy Infantry wield the heavy weaponry of the company. Selected from amongst the best, they undergo heavy chemical enhancements to maximise their strength and endurance."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 0,
+            "ranged": 1,
+            "base": [40],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_antioch","kw_strong"],
+        "abilities" : []
+    },
+    {
+        "id": "md_lieutenant",
+        "name": "Lieutenant",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Lieutenant can have any Battlekit from the New Antioch Armoury Tables.",
+                "glossary": [{"val": "New Antioch", "id": "kw_antioch"}]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Lieutenants are the leaders of small squads or platoons of New Antioch’s soldiers, playing a fundamental role on the frontlines. They are steadfast in their duty, preserving the unity and morale of their troops amid relentless conflict. A lieutenant may be a noble family’s favoured son or daughter, or have risen through the ranks by impressing their superiors with their exceptional strategic acumen and audacious bravery."
+                    }
+                ]
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "In addition to their command role, Lieutenants are responsible for acquiring weapons, arms, equipment and provisions for their troops. With resupply sporadic at best, they are frequently forced to loot the battlefields of No Man’s Land or even raid settlements to sustain their forces."
+                    }
+                ]
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Having rightfully earned their position, Lieutenants enjoy the privilege of selecting their preferred arms and armour, often claiming the rarest battlefield finds. Many wield distinctive weapons, be it a revered family heirloom, an idiosyncratic affectation, or an ostentatious piece providing some much-needed swagger."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": 2,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_antioch","kw_elite","kw_leader","kw_tough"],
+        "abilities" : ["ab_holdyourfire"]
+    },
+    {
+        "id": "md_trenchcleric",
+        "name": "Trench Cleric",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "keyword_ignore": {"value": ["kw_fear"]}
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Trench Clerics can have any Battlekit from the New Antioch Armoury Tables.",
+                "glossary": [{"val": "New Antioch", "id": "kw_antioch"}]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "A holy warrior entrusted with the very souls of the soldiers in the company. The Cleric chants inspiring battle prayers and can invoke divine miracles, from healing the wounded to smiting the enemy. The Cleric often carries a portable shrine on their back, honouring the company’s Patron, be it a revered saint of their homeland, a mighty archangel, or the Lord himself."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 1,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_antioch","kw_elite"],
+        "abilities" : ["ab_onwardschristiansoldiers","ab_godiswithus"]
+    },
+    {
+        "id": "md_sniperpriest",
+        "name": "Sniper Priest",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Sniper Priest can have any Battlekit from the New Antioch Armoury Tables.",
+                "glossary": [{"val": "New Antioch", "id": "kw_antioch"}]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "These devotees of the Church ritually blind themselves as a devotion to God, relying solely on their faith to strike His enemies. Stories have been told that during the Siege of the Monastery of Saint Lux, a Sniper Priest killed a target three miles away."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": -1,
+            "ranged": 2,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_antioch","kw_elite"],
+        "abilities" : ["ab_aim","ab_absolutefaith"]
+    },
+    {
+        "id": "md_yeoman",
+        "name": "Yeoman",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Yeoman may be recruited with a Bolt-Action Rifle for a reduced cost of 5👑. The Yeoman can also have any Battlekit from the New Antioch Armoury Tables",
+                "glossary": [
+                    {"val": "New Antioch", "id": "kw_antioch"},
+                    {"val": "INFILTRATOR", "id": "kw_infiltrator"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The basic troopers of New Antioch are brave men and women who have undergone standard training and sworn an oath to the Duke of New Antioch. Though they may lack the combat skills of more elite troops, they make up for it with sheer numbers and access to a wide array of weaponry."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 0,
+            "ranged": 0,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_antioch"],
+        "abilities" : ["ab_trenchmole"]
+    },
+    {
+        "id": "md_shocktrooper",
+        "name": "Shocktrooper",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Shock Trooper can have any Battlekit from the New Antioch Armoury Tables.",
+                "glossary": [
+                    {"val": "New Antioch", "id": "kw_antioch"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Highly trained in combined arms and fireteam tactics, these assault troops specialise in breaching enemy defences, and are masters of rapid assault and melee combat."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 0,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_antioch"],
+        "abilities" : ["ab_shockcharge","ab_assaultdrill"]
+    },
+    {
+        "id": "md_combatengineer",
+        "name": "Combat Engineer",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "keyword_ignore": {"value": ["kw_mined"]}
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Combat Engineer always has Engineer Body Armour (▶ see New Antioch Battlekit) and a Shovel. This Battlekit cannot be removed or lost throughout the campaign for any reason. The Injury Modifier for the Armour is included in the model’s Profile above. They can also have any Battlekit from the New Antioch Armoury Tables, apart from Armour.",
+                "glossary": [
+                    {"val": "New Antioch", "id": "kw_antioch"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Combat Engineers specialise in destroying bunkers, discovering minefields, and building battlefield emplacements. Clad in steel body armour and armed for close combat, they brave the most perilous frontlines. Casualties within their ranks are exceedingly high, yet they consider it an honour to fight and die for New Antioch and the Church."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 0,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_antioch"],
+        "abilities" : ["ab_battlefielddemolition","ab_fortifyeng","ab_demineengineer","ab_setmineengineer"]
+    },
+    {
+        "id": "md_amalgam",
+        "name": "Amalgam",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "keyword_ignore": {"value": ["kw_gas"]}  ,   
+            "ranged_strong": {},
+            "strong_count": {"value": 2},
+            "set_arms": {"ranged": 0, "melee": 0, "special": 6},
+            "no_shield_combo": {},
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "shield",
+                        "res_type": "id",
+                        "value": "eq_trenchshield"
+                    }
+                ]
+            },
+            "model_equipment_limit": {
+                "maximum": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_heavy",
+                        "limit": 2
+                    },
+                    {
+                        "res_type": "self",
+                        "value": "",
+                        "limit": 2
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "An Amalgam has six arms, which allows it to carry a vast combination of different Ranged and Melee Weapons. It can have up to six Ranged or Melee Weapons from the Black Grail Armoury. In addition, an Amalgam can treat two 2-Handed Weapons with the HEAVY Keyword (regardless of whether they are Ranged or Melee Weapons) as 1-Handed Weapons instead of the single 2-Handed Melee Weapon granted by the STRONG Keyword. Remaining 2-Handed Weapons count as two weapons towards this total. An Amalgam cannot have the same Weapon more than twice and it cannot have Grenades. An Amalgam may have up to 1 Trench Shield in place of one of its 1-Handed Weapons, but it does not benefit from the Shield Combo rule. It cannot have any other Battlekit.",
+                "glossary": [
+                    {"val": "Black Grail", "id": "kw_blackgrail"},
+                    {"val": "STRONG", "id": "kw_strong"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "An Amalgam is a huge, shambling mass of dozens of bodies of infected enemy warriors, insects, mammals and any other living creatures that had the misfortune of succumbing to the agonising blessings of the Cult of the Black Grail together. These aberrations shamble across the battlefield like walking mountains of corpulent, diseased flesh, their flailing arms still wielding weapons its victims used in life. Anyone or anything unfortunate enough to be in its path is crushed into a disgusting pulp beneath its elephantine feet."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 0,
+            "ranged": 0,
+            "base": [60],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : ["kw_blackgrail","kw_fear","kw_tough","kw_strong"],
+        "abilities" : ["ab_sixarmedmonstrosity","ab_corpulent","ab_trample_amalgam","ab_unstoppable"]
+    },
+    {
+        "id": "md_plagueknight",
+        "name": "Plague Knight",
+        "source": "core",
+        "tags": {},
+        "contextdata": {      
+            "keyword_ignore": {"value": ["kw_gas"]}  ,   
+            "special_category_upgrades": {
+                "upgrades": [
+                    {
+                        "category": "plague_knight_ranks",
+                        "count": 1
+                    }
+                ]
+            },
+            "validate_final_unit_equipment": {
+                "requirements": [
+                    {
+                        "tag": "armour",
+                        "value": true
+                    }
+                ]
+            } 
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Plague Knight can have any Battlekit from the Cult of the Black Grail Armoury Tables. It must have a suit of Armour. No restrictions apply to any other Types of Battlekit."
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Ranking lowest in the nobility of the Black Grail, these great armoured warriors were once truly depraved worshippers of Beelzebub. When the Cult of the Black Grail came for them, they willingly submitted to the authority of the Lord of Flies. As a result they retain a semblance of sentience and the ability to wield weapons as they did in life. They aspire to win favour in the eyes of Beelzebub and one day be promoted in the hierarchy of the Order of the Fly."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": 0,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_blackgrail","kw_fear","kw_elite","kw_strong"],
+        "abilities" : ["ab_undeadfortitude"]
+    },
+    {
+        "id": "md_heraldofbeelzebub",
+        "name": "Herald of Beelzebub",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "unarmed_penalty_remove": {},
+            "keyword_ignore": {"value": ["kw_gas"]}   ,
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_compoundeyeshelmet"
+                    }
+                ]
+            },
+            "model_equipment_limit": {
+                "maximum": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_graildevotee",
+                        "limit": 1
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Herald of Beelzebub can have any Ranged Weapon from the Cult of the Black Grail Armoury Tables. They cannot have any other Battlekit apart from a Compound Eyes Helmet.",
+                "glossary": [
+                    {"val": "Black Grail", "id": "kw_blackgrail"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Some victims of the Cult of the Black Grail suffer a far worse fate than becoming a Thrall. They are bestowed with the black honour of being melded with hell-flies, growing into a grotesque winged insect made of bloated flesh. After this torturous metamorphosis they take to the air as Heralds of Beelzebub, the winged squires and scouts of the Order of the Fly. Their vestigial human bodies are still conscious as they are slowly eaten from within to be used as fuel by the Herald, all the while their warped bodies fight for the glory of Hell against their will."
+                    }
+                ]
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The Heralds are the vanguard in any assault of the Cult of the Black Grail, and the ear-numbing otherworldly drone of their wings strikes terror in any defender, breaking their focus and sapping their willpower. Heralds wield discarded weapons contaminated with horrible worms that churn through them, which in turn infect their victims. Each diseased bullet has a sentience of its own, finding even the smallest chink in any armour, burrowing into the nervous system and liquefying the internal organs from within."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 10,
+            "melee": 0,
+            "ranged": 0,
+            "base": [40],
+            "armour": 0,
+            "movetype": 1,
+            "potential": 0
+        },
+        "keywords" : ["kw_blackgrail","kw_skirmisher","kw_fear","kw_flying"],
+        "abilities" : ["ab_infectedproboscis","ab_maddeningbuzzing"]
+    },
+    {
+        "id": "md_lordoftumors",
+        "name": "Lord of Tumors",
+        "source": "core",
+        "tags": {},
+        "contextdata": {  
+            "keyword_ignore": {"value": ["kw_gas"]}          
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Lord of Tumours can have any Battlekit from the Cult of the Black Grail Armoury Tables.",
+                "glossary": [
+                    {"val": "Black Grail", "id": "kw_blackgrail"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "A high-ranking noble officiant in the Cult of the Black Grail, the Lord of Tumours spreads filth and corruption amongst friend and foe alike. They commune with the Lord of the Flies through a trance-like ecstasy and can channel the very power of the Seventh Circle of Hell which Beelzebub rules."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 4,
+            "ranged": 1,
+            "armour": 0,
+            "base": [50],
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_blackgrail","kw_elite","kw_leader","kw_tough","kw_strong","kw_fear"],
+        "abilities" : ["ab_undeadfortitude","ab_beelzebubstouch","ab_crushingblows"]
+    },
+    {
+        "id": "md_corpseguard",
+        "name": "Corpse Guard",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "keyword_ignore": {"value": ["kw_gas"]}    
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Corpse Guard can have any Battlekit from the Cult of the Black Grail Armoury Tables.",
+                "glossary": [
+                    {"val": "Black Grail", "id": "kw_blackgrail"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Only the strongest human devotees can survive the compounding blessings of the Cult of the Black Grail. The ones that do are inducted into the ranks of the Corpse Guards, bodyguards to the nobility of the Cult of the Black Grail. If they serve with distinction, they may one day join the ranks of the Infernal nobility."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 0,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_blackgrail","kw_elite","kw_fear"],
+        "abilities" : ["ab_undeadfortitude","ab_parasitictick","ab_bodyguard_blackgrail"]
+    },
+    {
+        "id": "md_houndsoftheblackgrail",
+        "name": "Hounds of the Black Grail",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "keyword_ignore": {"value": ["kw_gas"]}  ,
+            "unarmed_penalty_remove": {},
+            
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Hound of the Black Grail cannot have any Battlekit.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "INFECTION MARKERS", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "These are parasitic carcasses of canines infested with maggots and flies spawned from the body of Beelzebub himself. Their unholy mission is to prowl No Man’s Land and spread disease and pestilence in the name of their dark master."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 8,
+            "melee": 1,
+            "base": [30,60],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : ["kw_blackgrail","kw_fear"],
+        "abilities" : ["ab_undeadfortitude","ab_frighteningspeed","ab_diseasecarrier","ab_teethandclaws"]
+    },
+    {
+        "id": "md_grailthrall",
+        "name": "Grail Thrall",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "unarmed_penalty_remove": {},
+            "keyword_ignore": {"value": ["kw_gas"]}  ,
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Thrall cannot have any Battlekit."
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The boons of the Cult of the Black Grail lead slowly but surely down the path of utter corruption. Only very few of the chosen can withstand the blessings of the Lord of the Flies. Most are turned into Grail Thralls, destined to join the endless legions of empty, hollowed-out and diseased husks who must obey the whims of the Cult of the Black Grail nobles for all eternity, while suffering the torment of their countless supernatural infections."
+                    }
+                ]
+            },      
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Thralls come in two varieties: Grail Thralls, which have become almost impervious to pain, and Fly Thralls, controlled by the gargantuan hell-flies that have buried their proboscis deep into the central nervous system of their victims, allowing far greater mobility in exchange for less resistance to pain."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 5,
+            "melee": -1,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : ["kw_blackgrail","kw_fear"],
+        "abilities" : ["ab_undeadfortitude","ab_overwhelminghorde"]
+    },
+    {
+        "id": "md_beastofnomansland",
+        "name": "Beast of No Man's Land",
+        "source": "core",
+        "tags": {"dontshow": true},
+        "contextdata": {            
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Beast model can be up to 60mm tall, placed on a base of 120 x 80mm. It is armed only with its vicious Claws and devastating Bite. These are natural parts of the creature itself and cannot be removed or lost in any way."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Beast will seek out the nearest model with the most BLOOD MARKERS, driven by its bloodthirsty frenzy. The Beast will Charge the model through the fastest route and will Climb, Jump Over Gaps, Between Ledges of Unequal Heights and Down (as long as the height won’t cause an injury to it) to get at a warband model. However, note that it will not move through Dangerous terrain if it can be avoided. The Beast does not need to have line of sight of a model to Charge it. If the beast cannot Charge a model, it will just Move toward the nearest one.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "When the Beast reaches a model, it will make one attack ACTION with each of its Claws and one attack ACTION with its Bite, all in Melee Combat (so it can make three attacks per Activation). If the Beast Charges more than one model, it will split its attacks amongst the opponents.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "lore": [  ],
+        "team": "scenario",
+        "stats" : {            
+            "movement": 8,
+            "melee": 2,
+            "base": [120,80],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : ["kw_fear","kw_tough"],
+        "abilities" : ["ab_unrelenting","ab_resilient"]
+    },
+    {
+        "id": "md_thedragon",
+        "name": "The Dragon",
+        "source": "core",
+        "tags": {"dontshow": true},
+        "contextdata": { 
+            "stat_options": { 
+                "options": [
+                    [
+                        {
+                            "base": [150]
+                        },
+                        {
+                            "base": [180]
+                        },
+                        {
+                            "base": [210]
+                        },
+                        {
+                            "base": [240]
+                        },
+                        {
+                            "base": [270]
+                        },
+                        {
+                            "base": [300]
+                        }
+                    ]
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Dragon does not have any Battlekit."
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "This massive entity is wreaking havoc, tearing through the afflicted, plague-ridden villages surrounding No Man’s Land. Descriptions of the monster are wildly inconsistent. While some believe it to be a newborn Larval Beast, others report sighting a Possessed Tank. Whispers abound of an Angelic creature gone rogue, and some even say it is an actual Dragon. All accounts agree on its immense size and the trail of destruction and bloodshed it leaves behind. Showing no allegiance, it has trampled warbands and strongholds alike, spreading chaos indiscriminately."
+            }
+         ],
+        "team": "scenario",
+        "stats" : {
+            "melee": 3,
+            "ranged": 3,
+            "base": [120],
+            "armour": -3,
+            "movetype": 0,
+            "movement": 10,
+            "potential": 2
+        },
+        "keywords" : ["kw_fear"],
+        "abilities" : ["ab_undying","ab_defiant","ab_resistant","ab_siegeweapon","ab_livingbattlefield","ab_dragoncrush"]
+    },
+    {
+        "id": "md_thepeasant",
+        "name": "The Peasant",
+        "source": "core",
+        "tags": {"dontshow": true},
+        "contextdata": { 
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Peasants do not have any Battlekit."}
+        ],
+        "lore": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The war has taken its toll on the peasantry. Many are suffering from never-beforeseen ailments and diseases, their contaminated state is the main reason they have not been evacuated from the battlefield."
+            }  ],
+        "team": "scenario",
+        "stats" : {            
+            "movement": 6,
+            "base": [25],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : [],
+        "abilities" : ["ab_feeble"]
+    },
+    {
+        "id": "md_yokefiend",
+        "name": "Yoke Fiend",
+        "source": "core",
+        "tags": {},
+        "contextdata": {     
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "ranged",
+                        "res_type": "ducat",
+                        "value": 30,
+                        "param": "maximum"
+                    }
+                ]
+            },
+            "model_equipment_limit": {
+                "maximum": [
+                    {
+                        "category": "ranged",
+                        "res_type": "category",
+                        "value": "",
+                        "limit": 1
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Yoke Fiend can have 1 Ranged Weapon that has a cost of 30 👑 or less from The Court's Armoury Tables. They can have any other Battlekit from The Court's Armoury Tables apart from Ranged Weapons.",
+                "glossary": [{"val": "Court", "id": "kw_thecourt"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A Yoke Fiend stands some seven to eight feet tall, with layers of shivering fat and muscle branded by their masters, carved by the knives of the priests of Hell to mark them as property of greater demons. They exhibit bestial features such as horns and hooves of cattle or goats, ape-like limbs with immensely dense bones. They hate seeing their own reflections, as in their heart of hearts they know the beauty and glory they have lost for all eternity."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 0,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : ["kw_thecourt","kw_demonic"],
+        "abilities" : ["ab_hateful","ab_torturer"]
+    },
+    {
+        "id": "md_pitlocust",
+        "name": "Pit Locust",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "unarmed_penalty_remove": {},
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_crownofhellfire"
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Pit Locust can have a Crown of Hellfire from from The Court's' Armoury Table. They cannot have any other Battlekit."
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Pit Locusts are terrifying, horse-sized, winged, and armoured creatures with twisted faces resembling humans. They fight with rending blades attached to their limbs and with poison stingers."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 8,
+            "melee": 2,
+            "ranged": 0,
+            "base": [30,60],
+            "armour": 0,
+            "movetype": 1,
+            "potential": 1
+        },
+        "keywords" : ["kw_thecourt","kw_demonic","kw_fear","kw_flying"],
+        "abilities" : ["ab_poisonstingers"]
+    },
+    {
+        "id": "md_sorcerer",
+        "name": "Sorcerer",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "model_equipment_restriction": {
+                "removed": [ 
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Sorcerer can have any Battlekit from The Court’s Armoury Tables apart from Ranged Weapons and Grenades.",
+                "glossary": [{"val": "Court", "id": "kw_thecourt"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Sorcerers come in many forms and manipulate their bodies to better cast the mighty spells they are charged with. Some have many arms, others multiple heads or countless alterations and terrible improvements, some self-administered, others forced upon them, based on the whims of the archdevil and the cabal of High Sorcerers who lead their Goetic strategy. A Sorcerer’s feet do not touch the ground, a distant echo of their angelic past, instead they float across No Man’s Land, chanting the cruel gospel of Hell as they advance. Their dark wisdom and cunning make them equally capable of leading one of the Court’s warbands or acting as advisors to one of the Praetors as they stride forth into the mortal realms."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 1,
+            "base": [50],
+            "armour": 0,
+            "movetype": 1,
+            "potential": 0
+        },
+        "keywords" : ["kw_thecourt","kw_demonic","kw_elite","kw_fear","kw_flying"],
+        "abilities" : ["ab_goetics_sorcerer","ab_blessingsoftheserpentmoon"]
+    },
+    {
+        "id": "md_praetor",
+        "name": "Praetor",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Praetor can have any Battlekit from The Court’s Armoury Tables.",
+                "glossary": [{"val": "Court", "id": "kw_thecourt"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Praetors are demonic commanders and magistrates within a small corner of the fiefdom of a mighty archdevil or demon lord. Each commands small cohorts at their liege’s behest, raised from the denizens of the ever-shifting domains of Hell. Yoke Fiends muster at their command and Hell Knights, bound to blind obedience, bend their knees to these field commanders of Hell."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 8,
+            "melee": 3,
+            "ranged": 3,
+            "base": [50],
+            "armour": 0,
+            "movetype": 1,
+            "potential": 0
+        },
+        "keywords" : ["kw_tough","kw_strong","kw_fear","kw_thecourt","kw_demonic","kw_leader","kw_elite","kw_flying"],
+        "abilities" : ["ab_goetics_praetor"]
+    },
+    {
+        "id": "md_hunterofthelefthandpath",
+        "name": "Hunter of the Left-Hand Path",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Hunter of the Left-Hand Path always has a Bow of Lethe, and it cannot be removed or lost over the course of the campaign for any reason. The Hunter of the Left-Hand Path must always hold it in one of their hands. They can also have any Battlekit from The Court's Armoury Tables apart from 2-Handed Weapons.",
+                "glossary": [{"val": "Court", "id": "kw_thecourt"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "The Hunters of the Court of the Seven-Headed Serpent are followers of the Left-Hand Path. They stalk the primordial hinterlands of hell where they hunt terrifying beasts. They perform vile magicks and auguries using the innards of their still-living prey to discern portents and omens."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 2,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_thecourt","kw_demonic","kw_elite","kw_infiltrator"],
+        "abilities" : ["ab_shadowwalker","ab_lefthandpath","ab_oraclebeastcloak"]
+    },
+    {
+        "id": "md_hellknight",
+        "name": "Hell Knight",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Hell Knight always has a suit of Infernal Iron Armour. The Infernal Iron Armour cannot be removed or lost over the course of the campaign for any reason. The Injury Modifier for the Armour is already included in the model’s Profile above. They can also have any Battlekit from The Court's Armoury Tables apart from Armour.",
+                "glossary": [{"val": "Court", "id": "kw_thecourt"}]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "The silent battalions of Inferno, summoned to serve when the Court of the Seven-Headed Serpent seeks sport, are composed of Hell Knights. Their ever-burning banners stream as they march to war, carrying out the bidding of their masters. They are the bannerets of the high lords of the Court, champions who respond to foolish mortals daring to challenge the hunting parties of the Serpent’s nobility."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "ranged": 0,
+            "base": [40],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0
+        },
+        "keywords" : ["kw_thecourt","kw_demonic","kw_strong","kw_elite"],
+        "abilities" : ["ab_goetics_knight","ab_bloodmagic"]
+    },
+    {
+        "id": "md_desecratedsaint",
+        "name": "Desecrated Saint",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "set_arms": { "melee": 3, "ranged": 0, "special": 0},
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            },
+            "model_equipment_limit": {
+                "maximum": [
+                    {
+                        "res_type": "stat",
+                        "value": "hands_melee",
+                        "subvalue": 2,
+                        "limit": 1
+                    }
+                ]
+            },
+            "add_ignore_mods": {"modifiers": ["off-hand_weapon"]}
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Desecrated Saint has several arms. It can have up to three 1-Handed Melee Weapons from The Court's Armoury Tables or two 1-Handed Melee Weapons and one 2-Handed Melee Weapon. It cannot have any other Battlekit.",
+                "glossary": [
+                    {"val": "Court", "id": "kw_thecourt"},
+                    {"val": "STRONG", "id": "kw_strong"}
+                ]
+            }
+        ],
+        "lore": [ 
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Desecrated Saints are the most prized possessions of the lords of Hell: men and women once destined to become saints, great prophets or holy ones according to God’s plan, but who were led astray and fell from grace."
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 3,
+            "base": [60],
+            "armour": -3,
+            "movetype": 0,
+            "potential": 1
+        },
+        "keywords" : ["kw_thecourt","kw_demonic","kw_fear","kw_tough","kw_strong"],
+        "abilities" : ["ab_demonicaura","ab_annihilator"]
+    },
+    {
+        "id": "md_combatbiologist",
+        "name": "Combat Biologist",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "keyword_ignore": {"value": ["kw_fear"]},
+            "modify_equipment_block": {}
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Combat Biologist always has Gas Grenades, Standard armour, a Gas Mask, and a Vivisector."
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Faith is not a passive instrument in the theatre of the Great War, rather it is one that is strengthened, sharpened by knowledge and experience. For the Faithful, Combat Biologists are one of the many whetstones upon which this sharpening occurs, travelling to the miseries of No Man’s Land to capture the enemies of the Almighty, or yield as much data as possible from their corpses. This research helps to manufacture new weapons to turn against the foes of the Church and the Sultanate, with no sinner or hellbeast being beyond the reach of the Combat Biologist’s toxinlaced vivisector."
+                    }
+                ]
+            },       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Combat Biologists are members of the Pontifical Office of Biological warfare, or in the case of the Sultanate, the Al-Bisţāmī School of Ninety-Nine Names, which trains some failed Alchemist apprentices in a similar fashion. These scholars specialise in battlefield vivisections and collecting samples of the most powerful servants of Hell so they can be studied, in the hopes of finding ways to develop weapons capable of driving the servants of the Pit back to the darkness."
+                    }
+                ]
+            },   
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Due to their training, hypnotic conditioning and constant exposure to captured specimens, the Combat Biologist enters a battle trance when faced with creatures that normally induce fear in ordinary troopers. They wield vivisectors, polearm blade weapons that combine sophisticated biological warfare agents and the functional brutality of trench warfare."
+                    }
+                ]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {            
+            "movement": 6,
+            "melee": 1,
+            "ranged": 0,
+            "base": [32],
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0,
+            "mercenary": true
+        },
+        "keywords" : [],
+        "abilities" : ["ab_prizespecimens","ab_battlefieldvivisection"]
+    },
+    {
+        "id": "md_matagothag",
+        "name": "Matagot Hag",
+        "source": "creature_caster",
+        "tags": {},
+        "contextdata": {            
+            "unarmed_penalty_remove": {},
+            
+            "keyword_ignore": {"value": ["kw_gas"]}  ,   
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "armour",
+                        "res_type": "id",
+                        "value": "eq_foetidpalaquin"
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_cupoffilth"
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_graildevotee"
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Matagot hag can have a Cup of Filth, Grail Devotees and/or a Foetid Palanquin. They cannot have any other Battlekit.",
+                "glossary": [
+                    {"val": "Black Grail", "id": "kw_blackgrail"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The Matagot Hag is an undying vessel of The Great Hunger and the favoured child of Beelzebub, for in his heart he hates all things in Creation and the natural circle of life. This creature is a wretched husk of a once-human mother cursed to endlessly birth monstrosities."
+                    }
+                ]
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Her bloated and distended body is locked in an obscene cycle of constant regeneration and decay - her flesh splitting open in great, festering ruptures only to stitch itself back together, swollen with the next abomination writhing in her womb. Her skin, stretched thin and sickly pale, is mottled with blackened veins and pulsing sores, her eyes long rotted away, leaving only hollow sockets weeping thick, infectious ichor. The Grail Thralls she births carry her aloft, treating her as a living effigy of gluttony and suffering. Though mindless hunger drives her, the Hag is not without purpose - her whispered, guttural croons are hymns of devotion to Beelzebub, calling forth ever more horrors to devour the world."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 6,
+            "melee": 2,
+            "armour": 0,
+            "movetype": 0,
+            "potential": 0,
+            "base": [60]
+        },
+        "keywords" : ["kw_blackgrail","kw_elite","kw_leader","kw_tough","kw_fear"],
+        "abilities" : ["ab_undeadfortitude","ab_pestilent","ab_frenziedfollowers","ab_cadreofflesh","ab_motherscall"]
+    },
+    {
+        "id": "md_gergorigula",
+        "name": "Gregori Gula",
+        "source": "creature_caster",
+        "tags": {},
+        "contextdata": {            
+            "unarmed_penalty_remove": {},
+            
+            "keyword_ignore": {"value": ["kw_gas"]}  ,   
+            "add_ignore_mods": {"modifiers": ["off-hand_weapon"]} ,
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Gregori Gula cannot have Battlekit.",
+                "glossary": [
+                    {"val": "Black Grail", "id": "kw_blackgrail"}
+                ]
+            }
+        ],
+        "lore": [       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                       
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The Gregori Gula are rare, winged predators - gaunt, angelic abominations draped in rotting flesh and hiding a myriad of waiting mouths. Unlike the mindless thralls, they stalk prey with patience, each kill chosen with eerie precision. When struck down, they do not die, but collapse into a dormant cocoon of necrotic tissue, seeping toxins and viral remnants into the battlefield. If a thrall ventures too close, it is consumed, and the Gula rises again, unfurling its wings in a storm of infectious gas that cripples all nearby. The only solution is fire and absolute destruction, for so long as even a trace remains, the Gregori Gula will endure."
+                    }
+                ]
+            }
+        ],
+        "team": "hell",
+        "stats" : {            
+            "movement": 9,
+            "armour": 0,
+            "melee": 2,
+            "movetype": 1,
+            "potential": 0,
+            "base": [60]
+        },
+        "keywords" : ["kw_blackgrail","kw_infiltrator","kw_fear"],
+        "abilities" : ["ab_plagueriddenflesh","ab_dormanthunger","ab_gnashingandwailing"]
+    },
+    {
+        "id": "md_helltick",
+        "name": "Hell Tick",
+        "source": "core",
+        "tags": {"dontshow": true},
+        "contextdata": { 
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Hell Ticks do not have any Battlekit."}
+        ],
+        "lore": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Hell Ticks infest No Man’s Land. Creatures of monstrous size with a voracious appetite for blood. Infestation follows wherever the path of the Beast cuts through the land."
+            }  ],
+        "team": "scenario",
+        "stats" : {            
+            "movement": 10,
+            "base": [25],
+            "melee": 1,
+            "armour": 0,
+            "movetype": 0,
+            "potential": 2
+        },
+        "keywords" : [],
+        "abilities" : ["ab_mandibles","ab_poisoned"]
+    }
+]

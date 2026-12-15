@@ -1,0 +1,334 @@
+[
+    {
+        "id": "fc_ironsultanate",
+        "source": "core",
+        "tags": {
+            "url_custom": "iron-sultanate"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_sultanate"}
+        },
+        "name": "Iron Sultanate",
+        "team": "faithful",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "When the Infidels opened the thrice-cursed Gate to Jahannam, unleashing Gog and Magog upon Those Who Believe, it seemed that all was lost and Shay ān would emerge victorious over Dunya. But the Creator of the Universe came to the aid of the Believers, and as had been written, the great Iron Wall of Dhu al-Qarnayn manifested itself in the lands ruled by the Sultan of Rûm."
+            }, 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A call was sent to Those Who Believe righteously, and over the coming decades, the migration of all Believers, second in importance only to the Hijrah of the Prophet himself, took place across Europa, Asia, and Africa. Millions perished on the road and at sea, for the Heretics and their Shayān lords swarmed them as locusts swarm fields of ripe sesame, devouring them and raising vile monuments and statues from their limbs and heads, so they could not be buried as is decreed in the Holy texts. Yet once all those who survived the journey had come, the mighty Gates of al-Qarnayn were closed, and the Great Sultanate of the Invincible Iron Wall of the Two Horns that Pierce the Sky was formed."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The assaults of the slaves of Jahannam against the Sultanate have never ceased since. Each day, new martyrs are mourned as they defend the Wall and confront the Heretics who have overcome its defences. Within the walls, lost knowledge flourishes, and from mosques of white marble and gold, the muezzin call, summoning the Believers to pray for the Sultan’s army as it struggles to protect the lands within the wall and defend the caravan trails that provide the Sultanate with vital trade goods."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The protection of the Iron Wall has had an extensive influence on the Sultanate’s way of war. The conscripted Azebs are experts at feigned flight and skirmish, while the loping Lions of Jabir harass the enemy flanks. All the while, the superb artillery of the Sultan bombards the enemy as they make their tortuous journey across a battlefield littered with traps set by the skilled Sappers. When they reach the ranks of the righteous, the Janissaries, the Sultan’s elite household troops, close in and finish the enemy with a devastating counter-charge led by their iron-willed officers. Dreaded Assassins from Alamut prowl in the winds of time, striking at enemy elites and leaders, while the Alchemists of the House of Wisdom unleash devastating weapons made deadly by their elemental mastery, capable of overcoming the defences of virtually any foe."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Beyond the Iron Wall, forces of the Sultan operate in small, mobile companies, each with a particular mission to accomplish. They hunt down apostates that have gone to serve Shay ān, look for relics from the time of the prophets, and seek to recover lost treasures and books of knowledge from the ruins of fallen Caliphates. Though an understanding between the Church and the Sultanate exists, the commanders of these expeditions will tolerate no interference and do not hesitate to crush those who would hinder their mission. Resentment against the Infidels who released Gog and Magog runs deep in the Sultanate, and matters of honour are swiftly resolved with duels to the death. Woe to those who dare to hinder the mission of Those Who Believe."
+            }
+        ],
+        "rules": [],
+        "options": []
+    },
+    {
+        "id": "fc_newantioch",
+        "source": "core",
+        "tags": {
+            
+            "url_custom": "new-antioch"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_antioch"}
+        },
+        "name": "The Principality of New Antioch",
+        "team": "faithful",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "For over three hundred years, the Principality of New Antioch has stood defiantly as the focal point of the Church and the Faithful at the very edge of the shadow cast by the Gate of Hell. It is the Home of All Our Hopes, a bulwark against Heretic forces and the first defence against the Devil’s might. Should New Antioch fall, all of the Levant will be lost. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "War has never left this corner of the world. The ancient city of Antioch was destroyed by a mysterious demonic weapon in the year 1545, but the Faithful never gave up their positions in the ruins. Despite the lethal demonic essence emanating from the crater that was left behind, the garrison held on, even as mighty Constantinople fell to the legions of Kimaris, Marquis of Hell."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Before it was destroyed, the ancient city of Antioch was always the first line of defence against the Heretic forces. Thus, it is no wonder that in 1559, the Sword Congress of Vienna decreed the reconstruction and fortification of the city, mandating that all Faithful nations deliver a yearly tithe to New Antioch."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "This levy is rarely in the form of coin; instead, endless supply trains of foodstuffs, tools, ammunition, weaponry, machinery, skilled workers, and engineers arrive from across Europa and the Mediterranean Sea, as well as the African dominions. Keeping the supply routes open is a constant game of cat and mouse, as Heretic infiltrators and raiders harry the caravans and ships that allow the Principality to exist."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "New Antioch has grown to be the most vital fortress-city in the world, both the Sword and the Shield of Europa and Africa. Princes of the Church and leaders of the domains who oppose Hell understand that it is better to fight their battles against the Heretics far away from their heartlands. To this day, New Antioch has withstood eight great sieges, and its famed walls, with their seventy-seven mighty towers, have never been breached. This is partly due to hundreds of anchorites, metallic battle shrines with devotees entombed within them, embedded into the walls, keeping a vigilant watch day and night. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Above all, it is the volunteers who rally under the Banner of Christ that ensure the continuous existence of the Principality. The streets of New Antioch resound with hundreds of languages and dialects. Polish-Lithuanian hussars brush shoulders with the last remnants of the Varangian Guard. At the same time, street preachers from Éire exhort the soldiery of Abyssinia to lay down their lives for the cause. One might even witness the solemn procession of Church Engineers, carrying their latest invention to be tested on the front lines. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Factories belch out black smoke as newly constructed tanks roll out of the workshops. Day and night, foundries blaze with the fiery flow of molten metal to keep the artillery battalions, the pride and joy of New Antioch, at full strength. In the city’s techno-laboratories, the Church toils away creating superhuman Communicants empowered by the cloned flesh and blood of the Redeemer. Thousands of workers sacrifice their lives in horrific accidents and crushing overwork each year. Towering monuments honouring their sacrifices stand throughout the city."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Despite all these preparations, it is a grim reality that New Antioch could never withstand a full-scale onslaught from the combined Heretic forces. It is only thanks to the ferocious and bloody internal conflict among the devils that the Principality is still standing. The archdevils and princes of Hell constantly bicker and plot against each other. Rarely does one of them gain supremacy long enough to mount a full-scale invasion. The war has spanned centuries, with decades of uneasy lulls between great battles, yet the rulers of Hell are immortal, and to them the war is still in its infancy. They are beings that predate time itself and wish to savour the agony of the mortals who die in the millions. Thus, the Great War rages on, marked by long years of silence, only to be shattered by sudden, ferocious assaults."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "In recent years, the Duke has dispatched small forces into the tortured landscape of No Man’s Land, the desolate stretch between New Antioch and the Heretic domains. There they seek to gather intelligence, search for artefacts of power, raid Heretic forces, secure strategic strongpoints, and loot the battlefields for the wealth of coin and weaponry lost over the centuries."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Granted only a commission from the Duke, these warbands must raise their own funds and muster their own forces. The lure of holy relics, vast riches, and worldwide renown ensures a steady supply of ambitious leaders willing to risk all in the crucible of war. Competition for loot, supplies, artefacts, and information is fierce. These warbands often come to blows, not just with Heretical forces, but also with rival factions and crazed Trench Pilgrims."
+            }
+        ],
+        "rules": ["rl_newantiochfireteam"],
+        "options": []
+    },
+    {
+        "id": "fc_trenchpilgrim",
+        "source": "core",
+        "tags": {
+            "url_custom": "trench-pilgrims"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_pilgrim"}
+        },
+        "name": "Trench Pilgrims",
+        "team": "faithful",
+        "description":  [
+            {
+                "tags": {},
+                "content": "As the war rages against the minions of Hell, strange visions torment the Faithful across the globe. Men and women touched by Heaven receive glimpses of divine mysteries, and revelations are bestowed upon them by the messengers of God. Sisters of the Holy Orders are marked by stigmata and take up the sword and the cross, as instructed by the angels. Those who have transgressed seek to atone for their sins by taking as many followers of the Devil as possible with them into the afterlife."
+            },
+            {
+                "tags": {},
+                "content": "So they come, the mad and the maimed, the God-touched and the guilt-ridden, all gathering around Prophets and Prophetesses, forming Trench Pilgrim Processions. These disorganised groups follow the prophets of the Lord unto the front lines and fight with unrivalled zeal, throwing themselves against the Heretics. They arm themselves with anything they can get their hands on, from antique muskets to scourges and Molotov cocktails."
+            },
+            {
+                "tags": {},
+                "content": "The Holy See does not officially sanction Pilgrims, but the Church still blesses the crusades of the Faithful. Pilgrim Processions are a common sight on the battlefields, charging across No Man’s Land in suicidal assaults against the Heretics. They are guided by the visions of the Prophets and Prophetesses who lead them, and urged on by the whips of Castigators – tasked with instilling the fear of God in their troops."
+            },
+            {
+                "tags": {},
+                "content": "Most Pilgrims are men and women with little military training, but when they don the iron capirote of a Trench Pilgrim, their minds are fortified and their resolve is unyielding. With fear stripped away, they charge into battle, undeterred even by demons from the deepest Bolgias of Hell. Those who fall in battle may discover that their mission is not yet at an end. Sometimes the Seventh Meta-Christ will deem a fallen Pilgrim worthy and bring them back as a Martyr-Penitent. These warriors are halfway between Heaven and Earth, able to fight once more and feel no pain from bullet or bayonet thrust."
+            },
+            {
+                "tags": {},
+                "content": "Rarer and more dangerous are the Stigmatic Nuns, holy sisters who manifest wounds to match those of the Third Meta-Christ, whom the Nuns venerate. They excel in close-quarters combat, for each bleeding wound they suffer makes them stronger, not weaker. Their devotion to suffering, as their Lord once did, grants them strength and endurance beyond that of mere mortals. Armed with swords and pistols, they charge across No Man’s Land, heedless of danger, praying to receive wounds for the Redeemer, which will transform them into the very Vengeance of the Lord."
+            },
+            {
+                "tags": {},
+                "content": "Ecclesiastic Prisoners are driven in front of the Trench Pilgrims, captured enemies of the True Faith or volunteer sinners. Each is strapped with a high explosive, which is detonated once they reach enemy lines. They dash across the killing grounds, hoping to survive the blast somehow and escape, or take as many followers of Lucifer with them as they can, depending on their convictions."
+            },
+            {
+                "tags": {},
+                "content": "A War Prophet is often ably supported by a second-in-command called a Castigator, a veteran of war pilgrimages who is entrusted with maintaining discipline and spiritual purity of the Procession."
+            },
+            {
+                "tags": {},
+                "content": "Each Trench Pilgrim of the warband takes a solemn vow to submit themselves to a Castigator’s authority and discipline, be it applied by either word or a lash. As a sign of this duty,Castigators often carry multithonged war scourges as both the symbol of their office and as a tool of chastisement. Consequently, many Pilgrims carry scars and whipmarks as proof of their Castigator’s zeal."
+            },
+            {
+                "tags": {},
+                "content": "Communicants of the Trench Pilgrim processions are not the creations of the carefully- controlled official Mendelist operated Communicants Programme. Instead, they are made in unsanctioned laboratories built by the Pilgrims themselves, where they use shady black market sources of the blood and flesh of the Meta-Christ in order to feed their own volunteers. While most of the willing perish, unable to contain the divine corpuscles within their frail bodies, the successful Communicants are a sight to behold. Huge warriors with superhuman strength, and utter devotion to their cause, with such a clarity of holy vision that they need no eyes to perceive the world."
+            }
+        ],
+        "rules": [],
+        "options": []
+    },
+    {
+        "id": "fc_hereticlegion",
+        "source": "core",
+        "tags": {
+            
+            "url_custom": "heretic-legion"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_heretic"}
+        },
+        "name": "Heretic Legion",
+        "team": "hell",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A shroud of darkness blankets the world. Smoke and brimstone spew from the yawning Gates of Inferno, enveloping the lands where people have abandoned God and openly wage war against His Creation. It is a grim reality that a full third of humanity has bent its knee before the idols of Hell. The main satanic military force on Earth are the Heretic Legions, raised from amongst these citizens of the damned."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Spies are sent into Hell’s domains under special absolution by the Cardinal Protector. Most are caught, never to be seen again, save for some whose eternally screaming heads are returned to New Antioch, branded with bleeding runes that mock the Holy Trinity."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Yet some do make it back to the light, whispering of the horrors they have witnessed: of firstborn cast into the mouths of the burning statues of Baal and human flesh sold by the pound in dreadful markets. They speak of the great idols of the Golden Calf and rapturous men and women who prostrate themselves before them. Inverted pyramids and towers plunge into the depths of these cities, built of iron and black stone. Within these pits stand sacrificial altars where weeping captives are slowly sliced to death over agonising days and weeks with wicked knives made of infernal basalt. Cathedrals to the princes of Hell hang from grand arches of volcanic stone, while the condemned are crucified on hundreds of upside down crosses."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Accounts speak of sprawling factories made of mutilated flesh and metal, their forges yielding endless munitions for the ongoing war. Guided by the teachings of Tartarus’ smiths, alchemists toil over colossal weapons and armoured warmachines, wielding the forbidden secrets of their patrons’ metallurgy to forge instruments of death and suffering beyond the grasp of any human engineer. Once proud cities of Earth, where churches have been toppled and entire populations subjugated, are now dedicated towards bringing down the very Throne of Heaven."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Amongst the forsaken citizens who endure within the earthly domains of Hell, the greatest status is afforded to the soldiers fighting in the Great War. But joining the elite units of the army of damnation is no easy task. Those who wish to win a place amongst the Heretic Legions must make an unholy pilgrimage to the burning bronze Gates of Hell, where even from leagues away, the infernal heat sears both flesh and spirit until the pain becomes unbearable. In the Valley of Tears, the great road that leads to the Gate, paved with wailing souls and lamentations, is littered with endless mounds of charred bodies. Many are still half-alive, writhing in agony, trapped in a grotesque twilight between life and death, their wickedness deemed insufficient. These discarded souls are doomed to writhe in agony until the Day of Judgement."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Those who make it within sight of Hell’s Maw are considered worthy and are initiated into the Legions, taking unbreakable vows that chain them into darkness for all eternity, their bodies branded with the mark of the demon lord that has claimed them. The Armouries of Hell then equip them for battle, and Heretic Priests beckon forth new supplicants as dictated by the whispers of the archdevils. Thus, a new Heretic Legionnaire is born. They hail archdevils as their masters and are thus damned."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Yet there are some who push further on: to the very Gate itself and beyond. Their very flesh ignites, never to recover, but those with the blackest souls can enter the Inferno itself. Amongst those, the Anointed are especially revered amongst the Legions. They are the paragons of unhinged brutality – men and women of colossal vigour and unyielding devotion. Having tread the accursed path to the shores of the Lake of Eternal Flame, where the damned wither and contort in ceaseless torment, the Anointed emerge forever scarred by the embrace of abyssal fires. The blackened and burnt flesh of the Anointed will never heal, but in exchange, they are granted the right to wear heavy Gehenna armoured suits and gain strength to wield weapons that a normal man could barely lift. It is said that glancing into their eyes, one can see the reflection of the very flames of Hell, forever etched in their vision."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Though the vast bulk of the Heretic Legions are made of mortal humans, Hell often sends their own abhorrent progeny to reinforce their mortal foot soldiers: nightmarish War Beasts made of captured and possessed creatures, and dreaded Artillery Witches who act as mobile artillery, supporting lightning assaults."
+            }
+        ],
+        "rules": [],
+        "options": []
+    },
+    {
+        "id": "fc_cultoftheblackgrail",
+        "source": "core",
+        "tags": {
+            "url_custom": "cult-of-the-black-grail"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_blackgrail"}
+        },
+        "name": "Cult of the Black Grail",
+        "team": "hell",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Typhus, malaria, typhoid, smallpox, yellow fever, pneumonia, trench fever, Markisian disease, and countless others ravage the trenches and battlefields of the Great War. Yet they all pale in comparison to the most dreaded of them all, the Black Grail."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Beelzebub, Lord of the Flies, stands apart from the other lords of Hell who work through their mortal followers. When he rises to supremacy in the endless power struggles of the archfiends, the Prince of Decay does not scheme – he unleashes his deadliest curse."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Infused with demonic essence from the bowels of the seventh layer of Hell, Beelzebub’s putrid fortress spews forth a torrent of hell-flies, scorpions, locusts, and other Infernal insects. The Hellgate opens, unleashing a tidal wave of foulness that flows across the land at startling speed, consuming everything in its path and leaving indescribable horror in its wake. For nine days, the swarm rampages unchecked, until it turns upon itself in its own insatiable hunger."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Black Grail is indiscriminate in its hatred of all living things. Its infections seep into any living flesh, twisting it with tumours, boils, and weeping pustules. In its wake, puddles and ponds of melted flesh remain, while endless mouths scream in agony. The Black Grail destroys the body but leaves the mind intact, trapped to endure its torment. The scientist-priests of the Church and the Alchemists of the Sultanate tirelessly search for a way to inoculate their people against this most loathsome of plagues, but to no avail. The only answer lies in the flames. Infected settlements are purged with speciallyconstructed flamethrower tanks, their weapons fuelled with holy anointing oil."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If this is not done swiftly, or the countermeasures fail, a fate worse than death awaits. The bodies of men, horses, dogs, insects, and every creature infected by the Black Grail rise once more, driven by a demonic  will. Not alive, not dead, they become vessels of corruption, spreading their master’s plague ever further. They form warbands, seeking to infect any life they encounter. They gather loot and grisly trophies, offering them to the idols of Beelzebub they erect. Thus, the Cult of the Black Grail mocks the devotions of the Faithful and their prayers."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "At the head of these warbands stand the knights of the Order of the Fly, depraved men and women who embrace the Black Grail and whose devotion Beelzebub finds sufficient. They are granted weapons, armour, and equipment corrupted by the archfiend’s touch in exchange for sacrifices brought to the altars of Beelzebub. The warbands build these wherever they go: grotesque structures of horror, crafted from the remains of their victims, shaped into monstrous flies."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "To lead his tainted legions of Grail Thralls, Beelzebub needs capable commanders and a devoted clergy to spread the ecstatic blasphemy of his kingdom on Earth. To achieve this, Beelzebub has organised his followers into a strict hierarchy, ensuring his will is done. The Order is divided into military and ecclesiastic wings, with the enthroned Lord of the Flies reigning over all. He is both god and king to his followers, an object of worship and dread, for he holds absolute power over all infected with the Black Grail, and is known to elevate or punish his servants according to his diabolical whims."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "There are many titles and ranks an ambitious Plague Knight may strive for. Grand masters and mistresses of the Black Grail serve as marshals, each commanding seneschals of Decay, who lead entire field armies in their name. Specialised forces can be led by knight companions of Gluttony or commanders of the Rotten Cross, and are granted special powers to carry out their tasks and duties."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Within the ecclesiastic wing of the Order, countless roles exist for those who perform the Cult’s unholy ceremonies and oversee the vast endeavour of dismantling and transporting cathedrals, mosques, synagogues, temples, and other places of worship. These holy structures are taken to Ekron, where they are defiled and remade into blasphemous shrines devoted to the worship of decay. Each member bears a rank and title suited to their task. Plague almoners administer special strains of the Black Grail to those deemed worthy of initiation. Procyonis sacristas guard the Order’s foul relics. Bubonic visitors carry news and communications to Beelzebub himself. Pustulators seek out saints who could be corrupted and swayed to join the Order. Beyond these, endless others toil in rot and ritual."
+            } 
+        ],
+        "rules": ["rl_infectionmarkers","rl_grailmorale","rl_theorderofthefly"],
+        "options": []
+    },
+    {
+        "id": "fc_courtofthesevenheadedserpent",
+        "source": "core",
+        "tags": {
+            
+            "url_custom": "court-of-the-seven-headed-serpent"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_thecourt"},
+            "faction_rule_option": {},
+            "mult-captain": {}
+        },
+        "name": "Court of the Seven-Headed Serpent",
+        "team": "hell",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Jutting from the eternally belching plumes of stinking, corrosive smoke rises the accursed Iron City of Dis. Atop its shrieking, blackened keep sits the Infernal War Council, a gathering of seven of the most wicked, cunning, and diabolical archdevils in existence. Known as the Court of the Seven-Headed Serpent, each Head of the Serpent embodies one of the Seven Deadly Sins. Together, their decrees shape the course of the Great War, overseeing Hell’s relentless campaign against Creation on Earth and commanding all Infernal forces in service of the hierarchy."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "In the twisted, treacherous, and changing politics of Hell, even the mightiest of devils rarely hold their seat on the great War Council of the Court for long. Towering statues of the Heads of the Serpent, representing Wrath, Envy, Lust, Pride, Sloth, Gluttony, and Greed, are erected by slavering work gangs of Yoke Fiends, only to be torn down and crushed into rubble as new devil lords claw their way to power, trampling their rivals beneath them."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The hierarchy of the Court is anything but stable. Countless envious pretenders scheme against the Heads of the Serpent, each vying to seize their place and claim the glory and prestige of such a lofty position. Only Mammon is said to have held an almost unbroken reign of power as the Serpent Head of Greed for the entire Great War. The other positions have seen a bewildering parade of dukes, marquises, margraves, barons and baronesses, paramounts, princes, lords and ladies, earls, and countless other high nobles rise and fall in their eternal machinations for influence and power."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "This relentless cycle of political ascension followed by utter ruin is mirrored among their mortal followers on Earth. In turn, the strength of a demon waxes and wanes with the number of mortal followers they can corrupt to their cause. The Council operates by majority vote, often decided by the slimmest of margins. It takes little for an ambitious Prince or Princess of Hell to amass enough enemies to be deposed, have their wings torn, and their power stripped away. Cast down, they are forced to claw their way up from the depths once more, their rivals’ jeers stinging like venom. While Beelzebub is the most powerful devil of Gluttony, the Lord of the Flies scorns his rightful place at the Court, waging his war against Creation through his Black Grail. This leaves his seat vacant, causing the lesser fallen angels to squabble for the prize of the Throne of Hunger."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "At the command of the Court, warbands assemble at the Hellgate, ready to strike out and blight the world. Yoke Fiends muster under the banners of their Praetors and Sorcerers. The shattered forms of the Hell Knights are forced into their suits of armour, emerging from fiery tombs where their bodies lie crushed beneath massive, ever-turning slabs of black basalt while they are not serving in the war effort."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Desecrated Saints are brought forth to serve as unholy war altars, their very presence corrupting and perverting the land they traverse. Ahead of the warbands swarm Pit Locusts, the clatter of their wings heralding the Court’s approach, their venomous stings leaving burns that cannot be healed. When deathly omens stain Hell’s burning sky and black stars align, a Hunter of the Left-Hand Path will join a warband as they emerge from the Mouth of Hell."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Most warbands march behind the Wretched, mortal slaves of the Court, lashed onward by the merciless whips of the Yoke Fiends. As they march to join the Great War, joyous and triumphant music played by unseen hands echoes through the air, for taking part in one of these hunts is considered a great Warband privilege within Sheol."
+            }
+        ],
+        "rules": ["rl_noblesofthecourt","rl_goeticpowers","rl_goeticabilities","rl_goeticspells"],
+        "options": [
+            {
+            "ref_id" : "ot_courtsins",
+            "name" : "Seven Deadly Sins",
+            "description" : [                
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "Before you recruit any models you must choose which of the Seven Deadly Sins your Warband is dedicated to. You can choose either Wrath, Envy, Lust, Pride, Sloth, Gluttony, or Greed.",
+                        "glossary": [
+                            {"val": "GOETIC", "id": "kw_goetic"}
+                        ]
+                    }
+            ],
+            "category" : "type",
+            "type" : "text",
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "factionrule",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {
+                                "item": "tags",
+                                "value": "court_sin",
+                                "equals": true,
+                                "strict": true,
+                                "istag" : true,
+                                "tagvalue": ""
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        }
+        ]
+    }
+]

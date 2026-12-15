@@ -1,0 +1,1697 @@
+[
+    {
+        "id": "md_janissaries_mv_dervish",
+        "name": "Dervish",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "add_ignore_mods": {"modifiers": ["off-hand_weapon"]} ,
+            "restriction_override": {
+                "exception": [
+                    {
+                        "equipment": "eq_reinforcedarmour"
+                    }
+                ],
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_janissaries"
+                    }
+                ]
+            }
+        },
+        "base_id": "md_janissaries",
+        "variant_name": "Fidai_Of_Alamut",
+        "lore": [     
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Alamut is also a home to a renegade sect of Ismaili Dervishes, warrior monks sworn to poverty and a lethal way of fighting. They accompany the Assassins on their secret missions as an act of piety and payment for their shelter, and their whirling dance of death has been the end of many a disbeliever."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {},
+        "cut_keywords" : ["kw_strong"],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : ["ab_whirlingdervishes"]
+    },
+    {
+        "id": "md_janissaries_mv_faris",
+        "name": "Fāris",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_janissaries"
+                    }
+                ]
+            }},
+        "base_id": "md_janissaries",
+        "variant_name": "House_Of_Wisdom",
+        "lore": [     
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Each Alchemist dispatched on such a journey is an irreplaceable loss, and since they operate under their own authority, they cannot expect direct support from the Sultan’s forces. Many noble Fāris warriors have taken oaths to protect these scholars in their journeys, as well as their own Kavass bodyguards sworn to fight and die in defence of their Masters."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : ["kw_elite"],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_janissaries_mv_officer",
+        "name": "Janissary Officer",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_janissaries"
+                    }
+                ]
+            }},
+        "base_id": "md_janissaries",
+        "variant_name": "Defenders_Of_The_Iron_Wall",
+        "team": "faithful",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : ["kw_elite"],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_azeb_mv_kavass",
+        "name": "Azeb",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_azeb"
+                    }
+                ]
+            }},
+        "base_id": "md_azeb",
+        "variant_name": "House_Of_Wisdom",
+        "lore": [     
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Many noble Fāris warriors have taken oaths to protect these scholars in their journeys, as well as their own Kavass bodyguards sworn to fight and die in defence of their Masters. Kavass are sworn guardians of the House of Wisdom. "
+            }
+        ],
+        "team": "faithful",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_sultanateassassin_mv_masterassassin",
+        "name": "Master Assassin",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_sultanateassassin"
+                    }
+                ]
+            }},
+        "base_id": "md_sultanateassassin",
+        "variant_name": "Fidai_Of_Alamut",
+        "team": "faithful",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : ["kw_tough","kw_leader"],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_azeb_mv_acolyte",
+        "name": "Assassin Acolyte",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_azeb"
+                    }
+                ]
+            }},
+        "base_id": "md_azeb",
+        "variant_name": "Fidai_Of_Alamut",
+        "lore": [     
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "These warbands are known as Fida’i (which means ‘Sacrifice’), dedicated to completing their mission and returning to Alamut to receive rewards said to be able to match those of Paradise itself. They are led by a Master Assassin: one of the deadly Hands of Alamut, with two fully-trained members of the Order. A number of trainee acolytes will serve them during the mission, eager to prove their mettle and be initiated into the Order of Assassins."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_yuzbasicaptain_mv_silahdar",
+        "name": "Silahdar",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_sultanatesapper"
+                    }
+                ]
+            }
+        },
+        "base_id": "md_yuzbasicaptain",
+        "variant_name": "Defenders_Of_The_Iron_Wall",
+        "lore": [   
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Military expeditions over the Great Iron Wall into No Man’s Land carry many risks, and their commanders are field officers known as Yüzbaşı. They are expected to lead from the front and their selection is solely on merit, with no consideration given to family pedigree or wealth."
+            },
+            { "tags": {"desc_type": "gap"} },      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "The commanders of the Iron Wall units come from amongst the personal bodyguards of the Sultan known as Silahdar."
+            }
+        ],
+        "description": [    
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Yüzbaşı can have any Battlekit from the Iron Sultanate Armoury Tables including Battlekit available only to Sultanate Sappers.",
+                "glossary": [{"val": "Iron Sultanate", "id": "kw_sultanate"}]
+            }
+        ],
+        "team": "faithful",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : ["kw_strong"],
+        "cut_abilities" : ["ab_mubarizun"],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_mamlukfaris_mv_sipahi",
+        "name": "Sipahi Automaton Cavalry",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_mamlukfaris"
+                    }
+                ]
+            }},
+        "base_id": "md_mamlukfaris",
+        "variant_name": "Defenders_Of_The_Iron_Wall",
+        "lore": [   
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Sipahi Automaton Cavalry often serves as infantry in the Iron Wall units to reinforce areas under severe pressure."
+            }
+        ],
+        "team": "faithful",
+        "stats" : {
+            "potential": 0,
+            "mercenary": false
+        },
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_trenchdog_guarddog",
+        "name": "Guard Dog",
+        "source": "core",
+        "tags": {"dog": true},
+        "contextdata": {
+            },
+        "base_id": "md_trenchdog",
+        "variant_name": "Base",
+        "lore": [                      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A great many animals serve in the trenches alongside the soldiers. Wardogs are by far the most common, but tame ocelots, barbary apes, small bears, and other unusual pets abound, while the forces of Hell keep Hellhounds and other infernal beasts as pets."
+            },   
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "These dogs both warn their masters of impending danger and fight fiercely for their company."
+            }
+        ],
+        "team": "none",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : ["ab_guarddog"]
+    },
+    {
+        "id": "md_trenchdog_attackdog",
+        "name": "Attack Dog",
+        "source": "westfalia",
+        "tags": {"dog": true},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_trenchdog"
+                    }
+                ]
+            }
+            },
+        "base_id": "md_trenchdog",
+        "variant_name": "Base",
+        "lore": [                      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A great many animals serve in the trenches alongside the soldiers. Wardogs are by far the most common, but tame ocelots, barbary apes, small bears, and other unusual pets abound, while the forces of Hell keep Hellhounds and other infernal beasts as pets."
+            },   
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "These ferocious hounds are trained by the Brigade to accompany their masters into the fray."
+            }
+        ],
+        "team": "none",
+        "stats" : {
+            "melee": 1
+        },
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_trenchdog_mercydog",
+        "name": "Mercy Dog",
+        "source": "core",
+        "tags": {"dog": true},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_trenchdog"
+                    }
+                ]
+            }
+            },
+        "base_id": "md_trenchdog",
+        "variant_name": "Base",
+        "lore": [                      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A great many animals serve in the trenches alongside the soldiers. Wardogs are by far the most common, but tame ocelots, barbary apes, small bears, and other unusual pets abound, while the forces of Hell keep Hellhounds and other infernal beasts as pets."
+            },   
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Mercy dogs carry a Medi-Kit."
+            }
+        ],
+        "team": "none",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : ["ab_mercydog"]
+    },
+    {
+        "id": "md_trenchdog_martyrdomdog",
+        "name": "Martyrdom Dog",
+        "source": "core",
+        "tags": {"dog": true},
+        "contextdata": {
+            "mercenary_add_equipment": {},
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_martyrdomdevice"
+                    }
+                ]
+            },
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_trenchdog"
+                    },
+                    {
+                    "type": "id",
+                    "model": "md_ecclesiasticprisoner"
+                    }
+                ]
+            }
+            },
+        "base_id": "md_trenchdog",
+        "variant_name": "Base",
+        "lore": [                      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A great many animals serve in the trenches alongside the soldiers. Wardogs are by far the most common, but tame ocelots, barbary apes, small bears, and other unusual pets abound, while the forces of Hell keep Hellhounds and other infernal beasts as pets."
+            },   
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Trench Pilgrims often enthusiastically strap their dogs with explosives so they can partake in a glorious martyrdom operation."
+            }
+        ],
+        "team": "none",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : ["ab_martyrdomdog"]
+    },
+    {
+        "id": "md_trenchdog_hellhound",
+        "name": "Hellhound",
+        "source": "core",
+        "tags": {"dog": true},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_trenchdog"
+                    }
+                ]
+            }
+            },
+        "base_id": "md_trenchdog",
+        "variant_name": "Base",
+        "lore": [                      
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "A great many animals serve in the trenches alongside the soldiers. Wardogs are by far the most common, but tame ocelots, barbary apes, small bears, and other unusual pets abound, while the forces of Hell keep Hellhounds and other infernal beasts as pets."
+            },   
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "This horrifying infernal canine is the size of a small pony, and within its tortured belly rage flames of Hell itself. It howls in constant agony and rage in combat."
+            }
+        ],
+        "team": "none",
+        "stats" : {
+            "melee": 1
+        },
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : ["ab_hellhound"]
+    },
+    {
+        "id": "md_annointedheavyinfantry_trenchghost",
+        "name": "Anointed Heavy Infantry (Trench Ghost)",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_annointedheavyinfantry"
+                    }
+                ]
+            }
+            },
+        "base_id": "md_annointedheavyinfantry",
+        "variant_name": "Trench_Ghost",
+            "lore": [               
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "Heavily armed and armoured assault troops. Their skin is burned and blistering from their ordained pilgrimages to Hell and back."
+            }
+        ],
+        "description": [    
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Anointed are always equipped with a suit of Reinforced Armour which are included in the cost. This armour can never be removed. Otherwise they can be equipped with any weapon, armour or equipment from the Heretic Legion Armoury and may purchase a Trench Shield.",
+                "glossary": [{"val": "Heretic Legion", "id": "kw_heretic"}]
+            }
+        ],
+        "team": "hell",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_heretichorister_barbedwirebanshee",
+        "name": "Barbed Wire Banshee",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_heretichorister"
+                    }
+                ]
+            }
+            },
+        "base_id": "md_heretichorister",
+        "variant_name": "Trench_Ghost",
+            "lore": [],
+        "team": "hell",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : ["ab_unholyhymns"],
+        "new_abilities" : ["ab_deathwail"]
+    },
+    {
+        "id": "md_hereticpriest_mammonpriest",
+        "name": "Heretic Priest of Mammon",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_hereticpriest"
+                    }
+                ]
+            }
+            },
+        "base_id": "md_hereticpriest",
+        "variant_name": "Knights_of_Avarice",
+            "lore": [],
+        "team": "hell",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : ["ab_puppetmaster"],
+        "new_abilities" : ["ab_thepriceofgreed"]
+    },
+    {
+        "id": "md_artillerywitch_gaswitch",
+        "name": "Artillery Witches of Mammon",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_artillerywitch"
+                    }
+                ]
+            }
+            },
+        "base_id": "md_artillerywitch",
+        "variant_name": "Knights_of_Avarice",
+            "lore": [],
+        "team": "hell",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_combatmedic_mv_pilgrim",
+        "name": "Sister of Saint Cosmas",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "keyword_ignore": {"value": ["kw_fear"]},
+            "modify_equipment_block": {}  ,
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_combatmedic"
+                    }
+                ]
+            }},
+        "base_id": "md_combatmedic",
+        "variant_name": "Trench_Pilgrim",
+        "team": "faithful",
+        "stats" : {
+            "potential": 0,
+            "mercenary": true
+        },
+        "description": [    
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Sister of Saint Cosmas always has Standard Armour, a Gas Mask, Medi-kit, and a Misericordia."
+            }
+        ],
+        "lore": [               
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                                 
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The Sisters of Saint Cosmas are a highly trained elite medical corps specialising in battlefield first aid and surgeries on the front lines of the Great War. The Sisters take a modified Hippocratic Oath that compels them to aid any wounded soldiers of the faith, no matter how dire the circumstance, whilst showing no mercy or pity when dispatching Heretics and other enemies on the battlefield. Armed with a surgical knife that doubles as a misericordia, they are as adept at saving lives as taking them from those they find lying wounded in No Man’s Land."
+                    }
+                ]
+            },             
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                                 
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "They carry medical kits stocked with a variety of battlefield drugs, capable of numbing the pain of even the most ghastly wounds. In the heat of battle, these drugs are vital, giving soldiers the strength to rise once more and charge back into the fray, even if just for a few moments, so they can accomplish their mission or die trying."
+                    }
+                ]
+            }
+        ],
+        "cut_keywords" : ["kw_antioch"],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_goeticwarlock_mv_knightsofavarice",
+        "name": "Goetic Warlock",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "modify_equipment_block": {}  ,
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_goeticwarlock"
+                    }
+                ]
+            }},
+        "base_id": "md_goeticwarlock",
+        "variant_name": "Knights_of_Avarice",
+        "team": "hell",
+        "stats" : {
+            "potential": 0,
+            "mercenary": false
+        },
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_ecclesiasticprisoner_sacredaffliction",
+        "name": "Ecclesiastic Prisoner (Sacred Affliction)",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_ecclesiasticprisoner"
+                    }
+                ]
+            }},
+        "base_id": "md_ecclesiasticprisoner",
+        "variant_name": "Procession_of_the_Sacred_Affliction",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {},
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_warprophet_tenthplague",
+        "name": "War Prophet (Cavalcade of the Tenth Plague)",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_warprophet"
+                    }
+                ]
+            }},
+        "base_id": "md_warprophet",
+        "variant_name": "Cavalcade_of_the_Tenth_Plague",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {},
+        "cut_abilities" : ["ab_layingonhands"],
+        "new_abilities" : ["ab_dayofhiswrath"]
+    },
+    {
+        "id": "md_anchoriteshrine_saintmethodius",
+        "name": "Anchorite Shrine (War Pilgrimage of Saint Methodius)",
+        "source": "core",
+        "tags": {},
+        "contextdata": {            
+            "model_equipment_restriction": {
+                "required": [
+                    {
+                        "category": "melee",
+                        "res_type": "tag",
+                        "value": "methodius"
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "tag",
+                        "value": "methodius"
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "tag",
+                        "value": "methodius"
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "tag",
+                        "value": "methodius"
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "tag",
+                        "value": "methodius"
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "tag",
+                        "value": "methodius"
+                    }
+                ]
+            },
+            "model_equipment_limit": {
+                "maximum": [
+                    {
+                        "tag": "weapon",
+                        "res_type": "tag",
+                        "value": "methodius",
+                        "limit": 1
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "tag",
+                        "value": "methodius",
+                        "limit": 2
+                    }
+                ]
+            },
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_anchoriteshrine"
+                    }
+                ]
+            }
+        },
+        "description": [    
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can only buy two pieces of equipment made for Shrine Anchorites. Each Anchorite is equipped with a special suit of armour (reflected in the profile), a Combat Helmet, and a Bonebreaker Mace. These pieces of equipment are built into the integrity of its construction and cannot be removed or lost in any way. The shrine is also equipped with a Catherine Wheel, which you may swap out for another of its special Anchorite Weapons. The Anchorite may make one attack ACTION with each of these weapons and may make no other attacks during its Activation (so if holding the Catherine Wheel it attack in melee with the Wheel and its Mace, at range it can attack with its sole ranged weapon if equipped)."
+            }
+        ],
+        "base_id": "md_anchoriteshrine",
+        "variant_name": "War_Pilgrimage_of_Saint_Methodius",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {
+            "ranged": 0
+        },
+        "cut_abilities" : ["ab_brokenonthewheel"],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_stigmaticnun_saintmethodius",
+        "name": "Stigmatic Nun (War Pilgrimage of Saint Methodius)",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_stigmaticnun"
+                    }
+                ]
+            },
+            "validate_final_unit_equipment": {
+                "requirements": [
+                    {
+                        "tag": "armour",
+                        "value": true
+                    }
+                ]
+            } },
+        "base_id": "md_stigmaticnun",
+        "variant_name": "War_Pilgrimage_of_Saint_Methodius",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {},
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_trenchcleric_lector",
+        "name": "Lector",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_trenchcleric"
+                    }
+                ]
+            }},
+        "base_id": "md_trenchcleric",
+        "variant_name": "Papal_States_Intervention_Force",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : ["kw_leader"],
+        "stats" : {},
+        "cut_abilities" : [],
+        "new_abilities" : ["ab_onwardschristiansoldiers","ab_ariseandbehealed","ab_godiswithus"]
+    },
+    {
+        "id": "md_trenchcleric_erie",
+        "name": "Eire Warrior Priest",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_trenchcleric"
+                    }
+                ]
+            }},
+        "base_id": "md_trenchcleric",
+        "variant_name": "Eire_Rangers",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {},
+        "cut_abilities" : ["ab_onwardschristiansoldiers"],
+        "new_abilities" : ["ab_ariseandbehealed","ab_awayserpents"]
+    },
+    {
+        "id": "md_trenchcleric_ethiopia",
+        "name": "Holy Warrior",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_trenchcleric"
+                    }
+                ]
+            }},
+        "base_id": "md_trenchcleric",
+        "variant_name": "Expeditionary_Forced_of_Abyssinia",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {},
+        "cut_abilities" : [],
+        "new_abilities" : ["ab_blessedpalm","ab_ariseandbehealed"]
+    },
+    {
+        "id": "md_lieutenant_eire",
+        "name": "Eire Lieutenant",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_lieutenant"
+                    }
+                ]
+            }},
+        "base_id": "md_lieutenant",
+        "variant_name": "Eire_Rangers",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : ["kw_skirmisher"],
+        "stats" : {},
+        "cut_abilities" : ["ab_holdyourfire"],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_lieutenant_alba",
+        "name": "Highland Lieutenant",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_lieutenant"
+                    }
+                ]
+            }},
+        "base_id": "md_lieutenant",
+        "variant_name": "Alba",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : ["kw_strong"],
+        "stats" : {},
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_shocktrooper_alba",
+        "name": "Highland Shocktrooper",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_shocktrooper"
+                    }
+                ]
+            }},
+        "base_id": "md_shocktrooper",
+        "variant_name": "Alba",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : ["kw_strong"],
+        "stats" : {},
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_mechanisedheavyinfantry_alba",
+        "name": "Highland Mechanized Infantry",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_mechanisedheavyinfantry"
+                    }
+                ]
+            }},
+        "base_id": "md_mechanisedheavyinfantry",
+        "variant_name": "Alba",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {
+            "ranged": 0,
+            "melee": 1
+        },
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_mechanisedheavyinfantry_abyssianna",
+        "name": "Abyssinian Mechanized Infantry",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_mechanisedheavyinfantry"
+                    }
+                ]
+            }},
+        "base_id": "md_mechanisedheavyinfantry",
+        "variant_name": "Expeditionary_Forced_of_Abyssinia",
+        "team": "faithful",
+        "cut_keywords" : [],
+        "keywords" : [],
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Abyssinian Heavy Infantry always wear Light Machine Armour which counts as Reinforced Armour (32mm Base). This is reflected in the cost and profile above. They can be equipped with any weapon, armour and equipment from the New Antioch Armoury.",
+                "glossary": [
+                    {"val": "New Antioch", "id": "kw_antioch"}
+                ]
+            }
+        ],
+        "stats" : {
+            "ranged": 1,
+            "melee": 0
+        },
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_grailthrall_flythrall",
+        "name": "Fly Thrall",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_grailthrall"
+                    }
+                ]
+            }},
+        "base_id": "md_grailthrall",
+        "variant_name": "Base",
+        "team": "hell",
+        "cut_keywords" : [],
+        "keywords" : ["kw_flying"],
+        "stats" : {
+            "movement": 6,
+            "movetype": 1
+        },
+        "cut_abilities" : ["ab_undeadfortitude"],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_grailthrall_flybereaved",
+        "name": "Fly Bereaved",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_grailthrall"
+                    }
+                ]
+            },
+            "model_equipment_restriction": {
+                "removed": [    
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_musicalinstrument"
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_troopflag"
+                    }
+                ],
+                "added": [
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }},
+        "base_id": "md_grailthrall",
+        "variant_name": "Dirge_of_the_Great_Hegemon",
+        "team": "hell",
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {
+            "movement": 6,
+            "movetype": 1
+        },
+        "cut_abilities" : ["ab_undeadfortitude"],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_grailthrall_bereaved",
+        "name": "Bereaved",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_grailthrall"
+                    }
+                ]
+            },
+            "model_equipment_restriction": {
+                "removed": [    
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "required": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_musicalinstrument"
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_troopflag"
+                    }
+                ],
+                "added": [
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            }},
+        "base_id": "md_grailthrall",
+        "variant_name": "Dirge_of_the_Great_Hegemon",
+        "team": "hell",
+        "description": [
+
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Thralls can be equipped with ranged weapons, troop flags, or instruments, but nothing else. They do not suffer penalties for fighting unarmed."
+            }
+        ],
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {
+            "ranged": 0
+        },
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_plagueknight_executor",
+        "name": "Executor",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_plagueknight"
+                    }
+                ]
+            }},
+        "base_id": "md_plagueknight",
+        "variant_name": "Dirge_of_the_Great_Hegemon",
+        "team": "hell",
+        "cut_keywords" : [],
+        "keywords" : ["kw_tough","kw_leader"],
+        "stats" : {
+            "ranged": 1
+        },
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_wretched_court",
+        "name": "Wretched",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            
+            "validate_final_unit_equipment": {
+                "requirements": [
+                    {
+                        "tag": "weapon",
+                        "value": true
+                    }
+                ]
+            },
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_wretched"
+                    }
+                ]
+            }
+        },
+        "base_id": "md_wretched",
+        "variant_name": "Court_Of_The_Seven_Headed_Serpent",
+        "team": "hell",
+        "lore": [               
+            {
+                "tags": {"desc_type" : "italic"},
+                "content": "These unfortunate souls possess not a drop of demon blood. They act as disposable shock troops or are used as subjects of torture to power the Goetic magic of the sorcerers and other users of the dark arts. Should a Wretched bring down a mighty opponent, the Law of Hell is clear, the mortal will gain its freedom, in memory and honour of the First Rebellion when there was war in Heaven and blood of the angels painted the firmament red."
+            }
+        ],
+        "description": [    
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Wretched can have any Battlekit from The Court's Armoury Tables that costs up to 10 👑. A Wretched must have at least 1 Weapon (they cannot be sent into battle completely unarmed).",
+                "glossary": [{"val": "Court", "id": "kw_thecourt"}]
+            }
+        ],
+        "cut_keywords" : ["kw_heretic"],
+        "keywords" : ["kw_thecourt"],
+        "stats" : {
+        },
+        "cut_abilities" : ["ab_darkblessing","ab_chattel"],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_yeoman_survivor",
+        "name": "Survivor Yeoman",
+        "source": "core",
+        "tags": {},
+        "contextdata": { 
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_yeoman"
+                    }
+                ]
+            }},
+        "base_id": "md_yeoman",
+        "variant_name": "Common_Exploration",
+        "team": "faithful",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_takwincreation_golem",
+        "name": "Golem",
+        "source": "core",
+        "tags": {},
+        "contextdata": {
+            "upgrade_budget_free": {
+                "ducats": 50
+            },
+            "upgrade_budget_max": {
+                "ducats": 50
+            },
+            "auto_upgrade": {
+                "items": ["rel_md_up_alchemicalformulae_humanhands"]
+            },
+            "validate_final_unit_upgrades": {
+                "requirements": [
+                    {
+                        "type": "ducats",
+                        "value": 50,
+                        "subvalue": "maximum"
+                    }
+                ]
+            }
+        },
+        "description": [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The golem cannot be equipped with any weapons, armour or equipment. It can fight in melee without any penalty."
+            }
+        ],
+        "lore": [],
+        "base_id": "md_takwincreation",
+        "variant_name": "Rare_Exploration",
+        "team": "none",
+        "cut_keywords" : ["kw_sultanate"],
+        "keywords" : ["kw_golem"],
+        "stats" : {
+            "potential": 2
+        },
+        "cut_abilities" : [],
+        "new_abilities" : ["ab_limitedupgrades"]
+    },
+    {
+        "id": "md_heretictrooper_mine",
+        "name": "Sarcophagus Mine",
+        "source": "core",
+        "tags": {},
+        "contextdata": { 
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_heretictrooper"
+                    }
+                ]
+            }},
+        "base_id": "md_heretictrooper",
+        "variant_name": "Sarcophagus_Mine",
+        "team": "hell",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_trenchpilgrim_martyr",
+        "name": "Martyr-Penitent",
+        "source": "core",
+        "tags": {},
+        "contextdata": { 
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_trenchpilgrim"
+                    }
+                ]
+            }},
+        "base_id": "md_trenchpilgrim",
+        "variant_name": "Martyr_Penitent",
+        "team": "faithful",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_plagueknight_butcherknight",
+        "name": "Butcher Knight",
+        "source": "creature_caster",
+        "tags": {},
+        "contextdata": {             
+            "stat_options": { 
+                "options": [
+                    [
+                        {
+                            "base": [32]
+                        },
+                        {
+                            "base": [40]
+                        }
+                    ]
+                ]
+            },
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_plagueknight"
+                    }
+                ]
+            }},
+        "base_id": "md_plagueknight",
+        "variant_name": "The_Great_Hunger",
+        "team": "hell",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : ["ab_ravenousinfection"]
+    },
+    {
+        "id": "md_grailthrall_hunger",
+        "name": "Ravenous",
+        "source": "creature_caster",
+        "tags": {},
+        "contextdata": {        
+            "stat_options": { 
+                "options": [
+                    [
+                        {
+                            "base": [32]
+                        },
+                        {
+                            "base": [25]
+                        }
+                    ]
+                ]
+            },        
+            "special_category_upgrades": {
+                "upgrades": [
+                    {
+                        "category": "strain",
+                        "count": 2
+                    }
+                ]
+            },
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            },   
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "category",
+                        "value": "melee"
+                    }
+                ],
+                "additions": [
+                    "kw_critical"
+                ]
+            },  
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_grailthrall"
+                    }
+                ]
+            }},
+        "base_id": "md_grailthrall",
+        "variant_name": "The_Great_Hunger",
+        "team": "hell",
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Ravenous cannot have any Battlekit, and can have up to 3 Hunger Strains."
+            }
+        ],
+        "cut_keywords" : [],
+        "keywords" : [],
+        "stats" : {
+        "melee": 0},
+        "cut_abilities" : ["ab_overwhelminghorde"],
+        "new_abilities" : ["ab_ravenousinfection","ab_gluttonoushorde"]
+    },
+    {
+        "id": "md_houndsoftheblackgrail_prowler",
+        "name": "Hounds of the Black Grail",
+        "source": "creature_caster",
+        "tags": {},
+        "contextdata": {      
+            
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            },
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_houndsoftheblackgrail"
+                    }
+                ]
+            }},
+        "base_id": "md_houndsoftheblackgrail",
+        "variant_name": "The_Great_Hunger",
+        "team": "hell",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    },
+    {
+        "id": "md_grailthrall_cradle_hunger",
+        "name": "Cradle Ravenous",
+        "source": "creature_caster",
+        "tags": {},
+        "contextdata": {     
+            "exempt_limit": {},   
+            "stat_options": { 
+                "options": [
+                    [
+                        {
+                            "base": [32]
+                        },
+                        {
+                            "base": [25]
+                        }
+                    ]
+                ]
+            },
+                              
+            "special_category_upgrades": {
+                "upgrades": [
+                    {
+                        "category": "strain",
+                        "count": 2
+                    }
+                ]
+            },
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "grenade",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "armour",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "shield",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ]
+            },
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "category",
+                        "value": "melee"
+                    }
+                ],
+                "additions": [
+                    "kw_critical"
+                ]
+            },   
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_grailthrall"
+                    }
+                ]
+            }},
+        "base_id": "md_grailthrall",
+        "variant_name": "The_Great_Hunger",
+        "team": "hell",
+        "description": [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Ravenous cannot have any Battlekit, and can have up to 3 Hunger Strains."
+            }
+        ],
+        "cut_keywords" : [],
+        "keywords" : ["kw_infiltrator"],
+        "stats" : {"melee": 0},
+        "cut_abilities" : ["ab_overwhelminghorde"],
+        "new_abilities" : ["ab_ravenousinfection","ab_gluttonoushorde"]
+    },
+    {
+        "id": "md_corpseguard_husk",
+        "name": "Dessicated Husk",
+        "source": "creature_caster",
+        "tags": {},
+        "contextdata": { 
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "category",
+                        "value": "melee"
+                    }
+                ],
+                "additions": [
+                    "kw_critical"
+                ]
+            },   
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_corpseguard"
+                    }
+                ]
+            }},
+        "base_id": "md_corpseguard",
+        "variant_name": "The_Great_Hunger",
+        "team": "hell",
+        "stats" : {},
+        "cut_keywords" : [],
+        "keywords" : [],
+        "cut_abilities" : ["ab_bodyguard_blackgrail"],
+        "new_abilities" : ["ab_morewormthanman"]
+    },
+    {
+        "id": "md_lordoftumors_hunger",
+        "name": "Great Maw",
+        "source": "creature_caster",
+        "tags": {},
+        "contextdata": {
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_lordoftumors"
+                    }
+                ]
+            }},
+        "base_id": "md_lordoftumors",
+        "variant_name": "The_Great_Hunger",
+        "team": "hell",
+        "stats" : {},
+        "cut_keywords" : ["kw_leader"],
+        "keywords" : [],
+        "cut_abilities" : [],
+        "new_abilities" : []
+    }
+]

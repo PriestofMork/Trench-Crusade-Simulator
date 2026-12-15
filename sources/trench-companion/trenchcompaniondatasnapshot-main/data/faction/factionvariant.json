@@ -1,0 +1,566 @@
+[
+    {
+        "id": "fc_ironsultanate_fv_fidaiofalamut",
+        "name": "Fidai of Alamut - The Cabal of Assassins",
+        "source": "core",
+        "tags": {
+            "url_custom": "fidai-of-alamut-the-cabal-of-assassins"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_sultanate"}
+        },
+        "base_id": "fc_ironsultanate",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The pact between the Iron Sultanate and the Assassin fortress of Alamut ensures that the Sultan is served by the exquisitely skilled killers of the Old Man of the Mountain in exchange for the independence of the Assassins’ domain."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "But though most outsiders know the Assassins through their service to the forces of the Iron Wall, sometimes during the dark of night small, deadly bands move silently into the hellscape of No Man’s Land. In deepest secrecy Rashid al-Din Sinan, the undisputed ruler of Alamut, dispatches his hand-picked disciples on missions of his own, communicating their orders with no spoken words, signs nor written messages, but talking directly to them in their dreams."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "These warbands are known as Fida’i (which means “Sacrifice”), dedicated to completing their mission and returning to Alamut to receive rewards said to match those of Paradise itself. They are led by a Master Assassin, accompanied by two fully-trained members of the Order. A number of trainee acolytes will serve them during the mission, eager to prove their mettle and be initiated into the Order of Assassins."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Alamut is also a home to a renegade sect of Isma’ili Dervishes, warrior monks sworn to poverty and a lethal way of fighting. They accompany the Assassins on their secret missions as an act of piety and payment for their shelter, and their whirling dance of death has been the end of many a disbeliever."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_alamutalone","rl_assassinacolytes","rl_dervishes","rl_flockofassassins","rl_masterassassin","rl_killingsquad","rl_artofassassination"],
+        "options": []
+    },
+    {
+        "id": "fc_ironsultanate_fv_houseofwisdom",
+        "name": "House of Wisdom",
+        "source": "core",
+        "tags": {
+            "url_custom": "house-of-wisdom"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_sultanate"}
+        },
+        "base_id": "fc_ironsultanate",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The House of Wisdom is the pre-eminent centre of learning within the Iron Sultanate. Its libraries, workshops, forges, gardens of exotic and wondrous plants, hospitals, observatories and laboratories are unmatched. Within its halls are mechanical marvels and weapons of far-off lands, as well as trophies captured by Sultan’s forces and brought to be examined by the learned scholars of the House of Wisdom. Philosophers and theologians debate in its chambers. Ghanzal and qasida poets compose verses describing the beauty and pain of life. Thus it is no wonder that the House attracts the greatest minds of the age to study in its hallowed halls, from within the Sultanate and far beyond the Iron Wall."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "In its laboratories, guarded by the faithful Kavasses, the Jabirean Alchemists dissect and study the war beasts of Shaitan so their weaknesses can be laid bare and exploited by the Believers. At such times, their roars of rage and pain echo through the porphyry corridors of the House."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "To maintain a degree of independence regardless of the royal funding, the House of Wisdom performs many services for the Sultan’s armies. Its best Alchemists work with the Sultanate foundries where the great cannons of the Iron Wall are cast. Takwin creations are provided to bolster the army of Those Who Believe, as are suits of armour and alchemical ammunition. The House of Wisdom also maintains the Sultanate fleet of airships, which both guard the lands of the Believers against enemy air forces and maintain vigil over lands under darkness. They make regular excursions deep into Heretic territory to witness whether the Great Sandstorm still covers the Two Holy Places, and then report the news back to the Sultan."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "In exchange, the masters of the House of Wisdom have freedom to dispatch their own excursions and expeditions into the lands beyond the wall. There they seek tomes of knowledge, lost in the dark and terrible days when the forces of Jahannam overran much of the Levant, and great cities fell like the blossoms of a jasmine flower in fiery heat. Sometimes they make journeys to capture an especially ferocious beast of the enemy. At other times they seek to capture or kill Heretic alchemists, which they see as an offence to their craft and threat to the entire world."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "These excursions are exceedingly dangerous and they are not undertaken lightly. Each Alchemist dispatched on such a journey is an irreplaceable loss if they die in the perils of No Man’s Land, and since they operate under their own authority, they cannot expect direct support from the Sultan’s forces. Many noble Fāris cavaliers have taken oaths to protect these scholars in their journeys, as well as the House’s own Kavass bodyguards sworn to fight and die in defence of their masters."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_alchemists","rl_kavass","rl_nobleguardians","rl_prideofjabir","rl_privateventure","rl_secretsofthehouseofwisdom","rl_takwinhomunculus","rl_weaponcollections"],
+        "options": []
+    },
+    {
+        "id": "fc_ironsultanate_fv_defendersoftheironwall",
+        "name": "Defenders of the Iron Wall",
+        "source": "core",
+        "tags": {
+            "url_custom": "defenders-of-the-iron-wall"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_sultanate"}
+        },
+        "base_id": "fc_ironsultanate",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Since assuming the throne in the year 1902, Sultan Malik, affectionately nicknamed the Lion Padishah by his troops, has demonstrated a more aggressive policy in waging the Great War. Though the Iron Wall endures continuous attacks as the forces of Shaitan ceaselessly test the Believer’s defences, the Sultan refuses to engage in a war of mere resistance. The Sultanate has never relinquished its claim to the formerly Muslim lands lost to the Heretics, and as a result, regular troops are now deployed on offensive missions far more frequently than in the past, hardening raw recruits into veterans."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The core of any such warband is often formed around the Sultanate Sappers, experts at demolition and mine-setting, and veterans of the bitter battles above and below the Wall. They are superb in the transportation and use of field artillery, erecting defensive positions at a speed that borders on supernatural. Their explosive charges disrupt enemy advances, whittling down attackers long before they reach the lines of Sultanate defenders, who wait to dispatch those remaining with ruthless efficiency."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_farfromthesublimegate","rl_grandcannons","rl_janissaryofficers","rl_marksmanshipoftheironwall","rl_sappercorps","rl_siegejezzailteams","rl_silahdar","rl_sipahi"],
+        "options": []
+    },
+    {
+        "id": "fc_hereticlegion_fv_hereticnavalraidingparty",
+        "name": "Heretic Naval Raiders",
+        "source": "core",
+        "tags": {
+            "url_custom": "heretic-naval-raiders"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_heretic"}
+        },
+        "base_id": "fc_hereticlegion",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Heretic fleet operates as a semi-autonomous entity under the command of its High Captain and other admirals. The Heretics have their own marine infantry, which often operate in small bands, striking deep behind enemy lines and executing smash-and-grab missions. They are always on the lookout for captives, loot, information, supplies, rare artefacts, and any opportunity to express their cruelty and brutality."
+            }
+        ],
+        "team": "hell",
+        "cut_rules" : [],
+        "rules" : ["rl_closeassaultweapons","rl_fastaslightning","rl_letsleepingdogslie","rl_lighttroops","rl_unseenadvance"],
+        "options": []
+    },
+    {
+        "id": "fc_hereticlegion_fv_trenchghosts",
+        "name": "Trench Ghosts",
+        "source": "core",
+        "tags": {
+            "url_custom": "trench-ghosts"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_heretic"}
+        },
+        "base_id": "fc_hereticlegion",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Sometimes, when Heretic troopers die upon a hallowed ground or in the presence of an uncorrupted holy relic, they become trapped between planes of existence. Claimed by neither Heaven nor Hell, the Trench Ghosts become undead. They are doomed to fight a war without an end, attacking both the Faithful and Heretic alike, hating all life, and obeying commands that no living can hear."
+            }, 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Their greed for worldly wealth and items of power remains undiminished, and their semi-corporeal bodies are exceedingly difficult to destroy. Their faces, covered with gas masks they no longer have any use for, betray nothing of the agony they endure. In close combat, they whisper of the pain of their existence — an endless doom which will  never give them rest, their broken bodies and shattered minds are forced to endure the horrors of war for all eternity. Few can withstand such terror without breaking."
+            }, 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Tales are told of countless Trench Ghost warbands that haunt No Man’s Land, but the most famous are the Ghosts of Tannenberg, the shades of the Heretic force that won the battle of Tannenberg only to pass into the shadow after sacking the Church of Saint Jacob."
+            }
+        ],
+        "team": "hell",
+        "cut_rules" : [],
+        "rules" : ["rl_barbedwirebanshee","rl_enemiesofall","rl_lostsouls","rl_semicorporeal","rl_slow","rl_undeadhorror","rl_sarcophagusmine","rl_tankpalanquin"],
+        "options": []
+    },
+    {
+        "id": "fc_hereticlegion_fv_knightsofavarice",
+        "name": "Knights of Avarice",
+        "source": "core",
+        "tags": {
+            "url_custom": "knights-of-avarice"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_heretic"}
+        },
+        "base_id": "fc_hereticlegion",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Warbands who follow the Prince of Greed call themselves the Knights of Avarice. Such Heretics display their wealth extravagantly. They are festooned with chains of gold and the finest silk cloaks; their armour is gilded and decorated with precious stones, and the handles of their great coin hammers are crafted of the rarest of wood. Despite the opulent wealth on display, their finery is tarnished by blood and soot that spews from the Hellgate, and the delicate artistic filigree of their golden masks is both terrible and beautiful in equal measure. In combat, they favour hammers and clubs that break bones but leave flesh and blood intact, alongside poison gas and highly accurate rifles. They scorn crude and destructive fire or explosive weapons that could damage any objects of value."
+            }, 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Many merchants, traders, and moneylenders within the Faithful nations are followers of Mammon and secretly supply the Knights of Avarice with their wares."
+            }
+        ],
+        "team": "hell",
+        "cut_rules" : [],
+        "rules" : ["rl_corruptmerchants","rl_gasbombs","rl_goeticwarlocks","rl_infernalrivalry","rl_mammonschosen","rl_preservetheloot","rl_priceofgreed","rl_worshipmammon"],
+        "options": []
+    },
+    {
+        "id": "fc_trenchpilgrim_fv_processionofthesacredaffliction",
+        "name": "Procession of the Sacred Affliction",
+        "source": "core",
+        "tags": {
+            "url_custom": "procession-of-the-sacred-affliction"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_pilgrim"}
+        },
+        "base_id": "fc_trenchpilgrim",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Trench Pilgrims of the Procession of the Sacred Affliction are known for their zeal in close-quarter combat, their armour decorated with icons and shields adorned with the depictions of the Saints, which, despite appearances, can withstand machine gun bullets. The millstones they carry upon their backs are used to tie about the necks of sinners before drowning them in the mud and blood of No Man’s Land. They spurn the use of the iron capirotes, believing firmly that faith alone is enough to withstand the horrors of Hell."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_facethyfears","rl_hammerandanvil","rl_meleefocused","rl_punishingmillstones","rl_reliquaryarmoury","rl_wrathofgod","rl_zealotstrength"],
+        "options": []
+    },
+    {
+        "id": "fc_trenchpilgrim_fv_cavalcadeofthetenthplague",
+        "name": "Cavalcade of the Tenth Plague",
+        "source": "core",
+        "tags": {
+            "url_custom": "cavalcade-of-the-tenth-plague"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_pilgrim"}
+        },
+        "base_id": "fc_trenchpilgrim",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "This Trench Pilgrim Procession traditionally sacrifices lambs before battle, anointing themselves in its blood to ward off the wrath of God. They draw holy symbols with the blood upon their bodies, clothing and armour, and then march to battle singing hymns, in the certain belief that the blood of the lamb shields them from any harm."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Firm believers in the traditional reading of the holy texts, they reject the new doctrines of the Meta-Christ by the Church. They steal Communicants from other Processions and force them to fight for them in penance for being born from sin."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_bloodofthelamb","rl_dayofhiswrath","rl_favourofthelord","rl_heavenawaits","rl_stolencommunicants","rl_theunclean"],
+        "options": []
+    },
+    {
+        "id": "fc_trenchpilgrim_fv_warpilgimageofsaintmethodius",
+        "name": "War Pilgrimage of Saint Methodius",
+        "source": "core",
+        "tags": {
+            "url_custom": "war-pilgrimage-of-saint-methodius"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_pilgrim"}
+        },
+        "base_id": "fc_trenchpilgrim",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "From the night of fire, when poisoned bullets struck and blood flowed, the monastery of Velehrad in Great Moravia fell, and from its ruins emerged a lone monk of the Orthodox Order of Saint Methodius. The rest of the brotherhood perished during a raid by an elite Death Commando squadron, but the sole survivor carried the saint’s books and the flame of Orthodox faith out of the ruins."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "After this loss, it was believed that the secrets of Anchorite construction had been lost, and the Church had abandoned them in favour of advances in armour technology elsewhere. This was not the case. The monk, Brother Akakios, still knew the craft. Akakios fled to the Theocratia of Hellas and founded a new monastery on the slopes of holy Mount Athos. Monks from neighbouring monastic communities were drawn to join him, along with many lay members. Eventually, they became the foot soldiers of the well-equipped and disciplined War Pilgrimages of Saint Methodius. Thus, Akakios became the first War Prophet of the Order."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "In their fortified monastery, the learned monks hoard knowledge and dare to alter the sacred designs of Saint Methodius. Their Anchorites Shrine are unmatched, equipped with modifications and adjustments which allow them to carry modern long-range weaponry. No other warband has such abundant access to Anchorites, or such a wide variety of sophisticated weaponry and equipment."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Following the ancient Orthodox creed, the pilgrims of Saint Methodius reject many of the teachings and customs of other Pilgrim Processions. They consider the creation of the Communicants a dangerous heresy, and condemn the use of Martyrdom Devices as an affront to God’s commandment against suicide. Bitter schisms and arguments with other sects sometimes erupt into violence. The Church itself accuses the Methodians of clinging to the outdated Eastern Orthodox faith."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_anchoritearmoury","rl_anchoritecloister","rl_chasteorder","rl_communicantheresy","rl_followersofsaintmethodius","rl_mortalsin","rl_treasureinheaven","rl_gunsmithmonks"],
+        "options": []
+    },
+    {
+        "id": "fc_newantioch_fv_papalstatesinterventionforce",
+        "name": "Papal States Intervention Force",
+        "source": "core",
+        "tags": {
+            "url_custom": "papal-states-intervention-force"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_antioch"}
+        },
+        "base_id": "fc_newantioch",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Papal States, which operate under the command of the Supreme Pontiff of Rome (rather than the Duke of New Antioch), are sometimes dispatched to the front lines to perform a specific duty, such as hunting down and eliminating dangerous Heretic leaders, or recovering artefacts of great spiritual importance."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "These warbands are typically relatively small but have access to extremely elite soldiers and specialist equipment. They are led by utterly devoted warrior-monks and priests handpicked by the Pope."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_specialistforce","rl_swissguard","rl_supremeblessing","rl_farfromhome","rl_lector"],
+        "options": []
+    },
+    {
+        "id": "fc_newantioch_fc_eirerangers",
+        "name": "Eire Rangers",
+        "source": "core",
+        "tags": {
+            "url_custom": "eire-rangers"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_antioch"}
+        },
+        "base_id": "fc_newantioch",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Emerald Isle, Éire, an ancient stronghold of the Church and a famed centre of learning, is home to the Éire Rangers. The island has long endured devastating raids by the Heretic navy. It has suffered famine, been ravaged by the Black Grail, and survived a full-scale invasion aimed at destroying the famed House of Manuscripts. After a hundred years of brutal conflict, its warriors have become masters of skirmish warfare and guerrilla resistance. Their suffering has made them bitter, unrelenting enemies."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Elite Fianna warrior-hunters are especially adept at guerrilla tactics. They uphold the ancient tradition of roving warriors living off the land. While seen as troublemakers, they are a welcome asset to any warband. They adorn themselves with grisly trophies in the manner of their pagan ancestors, carrying skulls of the vanquished, much to the irritation of the Church."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Éire has few resources for heavy armour or intricate automatic weapons, but they more than make up for this with their skilled light infantry and knowledge of the lay of the land. When the Poet-King Tadhg O’Connor dispatches his famed Rangers to aid the Principality of New Antioch, in lieu of the yearly tithe of Vienna, the duke is more than happy to accept these fierce warriors."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A rare latent berserker trait runs in a few warrior bloodlines of Éire. It can manifest with the chemical communion of the blood of the Meta-Christ. Such fighters enter a state of battle-rage, where no bullet or blade seems to cause them any harm."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_annointedammunition","rl_berserker","rl_carnyx","rl_fianna","rl_followersofsaintpatrick","rl_hitandruntactics","rl_lightinfantry","rl_looseformation","rl_stronginfaith"],
+        "options": []
+    },
+    {
+        "id": "fc_newantioch_fc_stortruppenofthefreestateofprussia",
+        "name": "Stoßtruppen of the Free State of Prussia",
+        "source": "core",
+        "tags": {
+            "url_custom": "stosstruppen-of-the-free-state-of-prussia"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_antioch"}
+        },
+        "base_id": "fc_newantioch",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "When the need to take out an enemy strongpoint or assault an especially powerful defensive line of trenches or redoubts arises, the Duke of Antioch often calls upon the famed Stosstruppen forces of the Free State of Prussia. These elite units operate in deep forward positions, often carrying secret orders or specific missions from the Princes of the Church or New Antioch High Command."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Free State Shock Troopers are selected and trained specifically to perform lightning assaults, master the firearms of close assault, and operate in Fireteams that are perfectly synchronised in their combined arms tactics."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Admittance to this elite group is strictly by merit. All members must be decorated athletes, under 25 years of age, unmarried, and must have demonstrated a high level of aggression on the battlefield. Of all the soldiers serving Prussia, Stosstruppen have by far the highest casualty rate."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "When inducted into the ranks, all swear an oath at the Königsberg Cathedral:"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "“Everything which the enemy least expects will succeed the best.”"
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : ["rl_newantiochfireteam"],
+        "rules" : ["rl_expertfireteams","rl_feldkaplane","rl_forwardpositions","rl_lightlyarmoured","rl_lightmelee","rl_mastersofthegrenade","rl_rapidassault","rl_specialisedequipment","rl_troopselection"],
+        "options": []
+    },
+    {
+        "id": "fc_newantioch_fv_kingdomofalbaassaultdetatchment",
+        "name": "Kingdom of Alba Assault Detatchment",
+        "source": "core",
+        "tags": {
+            "url_custom": "kingdom-of-alba-assault-detatchment"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_antioch"}
+        },
+        "base_id": "fc_newantioch",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Hailing from the Scottish Highlands where the Church is strong, these men and women come to New Antioch in search of both glory, forgiveness of their sins, as well as dreams of acquiring valuable loot to send back to their homeland, but above all to get their hands on some Devil-worshippers up-close and in personal combat!"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Heretic submarine fleet harries the shores of the Kingdom constantly, impoverishing their lands and carrying off their young in chains to be sacrificed on the dark altars of the archdevils. Thus, the hatred of the Highlanders towards Hell’s forces runs deep and bitter. The fleet of England and its famed Moving Fortress are reserved for guarding their own shores exclusively, causing friction and resentment among their northern neighbours, whose coastal defences are far less comprehensive."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "As is the tradition in Alba, these warbands favour close quarters combat and fierce charges over defence and long-range attacks. They wield Lochaber axes and their famous claymores with great skill. To deal with the rugged terrain of their homeland, the Crown of Alba produces a highly mobile version of machine armour."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_bagpipes","rl_brave","rl_celticmachinearmour","rl_claymoresmiths","rl_coldsteel","rl_dumdumammunition","rl_highlandstrength","rl_lightlyarmoured","rl_meleefocused_alba","rl_rampantcharge","rl_strainedsupply"],
+        "options": []
+    },
+    {
+        "id": "fc_newantioch_fv_expeditionaryforcedofabyssinia",
+        "name": "Expeditionary Forces of Abyssinia",
+        "source": "core",
+        "tags": {
+            "url_custom": "expeditionary-forces-of-abyssinia"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_antioch"}
+        },
+        "base_id": "fc_newantioch",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Expeditionary Forces of Abyssinia represent the forces of the Solomonic Throne of Ethiopia. While the warriors of Africa also defend their homeland against the Legions of Mammon, they still faithfully send reinforcements to New Antioch once every seven years."
+            },   
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Most Ethiopian army regulars hail from Oromo and Amhara, the heartlands of the Solomonic Empire. They typically wear a traditional white shamma robe that doubles as both body and head covering, along with kammish shirt-tunics instead of uniforms. Many warriors go to battle barefoot, being well accustomed to walking unshod over rough terrain."
+            },   
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Their training emphasises short-range marksmanship, which decimates the enemy ranks and allows the elite Chewa to finish the fight in close combat. In close quarters they wield many weapons, though swords are the most common tools of war, especially the sickle-like shotel swords designed to overcome shields. The Ethiopian fighters favour a half-moon formation to outflank and envelop an enemy, with devastating short-range fire from the flanks forcing the foe out of their positions. All the while the Holy Warriors, soldiers dedicated to warrior-saints and martyrs, treat the wounded. They are among the few Faithful capable of countering even the power of the Black Grail, if they get to the victim early enough."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_abyssianhealers","rl_chewa","rl_chieftanpanoply","rl_faithofethiopia","rl_holywarriors","rl_shortrangemarksmanship","rl_vanguardforces","rl_weaponsofmobilewarfare"],
+        "options": []
+    },
+    {
+        "id": "fc_cultoftheblackgrail_fv_dirgeofthegreathegemon",
+        "name": "Dirge of the Great Hegemon",
+        "source": "core",
+        "tags": {
+            "url_custom": "dirge-of-the-great-hegemon"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_blackgrail"}
+        },
+        "base_id": "fc_cultoftheblackgrail",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "In the annals of the Great War two mighty Hegemons of the Cult of the Black Grail have risen: Yersinia Rex, Emperor of Pestilence, and Febris, the Rotting Bride of Beelzebub. Each was eventually destroyed, but at an unimaginable cost to the forces of the Great-Tyrant YHWH whom the Lord of the Flies seeks to overthrow. Even the great Paladin Engelier, the Sword of Heaven, died when confronting the might of a Hegemon."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "With the ascension of a Hegemon, the hideous power of the Cult of the Black Grail is exalted. Beelzebub grows sleek and fat, and like a magnanimous king, bestows blessings and gifts upon his most favoured children. Beelzebub’s insidious grip over his Grail Thralls greatly increases. They move with more grace and the exalted blessings of the Grail opens their ruined minds, allowing them to truly witness the rotting glory of the Lord of the Flies and enabling them to understand more complex weaponry. In turn, the nobles that make up the ranks of the Order of the Fly are given kingly gifts from their mighty liege."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Full of the ascendant power of the Cult of the Black Grail, how miserable they become when their Hegemon lord falls in battle. Each Hegemon is unique, thus when slain it can never be re-created. The ecstasy of the Plague Knights in the service of their dread ruler sinks into the deepest despair from which there is no escape. Their strain of the Cult of the Black Grail is shunned by others of their kind, and they are no longer welcome at Ekron, the city of Beelzebub. They are cast out from the Order of the Fly for their failure. The Hegemon’s strain of disease continues to spread and create Thralls, but they are born into a world bereft of their sires, leaving them hopeless and desolate."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The eyes of the Plague Knights continuously weep cold black blood as they cry for their lost dark paradise that will never be again. The tantalising dream of a great flood of pestilence that cleanses the Earth is lost forever. Their mournful wails echo and reverberate through No Man’s Land, a cry of sorrow deeper than any mortal can feel, and agonising rage of black hatred that no mortal comprehends. They compose mournful paeans to their lost Hegemon - beautiful yet disturbing songs that promise nothing but neverending death."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Such shattered remains of the once-mighty legions of the Hegemon take their vengeance on any opponent regardless of their allegiance, even throwing themselves at other Cult of the Black Grail warbands in futile acts of regret, trying to feel pain that would at least momentarily dull their aching feeling of loss. But no such hope exists in their eternal damnation."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "These bands made up of the strains of fallen Hegemons’ once-mighty legions form everlasting funeral processions for their dead masters. Echoing cries and dirges accompany their solemn steps, taking them from nowhere to nowhere. Their eyes are forever stained by the foul tears of the Cult of the Black Grail, and their skin turns black and sloughs off, hanging in tatters like funereal garb. They seek lost artefacts and broken shards of armour and weapons of their lost liege, fashioning disturbing and rusted jewellery from these remains where the Hegemon’s power still lingers beyond the grave. Few things that haunt No Man’s Land are more dangerous - or more ghastly - than these corruption-ridden echoes of the dark past, for these profane funeral processions will last until time itself is no more."
+            }
+            
+        ],
+        "team": "hell",
+        "cut_rules" : ["rl_theorderofthefly"],
+        "rules" : ["rl_theexecutor","rl_thefallen","rl_thelost","rl_thebereaved","rl_dishonoured","rl_hegemonslastblessing","rl_hegemonswill"],
+        "options": []
+    },
+    {
+        "id": "fc_newantioch_fv_redbrigade",
+        "name": "The Red Brigade",
+        "source": "westfalia",
+        "tags": {
+            "url_custom": "the-red-brigade"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_antioch"}
+        },
+        "base_id": "fc_newantioch",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Red Brigade is made of volunteers who have lost someone close to them in the battles of the Great War. The unit was founded by St. Ernest, the sole survivor of the second battle of Acre; where he lost his brother Wilhelm to the forces of the Heresiarch Berenguer."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "It is said that when his brother fell in comabt Ernest donned the blood-stained helmet of Wilhelm and returned to the fray to kill Heretics until there were no more left to slay. As silence finally fell over the battlefield, Ernest was the sole survivor of either side. Seeing this as an ordained miracle by the Almighty, he gathered the rest of his brother's bloodied armour and returned to the Principality of New Antioch. There he began recruiting volunteers for his vendetta. As a gifted orator driven by the anguish of his loss, Ernest soon gathered a following of many bereaved soldiers like himself. Thus the first Red Brigade was formed and Ernest led his unofficial warband into the No Man's Land on a hunt for Heretics, through ambush and deep strikes at the vulnerable enemy supply lines. His bloodsoaked warriors soon began to resemble their leader in appearance which earned the unit its name."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Their skill and cunning on the battleifled caught the attention of the thrine of New Antioch and the Red Brigade was recognised as an official unit in the ducal armed forces. Since those times the Red Brigade has been used as the personal special operations force by the Duke of New Antioch. These driven soldiers undertake the most dangerous missions where unsustainable casualties would make it impossible to use the regular units. To join the Red Brigade a soldier has to volunteer, bringing to the recruiting officer a piece of kit tarnished by the blood of fallen comrades as proof of their right to serve as a 'Blood Pledge', as the soldiers of the Brigade are known."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "As a unit under the direct command of the Duke, the Red Brigade is granted many privileges while garrisoned within the city, in addition to arms and provisions from the city's stores. Their barracks are located at the ducal palace, and before the Red Brigade leaves for a mission they dine at the table of the Duke and his closest officers, in a lavish banquet known as the Feat of the Dead Men."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Due to their propensity for hunting high-value targets, the Red Brigade is supplied with warhounds from the kennels of the Duke. These loyal beasts give solace and companionship to the troopers and have been trained to provide the soldiers with grenades in the heat of battle when the Red Brigade strive to take heavily defended enemy stringpoints and trenches. Malinois, wolfhounds and mastiffs are especially popular and much-loved by the soldiery of the unit."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Red Brigade are a grim and silent unit, haunted by their losses and long patrols in enemy territory. Often yearning to be reunited with their lost ones; they are willing to accept missions where death is almost certain. This self-destructive attitude chafes many members of the clergy, who do not condone the existence of the unit; as suicide is a mortal sin. However, the Brigade has proven itself to be so useful to the Duke that the red-armoured troops have seen continuous service for decades."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "After each fray it is the task of the Quartermaster of the Brigade to gather the arms and red armour of the fallen and redistribute it so new recruits will have a real, tangible link to the fallen. But when faced with a battle where the commander of the Brigade sees there is no hope of survival, it is customary to dispatch one of their soldiers back to New Antioch in order to notify the Duke of the unit's demise. This messenger is chosen by drawing lots and the selected soldier takes the dogtags of the entire unit back to the Home of All Our Hopes, to be hung from the walls of the Chapel of Remembrance; there to join the thousands that have given their lives for the Brigade before."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The last member of the Brigade then asks for a personal audience with the ruling duke or duchess. The traditional greeting in such circumstances by the survivor is as follows:"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "\"The Red Brigade has fallen\""
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "To which the ruler of New Antioch solemnly answers:"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "\"And the Red Bridage will rise anew\""
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "And thus the recruitment of the new Red Brigade commences and the cycle of violence, revenge, and blood begins once more."
+            }
+        ],
+        "team": "faithful",
+        "cut_rules" : [],
+        "rules" : ["rl_displeasureofthechurch","rl_furyofsainternest","rl_gloryhounds","rl_noretreat","rl_rememberthefallen","rl_wearandtear"],
+        "options": []
+    },
+    {
+        "id": "fc_cultoftheblackgrail_fv_thegreathunger",
+        "name": "The Great Hunger",
+        "source": "creature_caster",
+        "tags": {
+            "url_custom": "the-great-hunger"
+        },
+        "contextdata": {
+            "faction_keyword": {"name": "kw_blackgrail"}
+        },
+        "base_id": "fc_cultoftheblackgrail",
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Great Hunger gathers their forces. Slowly at first, then with terrible inevitability. Swollen corpses drag themselves from shallow graves, and grail thralls crawl from the ruins of farmsteads long abandoned. They are drawn together by the same gnawing emptiness that festers within them. Where the hunger stirs, the afflicted rise, and before long a warband forms - a shambling mass of ravenous bodies bound together by the simple and terrible need to feed."
+            },  
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The warbands of the Great Hunger carry whatever tools of slaughter the rot has not yet claimed - all are clutched in swollen, blackened hands. Their armour is the decaying remnants of what vestments they wore in life. The more cogniscent among them bind scraps of bone, wood, or shattered shields across their bodies in crude imitation of war gear, while others fight nearly naked, their diseased flesh sloughing away with every movement. It matters little. Pain is forgotten by those claimed by the Hunger. Steel breaks, flesh tears, and still they come forward, driven only by the endless, devouring void gnawing within them."
+            }
+            
+        ],
+        "team": "hell",
+        "cut_rules" : ["rl_theorderofthefly"],
+        "rules" : ["rl_eternalappetence","rl_butcherknights","rl_cradleoffilth","rl_dessicatedhusks","rl_greathunger_equipmentrestrictions","rl_spawnofgluttony","rl_ravenousinfection","rl_thegreatmaw","rl_strainofthegreathunger"],
+        "options": []
+    }
+]

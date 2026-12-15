@@ -1,0 +1,3810 @@
+[
+    {
+        "id": "rl_flockofassassins",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Flock of Assassins",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Fida’i of Alamut Warband can include 0-2 Sultanate Assassins and 1 Master Assassin."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_masterassassin",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Master Assassin",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Fida’i of Alamut Warband must include 1 Master Assassin. The Master Assassin uses the Sultanate Assassin Warband Entry, except that it has the TOUGH Keyword and has a cost of 95 👑 .",
+            "glossary": [{"val": "TOUGH", "id": "kw_tough"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_assassinacolytes",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Assassin Acolytes",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Up to three Azeb models in a Fida’i of Alamut Warband can be given the INFILTRATOR Keyword at a cost of +10 👑  each.",
+            "glossary": [{"val": "INFILTRATOR", "id": "kw_infiltrator"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_alamutalone",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Alamut Alone",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Fida’i of Alamut Warband cannot include a Yüzbaşı, a Jabirean Alchemist, any Janissaries, Lions of Jabir or Brazen Bulls." 
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_killingsquad",
+        "source": "core",
+        "tags": { },
+        "contextdata": {
+            "add_to_warband": {},
+            "add_fireteam_warband" : { "type": "ft_standard", "count": 1 }
+         },
+        "name": "Killing Squad",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Fida’i of Alamut Warband can include 1 Fireteam, consisting of any 2 models from the Warband. Both of the models in the Fireteam are given the FIRETEAM Keyword at no additional cost in 👑 .",
+            "glossary": [{"val": "FIRETEAM", "id": "kw_fireteam"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_dervishes",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Dervishes",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Fida’i of Alamut Warband can include 0-4 Dervishes. The Dervishes use the Janissaries Warband Entry, but cannot wear Reinforced Armour and replace the STRONG Keyword with the IGNORE OFF-HAND WEAPON Keyword and the Whirling Dervish ability.",
+            "glossary": [
+                {"val": "STRONG", "id": "kw_strong"},
+                {"val": "IGNORE OFF-HAND WEAPON", "id": "kw_ignoremodifier"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_artofassassination",
+        "source": "core",
+        "tags": { },
+        "contextdata": {    
+            "special_category_upgrades": {
+                "upgrades": [
+                    {
+                        "category": "art_of_assassination",
+                        "count": 1
+                    }
+                ]
+            },
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_artofassassination",
+                "models_id": ["md_sultanateassassin","md_sultanateassassin_mv_masterassassin"]}]
+            }
+        },
+        "name": "Art of Assassination",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Each Sultanate Assassin and Master Assassin in a Fida’i of Alamut Warband can have one of the following abilities at the additional cost in 👑  indicated below. You cannot give the same ability to more than one model (i.e. every Assassin that has an ability must have a different one)."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_alchemists",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Alchemists",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A House of Wisdom Warband must include 1-2 Jabirean Alchemists. In addition, Alchemist Armour in a House of Wisdom Warband has the Limit: 2 stipulation instead of Limit: 1.",
+            "glossary": [{"val": "Limit", "id": "kw_limit"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_prideofjabir",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Pride of Jabir",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A House of Wisdom Warband can include 0-3 Lions of Jabir." 
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_privateventure",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Private Venture",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A House of Wisdom Warband cannot include a Yüzbaşı, Janissaries, or Sultanate Assassins."  
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_takwinhomunculus",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+             
+            "true_add_to_model": {  
+                "list": [
+                    {
+                        "id": "ab_chosenhomunculus",                            
+                        "required": [
+                            {
+                                "category": "id",
+                                "value": ["md_jabireanalchemist"]
+                            }
+                        ] 
+                    }
+                ]
+            }
+        },
+        "name": "Takwin Homunculus",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A House of Wisdom Warband can include one Takwin Homunculus for each Jabirean Alchemist in the Warband. Each Takwin Homunculus must be associated with a Jabirean Alchemist when it is added to the Warband. An Alchemist can only have a single Takwin Homunculus associated with it and vice versa. If a Takwin Homunculus’ associated Alchemist is killed during the Campaign, it cannot be deployed during a game, its Battlekit cannot be changed, and no Alchemical Formulas can be applied to it. If you add a new Jabirean Alchemist to your Warband and it has any unassociated Takwin Homunculi, you must associate one of them with the new Alchemist."  
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_nobleguardians",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Noble Guardians",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A House of Wisdom can include 0-2 Fāris. The Fāris use the Janissary Warband Entry, but have the ELITE Keyword at no additional cost in ducats.",
+            "glossary": [{"val": "ELITE", "id": "kw_elite"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_kavass",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Kavass",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Kavasses are sworn guardians of the House of Wisdom. You can change the Melee Characteristic of up to 3 Azebs in a House of Wisdom Warband from -1 DICE to +0 DICE at a cost of +5 👑  each. However, these Azebs lose the Light Skirmisher ability.",
+            "glossary": [
+                {"val": "SKIRMISHER", "id": "kw_skirmisher"},
+                {"val": "+1 DICE", "id": "kw_plusdice"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_secretsofthehouseofwisdom",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "special_category_upgrades": {
+                "upgrades": [
+                    {
+                        "category": "secrets_of_the_house_of_wisdom",
+                        "count": 1
+                    }
+                ]
+            },
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_secretsofthehouseofwisdom",
+                "models_id": ["md_jabireanalchemist"]}]
+            }
+        },
+        "name": "Secrets of the House of Wisdom",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Each Jabirean Alchemist in a House of Wisdom Warband can have one of following abilities at the cost indicated below. You cannot give the same ability to more than one model (i.e. every Jabirean Alchemist that has an ability must have a different one)."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_weaponcollections",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_warband": {},
+            "faction_choose_equipment": {
+                "limit_override": 1,
+                "additions": [
+                    {
+                        "list": "fc_trenchpilgrim",
+                        "count": 1,
+                        "strict_id": true,
+                        "option_id": 0,
+                        "restriction": [
+                            { "all": "all" }
+                        ]
+                    },
+                    {
+                        "list": "fc_newantioch",
+                        "count": 1,
+                        "strict_id": true,
+                        "option_id": 1,
+                        "restriction": [
+                            { "all": "all" }
+                        ]
+                    }
+                ]
+            }
+        },
+        "name": "Weapon Collections",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "When you create your starting Warband, you can purchase 1 piece of Battlekit from the New Antioch Armoury, and 1 piece of Battlekit from the Trench Pilgrims Armoury. Any stipulations that apply to it are followed (so there is little point in taking Battlekit that can only be used by models from the other Warbands). You can repurchase the Battlekit later during the campaign if it is lost for any reason."
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_trenchpilgrim",
+                "name" : "Trench Pilgrim Items",
+                "description" : [],
+                "category" : "type",
+                "type" : "text",
+                "strictness" : "strict",
+                "hide": true,
+                "predefined_options" : [],
+                "option_context" : {"basic_option_default":{}},
+                "data_search" : {      
+                    "searchtype": "complex",
+                    "searchparam":    {
+                        "type": "factionequipmentrelationship",
+                        "request":    {
+                            "operator": "and",
+                            "terms": [
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_trenchpilgrim",
+                                    "equals": true,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_ironsultanate",
+                                    "equals": false,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "tags",
+                                    "value": "exploration_only",
+                                    "equals": false,
+                                    "strict": true,
+                                    "istag": true,
+                                    "tagvalue": true
+                                }
+                            ],
+                            "subparams": []
+                        }
+                    }                        
+                }
+            },
+            {
+                "ref_id" : "ot_newantioch",
+                "name" : "New Antioch Items",
+                "description" : [],
+                "category" : "type",
+                "type" : "text",
+                "hide": true,
+                "strictness" : "strict",
+                "predefined_options" : [],
+                "option_context" : {"basic_option_default":{}},
+                "data_search" : {      
+                    "searchtype": "complex",
+                    "searchparam":    {
+                        "type": "factionequipmentrelationship",
+                        "request":    {
+                            "operator": "and",
+                            "terms": [
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_newantioch",
+                                    "equals": true,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_ironsultanate",
+                                    "equals": false,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "tags",
+                                    "value": "exploration_only",
+                                    "equals": false,
+                                    "strict": true,
+                                    "istag": true,
+                                    "tagvalue": true
+                                }
+                            ],
+                            "subparams": []
+                        }
+                    }                        
+                }
+            }
+        ]
+    },
+    {
+        "id": "rl_silahdar",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Silahdar",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The commanders of the Iron Wall’s units come from the personal bodyguards of the Sultan known as Silahdar. A Defenders of the Iron Wall Warband must include 1 Silahdar. The Silahdar uses the Yüzbaşı Warband Entry, except that it replaces the Mubarizun ability with the STRONG Keyword, and they can have an Alaybozan from the Iron Sultanate Armoury, and an Anqā Guard and Explosive Charges from the Defenders of the Iron Wall Armoury, at the indicated cost in 👑  for each piece of Battlekit that is taken.",
+            "glossary": [
+                {"val": "STRONG", "id": "kw_strong"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_farfromthesublimegate",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Far from the Sublime Gate",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Defenders of the Iron Wall Warband cannot include any Lions of Jabir, Yüzbaşı or Assassins, and models in the Warband cannot have a Cloak of Alamut or Wind Amulet."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_grandcannons",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Grand Cannons",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Defenders of the Iron Wall Warband can include 0-2 Sultanate Grand Cannons at a cost of 60 👑  each. When a Grand Cannon is added to a Defender of the Iron Wall Warband it must either be given to a Brazen Bull that is already part of the Warband, or added to the Armoury on the Warband’s roster sheet as a Grand Cannon gun battery. No more than 1 Grand Cannon can be given to a Brazen Bull model, and a Warband cannot have more than 2 Grand Cannons in total. The rules for using the Grand Cannon during a game can be found in the Defenders of the Iron Wall Warband Battlekit section."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_sipahi",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Sipahi",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Sipahi Automaton Cavalry often serves as infantry in the Iron Wall’s units to reinforce areas under severe pressure. A Defenders of the Iron Wall Warband can include up to 1 Sipahi Automaton Cavalry at a cost of 110 👑. They use the Mercenary Entry for a Mamluk Faris but you cannot change their Battlekit in any way. Note that this does not stop you from recruiting a Mamluk Faris as a Mercenary as well."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_janissaryofficers",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Janissary Officers",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Defenders of the Iron Wall Warband can have 0-2 Janissaries, which have the ELITE Keyword at no additional cost in 👑.",
+            "glossary": [
+                {"val": "ELITE", "id": "kw_elite"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_sappercorps",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Sapper Corps",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The standard divisions assigned to the Iron Wall have doublestrength Sapper detachments. A Defenders of the Iron Wall Warband can have 0-4 Sultanate Sappers."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_siegejezzailteams",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_warband": {},
+            "add_to_model": {
+                "id": "rl_siegejezzailteams"
+            }
+        },
+        "name": "Siege Jezzail Teams",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Defenders of the Iron Wall are trained to use Siege Jezzails in pairs. Add +1 DICE to the Success Roll for a Ranged Attack made with a Siege Jezzail if there is a friendly model within 1\" of the model making the attack.",
+            "glossary": [
+                {"val": "+1 DICE", "id": "kw_plusdice"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_marksmanshipoftheironwall",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {
+                "id": "rl_marksmanshipoftheironwall"
+            }
+        },
+        "name": "Marksmanship of the Iron Wall",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "All the members of the Warband practise marksmanship from the dizzying heights of the Iron Wall against targets on the ground below. Add +2 DICE instead of +1 DICE to the Success Roll for a Ranged Attack made by models in a Defenders of the Iron Wall Warband when they have the Elevated Position modifier.",
+            "glossary": [
+                {"val": "+1 DICE", "id": "kw_plusdice"},
+                {"val": "+2 DICE", "id": "kw_plusdice"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_newantiochfireteam",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+
+            "add_fireteam_warband" : { "type": "ft_antioch", "count": 2 }
+        },
+        "name": "New Antioch Fireteams",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A New Antioch Warband can include up to 2 Fireteams. Each Fireteam consists of any two models from the Warband. All of the models in the Fireteams are given the FIRETEAM Keyword at no additional cost in 👑. Fireteams in a New Antioch Warband have the Concentrated Attack ability:",
+                "glossary": [
+                    {"val": "FIRETEAM", "id": "kw_fireteam"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "sub-ability"},
+                        "content": "FIRETEAM",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Models that are part of the same Fireteam can be Activated simultaneously. They can take their ACTIONS in any order you wish, and you can switch between the two models freely. However, if the Activation of either member of the Fireteam ends (due to a failed Risky Success Roll for example), it immediately ends for the other model that is in the Fireteam too.",
+                                "glossary": [{"val": "Risky Success", "id": "kw_riskyaction"},{"val": "ACTIONS", "id": "kw_action"}]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                        {
+                            "tags": {"desc_type" : "sub-ability"},
+                            "content": "Concentrated Attack",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "If a model from a Fireteam hits a target that had been hit by an attack made by the other member of their Fireteam earlier in the same joint Activation, then you can spend 3 BLOOD MARKERS to convert the Injury Roll for the second attack to a Bloodbath Roll, even if the target is not Down.",
+                                    "glossary": [
+                                        {"val": "FIRETEAM", "id": "kw_fireteam"},
+                                        {"val": "ACTION", "id": "kw_action"},
+                                        {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                                    ]
+                                }
+                            ]
+                        }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_fastaslightning",
+        "source": "core",
+        "tags": { "bonus": true },
+        "contextdata": { 
+            "add_to_model": {
+                "id": "rl_fastaslightning"
+            },
+            "bonus_ability": {
+                "action_type": ["dash"]
+            }
+        },
+        "name": "Fast as Lightning",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Add +1 DICE to the Risky Success Roll for models from a Heretic Naval Raiders Warband that are taking a Dash ACTION.",
+            "glossary": [
+                {"val": "+1 DICE", "id": "kw_plusdice"},
+                {"val": "ACTION", "id": "kw_action"},
+                {"val": "Risky Success", "id": "kw_riskyaction"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_closeassaultweapons",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Close Assault Weapons",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Submachine Guns cost 25 👑  for a Heretic Naval Raiders Warband."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_lighttroops",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Light Troops",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Heretic Naval Raiders Warband cannot have more than two Anointed models or more than 1 Artillery Witch (even if the Warband has a value of 1,000 👑  or more)."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_letsleepingdogslie",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Let Sleeping Dogs Lie",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "This Warband cannot include a War Wolf."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_unseenadvance",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_unseenadvance",
+                "filters": [
+                    {
+                        "type": "keyword",
+                        "value": "kw_elite",
+                        "truth": false
+                    }
+                ]}]
+            }
+        },
+        "name": "Unseen Advance",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Up to three models without the ELITE Keyword in a Heretic Naval Raiders Warband can be given the INFILTRATOR Keyword at a cost of +10 👑  each.",
+            "glossary": [
+                {"val": "ELITE", "id": "kw_elite"},
+                {"val": "INFILTRATOR", "id": "kw_infiltrator"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_semicorporeal",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {
+                "id": "rl_semicorporeal"
+            }
+        },
+        "name": "Semi-Corporeal",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Add -1 INJURY DICE for Injury Rolls caused by Ranged Attacks that hit a model from a Trench Ghost Warband.",
+            "glossary": [
+                {"val": "-1 INJURY DICE", "id": "kw_injurydice"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_spectral",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {
+                "id": "rl_spectral"
+            }
+        },
+        "name": "Spectral",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Models in a Trench Ghost Warband ignore the penalty for moving through Difficult Terrain (other terrain affects them normally)."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_undeadhorror",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {
+                "id": "rl_undeadhorror"
+            },
+            "keyword_add": {"value": ["kw_fear"]},
+            
+            "keyword_ignore": {"value": ["kw_gas","kw_difficultterrain"]}   
+        },
+        "name": "Undead Horror",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Models in this Warband have the FEAR, NEGATE DIFFICULT TERRAIN, and NEGATE GAS Keywords.",
+            "glossary": [
+                {"val": "FEAR", "id": "kw_fear"},
+                {"val": "NEGATE GAS", "id": "kw_negate_kw_gas"},
+                {"val": "NEGATE DIFFICULT TERRAIN", "id": "kw_negate_kw_difficultterrain"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_enemiesofall",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Enemies of All",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Trench Ghost Warband cannot include Mercenaries."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_lostsouls",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Lost Souls",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Trench Ghost Warband cannot include models with the ARTIFICIAL Keyword, and models in a Trench Ghost Warband cannot have Hellbound Soul Contracts or Infernal Brands. The Warband can include Anointed Heavy Infantry, but they do not have their Infernal Brand and still cost 95 👑.",
+            "glossary": [
+                {"val": "ARTIFICIAL", "id": "kw_artificial"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_slow",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {
+                "id": "rl_slow"
+            }
+        },
+        "name": "Slow and Creeping",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Treat a Trench Ghost model as having a Movement Characteristic of 3”/Infantry when it takes a Dash ACTION. In addition, add -1 DICE to the Success Roll for an attack made by a Trench Ghost model on an enemy model that is making a Retreat.",
+            "glossary": [
+                {"val": "-1 DICE", "id": "kw_minusdice"},
+                {"val": "ACTION", "id": "kw_action"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_sarcophagusmine",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_sarcophagusmine",                
+                "models_id": ["md_heretictrooper"]}]
+            }
+        },
+        "name": "Sarcophagus Mine",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Heretic Troopers can be encased in suits of thick armour that have been filled with explosives, which can be triggered by the Trooper when the enemy draws close."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_barbedwirebanshee",
+        "source": "core",
+        "tags": { },
+        "contextdata": {
+        },
+        "name": "Barbed Wire Banshee",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Trench Ghost Warband can include a Barbed Wire Banshee instead of a Chorister. The Barbed Wire Banshee has the same Profile and Cost as a Chorister, but instead of the Unholy Hymns Ability add +1 INJURY DICE to rolls for enemy models that are within 8\" of a Barbed Wire Banshee."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_tankpalanquin",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Tank Palanquin",
+        "description":  [
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "At the cost of 60 ducats, the Heretic Priest of the warband can ride a ghostly Tank Palanquin. "
+            },
+            {
+            "tags": {"desc_type" : "equipment"},
+            "content": "eq_tankpalanquin"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_worshipmammon",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Worship Mammon",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Patron of a Knights of Avarice Warband is always Mammon."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_mammonschosen",
+        "source": "core",
+        "tags": { },
+        "contextdata": {
+            "add_to_warband": {},
+            "validate_final_unit": {
+                "requirements": [
+                    {
+                        "type": "ducats",
+                        "value": 80,
+                        "subvalue": "minimum"
+                    }
+                ],
+                "exception": [
+                    {
+                        "type": "id",
+                        "value": "md_wretched"
+                    }
+                ]
+            } 
+        },
+        "name": "Mammon's Chosen",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Knights of Avarice Warband cannot include a model if the cost of the model and its Battlekit is less than 80 👑, unless the model is a Wretched."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_corruptmerchants",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_warband": {},
+            "faction_choose_equipment": {
+                "additions": [
+                    {
+                        "list": "fc_ironsultanate",
+                        "count": 1,
+                        "option_id": 0,
+                        "restriction": [
+                            { "all":"all" }
+                        ]
+                    },
+                    {
+                        "list": "fc_newantioch",
+                        "count": 1,
+                        "option_id": 1,
+                        "restriction": [
+                            { "all":"all" }
+                        ]
+                    }
+                ]
+            }
+        },
+        "name": "Corrupt Merchants",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "When you create your starting Warband, you can purchase 1 piece of Battlekit from the New Antioch Armoury, and 1 piece of Battlekit from the Iron Sultanate Armoury. Any stipulations that apply to it must still be followed (so there is little point in taking the Assassin’s Dagger, for example, as it can only be used by Assassins). You can repurchase the Battlekit later during the campaign if it is lost for any reason."
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_ironsultanate",
+                "name" : "Iron Sultanate Items",
+                "description" : [],
+                "category" : "type",
+                "type" : "text",
+                "strictness" : "strict",
+                "hide": true,
+                "predefined_options" : [],
+                "option_context" : {"basic_option_default":{}},
+                "data_search" : {      
+                    "searchtype": "complex",
+                    "searchparam":    {
+                        "type": "factionequipmentrelationship",
+                        "request":    {
+                            "operator": "and",
+                            "terms": [
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_ironsultanate",
+                                    "equals": true,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_hereticlegion",
+                                    "equals": false,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "tags",
+                                    "value": "exploration_only",
+                                    "equals": false,
+                                    "strict": true,
+                                    "istag": true,
+                                    "tagvalue": true
+                                }
+                            ],
+                            "subparams": []
+                        }
+                    }                        
+                }
+            },
+            {
+                "ref_id" : "ot_newantioch",
+                "name" : "New Antioch Items",
+                "description" : [],
+                "category" : "type",
+                "type" : "text",
+                "hide": true,
+                "strictness" : "strict",
+                "predefined_options" : [],
+                "option_context" : {"basic_option_default":{}},
+                "data_search" : {      
+                    "searchtype": "complex",
+                    "searchparam":    {
+                        "type": "factionequipmentrelationship",
+                        "request":    {
+                            "operator": "and",
+                            "terms": [
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_newantioch",
+                                    "equals": true,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_hereticlegion",
+                                    "equals": false,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "tags",
+                                    "value": "exploration_only",
+                                    "equals": false,
+                                    "strict": true,
+                                    "istag": true,
+                                    "tagvalue": true
+                                }
+                            ],
+                            "subparams": []
+                        }
+                    }                        
+                }
+            }
+        ]
+    },
+    {
+        "id": "rl_preservetheloot",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_extra_eq_restriction": {},
+            "faction_eq_restriction": {
+                "removed": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_fire"
+                    },
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_shrapnel"
+                    }
+                ]
+            }
+        },
+        "name": "Preserve the Loot",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Models in a Knights of Avarice Warband cannot have Battlekit that has, or would give another piece of Battlekit, the FIRE and/or SHRAPNEL Keywords. Grenade Launchers can be taken, but replace the SHRAPNEL Keyword with the -1 INJURY DICE, GAS, and IGNORE ARMOUR Keywords.",
+            "glossary": [
+                {"val": "-1 INJURY DICE", "id": "kw_injurydice"},
+                {"val": "IGNORE ARMOUR", "id": "kw_ignorearmour"},
+                {"val": "FIRE", "id": "kw_fire"},
+                {"val": "GAS", "id": "kw_gas"},
+                {"val": "SHRAPNEL", "id": "kw_shrapnel"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_infernalrivalry",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Infernal Rivalry",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Mammon is a rival of Beleth, who is the Patron of Death Commandos. A Knights of Avarice Warband cannot include Death Commandos."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_gasbombs",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Gas Bombs",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Artillery Witches in a Knights of Avarice Warband replace their Infernal Bombs with Gas Bombs."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_goeticwarlocks",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Goetic Warlocks",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Goetic Warlocks are creations of Mammon. A Knights of Avarice Warband can include up to 2 Goetic Warlocks as Mercenaries. In addition, the first Goetic Warlock to be recruited in a Knights of Avarice Warband costs 110 👑 instead of its normal cost in ☼"
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_priceofgreed",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_warband": {}
+        },
+        "name": "Price of Greed",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Heretic Priest in a Knights of Avarice Warband has the Price of Greed ACTION instead of the Puppet Master ACTION.",
+            "glossary": [
+                {"val": "ACTION", "id": "kw_action"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_facethyfears",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Face Thy Fears",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Models in a Procession of the Sacred Affliction Warband cannot have Iron Capirotes. Ecclesiastic Prisoners in a Procession of the Sacred Affliction Warband do not have Iron Capirotes, but their cost remains the same."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_reliquaryarmoury",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Reliquary Armoury",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Holy Icon Shields cost 20 👑  for a Procession of the Sacred Affliction Warband and do not have the ELITE only stipulation. In addition, your Arsenal may include Holy Icon Armour for 30 👑.",
+            "glossary": [
+                {"val": "ELITE", "id": "kw_elite"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_punishingmillstones",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {   
+                "id": "rl_punishingmillstones",                            
+                "removed": [
+                    {
+                        "category": "id",
+                        "value": "md_ecclesiasticprisoner_sacredaffliction"
+                    }
+                ]
+            }
+        },
+        "name": "Punishing Millstones",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Add +1 INJURY DICE for Melee Attacks made by models from a Procession of the Sacred Affliction if the target is Down. This special rule does not apply to attacks made by Ecclesiastic Prisoners",
+            "glossary": [
+                {"val": "+1 INJURY DICE", "id": "kw_injurydice"},
+                {"val": "Down", "id": "gl_down"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_meleefocused",
+        "source": "core",
+        "tags": { },
+        "contextdata": {  },
+        "name": "Melee-Focused",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Models in a Procession of the Sacred Affliction Warband cannot have any Machine Guns, and Punt Guns have the Limit: 1 stipulation."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_zealotstrength",
+        "source": "core",
+        "tags": { },
+        "contextdata": {             
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_zealotstrength",                
+                "models_id": ["md_trenchpilgrim","md_trenchpilgrim_martyr"]}]
+            },
+            "faction_remove_upgrades": {
+                "upgrades": ["rel_md_up_zealotstrength_pilgrimbase"]
+            }
+         },
+        "name": "Zealot Strength",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Up to three Trench Pilgrims and/or Martyr-Penitents in a Procession of the Sacred Affliction Warband, can have Zealot Strength instead of only one."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_hammerandanvil",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Hammer and Anvil",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Anti-Tank Hammers taken for a Procession of the Sacred Affliction Warband do not have the ELITE only stipulation.",
+            "glossary": [
+                {"val": "ELITE", "id": "kw_elite"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_wrathofgod",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_wrathofgod",                
+                "models_id": ["md_trenchpilgrim","md_castigator","md_trenchpilgrim_martyr"]}]
+            }
+        },
+        "name": "Wrath of God",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Up to 1 Castigator, or Trench Pilgrim, or Martyr Penitent can have the Wrath of God special rule at a cost of 15 👑. BLOOD MARKERS are never placed next to a model with the Wrath of God special rule, and it has the NEGATE FEAR Keyword. It cannot be Broken on the Wheel by an Anchorite Shrine. A model with the Wrath of God special rule cannot have Ranged Weapons or Armour (it can have a Shield). In addition, change the base size of the model to 32mm.",                    
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_bloodofthelamb",
+        "source": "core",
+        "tags": { },
+        "contextdata": {  
+            "true_add_to_model": {  
+                "list": [
+                    {
+                        "id": "ab_castigatortough",                            
+                        "required": [
+                            {
+                                "category": "id",
+                                "value": ["md_castigator"]
+                            }
+                        ] 
+                    }
+                ]
+            }
+        },
+        "name": "Blood of the Lamb",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Castigators in a Cavalcade of the Tenth Plague Warband have the TOUGH Keyword at no additional cost in 👑, and any model (except Ecclesiastic Prisoners who are not worthy) in the warband can purchase a Sacrificial Lamb (see below).",
+                "glossary": [
+                    {"val": "TOUGH", "id": "kw_tough"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_heavenawaits",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_remove_upgrades": {
+                "upgrades": ["rel_md_up_resurrection"]
+            } 
+        },
+        "name": "Heaven Awaits",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Cavalcade rejects the doctrine of the Meta-Christ. Trench Pilgrims in a Cavalcade of the Tenth Plague Warband cannot be resurrected as Martyr-Penitents."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_theunclean",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "The Unclean",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Cavalcade detests using the unclean Ecclesiastic Prisoners. A Cavalcade of the Tenth Plague Warband can only have 0-2 Ecclesiastic Prisoners."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_dayofhiswrath",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Day of His Wrath",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The War Prophet of this Warband replaces their Laying on Hands ACTION with the Day of his Wrath ACTION.",
+            "glossary": [
+                {"val": "ACTION", "id": "kw_action"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_stolencommunicants",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Stolen Communicants",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Communicants cost 3 ☼ to recruit for a Cavalcade of the Tenth Plague Warband (they do not cost any 👑)."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_favourofthelord",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_warband": {}
+        },
+        "name": "Favour of the Lord",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "At the start of each Turn, you can place 1 BLESSING MARKER next to a model from this Warband.", 
+            "glossary": [
+                {"val": "BLESSING MARKER", "id": "kw_blessingmarker"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_anchoritecloister",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Anchorite Cloister",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A War Pilgrimage of Saint Methodius Warband may include up to two Anchorite Shrines."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_anchoritearmoury",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Anchorite Armoury",
+        "description":  [
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "Anchorite Shrines in a War Pilgrimage of Saint Methodius Warband have a Ranged Characteristic of +0 DICE instead of -1 DICE, and can have Anchorite Ranged Weapons and Anchorite Battlekit from the War Pilgrimage of Saint Methodius Armoury.",
+            "glossary": [
+                {"val": "+0 DICE", "id": "kw_plusdice"}
+            ]
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "When you recruit an Anchorite Shrine, you can replace its Catherine Wheel with one of the Anchorite-Only Ranged Weapons. Due to its immense size, all these weapons are counted as being 1-Handed weapons when they are used by an Anchorite Shrine."
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "An Anchorite Shrine can have up to 2 of the Anchorite-Only pieces of Battlekit. Once equipped, the Battlekit cannot be removed or lost from the Anchorite Shrine for any reason."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_mortalsin",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Mortal Sin",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Ecclesiastic Prisoners in a War Pilgrimage of Saint Methodius Warband cannot have a Martyrdom Device, and models in a War Pilgrimage of Saint Methodius Warband cannot be Broken on the Wheel of an Anchorite Shrine."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_communicantheresy",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Communicant Heresy",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Pilgrims of Saint Methodius oppose the creation of Communicants. Ammo Monks, Communicants and Communicant Anti-Tank Hunters cannot be included in a War Pilgrimage of Saint Methodius Warband."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_treasureinheaven",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_remove_upgrades": {
+                "upgrades": ["rel_md_up_resurrection"]
+            } 
+        },
+        "name": "Treasure in Heaven",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Trench Pilgrims in a War Pilgrimage of Saint Methodius Warband cannot be resurrected as Martyr Penitents."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_chasteorder",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Chaste Order",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "While they revere the holy stigmata of the Nuns of the order, the fathers of the monastery shun the ecstatic revelry of many Trench Pilgrims and insist on modest dress. All Stigmatic Nuns in a War Pilgrimage of Saint Methodius Warband must have Standard Armour, and cannot be used in a battle if they are not wearing Standard Armour. Additionally, the Warband cannot include more than 3 Stigmatic Nuns."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_gunsmithmonks",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Gunsmith Monks",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The warband can buy Machine Guns (LIMIT: 2) at a cost of 50 ducats each, an Automatic Rifle (LIMIT: 1) for 40 ducats and a Submachine Gun (LIMIT: 1) for 30 ducats.",
+            "glossary": [
+                {"val": "LIMIT", "id": "kw_limit"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_onlytherighteous",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Only the Righteous",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Any model with the PILGRIM Keyword in a Cavalcade of the Tenth Plague Warband (including an Anchorite Shrine) can have a Sacrifical Lamb at a cost of 5 👑  each, except for Ecclesiastic Prisoners",
+            "glossary": [
+                {"val": "PILGRIM", "id": "kw_pilgrim"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_followersofsaintmethodius",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Followers of St.Methodius",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Patron of a War Pilgrimage of Saint Methodius Warband is always a Learned Saint."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_specialistforce",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "get_warband_ducats": {
+                "mod": -200
+            },
+            "get_warband_glory": {
+                "mod": 11
+            }
+        },
+        "name": "Specialist Force",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "You have 500 👑  and 11 ☼ to recruit a Papal State Intervention Force Warband for a campaign (▶ see Starting a Warband). A Papal States Intervention Force gains 4 ☼ each time it calls for Reinforcements. In a campaign, their Threshold Value is reduced by 200 👑 . When recruiting models as a latecomer for a campaign, or for a one-off game, after agreeing upon the size of the game, reduce the amount of 👑  a Papal States Intervention Force Warband has to spend by 200 👑 , and increase the amount of ☼ they have to spend by 11 ☼."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_swissguard",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [{
+                "show": false,
+                "model_key": "rl_swissguard_lieu",
+                "models_id": ["md_lieutenant"],
+                "filters": []},{
+                "model_key": "rl_swissguard",
+                "models_id": ["md_yeoman","md_yeoman_survivor","md_shocktrooper","md_mechanisedheavyinfantry","md_trenchcleric_lector","md_sniperpriest","md_combatengineer","md_combatmedic"],
+                "filters": []}]
+            }
+        },
+        "name": "Swiss Guard",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Lieutenant and up to 4 models in a Papal States Intervention Force Warband can have the NEGATE FEAR Keyword at no additional cost in 👑.",
+            "glossary": [
+                {"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_supremeblessing",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_armoury_item": {
+                "free_purchases": [
+                    "rel_fc_papalstates_eq_supremepontiffcrucifix"
+                ]
+            }
+        },
+        "name": "Supreme Blessing",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "When you recruit a Papal States Intervention Force Warband, you must give the Supreme Pontiff ’s Crucifix to one model in the Warband. The Supreme Pontiff ’s Crucifix taken when the Warband is created is free and does not cost any ☼ (if it is lost then the replacement must be paid for normally)."
+            },
+            {
+                "tags": {"desc_type" : "equipment"},
+                "content": "eq_supremepontiffcrucifix"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_farfromhome",
+        "source": "core",
+        "tags": { },
+        "contextdata": {     
+            "faction_remove_upgrades": {
+                "upgrades": ["rel_md_yeoman_infiltrator"]
+            },
+            
+            "remove_from_model": {
+                "id": ["md_yeoman","md_yeoman_survivor"],
+                "abilities": ["ab_trenchmole"]
+            }
+         },
+        "name": "Far from Home",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Papal States Intervention Force Warband cannot include Trench Moles."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_lector",
+        "source": "core",
+        "tags": { },
+        "contextdata": {
+         },
+        "name": "Lector",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Papal States Intervention Force Warband must include 1 Trench Cleric, but does not have to include a Lieutenant. A Trench Cleric in a Papal States Intervention Force Warband has the LEADER Keyword and the following additional ability.",
+                "glossary": [
+                {"val": "LEADER", "id": "kw_leader"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_fianna",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_fianna",
+                "models_id": ["md_shocktrooper"]}]
+            }
+        },
+        "name": "Fianna",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Fianna are famed warrior-hunters. Shock Troopers in an Éire Rangers Warband can have the INFILTRATOR and SKIRMISHER Keywords for +10 👑  per model.",
+            "glossary": [
+                {"val": "SKIRMISHER", "id": "kw_skirmisher"},
+                {"val": "INFILTRATOR", "id": "kw_infiltrator"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_carnyx",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Carnyx",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "One Musical Instrument in an Éire Rangers Warband can be a Carnyx, and have the FEAR Keyword at no additional cost in 👑",
+            "glossary": [
+                {"val": "FEAR", "id": "kw_fear"}
+            ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_hitandruntactics",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {
+                "id": "rl_hitandruntactics"
+            }
+        },
+        "name": "Hit-and-Run Tactics",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Add -1 DICE to the roll for a Melee Attack that targets a model from an Éire Rangers Warband that is making a Retreat.",
+            "glossary": [
+                {"val": "-1 DICE", "id": "kw_minusdice"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_berserker",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_berserker",
+                "models_id": ["md_lieutenant_eire","md_shocktrooper"]}]
+            }
+        },
+        "name": "Berserker",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Lieutenant or one of the Fianna in an Éire Rangers Warband can be upgraded to a Berserker for +15 👑. A Berserker cannot have Armour (they can have Shields). In addition, a Berserker has the NEGATE FEAR Keyword, and BLOOD MARKERS are never placed on them under any circumstances.",
+            "glossary": [
+                {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                {"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_stronginfaith",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Strong in Faith",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Éire is a bastion of the Church, with many famed warrior-priests who travel to war. An Éire Rangers Warband can include 0-2 Trench Clerics. In addition, Trench Clerics in an Éire Rangers Warband replace the Onward Christian Soldiers ability with the \"Arise and Be Healed!\" and \"Away Serpents!\" abilities."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_looseformation",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+
+        },
+        "name": "Loose Formation",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Lieutenant in an Éire Rangers Warband replaces their Hold Your Fire! ability with the SKIRMISHER Keyword at no change to their cost in 👑.",
+                "glossary": [
+                    {"val": "SKIRMISHER", "id": "kw_skirmisher"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "FIRETEAM: ",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "This model is part of a FIRETEAM made up of two models. All models that are part of the same FIRETEAM can be activated at the same time without the opponent getting their turn in between and can take their ACTIONS in any order they wish, switching between the two models. Note that if the Activation of either member of the FIRETEAM forcefully ends (due to a failed RISKY ACTION for example), it ends both Activations. Allies cannot be part of a FIRETEAM.",
+                                "glossary": [
+                                    {"val": "FIRETEAM", "id": "kw_fireteam"}
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Concentrated Attack: ",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "If a model in the FIRETEAM makes any kind of Attack ACTION (ranged or melee) against an opponent, where the other member of their FIRETEAM has already hit it with an attack ACTION during the same activation, the cost of a Bloodbath is reduced to three BLOOD MARKERS against this opponent, whether the model is standing or Down.",
+                                    "glossary": [
+                                        {"val": "FIRETEAM", "id": "kw_fireteam"},
+                                        {"val": "ACTION", "id": "kw_action"},
+                                        {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                                    ]
+                                }
+                            ]
+                        }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_followersofsaintpatrick",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Followers of Saint Patrick",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Patron of an Éire Rangers Warband is always a Learned Saint."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_lightinfantry",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Light Infantry",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The following restrictions apply to an Éire Rangers Warband:"
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "It can only include 1 Mechanized Heavy Infantry model but can have up to 4 Combat Engineers and the Limit on Satchel Charges is changed to 4."
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "It cannot include more than 3 models that have a Great Sword/Axe. In addition, Mechanized Heavy Infantry models cannot have a Great Sword/Axe."
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "With the exception of Great Swords/Axes, only the Mechanized Heavy Infantry model can have Ranged Weapons and Melee Weapons with the HEAVY Keyword. Combat Engineers can have Satchel Charges."
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Only Mechanized Heavy Infantry can have Reinforced Armour or Machine Armour."
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_expertfireteams",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+
+            "add_fireteam_warband" : { "type": "ft_antioch", "count": 3 }
+        },
+        "name": "Expert Fireteams",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Stosstruppen of the Free State of Prussia Warband can include up to 3 Fireteams instead of only 2.",
+                "glossary": [
+                    {"val": "FIRETEAM", "id": "kw_fireteam"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "FIRETEAM: ",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "This model is part of a FIRETEAM made up of two models. All models that are part of the same FIRETEAM can be activated at the same time without the opponent getting their turn in between and can take their ACTIONS in any order they wish, switching between the two models. Note that if the Activation of either member of the FIRETEAM forcefully ends (due to a failed RISKY ACTION for example), it ends both Activations. Allies cannot be part of a FIRETEAM.",
+                                "glossary": [
+                                    {"val": "FIRETEAM", "id": "kw_fireteam"}
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Concentrated Attack: ",
+                            "subcontent": [
+                                {
+                                    "tags": {"desc_type" : "default"},
+                                    "content": "If a model in the FIRETEAM makes any kind of Attack ACTION (ranged or melee) against an opponent, where the other member of their FIRETEAM has already hit it with an attack ACTION during the same activation, the cost of a Bloodbath is reduced to three BLOOD MARKERS against this opponent, whether the model is standing or Down.",
+                                    "glossary": [
+                                        {"val": "FIRETEAM", "id": "kw_fireteam"},
+                                        {"val": "ACTION", "id": "kw_action"},
+                                        {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                                    ]
+                                }
+                            ]
+                        }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_mastersofthegrenade",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {
+                "id": "rl_mastersofthegrenade"
+            },
+            "equipment_modifier": {
+                "equipment_type": [
+                    {
+                        "res_type": "category",
+                        "value": "grenade"
+                    }
+                ],
+                "modifier_type": [
+                    {
+                        "type": "range",
+                        "value": 4
+                    }
+                ]
+            }
+        },
+        "name": "Masters of the Grenade",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Add 4\" to the Range of all Grenades used by models from a Stosstruppen of the Free State of Prussia Warband.",
+            "glossary": [
+                {"val": "Grenades", "id": "kw_grenade"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_feldkaplane",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Feldkaplane",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Trench Clerics in a Stosstruppen of the Free State of Prussia Warband can have 1 dose of Holy Smoke."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_forwardpositions",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_forwardpositions",
+                "models_id": ["md_shocktrooper"]}]
+            }
+        },
+        "name": "Forward Positions",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Up to 2 Shock Troopers in a Stosstruppen of the Free State of Prussia Warband can have the INFILTRATOR Keyword at a cost of +10 👑  each.",
+            "glossary": [
+                {"val": "INFILTRATOR", "id": "kw_infiltrator"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_rapidassault",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_rapidassault",
+                "models_id": ["md_shocktrooper","md_lieutenant"]}]
+            }
+        },
+        "name": "Athleticism",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Lieutenant and Shock Troopers in a Stosstruppen of the Free State of Prussia Warband can have the Rapid Assault ability at a cost of +5 👑  each. Add +1 DICE to the Risky Success Roll when a model with the Rapid Assault ability takes a Dash ACTION.",
+            "glossary": [
+                {"val": "+1 DICE", "id": "kw_plusdice"},
+                {"val": "ACTIONS", "id": "kw_action"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_specialisedequipment",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Specialised Equipment",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Submachine Guns in a Stosstruppen of the Free State of Prussia Warband have a Limit of 4, and Automatic Shotguns and Automatic Pistols do not have the ELITE only stipulation. However, Machine Guns in a Stosstruppen of the Free State of Prussia Warband have a Limit of 1, and models cannot have Grenade Launchers or Martyrdom Pills.",
+            "glossary": [
+                {"val": "ELITE", "id": "kw_elite"},
+                {"val": "Limit", "id": "kw_limit"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_annointedammunition",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Anointed Ammunition",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Models in an Eire Ranger Warband can have Armour-Piercing Bullets at a cost of 5 👑  each. The Armour-Piercing Bullets have the LIMIT: 2 stipulation.",
+            "glossary": [
+                {"val": "LIMIT", "id": "kw_limit"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_troopselection",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_remove_upgrades": {
+                "upgrades": ["rel_md_yeoman_infiltrator"]
+            },
+            
+            "remove_from_model": {
+                "id": ["md_yeoman","md_yeoman_survivor"],
+                "abilities": ["ab_trenchmole"]
+            }
+        },
+        "name": "Troop Selection",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "A Stosstruppen of the Free State of Prussia Warband must include 2-8 Shock Troopers and cannot include Trench Moles. In addition, it cannot have more than 1 Sniper Priest or 1 Mechanized Heavy Infantry model."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_lightlyarmoured",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Lightly Armoured",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Only the Lieutenant and Mechanized Heavy Infantry models in a this Warband can have Reinforced Armour or Machine Armour."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_lightmelee",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "remove_from_model": {
+                "id": ["md_shocktrooper"],
+                "abilities": ["ab_assaultdrill"]
+            }
+        },
+        "name": "Light Melee",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Shock Troopers in a Stosstruppen of the Free State of Prussia Warband do not have the Assault Drill ability. They still cost 45 👑."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_rampantcharge",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {
+                "id": "rl_rampantcharge"
+            },
+            "add_ignore_mods": {"modifiers": ["defended_obstacle"]} 
+        },
+        "name": "Rampant Charge",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Models in a Kingdom of Alba Assault Detachment Warband have the IGNORE DEFENDED OBSTACLE Keyword."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_meleefocused_alba",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Melee Focused",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Mechanized Heavy Infantry in a Kingdom of Alba Assault Detachment Warband have a Melee Characteristic of +1 DICE and a Ranged Characteristic of +0 DICE.",
+            "glossary": [
+                {"val": "+1 DICE", "id": "kw_plusdice"},
+                {"val": "+0 DICE", "id": "kw_plusdice"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_celticmachinearmour",
+        "source": "core",
+        "tags": { },
+        "contextdata": {
+            "add_to_model": {
+                "id": "rl_celticmachinearmour",
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_mechanisedheavyinfantry_alba","md_lieutenant"]
+                    }
+                ]
+            } ,
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_celticmachinearmour",
+                "models_id": ["md_mechanisedheavyinfantry_alba"]}]
+            }
+        },
+        "name": "Celtic Machine Armour",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Models in a Kingdom of Alba Assault Detachment Warband with Machine Armour have a Charge Bonus of D6\" (it is not reduced to D3\" by Machine Armour)."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_highlandstrength",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Highland Strength",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Lieutenant and any Shock Troopers in a Kingdom of Alba Assault Detachment Warband have the STRONG Keyword at no additional cost in 👑.",
+            "glossary": [
+                {"val": "STRONG", "id": "kw_strong"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_strainedsupply",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Strained Supply",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Automatic Shotguns, Grenade Launchers, Machine Guns, Sniper Rifles, and Submachine Guns in a Kingdom of Alba Detatchment Warband have a LIMIT of 1.",
+            "glossary": [
+                {"val": "LIMIT", "id": "kw_limit"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_bagpipes",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Bagpipes",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "One Musical Instrument in a Kingdom of Alba Assault Detachment Warband can be a set of Bagpipes at no additional cost in 👑. Friendly models within 8\" of a model that has a set of Bagpipes have the NEGATE FEAR Keyword.",
+            "glossary": [
+                {"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_brave",
+        "source": "core",
+        "tags": { },
+        "contextdata": {
+            "add_to_warband": {} 
+        },
+        "name": "Brave",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Add +1 DICE to the Success Rolls for a Morale Check for a Kingdom of Alba Assault Detachment Warband.",
+            "glossary": [
+                {"val": "+1 DICE", "id": "kw_plusdice"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_claymoresmiths",
+        "source": "core",
+        "tags": { },
+        "contextdata": {
+        },
+        "name": "Claymore Smiths",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Great Swords/Axes cost 7 👑  instead of 12 for models from a Kingdom of Alba Assault Detachment Warband."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_coldsteel",
+        "source": "core",
+        "tags": { },
+        "contextdata": {
+            "purchase_modifier_equipment": {
+                "mod": [
+                    {
+                        "cost": 0,
+                        "discount": 0.5,
+                        "requirements": [
+                            {
+                                "category": "melee"
+                            },
+                            {
+                                "limit": 1,
+                                "req_mod": ">"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "name": "Cold Steel",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Halve the cost of a Melee Weapon the first time that is purchased for a Kingdom of Alba Assault Detachment Warband. For example, the first Sword/Axe would purchased for a Warband would cost 2 👑  while any further Swords/Axes would cost 4 👑  each."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_dumdumammunition",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Dum-Dum Ammunition",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Models in a Kingdom of Alba Assault Detachment Warband can have Dum-Dum Bullets at a cost of 5 👑  each. The Dum-Dum Bullets have the Limit: 3 stipulation."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_chewa",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_chewa",
+                "models_id": ["md_shocktrooper"],
+                "filters": [
+                    {
+                        "type": "keyword",
+                        "value": "kw_elite",
+                        "truth": true
+                    }
+                ]}]
+            }
+        },
+        "name": "Warrior Nobles",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Chewa are a traditional warrior-elite. Shock Troopers and models with the ELITE Keyword in an Expeditionary Forces of Abyssinia Warband can have the Chewa ability for +5 👑  each."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_faithofethiopia",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Faith of Ethiopia",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The sect of the Sniper Priests does not operate in the Solomonic Dynasty. An Expeditionary Forces of Abyssinia Warband cannot include Sniper Priests."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_vanguardforces",
+        "source": "core",
+        "tags": { },
+        "contextdata": {      
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_flankingforces",                
+                "models_id": ["md_yeoman","md_yeoman_survivor"]}]
+            },
+            "faction_remove_upgrades": {
+                "upgrades": ["rel_md_yeoman_infiltrator"]
+            },
+            
+            "remove_from_model": {
+                "id": ["md_yeoman","md_yeoman_survivor"],
+                "abilities": ["ab_trenchmole"]
+            }
+        },
+        "name": "Vanguard Forces",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "An Expeditionary Forces of Abyssinia Warband cannot include Trench Moles. Instead, up to 4 Yeomen in an Expeditionary Forces of Abyssinia Warband can have the Flanking ability for +5 👑  each. When a model with this ability is deployed for the first time in a game, it can be deployed normally in its own deployment zone or in contact with any edge of the battlefield and at least 8\" away from any enemy models. Models with this ability are deployed before models with the INFILTRATOR Keyword, but after all other models. If a scenario has a special rule that says that models with the INFILTRATOR Keyword must deploy normally, then models with this ability must also deploy normally.",
+            "glossary": [
+            {"val": "INFILTRATORS", "id": "kw_infiltrator"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_chieftanpanoply",
+        "source": "core",
+        "tags": { },
+        "contextdata": {     
+            "faction_remove_upgrades": {
+                "upgrades": ["rel_md_mechanisedheavyinfantry_machinearmour"]
+            }
+        },
+        "name": "Chieftan Panoply",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Mechanized Heavy Infantry in an Expeditionary Forces of Abyssinia Warband cannot have Machine Armour."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_shortrangemarksmanship",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {   
+                "id": "rl_shortrangemarksmanship",                            
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_yeoman","md_yeoman_survivor","md_lieutenant"]
+                    }
+                ]
+            }
+        },
+        "name": "Short-Range Marksmanship",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "Add +1 DICE to the Success Rolls for Ranged Attacks made at Short Range by the Lieutenant and any Yeomen in an Expeditionary Forces of Abyssinia Warband, unless the attacking Weapon is a Grenade or has the HEAVY Keyword.",
+            "glossary": [
+                {"val": "+1 DICE", "id": "kw_plusdice"},
+                {"val": "Grenade", "id": "kw_grenade"},
+                {"val": "HEAVY", "id": "kw_heavy"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_abyssianhealers",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Abyssian Healers",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "An Expeditionary Forces of Abyssinia Warband can include 0-2 Combat Medics and Misericordia have the Limit: 2 stipulation instead of Limit: 1."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_holywarriors",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Holy Warriors",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "An Expeditionary Forces of Abyssinia Warband can include 0-1 Trench Cleric and 0-2 Holy Warriors. Use the Trench Clerics Warband Entry for Holy Warriors. In addition to the normal rules for a Trench Cleric, a Holy Warrior has the \"Arise and Be Healed!\" and \"Blessed Psalm\" abilities."
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_weaponsofmobilewarfare",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "warband_equipment_limit": {
+                
+                "ignore": [
+                    {
+                        "type": "id",
+                        "value": "eq_satchelcharge"
+                    }
+                ],
+                "maximum": [
+                    {
+                        "category": "ranged",
+                        "res_type": "keyword",
+                        "value": "kw_heavy",
+                        "limit": 3
+                    }
+                ]
+            }
+        },
+        "name": "Weapons of Mobile Warfare",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "An Expeditionary Forces of Abyssinia Warband can have a maximum of 3 Ranged Weapons with the HEAVY Keyword, not counting Satchel Charges.",
+            "glossary": [
+                {"val": "HEAVY", "id": "kw_heavy"}
+            ]
+        }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_infectionmarkers",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "Infection Markers",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Some Cult of the Black Grail Weapons have the INFECTION MARKERS Keyword. These Weapons cause INFECTION MARKERS (instead of BLOOD MARKERS) to be placed next to the target.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "INFECTION MARKERS", "id": "kw_infectionmarker"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "An INFECTION MARKER works in a similar way to a BLOOD MARKER, except that they grow and multiply over time if left untreated.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "INFECTION MARKERS are placed next to a model in the same way as a BLOOD MARKER. A model may have up to six INFECTION MARKERS and up to six BLOOD MARKERS at the same time. We recommend you use different coloured dice (the more disgusting the better!) to represent INFECTION MARKERS.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "INFECTION MARKERS", "id": "kw_infectionmarker"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "An INFECTION MARKER can be used in the same way as a BLOOD MARKER; for example, it can be spent to modify Success Rolls and Injury Rolls, and/ or to convert an Injury Roll to a Bloodbath Roll. Additionally, you can combine BLOOD MARKERS and INFECTION MARKERS to affect the same roll or to cause a Bloodbath.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Rules that allow a BLOOD MARKER to be removed from a model cannot be used to remove an INFECTION MARKER unless specifically noted otherwise.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If there are one or more INFECTION MARKERS next to a model when the model is Activated, place 1 more INFECTION MARKER next to the model before it carries out any Actions.",
+                "glossary": [
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_theorderofthefly",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "The Order of the Fly",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "When your warband is created, you must choose whether it will be led by a Lord of Tumours or a Plague Knight."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [
+                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Lord of Tumours: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Your warband must include a Lord of Tumours when it is created. Your warband may include up to one Lord of Tumours and up to two Plague Knights."
+                                    }
+                                ]
+                            },{
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Plague Knight: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Your warband must include a Plague Knight when it is created and may include up to three. ",
+                                        "glossary": [
+                                            {"val": "ACTION", "id": "kw_action"}
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_grailmorale",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "Morale",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Fighting against the Cult of the Black Grail is a terrifying prospect. Your opponent must add -1 DICE to all Morale Checks unless their Warband is of either the Court of the Seven-Headed Serpent or the Cult of the Black Grail.",
+                "glossary": [
+                    {"val": "-1 DICE", "id": "kw_minusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_theexecutor",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "The Executor",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Dirge of the Great Hegemon Warband must include 1 Executor. The Executor uses the Plague Knight Warband Entry, except that it has a Ranged Characteristic of +1 DICE and the TOUGH Keyword, and has a cost of 80 👑. The Warband can still include 0-2 Plague Knights.",
+                "glossary": [
+                    {"val": "TOUGH", "id": "kw_tough"},
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_thefallen",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "The Fallen",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Dirge of the Great Hegemon Warband cannot include a Lord of Tumours or an Amalgam."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_thelost",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "The Lost",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Dirge of the Great Hegemon Warband Warband can only include 0-2 Hounds of the Cult of the Black Grail and can only include 0-2 Heralds of Beelzebub."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_thebereaved",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "The Bereaved",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Grail Thralls or Fly Thralls in a Dirge of the Great Hegemon Warband are called the Bereaved. They have a Ranged Characteristic of +0 DICE and a cost of 30 👑, and can have Ranged Weapons, Grenades,a Musical Instrument or a Troop Flag from the Cult of the Black Grail Armoury.",
+                "glossary": [
+                    {"val": "+0 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_dishonoured",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "Dishonoured",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Models in a Dirge of the Great Hegemon Warband cannot have Beelzebub’s Axe or a Black Grail Shield."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_hegemonslastblessing",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "Hegemon's Last Blessing",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Putrid Shotguns in this Warband have a Limit of 3, and Viscera Cannon have a Limit of 3 and do not have the ELITE only stipulation.",
+                "glossary": [
+                    {"val": "Limit", "id": "kw_limit"},
+                    {"val": "ELITE", "id": "kw_elite"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_hegemonswill",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "add_to_model": {   
+                "id": "rl_hegemonswill",                            
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_plagueknight_executor","md_plagueknight"]
+                    }
+                ]
+            }  
+        },
+        "name": "Hegemon's Will",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Using the remnants of the lingering power of a fallen Hegemon, a Plague Knight of the Warband can directly command a nearby Bereaved. An Executor or Plague Knight in a Dirge of the Great Hegemon Warband can take a Command Bereaved ACTION. If it does so, you can remove any number of INFECTION MARKERS from enemy models. For each INFECTION MARKER you remove, you can then carry out one of the following Commands with a Bereaved (Grail Thrall or Fly Thrall) that is within 18\" of the model taking the Command Bereaved ACTION. A Bereaved cannot be given more than 1 Command each Turn, but carrying out a Command does not stop it from also being Activated in the same Turn (before or after the Command was issued).",
+                "glossary": [
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [
+                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Move Command: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "The Bereaved carries out a Move (it cannot Charge or Retreat)."
+                                    }
+                                ]
+                            },{
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Shoot Command: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "The Bereaved carries out a Ranged Attack."
+                                    }
+                                ]
+                            },{
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Charge Command: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "The Bereaved carries out a charge move."
+                                    }
+                                ]
+                            },{
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Fight Command: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "The Bereaved carries out a Melee Attack."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_deadlysin_wrath",
+        "source": "core",
+        "tags": {
+            "court_sin": true
+         },
+        "contextdata": {   
+            "faction_add_upgrades": {
+                "list": [
+                    {
+                        "model_key": "rl_sin_wrath",
+                        "filters": [
+                            {
+                                "type": "keyword",
+                                "value": "kw_elite",
+                                "truth": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "remove_from_model": {
+                "abilities": ["ab_goetics_praetor"],
+                "id": ["md_praetor"]
+            },
+            "true_add_to_model": {  
+                "list": [
+                    {
+                        "id": "ab_demonicaura_wrath",                            
+                        "required": [
+                            {
+                                "category": "id",
+                                "value": ["md_desecratedsaint"]
+                            }
+                        ] 
+                    },
+                    {
+                        "id": "ab_goetics_praetor_wrath",                            
+                        "required": [
+                            {
+                                "category": "id",
+                                "value": ["md_praetor"]
+                            }
+                        ] 
+                    }
+                ]
+            }
+        },
+        "name": "Wrath",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Desecrated Saints gain the Aura of Wrath ability. Your warband gains the GOETIC powers Charge of Hatred, Lesser Mark of Cain, and Blind Rage. In addition, your Praetor can only take one GOETIC power or spell.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_deadlysin_envy",
+        "source": "core",
+        "tags": {
+            "court_sin": true
+         },
+        "contextdata": {  
+            "faction_add_upgrades": {
+                "list": [
+                    {
+                        "model_key": "rl_sin_envy_all",
+                        "filters": [
+                            {
+                                "type": "keyword",
+                                "value": "kw_elite",
+                                "truth": true
+                            }
+                        ]
+                    },
+                    {
+                        "model_key": "rl_sin_envy_captains",
+                        "models_id": ["md_sorcerer","md_praetor"]
+                    }
+                ]
+            },
+            "true_add_to_model": {  
+                "list": [{ 
+                "id": "ab_demonicaura_envy",                            
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_desecratedsaint"]
+                    }
+                ]}]
+            }  
+        },
+        "name": "Envy",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Desecrated Saints gain the Aura of Envy ability. Your warband gains the GOETIC powers Envious Eyes, Coveted Position, and Whats Yours is Mine.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_deadlysin_lust",
+        "source": "core",
+        "tags": {
+            "court_sin": true
+         },
+        "contextdata": {   
+            "faction_add_upgrades": {
+                "list": [
+                    {
+                        "model_key": "rl_sin_lust_all",
+                        "filters": [
+                            {
+                                "type": "keyword",
+                                "value": "kw_elite",
+                                "truth": true
+                            }
+                        ]
+                    },
+                    {
+                        "model_key": "rl_sin_lust_captains",
+                        "models_id": ["md_sorcerer","md_praetor"]
+                    }
+                ]
+            },
+            "true_add_to_model": {  
+                "list": [{ 
+                "id": "ab_demonicaura_lust",                            
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_desecratedsaint"]
+                    }
+                ]}]
+            }
+        },
+        "name": "Lust",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Desecrated Saints gain the Aura of Lust ability. Your warband gains the GOETIC powers Forbidden Pleasures, Exquisite Pain, and Call of Flesh.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_deadlysin_pride",
+        "source": "core",
+        "tags": {
+            "court_sin": true
+         },
+        "contextdata": {    
+            "faction_add_upgrades": {
+                "list": [
+                    {
+                        "model_key": "rl_sin_pride_all",
+                        "filters": [
+                            {
+                                "type": "keyword",
+                                "value": "kw_elite",
+                                "truth": true
+                            }
+                        ]
+                    },
+                    {
+                        "model_key": "rl_sin_pride_captains",
+                        "models_id": ["md_sorcerer","md_praetor"]
+                    }
+                ]
+            },
+            "true_add_to_model": {   
+                "list": [{
+                "id": "ab_demonicaura_pride",                            
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_desecratedsaint"]
+                    }
+                ]}]
+            }
+        },
+        "name": "Pride",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Desecrated Saints gain the Aura of Pride ability. Your warband gains the GOETIC powers Proud Defiance, Too Proud to Fall, and Light of Samael.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_deadlysin_sloth",
+        "source": "core",
+        "tags": {
+            "court_sin": true
+         },
+        "contextdata": {   
+            "faction_add_upgrades": {
+                "list": [
+                    {
+                        "model_key": "rl_sin_sloth_all",
+                        "filters": [
+                            {
+                                "type": "keyword",
+                                "value": "kw_elite",
+                                "truth": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "true_add_to_model": {  
+                "list": [{ 
+                "id": "ab_demonicaura_sloth",                            
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_desecratedsaint"]
+                    }
+                ]}]
+            }
+        },
+        "name": "Sloth",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Desecrated Saints gain the Aura of Sloth ability. Your warband gains the GOETIC powers Morphean Mind, Charm of Acedia, and Daemonium Meridianum.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_deadlysin_gluttony",
+        "source": "core",
+        "tags": {
+            "court_sin": true
+         },
+        "contextdata": {  
+            "faction_add_upgrades": {
+                "list": [
+                    {
+                        "model_key": "rl_sin_gluttony_all",
+                        "filters": [
+                            {
+                                "type": "keyword",
+                                "value": "kw_elite",
+                                "truth": true
+                            }
+                        ]
+                    },
+                    {
+                        "model_key": "rl_sin_gluttony_captains",
+                        "models_id": ["md_sorcerer","md_praetor"]
+                    }
+                ]
+            },
+            "true_add_to_model": {  
+                "list": [{ 
+                "id": "ab_demonicaura_gluttony",                            
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_desecratedsaint"]
+                    }
+                ]}]
+            } 
+        },
+        "name": "Gluttony",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Desecrated Saints gain the Aura of Famine ability. Your warband gains the GOETIC powers Belly of the Beast, Uncaring Gluttony, and Eater of the Flesh.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_deadlysin_greed",
+        "source": "core",
+        "tags": {
+            "court_sin": true
+         },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [
+                    {
+                        "model_key": "rl_sin_greed_all",
+                        "filters": [
+                            {
+                                "type": "keyword",
+                                "value": "kw_elite",
+                                "truth": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "add_patron": {
+                "list": ["pt_mammon"]
+            },
+            "true_add_to_model": {  
+                "list": [{ 
+                "id": "ab_demonicaura_greed",                            
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_desecratedsaint"]
+                    }
+                ]}]
+            }   
+        },
+        "name": "Greed",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Desecrated Saints gain the Aura of Greed ability. Your warband gains the GOETIC powers Body of Gold, Black Heart, and Universal Greed. In addition, warbands of the sin of Greed can take Mammon as their patron.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_noblesofthecourt",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "Nobles of the Court",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Your warband must include a Praetor OR a Sorcerer as your leader when it is created. If you select a Praetor as your leader you may include up to one Sorcerer in your warband and vice versa."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_goeticpowers",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "Goetic Powers",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "ELITE models in a Court of the Seven-Headed Serpent Warband can have Goetic Powers. The number of Goetic Powers a model can have is shown on their Warband Entry. All of the Goetic Powers that are available are described in the Goetic Powers List below, or directly after the Warband Entry for a model that uses them. Goetic Powers are divided into Goetic Abilities and Goetic Spells.",
+                "glossary": [
+                    {"val": "ELITE", "id": "kw_elite"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_goeticabilities",
+        "source": "core",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "Goetic Abilities",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Goetic Abilities are used in the same way as an Ability from the model’s Warband Entry."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_goeticspells",
+        "source": "core",
+        "tags": {
+         },
+        "contextdata": {   
+            "faction_add_upgrades": {
+                "list": [
+                    {
+                        "model_key": "rl_goeticpowersandspells_inferno",
+                        "models_id": ["md_sorcerer"]
+                    },
+                    {
+                        "model_key": "rl_goeticpowersandspells_slavemaster",
+                        "filters": [
+                            {
+                                "type": "keyword",
+                                "value": "kw_elite",
+                                "truth": true
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "name": "Goetic Powers and Spells",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Goetic spells must be cast in order for them to be used. The description for the Spell will say how and when it can be cast. In addition, Goetic Spells have a cost that must be paid in BLOOD MARKERS to cast the spell (the cost is included in the title of the spell). Note that you do not have to take a Success Roll for a model in order to cast a spell.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "A model cannot cast the same spell more than once per Activation."
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "To cast a Goetic Spell, you must remove a number of BLOOD MARKERS from models equal to the spell’s cost. You can remove the BLOOD MARKERS from any models (friend or foe) that do not have the BLACK GRAIL or DEMONIC Keywords. The models can be anywhere on the battlefield and do not have to be in the spell caster’s Line of Sight, and the spell cost can be paid by removing BLOOD MARKERS from more than one model if you wish.",
+                        "glossary": [
+                            {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                            {"val": "BLACK GRAIL", "id": "kw_blackgrail"},
+                            {"val": "DEMONIC", "id": "kw_demonic"}
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "If the cost of a Goetic Spell is a range of numbers, you must choose how many BLOOD MARKERS you will pay before the spell is cast. For example, if a Goetic Spell had (Cost 1-3), you must pay a cost of 1, 2 or 3 BLOOD MARKERS before you cast the spell.",
+                        "glossary": [
+                            {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Some Goetic Spells can only be cast if a model takes a Cast Spell ACTION. When it does so, you must pay the spell cost as described above, and you can then cast the spell with the model. You can use the Cast Spell ACTION more than once per Activation, as long as you do not cast the same spell more than once.",
+                        "glossary": [
+                            {"val": "ACTION", "id": "kw_action"}
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Note that you do not have to take a Success Roll for a model in order to cast a spell."
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "A model that is casting a spell is called the spellcaster."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "sub-ability"},
+                        "content": "Seven Deadly Sins",
+                        "subcontent": [
+                          {
+                            "tags": {"desc_type" : "default"},
+                            "content": "Many of the warriors of the Court have access to a selection of devastating Spells and other Powers as detailed in the list below which can be purchased at the indicated cost when the model is initially purchased. Depending on the type of model and which Deadly Sin the warband is dedicated to, the selection available to you may vary. All such limitations are clearly marked below."
+                          }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_wearandtear",
+        "source": "westfailia",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "Wear and Tear",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Red Brigade Warband starts each game with 1 BLOOD MARKER for each 200 ducats of the total Cost of the Warband (including Battlekit, upgrades that are paid for in ducats, and any discounts they receive to their Cost). The opposing player distributes the BLOOD MARKERS between the models in the Red Brigade Warband after deployment, but cannot give a model 2 BLOOD MARKERS unless all other models in the Warband have at least 1 BLOOD MARKER each.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_noretreat",
+        "source": "westfailia",
+        "tags": { },
+        "contextdata": {   
+            "add_to_model": {
+                "id": "rl_noretreat"
+            }
+        },
+        "name": "No Retreat",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model in a Red Brigade Warband cannot take a Retreat ACTION unless a special rule forces them to do so.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_gloryhounds",
+        "source": "westfailia",
+        "tags": { },
+        "contextdata": {     
+            "faction_remove_upgrades": {
+                "upgrades": ["rel_md_up_trenchdog_fireteam"]
+            },
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_trenchdogs",
+                "models_id": ["md_trenchdog","md_trenchdog_guarddog","md_trenchdog_mercydog","md_trenchdog_attackdog"]}]
+            },
+            "remove_from_model": {
+                "id": ["md_trenchdog_mercydog"],
+                "abilities": ["ab_mercydog"]
+            },
+            "true_add_to_model": {  
+                "list": [
+                    {
+                        "id": "ab_brigadedog",                            
+                        "required": [
+                            {
+                                "category": "id",
+                                "value": ["md_trenchdog","md_trenchdog_guarddog","md_trenchdog_mercydog","md_trenchdog_attackdog"]
+                            }
+                        ] 
+                    },
+                    {
+                        "id": "ab_mercydogbrigade",                            
+                        "required": [
+                            {
+                                "category": "id",
+                                "value": ["md_trenchdog_mercydog"]
+                            }
+                        ] 
+                    }
+                ]
+            },
+            "add_to_model": {
+                "id": "rl_gloryhounds",                         
+                "required": [
+                    {
+                        "category": "id",
+                        "value": ["md_trenchdog","md_trenchdog_guarddog","md_trenchdog_mercydog","md_trenchdog_attackdog"]
+                    }
+                ]
+            }
+        },
+        "name": "Glory Hounds",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Soldiers of New Antioch love heroic stories and improbable tall tales. A Red Brigade Warband can include Trench Dogs of the Red Brigade. In addition, any Trench Dogs purchased as Glory Items in a Campaign are treated as being Trench Dogs of the Red Brigade at no additional cost in Glory. However, the number of Trench Dogs (including Trench Dogs purchased as Glory Items in a Campaign) in a Red Brigade Warband cannot exceed the number of other models in the Warband. If this happens due to models being killed in action during a campaign, you cannot include any more Trench Dogs until this condition is met once more. In addition, the örst two Glorious Deeds each battle performed by a Trench Dog that is part of a Red Brigade Warband earns 2 Glory instead of 1 Glory."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_rememberthefallen",
+        "source": "westfailia",
+        "tags": { },
+        "contextdata": { 
+            "extra_step": {
+                "stage": 3,
+                "id": "stage_rememberthefallen"
+            }
+        },
+        "name": "Remember the Fallen",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Red Brigade Warband can skip both the Reinforcement and Exploration Steps in the Campaign Phase in order to recover all the Battlekit of their models (excluding Mercenaries) who were killed in action in the previous battle. Do not remove the Battlekit from models who died in the previous battle from your Warband Roster, instead add it to your armoury. This allows you to take Battlekit that would normally only be purchasable for speciöc Warband Entries and give it to remaining models that are eligible to equip Battlekit of that type. For example, you can recover a suit of Machine Armour from a fallen Mechanized Heavy Infantry and give it to a surviving Yeoman, but you could not give it to a Combat Engineer because you cannot remove their Engineer Body Armour. If recovering a piece of Battlekit would cause you to exceed that Battlekit’s Limit Stipulation, you must sell it in the next Quartermaster Step."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_furyofsainternest",
+        "source": "westfailia",
+        "tags": { },
+        "contextdata": { 
+            "faction_add_upgrades": {
+                "list": [{
+                "model_key": "rl_furyofsainternest",
+                "models_id": ["md_lieutenant"]}]
+            }
+        },
+        "name": "Fury of Saint Ernest",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "It is the tradition of Brigade officers to practice the two-pistol fighting style of Saint Earnest. The Lieutenant in a Red Brigade Warband can have the Gunslinger Skill at a cost of 5 ducats. In addition, models in a Red Brigade Warband can have Molotov Cocktails at a cost of 5 ducats each and cannot have a Troop Flag."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_displeasureofthechurch",
+        "source": "westfailia",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Displeasure of the Church",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " Only few members of the clergy are willing to serve in the Red Brigade. A Red Brigade Warband can include either up to 1 Trench Cleric and up to 1 Sniper Priest, or up to 2 Sniper Priests and no Trench Clerics."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_butcherknights",
+        "source": "creature_caster",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Butcher Knights",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Great Hunger Warband can have 0-2 Plague Knights, which must be mounted on either 32mm or 40mm bases. These Plague Knights have the Ravenous Infection Ability (see the Ravenous Warband Entry) at no additional cost in 👑, and can only be given one of the following Plague Knight Ranks instead of the ones listed in the Cult of the Black Grail Special Rules:"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [
+                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Butcher King (10 👑): "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "At the end of a battle, if this Plague Knight is not Out of Action and it has taken at least one enemy model Out of Action with a Melee Attack, gain 1☼",
+                                        "glossary": [
+                                            {"val": "ACTION", "id": "kw_action"}
+                                        ]
+                                    }
+                                ]
+                            },
+                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Knight Companion of the Feast: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Add +1 DICE to Risky Success Roll for a Ravenous Infection ACTION (see Ravenous) if the model taking the ACTION is a friendly model within 3” of this Plague Knight.",
+                                        "glossary": [
+                                            {"val": "ACTION", "id": "kw_action"},
+                                            {"val": "+1 DICE", "id": "kw_plusdice"}
+                                        ]
+                                    }
+                                ]
+                            },
+                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Knight of the Twin Cleavers: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "This Plague Knight has the IGNORE OFF-HAND Keyword, and its Melee Attacks have the SHRAPNEL Keyword.",
+                                        "glossary": [
+                                            {"val": "IGNORE OFF-HAND", "id": "kw_ignoremodifier"},
+                                            {"val": "SHRAPNEL", "id": "kw_shrapnel"}
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_cradleoffilth",
+        "source": "creature_caster",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Cradle of Filth",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Great Hunger Warband can include 0-3 Cradle Thralls. Cradle Thralls use the Ravenous Warband Entry, but do not count towards a Great Hunger Warband’s Maximum Field Strength, have the INFILTRATOR Keyword and cost 2 ☼ to recruit (they do not cost any 👑).",
+                "glossary": [
+                    {"val": "INFILTRATOR", "id": "kw_infiltrator"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_ravenousinfection",
+        "source": "creature_caster",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Ravenous Infection",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Plague Knight, Ravenous, or Cradle Thrall (see above) can take a Ravenous Infection ACTION. If they do so, take a Risky Success Roll for the model. If the roll is a Failure, the model’s Activation ends immediately. If the roll is a Success or a Critical Success, you can place 1 INFECTION MARKER next to any other model within 1” of the model taking the Ravenous Infection ACTION. Then, the model taking the Ravenous Infection ACTION’s Activation ends immediately.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"},
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_dessicatedhusks",
+        "source": "creature_caster",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Desiccated Husks",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " A Great Hunger Warband can include 0-2 Desiccated Husks. Desiccated Husks use the Corpse Guard Warband Entry, but their Melee Attacks gain the CRITICAL Keyword, and they replace the Bodyguard Ability with the More Worm Than Man Ability:",
+                "glossary": [
+                    {"val": "CRITICAL", "id": "kw_critical"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_greathunger_equipmentrestrictions",
+        "source": "creature_caster",
+        "tags": { },
+        "contextdata": { 
+        },
+        "name": "Excruciating Hunger",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Models in a Great Hunger Warband cannot have Beelzebub’s Axe, Black Grail Shields, Bolt-Action Rifles, Blunderbusses, Compound Eyes Helmets, Corruption Belchers, Gas Grenades, Infested Rifles, Machine Guns, Musical Instruments, Muskets, Pistols, Troop Standards or Viscera Cannons."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_spawnofgluttony",
+        "source": "creature_caster",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "Spawn of Gluttony",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Great Hunger Warband must include 1 Matagot Hag. It cannot include a Lord of Tumours, Corpse Guards, Heralds of Beelzebub or an Amalgam.",
+                "glossary": []
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_thegreatmaw",
+        "source": "creature_caster",
+        "tags": { },
+        "contextdata": {   
+        },
+        "name": "The Great Maw",
+        "description":  [
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Great Hunger moves as if a force of unholy nature, and when its carnage and consumption reaches a fever pitch, it attracts the loping cannibals known as Great Maws. If the total cost of all of the other models in the Warband (including their Battlekit, etc) adds up to 1000 👑 or higher, a Great Hunger Warband may recruit 0-1 Great Maws. A Great Maw uses the Lord of Tumours Warband Entry, but does not have the LEADER Keyword.",
+                "glossary": [{"val": "LEADER", "id": "kw_leader"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_eternalappetence",
+        "source": "creature_caster",
+        "tags": {
+         },
+        "contextdata": { },
+        "name": "Eternal Appetence",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Great Hunger is an eternally evolving agony, where those infected fluctuate between festering famine and expulsive consumption. INFECTION MARKERS on models in a Great Hunger Warband represents their monstrous and dynamic appetite, making them more volatile on the battlefield. At the start of each Turn, you must choose one of the following effects of the Hunger for your Warband. Each effect lasts until the end of the Turn.",
+                "glossary": [
+                    {"val": "INFECTION MARKERS", "id": "kw_infectionmarker"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Agonised Churning: "
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "When you Activate a friendly model that is within 8” of a friendly Matagot Hag and has at least 2 INFECTION MARKERS, before carrying out any ACTIONS, you can remove 2 INFECTION MARKERS from the model and place them next to any enemy model within 1” of them that does not have the ARTIFICIAL or DEMONIC Keywords.",
+                        "glossary": [
+                            {"val": "INFECTION MARKERS", "id": "kw_infectionmarker"},
+                            {"val": "ACTIONS", "id": "kw_action"},
+                            {"val": "ARTIFICIAL", "id": "kw_artificial"},
+                            {"val": "DEMONIC", "id": "kw_demonic"}
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Ruinous Masticating: "
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the start of this Turn, place 1 INFECTION MARKER next to each other friendly model within 8” of a friendly Matagot Hag (excluding the Matagot Hag herself). Until the end of the Turn, your opponent cannot spend a friendly model’s INFECTION MARKERS to add -DICE to rolls for Melee Attacks they make if that friendly model has 2 or more INFECTION MARKERS.",
+                        "glossary": [
+                            {"val": "INFECTION MARKERS", "id": "kw_infectionmarker"},
+                            {"val": "INFECTION MARKER", "id": "kw_infectionmarker"},
+                            {"val": "-DICE", "id": "kw_minusdice"}
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Spasmodic Wretching: "
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "At the start of this Turn, place 1 INFECTION MARKER next to each other friendly model within 8” of a friendly Matagot Hag (excluding the Matagot Hag herself). Add -1 DICE to Success Rolls for Ranged Attacks that target friendly models with 2 or more INFECTON MARKERS until the end of the Turn.",
+                        "glossary": [
+                            {"val": "INFECTION MARKERS", "id": "kw_infectionmarker"},
+                            {"val": "INFECTION MARKER", "id": "kw_infectionmarker"},
+                            {"val": "-DICE", "id": "kw_minusdice"}
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Vile Craving: "
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "When you Activate a friendly model that is within 8” of a friendly Matagot Hag and has at least 2 INFECTION MARKERS, before carrying out any ACTIONS, you can remove 2 INFECTION MARKERS from the model and move them up to half of their Movement Characteristic (to a maximum of 4”) directly towards the nearest enemy model.",
+                        "glossary": [
+                            {"val": "INFECTION MARKERS", "id": "kw_infectionmarker"},
+                            {"val": "ACTIONS", "id": "kw_action"}
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "rl_strainofthegreathunger",
+        "source": "creature_caster",
+        "tags": {
+         },
+        "contextdata": {     
+            "special_category_upgrades": {
+                "upgrades": [
+                    {
+                        "category": "strain",
+                        "count": 1
+                    }
+                ]
+            },
+            "faction_add_upgrades": {
+                "list": [
+                    {
+                        "model_key": "rl_strainofthegreathunger_thralls",
+                        "models_id": ["md_grailthrall_cradle_hunger","md_grailthrall_hunger"]
+                    },
+                    {
+                        "model_key": "rl_strainofthegreathunger_hide",
+                        "models_id": ["md_grailthrall_cradle_hunger","md_grailthrall_hunger","md_houndsoftheblackgrail_prowler"]
+                    },
+                    {
+                        "model_key": "rl_strainofthegreathunger_cutters",
+                        "models_id": ["md_grailthrall_cradle_hunger","md_grailthrall_hunger","md_matagothag"]
+                    },
+                    {
+                        "model_key": "rl_strainofthegreathunger_starvation",
+                        "models_id": ["md_grailthrall_cradle_hunger","md_grailthrall_hunger","md_matagothag","md_lordoftumors_hunger","md_corpseguard_husk"]
+                    },
+                    {
+                        "model_key": "rl_strainofthegreathunger_elite",
+                        "filters": [
+                            {
+                                "type": "keyword",
+                                "value": "kw_elite",
+                                "truth": true
+                            }
+                        ]
+                    },
+                    {
+                        "model_key": "rl_strainofthegreathunger_all",
+                        "all": true
+                    }
+                ]
+            } 
+        },
+        "name": "Strains of the Great Hunger",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                    "tags": {"desc_type" : "italics"},
+                        "content": "Though the Great Hunger is but one of Beelzebub’s many iterations of the Black Grail, the rapidly perpetuating effect on its host's metabolism causes it to ever divide and grow, with multiple unique strains stabilizing over time."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Any model in a Great Hunger Warband can have 1 Strains, except for Ravenous which can have a maximum of 3 Strains. Strains can be purchased upon recruiting a model, or during the Quartermaster Step. Once a model has a Strain, it cannot be removed or lost for any reason.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"}
+                ]
+            }
+        ],
+        "options": []
+    }
+]

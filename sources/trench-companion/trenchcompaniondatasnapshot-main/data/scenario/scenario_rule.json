@@ -1,0 +1,2186 @@
+[
+    {
+        "id": "sr_unforseeneventsheroes",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Unforseen Events",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "At the start of each Turn after the first, one of the players must roll a D6. On a roll of 1-4 nothing happens, but on a 5 or 6, an Unforeseen Event takes place (do not roll again to see if any further Unforeseen Events take place). Roll D3 and look up the roll on the table below to see what happens."
+            },
+            {
+                "tags": {"desc_type" : "headed_table"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "table_headrow"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_headitem"},
+                                "content": "D3"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_headitem"},
+                                "content": "Unforseen Event"
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "1"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Rising Fog: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Heavy fog covers the entire combat zone, drastically limiting visibility for all models. During this Turn and the next Turn, all Ranged Weapons have their Range halved (short range will be half the reduced Range)."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "2"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Rain, Mud, and Guts: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "The clouds roar and wail as a sudden downpour strikes the battlefield, leaving the ground muddy and bloody, and battlekit heavy and wet. During this Turn and the next Turn, add -2 DICE to rolls for Melee Attacks.",
+                                        "glossary": [{"val": "-2 DICE", "id": "kw_minusdice"}]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "3"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Deep Craters: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "A sudden and violent earthquake hits the area, sending tremors through the earth as the land splits and caves in, forming deep craters all over the warzone. The players roll-off. Starting with the winner, they take it in turn to each placing Crater Markers, one at a time, until 6 new markers have been placed. The Crater Markers cannot be placed within a Deployment Zone or within 2\" of a terrain piece or a model. Open terrain within 2\" of the centre of the Crater Marker is considered to be a pit that has sheer sides and is D3+3\" deep (roll separately for each Marker when it is placed). Models can Jump Down or Fall into the pit, and will need to Climb in order to leave it. Crater Markers can be represented by a suitable terrain piece that is up to 4\" across, if any are available."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_trenches",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Trenches",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "The Defender places three 8”-long Trench sections in their Deployment Zone. They can be placed as the Defender wishes and can be continuous, but each section always counts separately for Victory Points (see below)."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_mines",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Mines",
+        "description":  [
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "The Defender then places 12 mine markers on the battlefield, four which will be duds – the defender marks the duds on the side of the marker that is hidden from view (face down). The Defender can place the mines anywhere within the battlefield up to 12” away from their own Deployment Zone as shown, though not inside their own deployment zone."
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "When any model comes within 2” of the centre of a mine counter (players can measure this distance beforehand), flip the counter over to see if it is a dud or not. If the mine is a dud, discard it immediately. If the mine is not a dud, every model within 3” must immediately roll on the Injury Chart to see what happens as a result of the exploding mine. The mines have the Keyword SHRAPNEL, so the models hit by the mine blast suffer an additional BLOOD MARKER unless they have protection against this. Afterwards, remove the mine marker. It is possible to trigger more than one mine at the time.",
+            "glossary": [
+                {"val": "SHRAPNEL", "id": "kw_shrapnel"},
+                {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+            ]
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},            
+            "content": "Some models, such as New Antioch Combat Engineers can remove a mine counter by moving in base contact with it and passing a RISKY ACTION as indicated in their warband entry. Note that when a model attempts this, the mine does not explode until the result of the roll is determined.",
+            "glossary": [{"val": "RISKY ACTION", "id": "kw_riskyaction"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_morale",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Morale",
+        "description":  [
+            {
+            "tags": {"desc_type" : "default"},
+            "content": "This is a fight to the finish, so a failed Morale Test will not end the battle. Instead, any warband that fails their Morale Test will be shaken instead. It is possible for both warbands to be shaken."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_gunturret",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Gun Turret",
+        "description":  [
+            {
+            "tags": {"desc_type" : "equipment"},
+            "content": "eq_gunturret"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_mortar",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Mortar",
+        "description":  [
+            {
+            "tags": {"desc_type" : "equipment"},
+            "content": "eq_mortar"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_trainwagons",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Train Wagons",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The train was carrying supply crates containing precious weapons, materials, and holy relics. The supply crates are spread between the three wagons, which can be reached through the doors on the sides of the wagons. However, the doors on the sides of each wagon start the game locked.  Train Wagons cannot be destroyed or removed for any reason."
+            },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Unlock Wagon"
+                        }
+                    ]
+                },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A model within 1\" of a locked door can take an Unlock Wagon ACTION. If it does so, take a Success Roll for the model. If the roll is a Failure, nothing happens (another model can try to unlock the door later in the same turn). The door is unlocked and opened if the roll is a Success or Critical Success, revealing D3 Supply Crates inside. Place a Supply Crate Marker beside the wagon to show how many Supply Crates are inside it. If the door on the other side is unlocked, it can be used to reach any Supply Crates that remain inside, but does not generate any more of them.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            },
+                {
+                    "tags": {"desc_type" : "paragraph"},
+                    "content": "",
+                    "subcontent": [
+                        {
+                            "tags": {"desc_type" : "bold"},
+                            "content": "Open Crate"
+                        }
+                    ]
+                },
+            {
+                "tags": {"desc_type" : "paragraph"},            
+                "content": "A model within 1\" of an unlocked door on a wagon with any Supply Crate Markers still beside it, or within 1\" of a Supply Crate Marker that has been carried by another model and dropped, can take an Open Crate ACTION. If it does so, choose one of the following three options for the model (you do not have to make a Success Roll):",
+                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            },
+            {
+                "tags": {"desc_type" : "headless_table"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Carry Crate"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "paragraph"},
+                                        "content": "The model can carry the crate. Put the Supply Crate Markers in contact with the model’s base to show it is carrying it. The only thing a model carrying a crate can do is take Move or Retreat ACTIONS - it cannot do anything else while it has the crate.",
+                                        "glossary": [{"val": "ACTIONS", "id": "kw_action"}]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "list"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "paragraph"},
+                                                "content": "At the end of its Activation, you can say that a model that is carrying a crate will either drop it or hand it to a friendly model that is within 1\", or choose to Destroy or Draw Supplies from the crate as described below. When a model drops the crate, place it within 1\" of the model and not in contact with any other models. When a model hands the crate on, place the Supply Crate Marker in contact with the other model’s base."
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "paragraph"},
+                                                "content": "If a model carrying a crate is taken Down or Out of Action, or is chosen as the target of a Melee Attack, it immediately drops the crate as described above."
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "paragraph"},
+                                                "content": "If a model carrying a crate finishes its Activation in contact with any edge of the battlefield, it can escape with the crate; remove the model and the Supply Crate Marker from the battlefield. The model is still considered part of the Warband for the purposes of Morale Checks."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Destroy Crate"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Take a Success Roll for the model. If the roll is a Failure, nothing happens. If the roll is a Success or a Critical Success, the Supply Crate Marker is destroyed (remove it from the battlefield)."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Draw Supplies"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Take a Success Roll for the model. If the roll is a failure, nothing happens. If the roll is a Success or a Critical Success, place a BLESSING MARKER next to the model and the crate is emptied (remove it from the battlefield).",
+                                "glossary": [{"val": "BLESSING MARKER", "id": "kw_blessingmarker"}]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_supplycrates",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Supply Crates",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},            
+                "content": "During the game, any model that ends its move in contact with a marker can Claim it, without the need for a roll, as long as they’re not engaged in melee combat. The model has then Claimed a crate. A model can end a Claim without the need for a roll at the start of the model’s Activation, dropping the crate within 1” of the model, in a direction of the model’s choice. The same model cannot make a new Claim during that Activation. A model can only Claim one crate at a time and must immediately choose one of the three following options:"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [    
+                            {
+                                "tags": {"desc_type" : "default"},            
+                                "content": "",
+                                "subcontent": [                                    
+                                    {
+                                        "tags": {"desc_type" : "paragraph"},            
+                                        "content": "",
+                                        "subcontent": [
+                                            
+                                            {
+                                                "tags": {"desc_type" : "bold"},            
+                                                "content": "Extract Supplies: "
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "default"},            
+                                                "content": "The model picks up the crate to start extracting it, without the need for a roll. The crates are HEAVY and must be held with all hands a model may have. Any weapons a model might be carrying, or is integrated with, will be rendered unusable while the model is extracting the crate. As long as a model is extracting the crate, it cannot Attack, cannot Dash and any other method of movement (teleportation, Puppet Master etc.) cannot be used to move the model due to the mystical effect of the holy relics inside, other than their standard Move.",
+                                                "glossary": [
+                                                    {"val": "HEAVY", "id": "kw_heavy"}
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "paragraph"},            
+                                        "content": "At the end of its Activation, the model can pass the crate it is extracting to any friendly model within 1” range, as long as neither model is in melee combat with an enemy model. The model receiving the crate is considered to have ended their Activation this turn, if it has not yet done so. A model extracting a crate can drop it without the need for a roll or be forced to drop it if engaged in melee combat, dropping the crate within 1” of the model in a direction of the model owner’s choice."
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "paragraph"},            
+                                        "content": "A model can also change its choice to Destroy Supplies (see below) without the need for a roll at any point. If a model extracting a crate moves into contact with any table edge, it has escaped with the crate successfully and does not return to the table, in which case remove the Objective Marker representing the extracted supplies from the table and the model that extracted it."
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},            
+                                "content": "",
+                                "subcontent": [
+                                    
+                                    {
+                                        "tags": {"desc_type" : "bold"},            
+                                        "content": "Destroy Supplies: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},            
+                                        "content": "The model that has Claimed a crate, or that is extracting it, can attack it as an ACTION. If successful, the crate is destroyed, in which case remove the Objective Marker representing the destroyed supplies from the table.",
+                                        "glossary": [
+                                            {"val": "ACTION", "id": "kw_action"}
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},            
+                                "content": "",
+                                "subcontent": [
+                                    
+                                    {
+                                        "tags": {"desc_type" : "bold"},            
+                                        "content": "Use Supplies: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},            
+                                        "content": "As an ACTION, a model that has Claimed a crate can attempt to open it and use the relics inside. If successful, gain a BLESSING MARKER, in which case remove the Objective Marker representing the used crate from the table.",
+                                        "glossary": [
+                                            {"val": "ACTION", "id": "kw_action"},
+                                            {"val": "BLESSING MARKER", "id": "kw_blessingmarker"}
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},            
+                "content": "An enemy model cannot attack a crate that has been Claimed, or that is being extracted by another model, but they can attack the model normally. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},            
+                "content": "If the model that has Claimed a crate, or is extracting it, is taken Out of Action, the crate is immediately dropped within 3” of the fallen model, in a direction of the enemy’s choice. If it lands in contact with another model, the model can immediately Claim it, except if they’re engaged in melee combat with an enemy model, in which case the crate must be dropped again in a different direction. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},            
+                "content": "If the game ends while a model has a Claimed crate, or is in the process of extracting it, they have failed to either extract it, destroy it or use it, and so it does not count towards the final VPs calculation."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_unforseenevents",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Unforseen Events",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "These rules represent the treacherous and often unforeseeable tides of war that can suddenly shift the battle unexpectedly. Starting on the second turn of combat, roll 1D6. On a roll of 1-3, a random event occurs, otherwise the game continues until the start of the next turn, when another roll will be required. These events will always occur at the start of the combat turn, before any model Activation (unless stated otherwise).Upon the occurrence of a random event, roll another 1D6 for the Unforeseen Events chart below to see what exactly happens and follow the directions. No more than one random encounter will ever take place in a single game, so after a random encounter is rolled, a player no longer needs to roll at the start of a combat turn. The entries below refer to the corresponding number rolled and its respective effects:"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                    "tags": {"desc_type" : "bold"},
+                    "content": "1. Rising Fog"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Heavy fog covers the entire combat zone, drastically limiting visibility for all models. All Ranged Attacks have their total range halved, according to the weapon’s profile and respective modifiers that may have been applied (such as scopes etc.) The fog lasts for two turns before it dissipates."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                    "tags": {"desc_type" : "bold"},
+                    "content": "2. Striding Mercenary"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A Mercenary appears on the ridge overlooking the shore. Witnessing the unfolding carnage, they decide to seize the opportunity and offer their services to the warband with the most Glory Points currently accumulated (if both warbands have the same number of points, roll-off 1D6 to see whom they offer their help to. On a roll of 1-3, the Attacker wins, and a roll of 4-6, the Defender wins the roll-off ). The Mercenary will offer their services to the warband for a single turn, even if they have already hired their maximum number of Mercenary models for 1 Glory Point. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "You can choose any of the Mercenary units available to your warband and immediately deploy them at least 6” away from any other model in the battlefield, but not within the opponent’s Deployment Zone. You can also deny the Mercenary’s services if you don’t have the required amount of points to pay them."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "At the end of the turn, the warband that they aided must pay them their required amount of Glory Points before they leave the battlefield. If the warband cannot (or will not) meet the Mercenary’s standard, they leave, but not before taking out their frustration on a random member of the warband (only choose among members of the warband who haven’t been taken Out of Action yet). Roll directly on the Injury Chart for this member, according to the Mercenary’s profile statistics for the attack (the opponent chooses which attack was used), applying any applicable modifiers."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                    "tags": {"desc_type" : "bold"},
+                    "content": "3. Unearthed Relics"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Relics are suddenly unearthed in the battlefield. Each player places two Objective Markers to represent the relics, for a total of four, each at least 6” away from any Deployment Zone, at least 6” away from each other and at least 6” away from any model. The relics cannot be placed on impassable terrain or surrounded by it. A model that comes into base contact with the relic claims it. The model’s owner decides if it is a holy or unholy relic, according to the restriction of their faction’s warband. The model either gains +1 BLESSING MARKER (for a holy relic) or starts radiating a malignant aura and causes FEAR (for an unholy relic).",
+                "glossary": [
+                    {"val": "BLESSING MARKER", "id": "kw_blessingmarker"},
+                    {"val": "FEAR", "id": "kw_fear"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                    "tags": {"desc_type" : "bold"},
+                    "content": "4. The Beast of No Man’s Land"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The scent of blood soaking the ground and the incessant sound of gunfire has brought the attention of a prowling beast. Rumours have been spreading about this fiend. Some say it is a stray War Beast, a hell-spawn abomination that escaped captivity before it could be made into a War Wolf. Others claim it is something much older, something that scarred the earth and fed upon its inhabitants long before the start of the war. Whatever it is, the creature knows no bounds and sees neither friend nor foe, only meat. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Beast must be placed within 6” of a side of the board that is not a Deployment Zone and at least 6” away from a Deployment Zone. The players roll-off to determine on which side of the board the creature will appear. The winning player chooses the board side and the losing player places the creature where they deem fit, according to the parameters above."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Note that the Beast cannot be initially placed anywhere within 12” of a warband model."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "At the end of each of a model’s Activation, the player must roll 1D6. On a roll of 1-4, the Beast is Activated subsequently, before the opponent activates one of their own models. The same player then acts out the Beast’s actions, as described in its profile. If by the end of the turn the Beast hasn’t been activated, it is before the start of the next turn. The Beast can only be Activated once per turn. Below is the Beast’s profile and special rules:"
+            },
+            {
+                "tags": {"desc_type" : "model"},
+                "content": "md_beastofnomansland"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                    "tags": {"desc_type" : "bold"},
+                    "content": "5. Rat Frenzy"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Rats have infested the trenches ever since the start of the war. Troops wake up to the skittering of their little paws, the grinding of their teeth gnawing and tearing at the dead, and even swarming upon the living when the rotten flesh runs low and dry from the bones of the fallen. The sounds of gunfight, the bombs detonating upon the ground, the spreading of smoke and ash, and the disturbance of the troops storming the shore has stirred the rats’ nest and the pests now scurry out of their holes in a ravenous frenzy, feeding on anything that stands in their way."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Use two templates of 80mm to represent the Swarms of Rats. Use two Swarm of Rats’ models if you have them. The players roll-off to place each Swarm of Rats on the board. The Swarms must be placed within 8” of any piece of terrain, including terrain within Deployment Zones, but cannot be placed over Impassable terrain or surrounded by it, and cannot be placed directly on top of another model or in base contact with them. The Swarms must be placed at least 3” away from any warband model. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Swarms are considered Dangerous Terrain, with +1 DICE to injure. A model can Move through, start its Move or end its movement on a Swarm. If a model comes into base contact with a Swarm, they’re considered to be standing on Dangerous Terrain.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If a model armed with a weapon, or that has an ability with the Keyword FIRE or BLAST, and that is not knocked Down, comes into base contact with a Swarm, it can attempt a RISKY ACTION to disperse the Swarm without triggering the Dangerous terrain effect.",
+                "glossary": [
+                    {"val": "FIRE", "id": "kw_fire"},
+                    {"val": "BLAST", "id": "kw_blast"},
+                    {"val": "RISKY ACTION", "id": "kw_riskyaction"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If successful, remove the Swarm from the game board and the Activation of the model is over regardless of any remaining ACTIONS the model might have.",
+                "glossary": [
+                    {"val": "ACTIONS", "id": "kw_action"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Each Swarm moves 2D6” at the start of each combat turn, before the Activation of any model. They will always move toward the nearest model that is knocked Down or toward the nearest model that is not engaged in melee combat and that is at least 6” away from any other model. The Swarms cannot move toward a model that causes FEAR. The Swarm must have line of sight to the model that is either knocked Down or singled out in order to move toward them. If neither condition is met, the Swarm does not move on that turn.",
+                "glossary": [
+                    {"val": "FEAR", "id": "kw_fear"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Swarms cannot be engaged in any form of combat. The Swarms will stay for D3 turns after which the rats will scurry back to their holes and disappear."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                    "tags": {"desc_type" : "bold"},
+                    "content": "6. Long Lost Stash"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The constant bombardment over the shore uncovers long lost stashes, containing several weapons and items, the spoils of war. Each player places one Objective Marker to represent these stashes to a total of two, each at least 8” away from any Deployment Zone, at least 8” away from each other and at least 6” away from any model. The stashes cannot be placed on impassable terrain or surrounded by it. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A model that comes into base contact with the stash claims it. The model’s owner rolls 1D6 for a chance to get one of the following items:"
+            },
+            {
+                "tags": {"desc_type" : "headless_table"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "1"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "equipmentslim"},
+                                        "content": "eq_trenchshield"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "2"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "equipmentslim"},
+                                        "content": "eq_standardarmour"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "3"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "equipmentslim"},
+                                        "content": "eq_grenades"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "4"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "equipmentslim"},
+                                        "content": "eq_medikit"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "5"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "equipmentslim"},
+                                        "content": "eq_armourpiercingbullets"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "6"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "equipmentslim"},
+                                        "content": "eq_grenadelauncher"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The model that claims the stash may immediately equip the item they have looted for the duration of this game."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_thedragon",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "The Dragon",
+        "description":  [
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "The Dragon is represented by a model on a base between 120mm and 300mm. Ideally, it should be large enough and shaped in such a way that two models on 60mm bases (or four models on 25mm bases) could stand on it at once. It can be a Larval Beast, a Possessed Tank, an actual Dragon, or any other large imposing monster."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                     {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "The Dragon's Prey"
+                    }       
+                ]
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "When a player Activates the Dragon, they must first choose its prey. They then take 1 Move ACTION and 1 Shoot or 1 Fight ACTION with the Dragon. If the Dragon is not within 1\" of its prey at the start of its Activation, it will move as described below and then attack. If the Dragon is within 1\" of its prey at the start of its Activation, it will attack before it moves. If the attack takes the prey Out of Action, choose new prey and then move the Dragon as described below.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "The Dragon’s prey is determined by using the following list of priorities:"
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                     {
+                        "tags": {"desc_type" : "default"},
+                        "content": "If a model attacked the Dragon this Turn or in the last Turn, and the model is not on the Dragon’s back, then it becomes the Dragon’s prey. If several models are eligible, the closest eligible model to the Dragon becomes its prey. If two or more eligible models are equally close to the Dragon, the player can choose which model is its prey."
+                    }  ,
+                     {
+                        "tags": {"desc_type" : "default"},
+                        "content": "If the Dragon was not attacked in this Turn or the last Turn, or if it was attacked and the attacking models have been taken Out of Action, then the Peasant closest to the Dragon becomes its prey. If two or more Peasants are equally close to the Dragon, the player can choose which model is its prey."
+                    }  ,
+                     {
+                        "tags": {"desc_type" : "default"},
+                        "content": "If no Peasants are left on the battlefield, and the Dragon was not attacked in this Turn or the last Turn, then it has no prey and will instead attempt to leave the battlefield."
+                    }       
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                     {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Attacking With The Dragon"
+                    }       
+                ]
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "When the Dragon attacks, it will target its prey if it can do so. Otherwise, it will target the nearest model that it can attack. If two or more potential targets are equally close to the Dragon, the player can choose which model it attacks. The Dragon will make a Melee Attack with its Teeth and Claws if it is within 1\" of its target. If it is not within 1\" of the target but is within 10\" of it, it will make a Ranged Attack with its Fire Breath. If it is not within 10\" of its target, it does not attack."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                     {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Moving The Dragon"
+                    }       
+                ]
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "The player must move the Dragon towards its prey so that it finishes either in base contact with it or if that is impossible, as close to its prey as possible. If the Dragon has no prey, move it so that it finishes the move as close as possible to the nearest edge of the battlefield. If it reaches the edge of the battlefield, it leaves and is removed from the battlefield. Note that the Dragon’s Siege Weapon ability allows it to move across terrain, and its Crush ability allows it to move over models when trying to reach its prey."
+            },
+            {
+            "tags": {"desc_type" : "model"},
+            "content": "md_thedragon"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_thepeasants",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "The Peasants",
+        "description":  [
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "The Peasants are represented by suitably bedraggled and oppressed-looking models. The only thing an Activated Peasant model can do is take a Move or Retreat ACTION. When a player moves a Peasant model, they must do so so that it finishes the move as close as possible to the nearest edge of the battlefield. A Peasant will never enter Dangerous terrain, Climb, Jump, or Jump Down. If you are ever required to take a Success Roll for a Peasant, add -3 DICE to their roll.",
+                "glossary": [{"val": "-3 DICE", "id": "kw_minusdice"},{"val": "ACTION", "id": "kw_action"}]
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "If a Peasant reaches the edge of the battlefield, they leave and are removed from the battlefield."
+            },
+            {
+            "tags": {"desc_type" : "model"},
+            "content": "md_thepeasant"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_neutralmodels",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Neutral Models",
+        "description":  [
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "The Dragon and the Peasants are neutral models. Neutral models are treated as enemy models by both sides."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                     {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Neutral Model Activation Rolls"
+                    }       
+                ]
+            },
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "When a player finishes an Activation with one of their models, they must take a Neutral Model Activation Roll by rolling a D6. If they roll a 1-4, they can Activate a Peasant of their choice, and on a 5-6, they can Activate The Dragon or a Peasant of their choice. A player cannot Activate a model that has already been Activated (by either player). Once the Dragon and all of the Peasants have been Activated during a Turn, the players stop making Neutral Model Activation Rolls until the following turn. When a player Activates a neutral model, they must carry out an Activation with it using the rules for the Dragon and the Peasants below. If a player runs out of models from their own Warband to Activate and there are still neutral models remaining to Activate, they must still make Neutral Model Activation Rolls. Note that once the Dragon has been Activated, there is no longer any need to make the Neutral Model Activation Rolls; the players can just pick a Peasant that has yet to be Activated and Activate them. In the unlikely event that the Dragon remains to be Activated after both players have finished Activating models from their Warband, just roll-off and the winner Activates the Dragon."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_tothedeath",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "To The Death!",
+        "description":  [
+            {
+            "tags": {"desc_type" : "paragraph"},
+            "content": "Neither side takes Morale Checks during this game, and neither player can choose to flee with their Warband."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_reliquarymarkers",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Reliquary Markers",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Markers shown on the map represent Reliquaries. Set up the Markers at the locations shown on the map. At the end of Turn 1, remove Reliquaries 1 and 2, and at the end of turn 2, remove Reliquaries 3 and 4."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Claim Reliquary: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model that is within 1\" of a Reliquary, can take a Claim Reliquary ACTION. If it does so, take a Success Roll for the model. If the roll is a Failure, nothing happens. If the roll is a Success or Critical Success, the Reliquary is claimed by the model. A Reliquary that has been claimed cannot be claimed again for the rest of the Turn (it can then be claimed again by either side in subsequent Turns). Note that after a model claims a Reliquary, it remains claimed by their side for the rest of the Turn even if the model is subsequently taken Down or Out of Action.",
+                                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_reinforcement",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Reinforcements",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "At the start of each Turn, the players roll-off. The winner rolls a D3 to see how many reinforcement models each of the players can deploy. The players then alternate deploying reinforcement models, one at a time, starting with the player that won the roll-off. Reinforcement models must be deployed touching the edge of the battlefield, wholly within their Deployment Zone, and more than 8\" from the closest enemy model. If a player runs out of reinforcement models, the opposing player can set up any remaining reinforcements they have available up to the limit set for the Turn. Players must set up reinforcements if they have any available and are allowed to do so (you can’t choose to hold them back)."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_ichorpitmarkers",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Ichor Pit Markers",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italics"},
+                        "content": "The entire battlefield was unknowingly built atop the back of a slumbering Larval Beast Lord. The unending barrage of shelling and gunfire has torn open wounds the size of pits across the monster’s back, each one filled with toxic ichor. This rare substance can corrode metal, flesh, and bone, carries unnamed diseases, and brims with properties not yet understood. Despite the immense risk of harvesting it and awakening the beast, the prize is simply too great to pass up."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Open ground and terrain within 2” of the centre of the Ichor Pit Marker is treated as being Difficult and Dangerous terrain, in addition to any other terrain rules it may have.",
+                "glossary": [{"val": "INJURY MODIFIER", "id": "kw_injurymodifier"},{"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Each Ichor Pit contains enough Ichor to fill 6 Ichor Vials (see below). We recommend you keep track of how many vials have been filled from a pit by putting a D6 on top of the marker. An Ichor Pit with no Ichor left is no longer Dangerous Terrain."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Ichor Vials"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Each model in this scenario has 3 empty Ichor Vials (even if they are not usually allowed to take Battlekit or Equipment). Each player must keep track of how many empty and filled Ichor Vials the models in their Warband are carrying. If a model is taken Out of Action, place a Vials Marker at their location and record how many empty or filled Ichor Vials it represents. All models in this scenario can take the following ACTIONS (no Success Rolls are necessary):",
+                "glossary": [{"val": "ACTIONS", "id": "kw_action"}]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Fill Vial: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model with an empty Ichor Vial that is in contact with the centre of an Ichor Pit Marker can take a Fill Vial ACTION. If it does so, it fills 1 empty Ichor Vial with Ichor.",
+                                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Trade Vials"
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model that is in contact with a friendly model can take a Trade Vials ACTION. If it does so, you can swap any number of empty or filled Ichor Vials between the two models.",
+                                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Steal Vials"
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model that is in contact with a Vials Marker or an enemy model that is Down can take a Steals Vials ACTION. If it does so, you can take any number of empty or filled Ichor Vials from the Vials Marker or enemy model.",
+                                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Extract Vials"
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model that is in contact with the longest edge of the battlefield in a Deployment Zone can take an Extract Vials ACTION. If it does so, you can extract any number of filled Ichor Vials from the model and replace them with empty Ichor Vials.",
+                                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_artilleryshellmarkers",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Artillery Shells Markers",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player can choose an Artillery Shells Marker as the target for an attack. If the attack is a Success or a Critical Success, the Artillery Shells Marker explodes. An Artillery Shells Marker will also explode if it is caught in the radius of an attack with the BLAST Keyword. When an Artillery Shells Marker explodes, the players must first determine if the Beast awakens. If the Beast does not awaken, all models within 3\" of it are hit in the same way as if they had been hit by an Infernal Bomb from the Heretic Legions Faction List . Then the Artillery Shells Marker is replaced with an Ichor Pit Marker and the players must set up Hell Ticks as described below.",
+                "glossary": [{"val": "BLAST", "id": "kw_blast"}]
+            },
+            {
+                "tags": {"desc_type" : "equipmentslim"},
+                "content": "eq_artillerywitchinfernalbomb"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_thebeast",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "The Beast",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italics"},
+                        "content": "I saw a great beast rise up from beneath, having seven amalgamated heads with ten mouths, and in each mouth, a thousand teeth and a hundred tongues, and upon its body were carved marks of blasphemy and the sigils of the end."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Explosions caused by the piles of artillery shells may awaken the Beast. If the Beast awakens, all models that remain on the battlefield are taken Out of Action and the game ends."
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "First Explosion: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "The Beast twitches, causing a minor tremor across the battlefield. Roll a D6 for each model that is not Down. On a roll of 6 the model is taken Down."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Second Explosion: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Roll a D6. On a roll of 4-6, the Beast awakens."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Third Explosion: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Roll a D6. On a roll of 3-6, the Beast awakens."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Fourth Explosion: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "The Beast awakens."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Call of the Beast"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italics"},
+                        "content": "Starting with the first explosion of a pile of artillery shells, the Larval Beast’s wail of torment echoes through the valley, summoning the parasites buried within its own flesh to the surface. These bloated, bloodthirsty Hell Ticks claw and tear their way out of the creature’s body, swarming across the battlefield, ready to feast upon any living being they can sink their fangs into."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If the Beast does not awaken after an explosion, the players roll-off and the winner can set up D3 Hell Tick models within 8\" of the centre of the Ichor Pit Marker created by the explosion and more than 1\" away from any other models. Hell Ticks are neutral models (see below). Each Hell Ticks can be represented by a small and suitably insect-like model. If no suitable models are available, represent them with Markers."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Neutral Model Activation Rolls"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Hell Ticks are neutral models. Neutral models are treated as enemy models by both sides. In addition, when a player finishes an Activation with one of their models, they must take a Neutral Model Activation Roll by rolling a D6. If they roll a 1-4, they can Activate a Hell Tick of their choice. They cannot Activate a Hell Tick that has already been Activated (by either player). Once the Hell Ticks have been Activated during a Turn, stop making Neutral Model Activation Rolls until the following turn."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "When a player Activates a Hell Tick, they must carry out an Activation with it using the rules below."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If a player runs out of models from their own Warband to Activate and there are still Hell Ticks remaining to Activate, they must still make Neutral Model Activation Rolls. In the event that any Hell Ticks remain to be Activated after both players have finished Activating models from their Warband, just roll-off for each one, the winner must Activate the model."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Hell Tick Actions"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "When a player Activates a Hell Tick, they must first choose its prey (see below). They must then take 1 Move ACTION and 1 Dash ACTION or 1 Fight ACTION with the Hell Tick. If the Hell",
+                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Tick is not within 1\" of its prey, it will move as described below and then Fight if it is within 1\" of its prey or Dash if it is not. If the Hell Tick starts within 1\" of its prey, it will attack before it moves. If the attack takes the prey Out of Action, choose new prey and then move the Hell Tick as described below."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The Hell Tick’s chosen prey is determined by using the following list of priorities:"
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "If there are any models within 20\" of the Hell Tick that have BLOOD MARKERS, then it will choose the model with the most BLOOD MARKERS as its prey. If two or more models have the same number of BLOOD MARKERS, it will choose the closest as its prey. If two or more models are equally close, the player can choose which model is its prey.",
+                        "glossary": [{"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "If there are no models within 20\" of the Hell Tick that have BLOOD MARKERS, then it will choose the closest as its prey. If two or more models are equally close, the player can choose which model is its prey.",
+                        "glossary": [{"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Ignore other Hell Tick models when working out a Hell Tick’s chosen prey."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Moving The Hell Tick"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A player must move a Hell Tick towards its prey so that it finishes either in contact with it, or if that is impossible, as close to its prey as possible."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Attacking With The Hell Tick"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "When the Hell Tick attacks, it will target its prey if it can do so. Otherwise, it will target the nearest model it can attack. If two or more potential targets are equally close to the Hell Tick, the player can choose which model it attacks. When a Hell Tick attacks, it makes a Melee Attack using its Mandibles ability."
+            },
+            {
+                "tags": {"desc_type" : "model"},
+                "content": "md_helltick"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_destroyingbunkers",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Destroying Bunkers",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Models on the attacking side with the ELITE Keyword have Demo Charges even if they are not usually allowed to take Battlekit or Equipment. A model that has Demo Charges can take the following ACTIONS (no Success Rolls are necessary):",
+                "glossary": [{"val": "ELITE", "id": "kw_elite"},{"val": "ACTIONS", "id": "kw_action"}]
+            },
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Place Demo Charge: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model that has Demo Charges and is in contact with a Bunker can take an ACTION to place the Demo Charge on the Bunker. Once it does so, it no longer has the Demo Charge but can now use the Detonate Demo Charge ACTION.",
+                                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Detonate Demo Charge: "
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A model that has set Demo Charges can take an ACTION to detonate the Demo Charge. It can take the ACTION at any time during the game, and can wait one or more Turns before it does so if desired (this gives the model a chance to move away so it does not get caught in the explosion). When it finally takes the ACTION, make an Injury Roll with the IGNORE ARMOUR Keyword for every model within 3\" of the Bunker. The Bunker Marker is then removed, and the terrain piece it was on is no longer considered a Bunker. Note that if a model that has placed a Demo Charge is taken Out of Action, it will not be possible to detonate the Demo Charge.",
+                                "glossary": [{"val": "ACTION", "id": "kw_action"},{"val": "IGNORE ARMOUR", "id": "kw_ignorearmour"}]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_toppriorityobjective",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Top Priority Objective",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "After deployment, each player must secretly write down which one of the five Objectives is their top priority. Capturing it will earn the player additional VPs at the end of the game."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_thedeathzone",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "The Death Zone",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Machine-gun batteries and snipers have been assigned to keep each Warband’s Deployment Zone free of enemy troops. To reflect this, models treat the battlefield and terrain within 1” of an enemy Deployment Zone as Impassable terrain."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_reinforcementlooters",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Reinforcements",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Starting from the second Turn, after the Initiative has been determined, in order of Initiative each player can deploy up to 3 of their vanguard models wholly within their own Deployment Zone."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_supplycrateslooters",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Supply Crates",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},            
+                "content": "A model within 1” of a Supply Crate Marker can take an Open Crate ACTION.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"}]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},            
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},            
+                        "content": "Open Crate ACTION: ",
+                        "glossary": [{"val": "ACTION", "id": "kw_action"}]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},            
+                        "content": "If it does so, choose one of the following three options for the model (you do not have to take a Success Roll):"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "headless_table"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Carry Crate"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "paragraph"},
+                                        "content": "Put the Supply Crate Marker in contact with the model’s base to show it is carrying it. The only thing a model carrying a crate can do is take Move or Retreat ACTIONS; it cannot do anything else while it has the crate.",
+                                        "glossary": [{"val": "ACTIONS", "id": "kw_action"}]
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "list"},
+                                        "content": "",
+                                        "subcontent": [
+                                            {
+                                                "tags": {"desc_type" : "paragraph"},
+                                                "content": "At the end of its Activation, you can say that a model that is carrying a crate will either drop it or hand it to a friendly model that is within 1”, or you can choose to Destroy Crate or Draw Supplies from the crate as described below. When a model drops the crate, place it within 1” of the model and not in contact with any other models. When a model hands the crate on, place the Supply Crate Marker in contact with the other model’s base."
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "paragraph"},
+                                                "content": "If a model carrying a crate is taken Down or Out of Action, or it is chosen as the target of a Melee Attack, it immediately drops the crate as described above."
+                                            },
+                                            {
+                                                "tags": {"desc_type" : "paragraph"},
+                                                "content": "If a model carrying a crate finishes its Activation wholly within its own Deployment Zone, it can escape with the crate; remove the model and the Supply Crate Marker from the battlefield (see Victory Points). The model is still considered part of the Warband for the purposes of Morale Checks."
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Destroy Crate"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Take a Success Roll for the model. If the roll is a Failure, nothing happens. If the roll is a Success or a Critical Success, the Supply Crate Marker is destroyed (remove it from the battlefield)."
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Draw Supplies"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "Take a Success Roll for the model. If the roll is a Failure, nothing happens. If the roll is a Success or a Critical Success, place a BLESSING MARKER next to the model and the crate is emptied (remove it from the battlefield).",
+                                "glossary": [{"val": "BLESSING MARKER", "id": "kw_blessingmarker"}]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_carddecks",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Card Decks",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "To play this scenario, you will need 2 decks of cards. Each deck will need to have a different-coloured back or be of a different shape or size so you can tell them apart. One of the decks is used when cards are used to make a draw or determine the Initiative, as described in the rules for Multiplayer Games. The other deck is called the Betrayal Deck."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "At the start of the game, take the Aces from the Betrayal Deck, shuffle them, and give one to each player. This card shows the player's card suit. If you are playing a three-player game, discard the remaining Ace; it will not be used in this game."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Then take the remaining cards from the Betrayal Deck, shuffle them, and place them face down in easy reach of all of the players. If the Betryal Deck is exhausted, take any discarded Betryal cards apart form the aces, shuffle them together, and place them facedown to create a new deck."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_betrayalcards",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "Betrayal Cards",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "After the Initiative for the Turn has been determined, the players are allowed to draw Betrayal Cards. These cards allow a player to carry out nefarious coups and ruses during the game."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Betrayal Cards are drawn from the Betrayal Deck. Players can look at the cards they draw and are allowed to keep them secret from the other players. The number of cards each player draws depends on the number of Victory Points they have scored so far in the game:"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [
+                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "If they have more Victory Points than every other player, they get 1 card."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "If they have fewer Victory Points than every other player, they get 3 cards."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Otherwise, they get 2 cards."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Players can get extra Betrayal Cards during a Turn in the following circumstances:"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [
+                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A player gets 1 extra card at the end of the Alliance Period if they are not allied with any other players and no other players are allied with them (see the Alliance Period)."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A player gets 1 extra card if they roll a 2 or a 12 for a Success Roll before any modifiers or re-rolls are taken."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Using Betrayal Cards"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Betrayal Cards can be used in one of two ways; either to carry out a coup or a ruse. Cards that a player holds that match their card suit are used to carry out a coup; other cards can be used to carry out a ruse. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "infobox-1-0"},
+                        "content": "",
+                        "subcontent": [
+                        {
+                            "tags": {"desc_type" : "default"},
+                            "content": "For example, if your card suit is Clubs and you draw the 3 of Clubs, you can use the card to carry out a coup. If you had drawn the 3 of Diamonds, you could use the card to carry out a ruse."
+                        }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "To determine exactly what each card allows you to do, look it up on the Betrayal Cards Table that you can find at the end of this scenario. The table explains when you can use a card and what effect it has when it is used to either carry out a coup or a ruse."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Trading Cards"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "You can trade your Betrayal Cards with another player at any time. For example, you could swap a card with an opponent so that you each get a card that you want, or you could use them to bribe another player into forming an alliance, or you could give a card to another player to help the player with an attack they are making, and so on. "
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_allianceperiod",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "The Alliance Period",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "After any Betrayal Cards have been drawn, the players have a 3-minute period of play to create and form alliances. At the end of the 3-minute period, each player can secretly write down the name of one other Warband (you can use the Warband's card suit if you wish). You do not have to write down anything if you do not wish to. "
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Then, the names the players wrote down are all revealed simultaneously. A player who has written down a name is in an alliance with that Warband for the rest of the Turn. If two players allied with each other, then they are said to be in a ”joint alliance” for the rest of the Turn. Play then proceeds to the Betrayal Cards phase."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Alliance Effects"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "An alliance has the following effects:"
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [
+                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A player cannot choose a model from a Warband they are allied with as the target for an attack (even if the other Warband is not allied with them in return)."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Models that are from a Warband that are in a joint alliance can move within 1” of each other."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Models that are in a joint alliance can treat models from the other Warband as friendly models when they use an Ability, Battlekit, or Skill."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "A player who is not in an alliance receives 1 extra Betrayal Card at the end of the Alliance Period (see Betrayal Cards)."
+                            },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "Each player in a joint alliance receives 1 Victory Point at the end of the Turn (see Victory Points)."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "bold"},
+                        "content": "Alignment (optional)"
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Before the game starts, the players can agree that alliances can only be formed between Warbands that have the same alignment. If even one player objects to this, or if the players forget to discuss alliances before the game has started, then alliances can be formed between any Warbands."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "infobox-1-0"},
+                        "content": "",
+                        "subcontent": [
+                          {
+                            "tags": {"desc_type" : "infobox-title"},
+                            "content": "Double-dealing"
+                          },
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "You do not have to honour any verbal agreements you make during the discussions. This means you can trick an opponent into allying with your Warband but not allying back in return, which will mean they cannot attack your models, but you can attack theirs. Just keep in mind that anyone who is tricked in this way will try to get their revenge on you later in the game!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "sr_thebetrayaltable",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "name": "The Betrayal Table",
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Betrayal Cards have the following effects. Use the Coup column if the suit of the card matches the player's card suit. Otherwise, use the Ruse column."
+            },
+            {
+                "tags": {"desc_type" : "headed_table"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "table_headrow"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_headitem"},
+                                "content": "Card Value"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_headitem"},
+                                "content": "Coup"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_headitem"},
+                                "content": "Ruse"
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "2"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Counter: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card when a model is chosen as the target of a Melee Attack. The friendly model carries out the Attack instead of the enemy model."
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Misdirection: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card when a model is chosen as the target of a Ranged Attack. You pick a new target for the Ranged Attack (the target cannot be from the attacking model's own Warband)."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "3"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Power Play: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card when a player announces an alliance. They must pick you as their ally instead."
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Tripwires: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card when a model is about to move. Its Movement Characteristic is halved for the move."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "4"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Coup de Grâce: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card before a model takes a Melee Attack on a model that is down and has 3 or more BLOOD MARKERS. The target is taken Out of Action (do not take a Success Roll for the attack).",
+                                        "glossary": [{"val":"BLOOD MARKERS","id":"kw_bloodmarker"}]
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Revenge: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card after a friendly model is taken Out of Action by an enemy attack. The attacking model becomes a prime target for all of your models. Add +2 DICE to the Success Rolls for attacks that target that model until the end of the Turn.",
+                                        "glossary": [{"val":"+2 DICE","id":"kw_plusdice"}]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "5"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Sabotuer: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card when an enemy model is about to move. Its Movement Characteristic is halved for the move."
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Bad Luck: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card before a player takes a Success Roll or a Risky Success Roll. Add -1 DICE to the roll.",
+                                        "glossary": [{"val":"-1 DICE","id":"kw_minusdice"}]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "6"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Oh No You Don't: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card before a model takes a Retreat ACTION. The ACTION is cancelled and the enemy model's Activation ends",
+                                        "glossary": [{"val":"ACTION","id":"kw_action"}]
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Valuable Lives: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card at the end of a Turn. For every friendly model taken Out of Action on that Turn, your warband gains 10 Ducats."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "7"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Hesitation: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card when a model takes a Charge ACTION. The ACTION is cancelled and the enemy model's Activation ends",
+                                        "glossary": [{"val":"ACTION","id":"kw_action"}]
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Malediction: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card before you make an Injury Roll for an enemy model. Add +2 INJURY DICE to the roll.",
+                                        "glossary": [{"val":"+2 INJURY DICE","id":"kw_injurydice"}]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "8"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Double-Cross: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card at any time if you are in an alliance. You are no longer allied with the player you wrote down."
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Bribe: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card at any time to give another player 1 Victory Point."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "9"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Triple-Cross: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card at any time if you are in an alliance. You are no longer allied with the player you wrote down. Then pick another player who is not in an alliance. You and that player are in a joint alliance for the rest of the Turn."
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Bribe: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card at any time to give another player 1 Victory Point."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "10"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Con: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card at any time if you are in a joint alliance with a player who has 1 or more Victory Points. You steal 1 of their Victory Points and the alliance is broken."
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Large Bribe: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card at any time to give another player 2 Victory Points."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "Jack"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Sure Thing: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card when a player takes a Success Roll or Risky Success Roll. Add +3 DICE to the roll.",
+                                        "glossary": [{"val":"+3 DICE","id":"kw_plusdice"}]
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Good Luck: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card when a player takes a Success Roll or Risky Success Roll. Add +1 DICE to the roll",
+                                        "glossary": [{"val":"+1 DICE","id":"kw_plusdice"}]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "Queen"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Flee!: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card before a player takes a Morale Check. The Morale Check is failed (do not roll the dice)."
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Hold On!: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card after a player you are allied with fails a Morale Check. They can re-roll the Morale Check."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "table_row"},
+                        "content": "",
+                        "subcontent": [
+                            {
+                                "tags": {"desc_type" : "table_item_wrap"},
+                                "content": "King"
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Greedy Bastard: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Play this card at the end of a Turn if you are in a joint alliance. You get 2 Victory Points instead of 1 from this alliance, and the other player gets none."
+                                    }
+                                ]
+                            },
+                            {
+                                "tags": {"desc_type" : "table_item"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Inglorious: "
+                                    },
+                                    {
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "Pick an enemy model. That model cannot complete any Glorious Deeds for the rest of the game"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    }
+]

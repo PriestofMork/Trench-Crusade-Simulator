@@ -1,0 +1,78 @@
+[
+    {
+        "id": "er_faqcommunity",
+        "source": "core",
+        "tags": { "url_custom": "community-faq"},
+        "contextdata": { },
+        "name": "Community Questions & Answers",
+        "item_index": 0,
+        "description":  [
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "This page collects a series of frequent rules questions and answers from the Trench Crusade Discord Server. Answers provided here are those confirmed by the development team themselves. Official FAQ documents are documented in other Errata sections."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "There are currently no community FAQ available."
+            }
+
+        ],
+        "sections": [
+           
+        ]
+    },
+    {
+        "id": "er_erratafaqone",
+        "source": "core",
+        "tags": { "url_custom": "errata-and-faq-1"},
+        "contextdata": { },
+        "name": "Errata & Answers #1",
+        "item_index": 1,
+        "description":  [],
+        "sections": [
+           {
+            "title": "Success Rolls on Goetic Spells?",
+            "description": [
+                {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [                            
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Q: "
+                            },                        
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "Do I have to take a Success Roll to cast Goetic Spells?",
+                                "glossary": [
+                                    {"val": "Goetic", "id": "kw_goetic"}
+                                ]
+                            }
+                        ]
+                    },                    
+                    {
+                        "tags": {"desc_type" : "paragraph"},
+                        "content": "",
+                        "subcontent": [                            
+                            {
+                                "tags": {"desc_type" : "bold"},
+                                "content": "A: "
+                            },                         
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "No, as it is written on page 146 in Warbands of Trench Crusade: “Note that you do not have to take a Success Roll for a model in order to cast a spell."
+                            }
+                        ]
+                        }
+                ]
+            }
+            ]
+           }
+        ]
+    }
+]

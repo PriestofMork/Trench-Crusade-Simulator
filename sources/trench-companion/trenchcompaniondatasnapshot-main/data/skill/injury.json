@@ -1,0 +1,520 @@
+[
+    {
+        "id": "in_dead",
+        "name": "Dead",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "kill_character": {}
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The wound proved to be fatal. Remove the model and its Battlekit from your Warband Roster."
+            }
+        ],
+        "table_val": [11],
+        "options": []
+    },
+    {
+        "id": "in_captured",
+        "name": "Captured",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "capture_character": {},
+            "strip_equipment": {}
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The enemy captures the model. Before continuing the Trauma Step, you and your opponent from the game can negotiate a ransom price in 👑  for the release of the model. If the ransom is not paid, the captured model is executed – remove them from your Warband Roster. If the ransom is paid, transfer the 👑  from your Strongbox to your opponent’s, and treat this result as a Full Recovery. Continue with the Trauma Step after resolving the outcome of the ransom."
+            }
+        ],
+        "table_val": [12],
+        "options": []
+    },
+    {
+        "id": "in_severenervedamage",
+        "name": "Severe Nerve Damage",
+        "source": "core",
+        "tags": {
+            "bonus": true
+        },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["action"]
+            }
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "All Success Rolls you take for this model are treated as being Risky Success Rolls, unless they are Risky Success Rolls already, in which case there is no additional penalty.",
+                "glossary": [
+                    {"val": "Risky Success", "id": "kw_riskyaction"}
+                ]
+            }
+        ],
+        "table_val": [13],
+        "options": []
+    },
+    {
+        "id": "in_handwound",
+        "name": "Hand Wound",
+        "source": "core",
+        "tags": {
+            "bonus": true
+        },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["attack_melee"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Randomly determine which hand has been injured. Add -1 DICE to rolls for attacks made for this model with a Melee Weapon that is held (or jointly held) by the injured hand.",
+                "glossary": [
+                    {"val": "-1 DICE", "id": "kw_minusdice"}
+                ]
+            }
+        ],
+        "table_val": [14],
+        "options": []
+    },
+    {
+        "id": "in_lostaneye",
+        "name": "Lost An Eye",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "upgrade_stat": { "upgrades": [{"stat": "ranged", "value": -1}]},
+            "ignore_scar": {
+                "requirements": [
+                    {
+                        "type": "id",
+                        "value": "md_sniperpriest"
+                    }
+                ]
+            },
+            "auto_retire": {
+                "id": "in_lostaneye",
+                "count": 2
+            }
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -1 DICE to rolls for Ranged Attacks made for this model. If this model receives this injury for a second time, they are blinded and you must remove them from your Warband Roster instead of re-rolling the result. Treat this injury as a Full Recovery if it is inflicted on a Sniper Priest.",
+                "glossary": [
+                    {"val": "-1 DICE", "id": "kw_minusdice"}
+                ]
+            }
+        ],
+        "table_val": [15],
+        "options": []
+    },
+    {
+        "id": "in_chestwound",
+        "name": "Chest Wound",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 INJURY DICE to Injury Rolls for attacks that target this model.",
+                "glossary": [
+                    {"val": "+1 INJURY DICE", "id": "kw_injurydice"}
+                ]
+            }
+        ],
+        "table_val": [16],
+        "options": []
+    },
+    {
+        "id": "in_insomniac",
+        "name": "Insomniac",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "keyword_mod": {"mods": [{"type": "remove", "value": "kw_infiltrator"}]}
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model must always be the first model you deploy in any game it takes part in, and loses the INFILTRATOR Keyword if it has it.",
+                "glossary": [
+                    {"val": "INFILTRATOR", "id": "kw_infiltrator"}
+                ]
+            }
+        ],
+        "table_val": [21],
+        "options": []
+    },
+    {
+        "id": "in_headwound",
+        "name": "Head Wound",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model can no longer gain Experience Points. You can assign Promotion Dice to this model as if it were a Troop in the Promotions and Experience Step. If one of its assigned Promotion Dice rolls a “6”, it regains the ability to gain Experience Points, although the Battle Scar remains."
+            }
+        ],
+        "table_val": [22],
+        "options": []
+    },
+    {
+        "id": "in_shellshocked",
+        "name": "Shell Shocked",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Roll a D6 the first time this model is deployed during a game. On a 1-2, add -1 DICE to rolls for this model for the rest of the game.",
+                "glossary": [
+                    {"val": "-1 DICE", "id": "kw_minusdice"}
+                ]
+            }
+        ],
+        "table_val": [23],
+        "options": []
+    },
+    {
+        "id": "in_darkmemory",
+        "name": "Dark Memory",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Write down the name of the Warband from the game where this injury was received. Add -1 DICE to rolls for Melee Attacks made by this model if the target is a model from the Warband you have written down.",
+                "glossary": [
+                    {"val": "-1 DICE", "id": "kw_minusdice"}
+                ]
+            }
+        ],
+        "table_val": [24],
+        "options": [{
+            "ref_id" : "ot_darkmemory",
+            "name" : "Feared Warband",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "file", 
+                "searchparam": {
+                    "type": "faction" 
+                    }            
+            }
+        }]
+    },
+    {
+        "id": "in_paranoid",
+        "name": "Paranoid",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model cannot be deployed within 8\" of a friendly model. Friendly models can be deployed within 8\" of this model after it has been deployed."
+            }
+        ],
+        "table_val": [25],
+        "options": []
+    },
+    {
+        "id": "in_lostarm",
+        "name": "Lost Arm",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "add_arms": {"ranged": -1, "melee": -1}
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model cannot use Battlekit that requires 2 hands, and can only use one piece of Battlekit that requires 1 hand."
+            }
+        ],
+        "table_val": [26],
+        "options": []
+    },
+    {
+        "id": "in_legwound",
+        "name": "Leg Wound",
+        "source": "core",
+        "tags": {
+            "bonus": true
+        },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["dash"]
+            },
+            "upgrade_stat": { "upgrades": [{"stat": "movement", "value": -2}]}
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Subtract 2\" from this model’s Movement Characteristic. In addition, add -1 DICE to the Risky Success Roll for this model when it takes a Dash ACTION.",
+                "glossary": [
+                    {"val": "-1 DICE", "id": "kw_minusdice"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "table_val": [31],
+        "options": []
+    },
+    {
+        "id": "in_expensivetreatment",
+        "name": "Expensive Treatment",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "on_deploy": {
+                "warband": [
+                    {
+                        "ducats": -10
+                    }
+                ]
+            }
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model’s wounds require constant treatment. Before you can deploy this model, you must deduct 10 👑  from your Warband’s Strongbox. This payment does not count towards your Warband’s Threshold Value."
+            }
+        ],
+        "table_val": [32],
+        "options": []
+    },
+    {
+        "id": "in_possessed",
+        "name": "Possessed",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When this model is Activated, if it is more than 1” from any enemy models the first ACTION that it takes must take a Dash ACTION, even if another rule states that it cannot take a Dash ACTION. In addition, the first 3” of this move must be in a straight line directly away from its starting position, if it is possible for it to do so. If the model is Down at the start of the Activation, it will stand up if it can do so and must then attempt to move 3” in a straight line away from its starting position.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "table_val": [33],
+        "options": []
+    },
+    {
+        "id": "in_muscledamage",
+        "name": "Muscle Damage",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "res_type": "keyword",
+                        "value": "kw_heavy"
+                    }
+                ]
+            }
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model cannot have Battlekit that has the HEAVY Keyword. Any that it has when the Injury is suffered is lost.",
+                "glossary": [
+                    {"val": "HEAVY", "id": "kw_heavy"}
+                ]
+            }
+        ],
+        "table_val": [34],
+        "options": []
+    },
+    {
+        "id": "in_minorwound",
+        "name": "Minor Wound",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model cannot be used in the next game."
+            }
+        ],
+        "table_val": [35],
+        "options": []
+    },
+    {
+        "id": "in_robbed",
+        "name": "Robbed",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "ignore_scar": { },
+            "strip_equipment": {}
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "All of the model’s Battlekit is lost, unless it is Battlekit that cannot be lost or removed during a campaign. It does not receive an Injury or a Battle Scar"
+            }
+        ],
+        "table_val": [36],
+        "options": []
+    },
+    {
+        "id": "in_fullrecovery",
+        "name": "Full Recovery",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "ignore_scar": {
+            }
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model has survived the battle with no ill effects. It does not receive an Injury or a Battle Scar."
+            }
+        ],
+        "table_val": [41,63],
+        "options": []
+    },
+    {
+        "id": "in_hardened",
+        "name": "Hardened",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "ignore_scar": {
+            },
+            "keyword_ignore": {"value": ["kw_fear"]}
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model gains the NEGATE FEAR Keyword. It does not receive an Injury or a Battle Scar.",
+                "glossary": [
+                    {"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"}
+                ]
+            }
+        ],
+        "table_val": [64],
+        "options": []
+    },
+    {
+        "id": "in_bitterlessons",
+        "name": "Bitter Lessons",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "ignore_scar": {
+            },
+            "on_pick": {
+                "experience": {
+                    "dice": 3
+                }
+            }
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This model gains D3 extra Experience Points. It does not receive an Injury or a Battle Scar."
+            }
+        ],
+        "table_val": [65],
+        "options": []
+    },
+    {
+        "id": "in_facialscar",
+        "name": "Prominent Scar",
+        "source": "core",
+        "tags": {
+        },
+        "contextdata": {
+            "ignore_scar": {
+            }
+         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Write down the name of the Warband from the game where this injury was received. Add +1 DICE to rolls for Melee Attacks made by this model if the target is a model from the Warband you have written down. It does not receive an Injury or a Battle Scar.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "ACTIONS", "id": "kw_action"}
+                ]
+            }
+        ],
+        "table_val": [66],
+        "options": [{
+            "ref_id" : "ot_facialscar",
+            "name" : "Chosen Keyword",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "keyword",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "tags",
+                                "value": "category",
+                                "equals": true,
+                                "strict": true,
+                                "istag": true,
+                                "tagvalue": "faction"
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        }]
+    }
+]

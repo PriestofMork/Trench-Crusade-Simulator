@@ -1,0 +1,2503 @@
+[
+    {
+        "id": "es_reroll",
+        "name": "Reroll",
+        "source": "core",
+        "tags": { },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Re-roll up to 1 extra Exploration Dice.",
+                "glossary": [{"val": "Exploration Dice", "id": "gl_explorationdice"}]
+            }
+        ],
+        "options": [],
+        "skill_group": ["sg_exploration"]
+    },
+    {
+        "id": "es_extradice",
+        "name": "Extra Dice",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+            "grab_exploration_dice": {"mod_count": 1}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Roll 1 extra Exploration Die.",
+                "glossary": [{"val": "Exploration Dice", "id": "gl_explorationdice"}]
+            }
+        ],
+        "options": [],
+        "skill_group": ["sg_exploration"]
+    },
+    {
+        "id": "es_duplicate",
+        "name": "Duplicate",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "After you make an Exploration Roll, select one of the Exploration Dice and add an extra Exploration Dice with an identical result to your roll.",
+                "glossary": [{"val": "Exploration Dice", "id": "gl_explorationdice"}]
+            }
+        ],
+        "options": [],
+        "skill_group": ["sg_exploration"]
+    },
+    {
+        "id": "es_setdice",
+        "name": "Set Dice",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "After you make an Exploration Roll, select one of the Exploration Dice and change the result on the dice to the result of your choice."
+            }
+        ],
+        "options": [],
+        "skill_group": ["sg_exploration"]
+    },
+    {
+        "id": "es_seek",
+        "name": "Seek",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add 1 to your Exploration Roll"
+            }
+        ],
+        "options": [],
+        "skill_group": ["sg_exploration"]
+    },
+    {
+        "id": "es_circleback",
+        "name": "Circle Back",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Subtract 1 from your Exploration Roll"
+            }
+        ],
+        "options": [],
+        "skill_group": ["sg_exploration"]
+    },
+    {
+        "id": "es_lucky",
+        "name": "Lucky",
+        "source": "core",
+        "tags": { },
+        "contextdata": { 
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "After you make an Exploration Roll, select one of the Exploration Dice, and then roll an extra Exploration Dice. You can either keep the dice that you picked, or to replace it with extra dice that you rolled."
+            }
+        ],
+        "options": [],
+        "skill_group": ["sg_exploration"]
+    },
+    {
+        "id": "sk_patronskill",
+        "name": "Patron Skill",
+        "source": "core",
+        "tags": { "patron": true },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Pick one of the Skills offered by your patron."
+            }
+        ],
+        "options": [],
+        "table_val": 2,
+        "skill_group": ["sg_meleeandstrength","sg_ranged","sg_stealthandspeed","sg_wildcard"]
+    },
+    {
+        "id": "sk_patronskill_end",
+        "name": "Patron Skill",
+        "source": "core",
+        "tags": { "patron": true },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Pick one of the Skills offered by your patron."
+            }
+        ],
+        "options": [],
+        "table_val": 12,
+        "skill_group": ["sg_meleeandstrength","sg_ranged","sg_stealthandspeed","sg_wildcard"]
+    },
+    {
+        "id": "sk_standfirm",
+        "name": "Stand Firm",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": { "activated": {} },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The first time a model with this Skill suffers a Down result on the Injury table, it is treated as a Minor Hit result instead.",
+                "glossary": [{"val": "Down", "id": "gl_down"}]
+            }
+        ],
+        "options": [],
+        "table_val": 3,
+        "skill_group": ["sg_meleeandstrength"]
+    },
+    {
+        "id": "sk_parry",
+        "name": "Parry",
+        "source": "core",
+        "tags": {"trait": true },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -1 DICE to Success Rolls for Melee Attacks that target a model with this Skill.",
+                "glossary": [{"val": "-1 DICE", "id": "kw_minusdice"}]
+            }
+        ],
+        "options": [],
+        "table_val": 4,
+        "skill_group": ["sg_meleeandstrength"]
+    },
+    {
+        "id": "sk_closequartercombat",
+        "name": "Close Quarter Combat",
+        "source": "core",
+        "tags": {"trait": true },
+        "contextdata": {"enhance_action" : { "category": ["melee"], "tag": ["melee"]} },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE and +1 INJURY DICE to rolls for Melee Attacks made by a model with this Skill if it is in contact with a terrain piece.",
+                "glossary": [{"val": "+1 DICE", "id": "kw_plusdice"},{"val": "+1 INJURY DICE", "id": "kw_injurydice"}]
+            }
+        ],
+        "options": [],
+        "table_val": 5,
+        "skill_group": ["sg_meleeandstrength"]
+    },
+    {
+        "id": "sk_relentlesscharge",
+        "name": "Relentless Charge",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {"enhance_action" : { "category": ["melee"], "tag": ["melee"]} },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to rolls for Melee Attacks made by a model with this Skill if it successfully charged earlier in the same Activation.",
+                "glossary": [{"val": "+1 DICE", "id": "kw_plusdice"}]
+            }
+        ],
+        "options": [],
+        "table_val": 6,
+        "skill_group": ["sg_meleeandstrength"]
+    },
+    {
+        "id": "sk_meleeproficiency",
+        "name": "Melee Proficiency",
+        "source": "core",
+        "tags": {"trait": true },
+        "contextdata": {
+            "upgrade_stat": { "upgrades": [{"stat": "melee", "value": 1}]} },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to the Melee Characteristic of a model with this Skill.",
+                "glossary": [{"val": "+1 DICE", "id": "kw_plusdice"}]
+            }
+        ],
+        "options": [],
+        "table_val": 7,
+        "skill_group": ["sg_meleeandstrength"]
+    },
+    {
+        "id": "sk_strengthofsamson",
+        "name": "Strength of Samson",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": { 
+            "enhance_action" : { "category": ["melee"], "tag": ["melee"]},
+            "keyword_mod": {"mods": [{"type": "add", "value": "kw_strong"}]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 INJURY DICE to rolls for Melee Attacks using a Melee Weapon made by a model with this Skill. In addition, a model with this Skill has the STRONG keyword.",
+                "glossary": [{"val": "STRONG", "id": "kw_strong"},{"val": "+1 INJURY DICE", "id": "kw_plusdice"}]
+            }
+        ],
+        "options": [],
+        "table_val": 8,
+        "skill_group": ["sg_meleeandstrength"]
+    },
+    {
+        "id": "sk_hardasnails",
+        "name": "Hard as Nails",
+        "source": "core",
+        "tags": {"trait": true },
+        "contextdata": { "activated": {} },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The first time a model with this Skill suffers a Down result on the Injury table, it is treated as a No Effect result instead.",
+                "glossary": [
+                    {"val": "Down", "id": "gl_down"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 9,
+        "skill_group": ["sg_meleeandstrength"]
+    },
+    {
+        "id": "sk_champion",
+        "name": "Champion",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "category",
+                        "value": "melee"
+                    }
+                ],
+                "special_additions": [
+                    {"base": "kw_cleave", "value": 2}
+                ]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Melee Weapons that do not have the CLEAVE Keyword which are used by a model with this Skill gain the CLEAVE 2 Keyword. In addition, add -1 DICE to the Success Roll for the second Melee Attack made with each Melee Weapon that gains the CLEAVE Keyword.",
+                "glossary": [{"val": "-1 DICE", "id": "kw_minusdice"},{"val": "CLEAVE", "id": "kw_cleave"}]
+            }
+        ],
+        "options": [],
+        "table_val": 11,
+        "skill_group": ["sg_meleeandstrength"]
+    },
+    {
+        "id": "sk_surgicalstrike",
+        "name": "Surgical Strike",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": { "enhance_action" : { "category": ["melee"], "tag": ["melee"]} },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Once per Activation, before you make an Injury Roll for a Melee Attack made by a model with this Skill, you can say that the roll has the IGNORE ARMOUR Keyword.",
+                "glossary": [{"val": "IGNORE ARMOUR", "id": "kw_ignorearmour"}]
+            }
+        ],
+        "options": [],
+        "table_val": 10,
+        "skill_group": ["sg_meleeandstrength"]
+    },
+    {
+        "id": "sk_swordofallah",
+        "name": "Sword of Allah",
+        "source": "core",
+        "tags": { },
+        "contextdata": {"skill_option": {} },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can choose 1 Skill from the Melee & Strength Skills Table for a model that has the Sword of Allah Skill."
+            }
+        ],
+        "options": [{
+            "ref_id" : "ot_swordofallah",
+            "name" : "",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "strictness" : "strict",
+            "single": true,
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "skill",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "skill_group",
+                                "value": "sg_meleeandstrength",
+                                "equals": true,
+                                "strict": true
+                            },
+                            {
+                                "item": "tags",
+                                "value": "patron",
+                                "equals": false,
+                                "strict": true,
+                                "istag" : true,
+                                "tagvalue": ""
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ],
+        "skill_group": ["pt_sublimegate"]
+    },
+    {
+        "id": "sk_exoticwares",
+        "name": "Imported Wares",
+        "source": "core",
+        "tags": { },
+        "contextdata": {
+            "model_add_equipment": {
+                "additions": [
+                    {
+                        "count": 1,
+                        "option_id": 0,
+                        "restriction": [
+                            { "category": "melee" },
+                            { "category": "ranged" },
+                            { "category": "grenade" },
+                            { "category": "armour" }
+                        ]
+                    }
+                ]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can purchase 1 Weapon or 1 suit of Armour from the New Antioch Armoury for a model with this Skill in the following Quartermaster Step. Choose the Weapon or suit of Armour and write down your choice on your Warband Roster. If this item is lost for any reason during the campaign, you can repurchase it."
+            }
+        ],
+        "options": [{
+            "ref_id" : "ot_newantioch",
+            "name" : "",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "hide": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "factionequipmentrelationship",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {             
+                                "item": "faction_id",
+                                "value": "fc_newantioch",
+                                "equals": true,
+                                "strict": true
+                            },
+                            {             
+                                "item": "faction_id",
+                                "value": "fc_ironsultanate",
+                                "equals": false,
+                                "strict": true
+                            }
+                        ],
+                        "subparams": []
+                    }
+                }                        
+            }
+        } ],
+        "skill_group": ["pt_sublimegate"]
+    },
+    {
+        "id": "sk_janissarytraining",
+        "name": "Janissary Training",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": { 
+            "enhance_action" : { "category": ["melee"], "tag": ["melee"]},
+            "add_ignore_mods": {"modifiers": ["off-hand_weapon"]} 
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If the first ACTION a model with this Skill makes during their Activation is a Charge, add +1 DICE to Melee Attacks made by the model for the rest of the Activation. Additionally, a model with this Skill has the IGNORE OFF-HAND WEAPON Keyword.",
+                "glossary": [
+                {"val": "ACTION", "id": "kw_action"},
+                {"val": "+1 DICE", "id": "kw_plusdice"},
+                {"val": "IGNORE OFF-HAND WEAPON", "id": "kw_ignoremodifier"}
+            ]
+            }
+        ],
+        "options": [],
+        "skill_group": ["pt_sublimegate"]
+    },
+    {
+        "id": "sk_gures",
+        "name": "Güreş",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {  },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE and +1 INJURY DICE to Melee Attacks made by a model with this Skill if the target model is Down. In addition, you can ignore the -1 DICE modifier to Success Rolls for a model that is Down if the model has this Skill.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "+1 INJURY DICE", "id": "kw_injurydice"},
+                    {"val": "-1 DICE", "id": "kw_minusdice"},
+                    {"val": "Down", "id": "gl_down"}
+            ]
+            }
+        ],
+        "options": [],
+        "skill_group": ["pt_sublimegate"]
+    },
+    {
+        "id": "sk_rightfullyguided",
+        "name": "Rightfully Guided",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": { "activated": {} },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the start of the game, after deployment, you can pick 1 ACTION apart from Charge, Shoot or Fight that requires that an enemy model is chosen as the target of the ACTION or is picked to be affected by the ACTION. For the rest of the game, the model with this Skill cannot be chosen as the target of that ACTION and cannot be picked to be affected by that ACTION.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+            ]
+            }
+        ],
+        "options": [],
+        "skill_group": ["pt_sublimegate"]
+    },
+    {
+        "id": "sk_sultanfavour",
+        "name": "Sultan's Favour",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": { 
+            "warband_general_hook": {},
+            "warband_wide": {}, 
+            "unique_skill": {},
+            "add_onto_warband": {},
+            "model_limit_increase": {
+                "count": 1,
+                "restriction": [
+                    {
+                        "res_type": "keyword",
+                        "val": "kw_ELITE"
+                    }
+                ]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Warband that includes a model with this Skill can increase any limits on the number of models it can include by 1, as long as the model does not have the ELITE Keyword, is not mounted on a 50mm or larger base, and is not a Mercenary. For example, if the Warband Entry for a model in the Warband had a limit of 0-2, the limit would be increased to 0-3. If the model with this Skill is killed or otherwise removed from the Warband, models in excess of the normal limits can be kept, but new models cannot be added to the Warband in excess of the normal limits. A Warband can only have 1 model with this Skill.",
+                "glossary": [
+                    {"val": "ELITE", "id": "kw_elite"}
+            ]
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_sultansfavour",
+                "name" : "",
+                "description" : [],
+                "self_ask": true,
+                "category" : "contextobject",
+                "option_context" : {"basic_option_default":{},
+                    "filter": {
+                        "restriction": [
+                            {
+                                "res_type": "keyword",
+                                "val": "kw_elite",
+                                "subvalue" : false
+                            },
+                            {
+                                "res_type": "stat",
+                                "val": "base",
+                                "subvalue" : 50,
+                                "direction" : "increase"
+                            }
+                        ]
+                        }
+                    },
+                "dyna_only": true,
+                "parent_level": 7,
+                "question_name": "getModelRelationshipsForWarband"
+            }
+        ],
+        "skill_group": ["pt_sublimegate"]
+    },
+    {
+        "id": "sk_sixthsense",
+        "name": "Sixth Sense",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If a model with this Skill suffers a Down result on the Injury table, it is treated as a Minor Hit result instead if the model does not have any BLOOD MARKERS. If the model also has the TOUGH Keyword, once per game it can use the Keyword to change an Out of Action result to a Down result, and then use this Skill to change the Down result to No Effect.",
+                "glossary": [
+                    {"val": "Down", "id": "gl_down"},
+                    {"val": "Minor Hit", "id": "gl_minorhit"},
+                    {"val": "TOUGH", "id": "kw_tough"},
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 3,
+        "skill_group": ["sg_stealthandspeed"]
+    },
+    {
+        "id": "sk_assassinate",
+        "name": "Assassinate",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": { 
+            "bonus_ability": {
+                "bonus_type": ["hit_roll"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to rolls for attacks made by a model with this Skill if the target has not yet been Activated this Turn.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 4,
+        "skill_group": ["sg_stealthandspeed"]
+    },
+    {
+        "id": "sk_shadowwalker",
+        "name": "Shadow Walker",
+        "source": "core",
+        "tags": { "trait": true, "enemy_penalty": true },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -2 DICE to rolls for Ranged Attacks that target a model with this Skill at Long Range instead of -1 DICE.",
+                "glossary": [
+                    {"val": "-2 DICE", "id": "kw_minusdice"},
+                    {"val": "-1 DICE", "id": "kw_minusdice"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 5,
+        "skill_group": ["sg_stealthandspeed"]
+    },
+    {
+        "id": "sk_athletic",
+        "name": "Athletic",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["climb","jump","diving_charge"]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to Risky Success rolls for a model with this Skill when it Climbs, Jumps or makes a Diving Charge, and add -1 INJURY DICE to Injury Rolls if it Falls.",
+                "glossary": [
+                    {"val": "-1 INJURY DICE", "id": "kw_minusdice"},
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 6,
+        "skill_group": ["sg_stealthandspeed"]
+    },
+    {
+        "id": "sk_sprinter",
+        "name": "Sprinter",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": { 
+            "bonus_ability": {
+                "action_type": ["dash"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to the Risky Success Roll for a model with this Skill that is taking a Dash ACTION.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "ACTIONS", "id": "kw_action"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 7,
+        "skill_group": ["sg_stealthandspeed"]
+    },
+    {
+        "id": "sk_disengage",
+        "name": "Disengage",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Enemy models cannot make a Melee Attack on a model with this Skill when it Retreats."
+            }
+        ],
+        "options": [],
+        "table_val": 8,
+        "skill_group": ["sg_stealthandspeed"]
+    },
+    {
+        "id": "sk_incoming",
+        "name": "Incoming",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["charge"]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you roll the Charge Bonus for a model with this Skill, roll 1 extra D6 and use the single highest dice to determine the bonus."
+            }
+        ],
+        "options": [],
+        "table_val": 9,
+        "skill_group": ["sg_stealthandspeed"]
+    },
+    {
+        "id": "sk_nimble",
+        "name": "Nimble",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Do not halve the Movement Characteristic of a model with this Skill when it stands up."
+            }
+        ],
+        "options": [],
+        "table_val": 10,
+        "skill_group": ["sg_stealthandspeed"]
+    },
+    {
+        "id": "sk_dodge",
+        "name": "Dodge",
+        "source": "core",
+        "tags": { "trait": true, "enemy_penalty": true },
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -1 DICE to rolls for Ranged Attacks that target a model with this Skill.",
+                "glossary": [
+                    {"val": "-1 DICE", "id": "kw_minusdice"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 11,
+        "skill_group": ["sg_stealthandspeed"]
+    },
+    {
+        "id": "sk_hunter",
+        "name": "Hunter",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": { 
+            "bonus_ability": {
+                "action_type": ["attack_range"]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Ranged Attacks made by a model with this Skill have the IGNORE COVER Keyword.",
+                "glossary": [
+                    {"val": "IGNORE", "id": "kw_ignoremodifier"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 3,
+        "skill_group": ["sg_ranged"]
+    },
+    {
+        "id": "sk_gunslinger",
+        "name": "Gunslinger",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": { 
+            "bonus_ability": {
+                "bonus_type": ["equipment", "weapon", "pistol"]
+            } ,
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "tag",
+                        "value": "pistol"
+                    }
+                ],
+                "additions": [
+                    "kw_assault"
+                ],
+                "special_additions": [
+                    {"base": "kw_ignoremodifier", "value": "OFF-HAND WEAPON"}
+                ]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The following rules apply to a model with this Skill if it is armed with Ranged Weapons with the PISTOL Keyword.",
+                "glossary": [
+                    {"val": "PISTOL", "id": "kw_pistol"}
+                ]
+            },        
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "If it is equipped with 2 Weapons with the PISTOL Keyword, it can take a Shoot ACTION with one and then immediately take a Shoot ACTION with the other.",
+                        "glossary": [{"val": "PISTOL", "id": "kw_pistol"}
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Add the ASSAULT and IGNORE OFF-HAND WEAPON Keywords to any weapons that have the PISTOL Keyword (unless they have them already).",
+                        "glossary": [
+                            {"val": "PISTOL", "id": "kw_pistol"},
+                            {"val": "IGNORE", "id": "kw_ignoremodifier"},
+                            {"val": "ASSAULT", "id": "kw_assault"}
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 4,
+        "skill_group": ["sg_ranged"]
+    },
+    {
+        "id": "sk_farshot",
+        "name": "Far Shot",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true, "modifier": true },
+        "contextdata": { 
+            "equipment_modifier": {
+                "equipment_type": [
+                    {
+                        "res_type": "tag",
+                        "value": "pistol"
+                    },
+                    {
+                        "res_type": "tag",
+                        "value": "rifle"
+                    },
+                    {
+                        "res_type": "tag",
+                        "value": "jezzail"
+                    },
+                    {
+                        "res_type": "tag",
+                        "value": "arquebus"
+                    }
+                ],
+                "modifier_type": [
+                    {
+                        "type": "range",
+                        "value": 6
+                    }
+                ]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Add 6\" to the Range of the following Weapons when they are used by a model that has this Skill:"
+            },        
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Any Weapon with the PISTOL Keyword.",
+                        "glossary": [{"val": "PISTOL", "id": "kw_pistol"}
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Any Weapon which has the word “Rifle” as part of its name (i.e. a Bolt Action Rifle, Assault Rifle etc)."
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Any Weapon which has either the word “Jezzail” or “Arquebus” as part of its name."
+                    }
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 5,
+        "skill_group": ["sg_ranged"]
+    },
+    {
+        "id": "sk_sharpeyes",
+        "name": "Sharp Eyes",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": { 
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "category",
+                        "value": "ranged"
+                    }
+                ],
+                "special_additions": [
+                    {"base": "kw_ignoremodifier", "value": "long range", "new_name": "IGNORE"}
+                ]
+            },
+            "bonus_ability": {
+                "bonus_type": ["equipment", "weapon", "ranged"]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Ranged Attacks made by a model with this Skill have the IGNORE LONG RANGE Keyword.",
+                "glossary": [
+                    {"val": "IGNORE", "id": "kw_ignoremodifier"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 6,
+        "skill_group": ["sg_ranged"]
+    },
+    {
+        "id": "sk_rangedproficiency",
+        "name": "Ranged Proficiency",
+        "source": "core",
+        "tags": {"trait": true },
+        "contextdata": {
+            "upgrade_stat": { "upgrades": [{"stat": "ranged", "value": 1}]} },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to the Ranged Characteristic of a model with this Skill.",
+                "glossary": [{"val": "+1 DICE", "id": "kw_plusdice"}]
+            }
+        ],
+        "options": [],
+        "table_val": 7,
+        "skill_group": ["sg_ranged"]
+    },
+    {
+        "id": "sk_snipersnest",
+        "name": "Sniper's Nest",
+        "source": "core",
+        "tags": {"trait": true, "bonus": true },
+        "contextdata": {
+            "bonus_ability": {
+                "bonus_type": ["equipment", "weapon", "ranged"]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +2 DICE to rolls for Ranged Attacks made with the Elevated Position modifier by a model with this Skill instead of +1 DICE.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "+2 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 8,
+        "skill_group": ["sg_ranged"]
+    },
+    {
+        "id": "sk_pointblank",
+        "name": "Point Blank",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When a model with this Skill makes a Melee Attack, it can use a Ranged Weapon and its Ranged Attack Characteristic instead of a Melee Weapon and its Melee Attack Characteristic. It must still be within 1” of the target model to make the attack. It can also use the Ranged Weapon to make a Ranged Attack during the same Activation if it has the ASSAULT Keyword.",
+                "glossary": [
+                    {"val": "ASSAULT", "id": "kw_assault"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 9,
+        "skill_group": ["sg_ranged"]
+    },
+    {
+        "id": "sk_hipshot",
+        "name": "Hip Shot",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true, "modifier": true },
+        "contextdata": { 
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "category",
+                        "value": "ranged"
+                    },
+                    {
+                        "check_type": "category",
+                        "value": "grenade"
+                    }
+                ],
+                "additions": [
+                    "kw_assault"
+                ]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Ranged Weapons used by a model with this Skill count as having the ASSAULT Keyword unless they already have it.",
+                "glossary": [
+                    {"val": "ASSAULT", "id": "kw_assault"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 10,
+        "skill_group": ["sg_ranged"]
+    },
+    {
+        "id": "sk_headshot",
+        "name": "Head Shot",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true},
+        "contextdata": { 
+            "bonus_ability": {
+                "bonus_type": ["equipment", "weapon", "ranged"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Ranged Attacks made by a model with this Skill have the IGNORE ARMOUR Keyword if the attack was a Critical Success.",
+                "glossary": [
+                    {"val": "IGNORE ARMOUR", "id": "kw_ignorearmour"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 11,
+        "skill_group": ["sg_ranged"]
+    },
+    {
+        "id": "sk_warluck",
+        "name": "War Luck",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {             
+            "add_scars": { "value": 1} 
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill can suffer 1 extra Battle Scar before they are Unfit for Duty.",
+                "glossary": [
+                    {"val": "Scars", "id": "gl_scar"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 3,
+        "skill_group": ["sg_wildcard"]
+    },
+    {
+        "id": "sk_tisbutascratch",
+        "name": "'Tis but a Scratch",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {             
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can re-roll the result on the Trauma Chart for a model with this Skill."
+            }
+        ],
+        "options": [],
+        "table_val": 4,
+        "skill_group": ["sg_wildcard"]
+    },
+    {
+        "id": "sk_badcompany",
+        "name": "Bad Company",
+        "source": "core",
+        "tags": { "trait": true, "faction": true},
+        "contextdata": {      
+            "get_elite_count_cap": { "modify_value": 1 }       
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill does not count towards the number of ELITE models that are in your Warband at the start of the Promotion step.",
+                "glossary": [
+                    {"val": "ELITE", "id": "kw_elite"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 5,
+        "skill_group": ["sg_wildcard"]
+    },
+    {
+        "id": "sk_scavenger",
+        "name": "Scavenger",
+        "source": "core",
+        "tags": { "trait": true, "faction": true},
+        "contextdata": {      
+            "get_exploration_skills": { "add_skill": ["es_extradice"] }       
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill has the Extra Dice Exploration Skill.",
+                "glossary": [
+                    {"val": "Exploration", "id": "gl_explorationdice"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 6,
+        "skill_group": ["sg_wildcard"]
+    },
+    {
+        "id": "sk_skillandexpertise",
+        "name": "Skill & Expertise",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true},
+        "contextdata": {
+            "custom_add_to_action": {
+                "restriction": [
+                    {
+                        "type": "action",
+                        "value": "attack"
+                    }
+                ]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you give a model this Skill, choose 1 ACTION on that model's Warband Entry, or 1 Common ACTION apart from Fight or Shoot ACTIONS, and write it on your Warband Roster. Add +1 DICE to rolls made as part of the chosen ACTION when they are taken by this model.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 7,
+        "skill_group": ["sg_wildcard"]
+    },
+    {
+        "id": "sk_showoff",
+        "name": "Show Off",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {
+            "get_promotion_dice": { "value": 1 }  
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add 1 dice to the Promotion Pool in the Promotion step for each model in your Warband with this Skill."
+            }
+        ],
+        "options": [],
+        "table_val": 8,
+        "skill_group": ["sg_wildcard"]
+    },
+    {
+        "id": "sk_friendsinhighplaces",
+        "name": "Friends In High Places",
+        "source": "core",
+        "tags": { "trait": true, "faction": true},
+        "contextdata": {
+            "get_exploration_skills": { "add_skill": ["es_reroll"] }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill has the Re-roll Dice Exploration Skill ",
+                "glossary": [
+                    {"val": "Exploration", "id": "gl_explorationdice"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 9,
+        "skill_group": ["sg_wildcard"]
+    },
+    {
+        "id": "sk_gloryhound",
+        "name": "Glory Hound",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {
+        "postgame_gain_glory": {
+            "value": 1,
+            "text": "Your Warband receives 1 extra ☼ for each model with this Skill that is on the battlefield."
+        }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the end of each game, your Warband receives 1 extra ☼ for each model with this Skill that is on the battlefield."
+            }
+        ],
+        "options": [],
+        "table_val": 10,
+        "skill_group": ["sg_wildcard"]
+    },
+    {
+        "id": "sk_warstories",
+        "name": "War Stories",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {
+            "postgame_gain_experience": {
+                "self": false,
+                "others": true,
+                "value": 1
+            },
+            "unique_skill": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you are recording the Experience Points earned by the models in your Warband in the Campaign Phase, you can give each model with the ELITE Keyword that does not also have this Skill +1 extra Experience Point. You can’t pick the model with the Skill itself. A Warband can only have one model with this Skill.",
+                "glossary": [
+                    {"val": "ELITE", "id": "kw_elite"}
+                ]
+            }
+        ],
+        "options": [],
+        "table_val": 11,
+        "skill_group": ["sg_wildcard"]
+    },
+    {
+        "id": "sk_firearmprocurement",
+        "name": "Firearm Procurement",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "warband_wide": {},
+            "add_onto_warband": {},
+            "unique_skill": {},
+            "purchase_modifier_equipment": {
+                "mod": [
+                    {
+                        "cost": -5,
+                        "requirements": [
+                            {
+                                "category": "ranged"
+                            },
+                            {
+                                "cost": 20,
+                                "costtype": 0,
+                                "req_mod": ">="
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "he cost of any Ranged Weapon or Grenade worth 20 👑  or more is reduced by 5 👑  if a model with this Skill is part of the Warband when it is purchased. A Warband can have only one model with this Skill."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_temporallord"]
+    },
+    {
+        "id": "sk_mendelistchemicals",
+        "name": "Mendelist Chemicals",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The opposing player cannot spend BLOOD MARKERS next to a model with this skill to add +1 INJURY DICE (they can use the BLOOD MARKERS to convert the roll to a Bloodbath Roll normally).",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "+1 INJURY DICE", "id": "kw_plusdice"}
+            ]
+            }
+        ],
+        "options": [],
+        "skill_group": ["pt_temporallord"]
+    },
+    {
+        "id": "sk_armourandequipmentprocurement",
+        "name": "Armour & Equipment Procurement",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "warband_wide": {},
+            "add_onto_warband": {},
+            "unique_skill": {},
+            "purchase_modifier_equipment": {
+                "mod": [
+                    {
+                        "cost": -5,
+                        "requirements": [
+                            {
+                                "category": "armour"
+                            },
+                            {
+                                "cost": 15,
+                                "costtype": 0,
+                                "req_mod": ">="
+                            }
+                        ]
+                    },
+                    {
+                        "cost": -5,
+                        "requirements": [
+                            {
+                                "category": "shield"
+                            },
+                            {
+                                "cost": 15,
+                                "costtype": 0,
+                                "req_mod": ">="
+                            }
+                        ]
+                    },
+                    {
+                        "cost": -5,
+                        "requirements": [
+                            {
+                                "category": "equipment"
+                            },
+                            {
+                                "cost": 15,
+                                "costtype": 0,
+                                "req_mod": ">="
+                            }
+                        ]
+                    }
+                ]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The cost of any Armour, Shields or Equipment worth 15 👑  or more is reduced by 5 👑  if a model with this Skill is part of the Warband when it is purchased. A Warband can have only one model with this Skill."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_temporallord"]
+    },
+    {
+        "id": "sk_meleeweaponprocurement",
+        "name": "Melee Weapon Procurement",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "warband_wide": {},
+            "add_onto_warband": {},
+            "unique_skill": {},
+            "purchase_modifier_equipment": {
+                "mod": [
+                    {
+                        "cost": -5,
+                        "requirements": [
+                            {
+                                "category": "melee"
+                            },
+                            {
+                                "cost": 10,
+                                "costtype": 0,
+                                "req_mod": ">="
+                            }
+                        ]
+                    }
+                ]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " The cost of any Melee Weapon worth 10 👑  or more is reduced by 5 👑  if the model with this Skill is part of the Warband when it is purchased. A Warband can have only one model with this Skill."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_temporallord"]
+    },
+    {
+        "id": "sk_sniperschool",
+        "name": "Sniper School",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["attack_range"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Ranged Attacks made by a model with this Skill need 1 less BLOOD MARKER to convert an Injury Roll roll to a Bloodbath Roll",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_temporallord"]
+    },
+    {
+        "id": "sk_specialassaulttraining",
+        "name": "Special Assault Training",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["attack_melee"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Melee Attacks made by a model with this Skill need 1 less BLOOD MARKER to convert an Injury Roll roll to a Bloodbath Roll.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_temporallord"]
+    },
+    {
+        "id": "sk_blessingsofawarriorsaint",
+        "name": "Blessings of the Warrior Saint",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "blessed_add_keyword": {"blessed": ["D3"]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill gains the BLESSED D3 Keyword.",
+                "glossary": [
+                    {"val": "BLESSED", "id": "kw_blessed"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_warriorsaint"]
+    },
+    {
+        "id": "sk_endurethesuffering",
+        "name": "Endure the Suffering",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {             
+            "add_scars": { "value": 1} 
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill can suffer 1 extra Battle Scar before they are unfit for duty.",
+                "glossary": [
+                    {"val": "Scar", "id": "gl_scar"}
+                ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_warriorsaint"]
+    },
+    {
+        "id": "sk_dragonslayer",
+        "name": "Dragonslayer",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["attack_melee"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you make an Injury Roll for a Melee Attack made by a model with this Skill, you can change the roll of one the D6s used for the Injury Roll to a 6."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_warriorsaint"]
+    },
+    {
+        "id": "sk_davidandgoliath",
+        "name": "David and Goliath",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["attack_melee"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE for a Melee Attack made by a model with this Skill if the target is mounted on a 40mm or larger base.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_warriorsaint"]
+    },
+    {
+        "id": "sk_onyourknees",
+        "name": "On Your Knees",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Enemy models that are Down are not allowed to stand up if a model with this Skill is within 1\" of them (even if the model with this Skill is also Down)",
+                "glossary": [
+                    {"val": "Down", "id": "gl_down"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_warriorsaint"]
+    },
+    {
+        "id": "sk_warriorsprayer",
+        "name": "Warrior's Prayer",
+        "source": "core",
+        "tags": { "action": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill can take a Warrior’s Prayer ACTION. If it does so, take a Risky Success Roll for the model. If the roll is a Failure, nothing happens and the model’s Activation ends. If the roll is a Success or Critical Success, the model has the FEAR Keyword until the end of the Turn, and you can remove up to 1 BLOOD MARKER from the model.",
+                "glossary": [
+                    {"val": "Risky Success", "id": "kw_riskyaction"},
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "FEAR", "id": "kw_fear"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_warriorsaint"]
+    },
+    {
+        "id": "sk_knowledgeofscience",
+        "name": "Knowledge of Science",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "warband_general_hook": {
+                "getEquipmentRelationshipsForWarband" : {
+                    "glory": false
+                }
+            },
+            "warband_wide": {}, 
+            "unique_skill": {},
+            "add_onto_warband": {},
+            "add_extra_equipment": {
+                "count": 1,
+                "restriction": []
+            }  },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The limit of one item of Battlekit (excluding Glory Items) is increased by 1 if a model with this Skill is part of the Warband. Choose the Battlekit the bonus will apply to and write down your choice on your roster. A Warband can have only one model with this Skill.",
+                "glossary": [
+                    {"val": "LIMIT", "id": "kw_limit"}
+            ]
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_knowledgeofscience",
+                "name" : "",
+                "description" : [],
+                "self_ask": true,
+                "hide": true,
+                "category" : "contextobject",
+                "option_context" : {"basic_option_default":{}},
+                "dyna_only": true,
+                "parent_level": 7,
+                "question_name": "getEquipmentRelationshipsForWarband"
+            }
+        ],
+        "skill_group": ["pt_learnedsaint"]
+    },
+    {
+        "id": "sk_favouredbygod",
+        "name": "Favoured By God",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+        "postgame_gain_glory": {
+            "value": 1,
+            "text": "Your Warband receives 1 extra ☼ for each model with this Skill that is on the battlefield."
+        }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the end of each game, your Warband gains 1 additional ☼ for each model with this Skill on the battlefield."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_learnedsaint"]
+    },
+    {
+        "id": "sk_penniesfromheaven",
+        "name": "Pennies From Heaven",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "gain_ducats": {
+                "dice_value": 5
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the end of each game, your Warband gains D6x5 additional 👑 for each model with this Skill that is on the Battlefield."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_learnedsaint"]
+    },
+    {
+        "id": "sk_organisationalskills",
+        "name": "Logistical Skills",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "warband_general_hook": {},
+            "warband_wide": {}, 
+            "unique_skill": {},
+            "add_onto_warband": {},
+            "model_limit_increase": {
+                "count": 1,
+                "restriction": [
+                    {
+                        "res_type": "keyword",
+                        "val": "kw_ELITE"
+                    },
+                    {
+                        "res_type": "stat",
+                        "val": "mercenary",
+                        "subvalue": true
+                    }
+                ]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Warband that includes a model with this Skill can increase any Limits on the number of models it can include by 1, as long as the model does not have the ELITE Keyword, is not mounted on a 50mm or larger base, and is not a Mercenary. For example, if the Warband Entry for a model in the Warband had a limit of 0-2, the limit would be increased to 0-3. If the model with this Skill is killed or otherwise removed from the Warband, models in excess of the normal limits can be kept, but new models cannot be added to the Warband in excess of the normal limits. A Warband can only have 1 model with this Skill.",
+                "glossary": [
+                    {"val": "ELITE", "id": "kw_elite"}
+            ]
+            }
+        ],
+        "options": [            
+            {
+                "ref_id" : "ot_organisationalskills",
+                "name" : "",
+                "description" : [],
+                "self_ask": true,
+                "category" : "contextobject",
+                "option_context" : {"basic_option_default":{},
+                    "filter": {
+                        "restriction": [
+                            {
+                                "res_type": "keyword",
+                                "val": "kw_elite",
+                                "subvalue" : false
+                            },
+                            {
+                                "res_type": "stat",
+                                "val": "base",
+                                "subvalue" : 50,
+                                "direction" : "increase"
+                            }
+                        ]
+                        }
+                    },
+                "dyna_only": true,
+                "parent_level": 7,
+                "question_name": "getModelRelationshipsForWarband"
+            }
+        ],
+        "skill_group": ["pt_learnedsaint"]
+    },
+    {
+        "id": "sk_healingarts",
+        "name": "Healing Arts",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can re-roll the result on the Elites Trauma Chart for a model with this Skill."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_learnedsaint"]
+    },
+    {
+        "id": "sk_walkwithgod",
+        "name": "Walk with God",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "skill_option": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Pick one Skill from any Skill Table available to the model, including any Exploration Skill, and give it to this model."
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_walkwithgod",
+                "name" : "",
+                "description" : [],
+                "category" : "type",
+                "type" : "text",
+                "single": true,
+                "strictness" : "strict",
+                "predefined_options" : [],
+                "option_context" : {"basic_option_default":{}},
+                "data_search" : 
+                
+            {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "skill",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                            {
+                                "item": "tags",
+                                "value": "patron",
+                                "equals": false,
+                                "strict": true,
+                                "istag" : true,
+                                "tagvalue": ""
+                            }
+                        ],
+                        "subparams": [
+                            {
+                                "operator": "or",
+                                "terms": [
+                                    {             
+                                        "item": "skill_group",
+                                        "value": "sg_meleeandstrength",
+                                        "equals": true,
+                                        "strict": true
+                                    },
+                                    {             
+                                        "item": "skill_group",
+                                        "value": "sg_exploration",
+                                        "equals": true,
+                                        "strict": true
+                                    },
+                                    {             
+                                        "item": "skill_group",
+                                        "value": "sg_ranged",
+                                        "equals": true,
+                                        "strict": true
+                                    },
+                                    {             
+                                        "item": "skill_group",
+                                        "value": "sg_stealthandspeed",
+                                        "equals": true,
+                                        "strict": true
+                                    },
+                                    {             
+                                        "item": "skill_group",
+                                        "value": "sg_wildcard",
+                                        "equals": true,
+                                        "strict": true
+                                    }
+                                ],
+                                "subparams": []
+                            }
+                        ]
+                    }
+                }   
+            }
+            }
+        ],
+        "skill_group": ["pt_learnedsaint"]
+    },
+    {
+        "id": "sk_blessedmurder",
+        "name": "Blessed Murder",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If a Melee Attack made by a model with this Skill takes an enemy model Out of Action, place 1 BLESSING MARKER next to the model with this Skill.",
+                "glossary": [
+                    {"val": "BLESSING MARKER", "id": "kw_blessingmarker"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_infernalnoble"]
+    },
+    {
+        "id": "sk_sadistic",
+        "name": "Sadistic",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": { 
+            "bonus_ability": {
+                "bonus_type": ["hit_roll","injury_roll"]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " Add +1 DICE and +1 INJURY DICE to Melee Attacks made by a model with this Skill if the target model is Down.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "+1 INJURY DICE", "id": "kw_injurydice"},
+                    {"val": "Down", "id": "gl_down"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_infernalnoble"]
+    },
+    {
+        "id": "sk_hellfire",
+        "name": "Hellfire",
+        "source": "core",
+        "tags": { "action": true, "attack": true, "attack_ranged": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill can take a Hellfire ACTION. If it does so, take a Risky Success Roll for the model. If the roll is a Failure, nothing happens and the model’s Activation ends. If the roll is a Success or Critical Success, pick a friendly model that is within 18\" of the model carrying out the Hellfire ACTION and in their line of sight. Then draw a straight line 1mm wide between the closest points of the bases of the two models, and make an Injury Roll with the FIRE Keyword for each model (friend or foe) that is crossed or reached by the line, including the friendly model that you picked but not including the model taking the Hellfire ACTION",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"},
+                    {"val": "FIRE", "id": "kw_fire"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_infernalnoble"]
+    },
+    {
+        "id": "sk_30piecesofsilver",
+        "name": "30 Pieces of Silver",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "gain_ducats": {
+                "dice_value": 5
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the end of each game, your Warband gains D6x5 👑  for each model with this Skill that is on the Battlefield."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_infernalnoble"]
+    },
+    {
+        "id": "sk_bloodsacrifice",
+        "name": "Blood Sacrifice",
+        "source": "core",
+        "tags": { "action": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill can take a Blood Sacrifice ACTION. If it does so, take a Success Roll for the model. On a Success or Critical Success, you can remove 1 BLOOD MARKER from the model and place it next to any other model that is within 6\" of the model taking the Blood Sacrifice ACTION, in their line of sight, and which does not have the ARTIFICIAL, BLACK GRAIL or DEMONIC Keywords.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "ARTIFICIAL", "id": "kw_artificial"},
+                    {"val": "BLACK GRAIL", "id": "kw_blackgrail"},
+                    {"val": "DEMONIC", "id": "kw_demonic"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_infernalnoble"]
+    },
+    {
+        "id": "sk_lashofacheron",
+        "name": "Lash of Acheron",
+        "source": "core",
+        "tags": { "action": true, "attack": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill can take a Lash of Acheron ACTION. If it does so, take a Risky Success Roll for the model. If the roll is a Failure, nothing happens and the model’s Activation ends. If the roll is a Success or Critical Success, you can make an Injury Roll with the IGNORE ARMOUR Keyword for 1 enemy model that is within 6\" of the model taking the Lash of Acheron ACTION and in their line of sight",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"},
+                    {"val": "IGNORE ARMOUR", "id": "kw_ignorearmour"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_infernalnoble"]
+    },
+    {
+        "id": "sk_cockroachvitality",
+        "name": "Cockroach Vitality",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": { 
+            "bonus_ability": {
+                "action_type": ["attack"]
+            } },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The opposing player cannot spend BLOOD MARKERS next to a model with this Skill to add +1 INJURY DICE for a Melee or Ranged Attack.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "+1 INJURY DICE", "id": "kw_injurydice"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_orderofthefly"]
+    },
+    {
+        "id": "sk_eyesofthefly",
+        "name": "Eyes of the Fly",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {
+            "add_ignore_mods": {"modifiers": ["cover","long_range"]} ,
+            "bonus_ability": {
+                "action_type": ["attack_range"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill has the IGNORE COVER and IGNORE LONG RANGE Keywords.",
+                "glossary": [
+                    {"val": "IGNORE COVER", "id": "kw_ignoremodifier"},
+                    {"val": "IGNORE LONG RANGE", "id": "kw_ignoremodifier"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_orderofthefly"]
+    },
+    {
+        "id": "sk_wingsofthefly",
+        "name": "Wings of the Fly",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {     
+                "keyword_add": {"value": ["kw_flying"]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill gains the FLYING Keyword if it doesn't already have it."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_orderofthefly"]
+    },
+    {
+        "id": "sk_grailplague",
+        "name": "Grail Plague",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {"warband_wide": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the start of each game, after deployment, for each model with this Skill that is on the battlefield, you can place 1 INFECTION MARKER next to an enemy model that does not have the BLACK GRAIL Keyword.",
+                "glossary": [
+                    {"val": "BLACK GRAIL", "id": "kw_blackgrail"},
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_orderofthefly"]
+    },
+    {
+        "id": "sk_deceitofbeelzebub",
+        "name": "Deceit of Beelzebub",
+        "source": "core",
+        "tags": { "action": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill can take a Deceit of Beelzebub ACTION. If it does so, take a Risky Success Roll for the model. If the roll is a Failure, nothing happens and the model’s Activation ends. If the roll is a Success or Critical Success, pick an enemy model within 8\" of the model taking the Deceit of Beelzebub ACTION, and then swap the position of the two models. You must place each model so that the centre of its base is at the location that was previously occupied by the centre of the base of the model they are swapping positions with. If this is impossible for any reason (e.g. because Impassable terrain or another model gets in the way), the two models remain in their original locations.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_orderofthefly"]
+    },
+    {
+        "id": "sk_knightofthefly",
+        "name": "Knight of the Fly",
+        "source": "core",
+        "tags": { "trait": true,  "enemy_penalty": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -1 DICE to rolls for Ranged Attacks that target a model with this Skill.",
+                "glossary": [
+                    {"val": "-1 DICE", "id": "kw_minusdice"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_orderofthefly"]
+    },
+    {
+        "id": "sk_moneycanbuyanything",
+        "name": "Money Can Buy Anything",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {
+            "warband_general_hook": {
+                "getEquipmentRelationshipsForWarband" : {
+                    "exploration": false
+                }
+            },
+            "warband_wide": {}, 
+            "unique_skill": {},
+            "add_onto_warband": {},
+            "add_extra_equipment": {
+                "count": 1,
+                "restriction": []
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": " The limit of one item of Battlekit (excluding Glory Items) is increased by 1 if a model with this Skill is part of the Warband. Choose the Battlekit the bonus will apply to and write down your choice on your roster. A Warband can have only one model w ith this Skill.",
+                "glossary": [
+                    {"val": "LIMIT", "id": "kw_limit"}
+            ]
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_moneycanbuyanything",
+                "name" : "",
+                "description" : [],
+                "self_ask": true,
+                "category" : "contextobject",
+                "option_context" : {"basic_option_default":{}},
+                "dyna_only": true,
+                "parent_level": 7,
+                "question_name": "getEquipmentRelationshipsForWarband"
+            }
+            
+        ],
+        "skill_group": ["pt_mammon"]
+    },
+    {
+        "id": "sk_unsecuredloan",
+        "name": "Unsecured Loan",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {
+            "gain_ducats": {
+                "value": 100
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can add 100 👑  to your Strongbox when you take this Skill for a model in your Warband. The 👑  are only gained once, when the Skill is chosen."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_mammon"]
+    },
+    {
+        "id": "sk_crookeddice",
+        "name": "Crooked Dice",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {"activated": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Once per game, you can re-roll all of the dice used for a Success Roll for a model with this Skill, or you can re-roll all of the dice used for an Injury Roll for an attack made by a model with this Skill."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_mammon"]
+    },
+    {
+        "id": "sk_plutocracy",
+        "name": "Plutocracy",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {
+            "add_fireteam_model" : { "type": "ft_model", "count": 1, "restriction": [ { "rest_type": "elite", "value": false }]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When you take this Skill for a model, it can immediately form a FIRETEAM with 1 other model from your Warband that does not have the ELITE Keyword. Both of the models gain the FIRETEAM Keyword. In addition, if the two models take a simultaneous Activation, then you can treat all Risky Success Rolls they take during the Activation as normal Success Rolls.",
+                "glossary": [
+                    {"val": "FIRETEAM", "id": "kw_fireteam"},
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "ELITE", "id": "kw_elite"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_mammon"]
+    },
+    {
+        "id": "sk_eternaldebt",
+        "name": "Eternal Debt",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {"warband_wide": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Wretched of this Warband are never lost as casualties, for their heads (kept as surety by Mammon) are used to regrow the lost bodies. All Wretched models in a Warband that includes a model with this Skill will automatically make a full recovery after the battle if they are taken Out of Action."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_mammon"]
+    },
+    {
+        "id": "sk_aureateskin",
+        "name": "Aureate Skin",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model with this Skill is granted the splendid (yet tarnished) golden skin of their Patron, and their blood turns into molten gold. Each time you place a BLOOD MARKER next to a model with this Skill, add 5 👑 to your treasury.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_mammon"]
+    },
+    {
+        "id": "sk_infectthemind",
+        "name": "Infect the Mind",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {
+            "warband_wide": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the start of each game, after deployment, for each model with this Skill that is on the battlefield, you can pick an enemy model and move it 6\" in the same way as if it were carrying out a Move ACTION (it cannot Charge).",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_antipopeofavignon"]
+    },
+    {
+        "id": "sk_eyeofbeelzebub",
+        "name": "Eye of Beelzebub",
+        "source": "core",
+        "tags": { "action": true},
+        "contextdata": {
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The overwhelming mental pressure of this emissary of Beelzebub overwhelms any mind. A model with this Skill can take an Eyes of Beelzebub ACTION. If it does so, take a Success Roll for the model. If the roll is a Failure, nothing happens. If the roll is a Success or Critical Success, pick an enemy model that is within 24\" of the model taking the Eye of Beelzebub ACTION, in Cover, and which is not within 1\" of any models from your Warband. Your opponent must then move that model 1\", so that it is still in the line of sight of the model taking the ACTION but is no longer in Cover, and so that it is more than 1\" away from any models from your Warband. If this is impossible for any reason, the enemy model is not moved.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_antipopeofavignon"]
+    },
+    {
+        "id": "sk_silveredtongue",
+        "name": "Silvered Tongue",
+        "source": "core",
+        "tags": { "action": true},
+        "contextdata": {
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill can take a Silvered Tongue ACTION. If it does so, take a Success Roll for the model. If the roll is a Failure, nothing happens. If the roll is a Success or Critical Success, pick an enemy model that is within 1\" of the model taking the Silvered Tongue ACTION. The model you pick must make a Melee Attack against itself. If the enemy model has more than 1 Melee Weapon, you can choose which one it uses. The enemy model will only attack itself once, even if it is capable of attacking several times.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_antipopeofavignon"]
+    },
+    {
+        "id": "sk_swinehybrid",
+        "name": "Swine Hybrid",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {
+            "upgrade_stat": { "upgrades": [{"stat": "movement", "value": 2}]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add 2\" to the Movement Characteristic of a model with this Skill."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_antipopeofavignon"]
+    },
+    {
+        "id": "sk_beelzebubswisdom",
+        "name": "Beelzebub's Wisdom",
+        "source": "core",
+        "tags": { "trait": true, "enemy_penalty": true},
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Infested with the Black Grail, the head of this warrior is distended and liquid matter oozes out of its many trepanned holes; it is such a disgusting sight that enemy warriors often hesitate to draw close to the foul creature. If a model with this Skill is chosen by an enemy model as the target of a charge, the enemy model does not receive a Charge Bonus and must make the charge using only its Movement Characteristic."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_antipopeofavignon"]
+    },
+    {
+        "id": "sk_feastondisease",
+        "name": "Feast on Disease",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {
+            "bonus_ability": {
+                "action_type": ["attack"]
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If the target of a Melee Attack made by a model with this Skill has 1 or more INFECTION MARKERS, then it costs 1 less BLOOD MARKER or INFECTION MARKER to convert an Injury Roll into a Bloodbath Roll.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_antipopeofavignon"]
+    },
+    {
+        "id": "sk_fruitfromthetreeofgoodandevil",
+        "name": "Fruit from the Tree of Good and Evil",
+        "source": "core",
+        "tags": { "trait": true, "not_level": true },
+        "contextdata": {
+            "model_attatch": {},
+            "keyword_add": {"value": ["kw_demonic"]},
+            "skill_option": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Any model eating this fruit will immediately gain any Skill of your choice normally available to your Warband/this model (including any Exploration Skill). In addition the model will gain the Keyword DEMONIC.",
+                "glossary": [
+                    {"val": "DEMONIC", "id": "kw_demonic"}
+                ]
+            }
+        ],
+        "options": [
+            
+            {
+                "ref_id" : "ot_chosenhomunculus",
+                "name" : "",
+                "description" : [],
+                "category" : "contextobject",
+                "self_ask": true,
+                "option_context" : {"basic_option_default":{}},
+                "dyna_only": true,
+                "hide": true,
+                "parent_level": 1,
+                "question_name": "getSkillOptionsFromWarband"
+            }
+        ],
+        "skill_group": []
+    },
+    {
+        "id": "sk_admonishmentofarius",
+        "name": "Admonishment of Arius",
+        "source": "core",
+        "tags": { "action": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill can take an Admonishment of Arius ACTION. If it does so, take a Risky Success Roll for the model. If the roll is a Failure, nothing happens and the model’s Activation ends. If the roll is a Success or Critical Success, the model has the FEAR Keyword until the end of the Turn, and you can place up to 1 BLOOD MARKER on an enemy model within 1” of the model taking the Admonishment of Arius ACTION.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "Risky", "id": "kw_riskyaction"},
+                    {"val": "FEAR", "id": "kw_fear"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_saintnicholas"]
+    },
+    {
+        "id": "sk_calmthestorm",
+        "name": "Calm the Storm",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Models in your Warband add +2 DICE to the Risky Success Rolls taken for Activating within or moving into Dangerous terrain that is at least partially made up of water (including swamps or marshes) whilst a model with this Skill is on the battlefield. You must agree with your opponent what Terrain pieces would be affected by this Skill at the start of the game.",
+                "glossary": [
+                    {"val": "+2 DICE", "id": "kw_plusdice"},
+                    {"val": "Risky", "id": "kw_riskyaction"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_saintnicholas"]
+    },
+    {
+        "id": "sk_charitabledonation",
+        "name": "Charitable Donation",
+        "source": "core",
+        "tags": { "trait": true},
+        "contextdata": {
+            "gain_ducats": {
+                "value": 100
+            }},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can add 100 ducats to your Strongbox when you take this Skill for a model in your Warband. The ducats are only gained once, when the Skill is chosen."
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_saintnicholas"]
+    },
+    {
+        "id": "sk_feastday",
+        "name": "Feast Day",
+        "source": "core",
+        "tags": { "trait": true, "bonus": true },
+        "contextdata": {
+            "keyword_ignore": {"value": ["kw_consumable"]},
+            "unique_skill": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Skill ignores the Effect of the CONSUMABLE Keyword on any Battlekit that it has. A Warband can only have one model with this Skill.",
+                "glossary": [
+                    {"val": "CONSUMABLE", "id": "kw_consumable"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_saintnicholas"]
+    },
+    {
+        "id": "sk_generousoffer",
+        "name": "Generous Offer",
+        "source": "core",
+        "tags": { "trait": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the end of a game in which a model with this Skill was included in your Warband but not taken Out of Action, you may make your opponent a Generous Offer. If you do so, choose one model in your Warband that was taken Out of Action during the game. If the chosen model was a Troop, they automatically count as rolling a 3+ for their Survival Roll in the following Trauma Step. If the chosen model had the ELITE Keyword, they make a Full Recovery and do not roll on the Trauma Table in the following Trauma Step. Then, your opponent may do the same, but chooses a model in their Warband that was taken Out of Action instead.",
+                "glossary": [
+                    {"val": "ELITE", "id": "kw_elite"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_saintnicholas"]
+    },
+    {
+        "id": "sk_saintlyprotection",
+        "name": "Saintly Protection",
+        "source": "core",
+        "tags": { "action": true },
+        "contextdata": {},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Once per game, a model with this Skill can take a Saintly Protection ACTION. If it does so, take a Risky Success Roll for the model. If the roll is a Failure, nothing happens and the model’s Activation ends. If the roll is a Success or Critical Success, remove 1 BLOOD MARKER from up to 3 other friendly models within 6” of the model taking the Saintly Protection ACTION.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "Risky", "id": "kw_riskyaction"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+            ]
+            }
+        ],
+        "options": [
+            
+        ],
+        "skill_group": ["pt_saintnicholas"]
+    }
+]

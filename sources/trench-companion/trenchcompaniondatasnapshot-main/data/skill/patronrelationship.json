@@ -1,0 +1,52 @@
+[
+    {
+        "id": "pt_sublimegate",
+        "tags": {},
+        "faction_id": ["fc_ironsultanate","fc_ironsultanate_fv_fidaiofalamut","fc_ironsultanate_fv_houseofwisdom","fc_ironsultanate_fv_defendersoftheironwall"]
+    },
+    {
+        "id": "pt_infernalnoble",
+        "tags": {},
+        "faction_id": ["fc_courtofthesevenheadedserpent","fc_hereticlegion","fc_hereticlegion_fv_hereticnavalraidingparty","fc_hereticlegion_fv_trenchghosts"]
+    },
+    {
+        "id": "pt_mammon",
+        "tags": {},
+        "faction_id": ["fc_hereticlegion_fv_knightsofavarice","fc_hereticlegion","fc_hereticlegion_fv_hereticnavalraidingparty","fc_hereticlegion_fv_trenchghosts"]
+    },
+    {
+        "id": "pt_learnedsaint",
+        "tags": {},
+        "faction_id": ["fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch_fc_eirerangers","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction","fc_trenchpilgrim_fv_warpilgimageofsaintmethodius"]
+    },
+    {
+        "id": "pt_warriorsaint",
+        "tags": {},
+        "faction_id": ["fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"]
+    },
+    {
+        "id": "pt_temporallord",
+        "tags": {},
+        "faction_id": ["fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_papalstatesinterventionforce"]
+    },
+    {
+        "id": "pt_orderofthefly",
+        "tags": {},
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_cultoftheblackgrail_fv_thegreathunger"]
+    },
+    {
+        "id": "pt_antipopeofavignon",
+        "tags": {},
+        "faction_id": ["fc_cultoftheblackgrail","fc_cultoftheblackgrail_fv_dirgeofthegreathegemon","fc_cultoftheblackgrail_fv_thegreathunger"]
+    },
+    {
+        "id": "pt_saintnicholas",
+        "tags": {},
+        "faction_id": ["fc_newantioch_fv_expeditionaryforcedofabyssinia","fc_newantioch_fv_kingdomofalbaassaultdetatchment","fc_newantioch_fc_stortruppenofthefreestateofprussia","fc_newantioch","fc_newantioch_fv_redbrigade","fc_newantioch_fv_papalstatesinterventionforce","fc_trenchpilgrim","fc_trenchpilgrim_fv_cavalcadeofthetenthplague","fc_trenchpilgrim_fv_processionofthesacredaffliction"]
+    },
+    {
+        "id": "pt_saintnicholas",
+        "tags": {},
+        "faction_id": ["fc_cultoftheblackgrail"]
+    }
+]

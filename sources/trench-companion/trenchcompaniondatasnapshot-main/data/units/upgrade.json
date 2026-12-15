@@ -1,0 +1,2470 @@
+[
+    {
+        "id": "up_skirmisher",
+        "name": "Skirmisher",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {"keyword_mod": {"mods": [{"type": "add", "value": "kw_skirmisher"}]}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model is converted to a SKIRMISHER. If an enemy selects a model with this Keyword as the target of a Charge, you can choose to evade with your model before the Charge is made, as long as your model is not within 1” of an enemy. When a model evades, roll a D3 and move the model that many inches. It must finish this move more than 1” away from all enemy models. If this move results in there being an interposing model between the evading model and the model that is making the charge, then the charging model must choose the interposing model as the target for its charge.",
+                "glossary": [{"val": "SKIRMISHER", "id": "kw_skirmisher"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_infiltrator",
+        "name": "Infiltrator",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {"keyword_mod": {"mods": [{"type": "add", "value": "kw_infiltrator"}]}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model is converted to an INFILTRATOR. The model can be placed anywhere on the table out of line of sight of any enemies, but at least 8” away from the closest enemy. Deployed after all other models without the Keyword INFILTRATOR.",
+                "glossary": [{"val": "INFILTRATOR", "id": "kw_infiltrator"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_meleemight",
+        "name": "Kavass",
+        "source": "core",
+        "tags": {"trait": true, "modifier": true},
+        "contextdata": {"upgrade_stat": { "upgrades": [{"stat": "melee", "value": 1}]}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model increases their Melee characteristic by +1 DICE.",
+                "glossary": [{"val": "+1 DICE", "id": "kw_plusdice"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_fierceandbrave",
+        "name": "Fierce and Brave",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {"keyword_mod": {"mods": [{"type": "add", "value": "kw_fear"}]}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model gains the FEAR keyword.",
+                "glossary": [{"val": "FEAR", "id": "kw_fear"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_swissguard",
+        "name": "Swiss Guard",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {"keyword_ignore":  {"value": ["kw_fear"]}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model has the NEGATE FEAR keyword.",
+                "glossary": [{"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_hallucinogendisguise",
+        "name": "Hallucinogen Disguise",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "art_of_assassination"},
+        "contextdata": { "infiltrator_scenario": {}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If this Assassin is deployed using the INFILTRATOR Keyword, it must be deployed at least 8\" away from any enemy models but you may ignore any and all other restrictions that apply to deploying an INFILTRATOR. For example, the model can be deployed in the Line of Sight of an enemy model, enemy Guard Dogs do not affect how it is deployed, and so on.",
+                "glossary": [{"val": "INFILTRATOR", "id": "kw_infiltrator"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_thunderboltofalamut",
+        "name": "Thunderbolt of Alamut",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "art_of_assassination"},
+        "contextdata": {"upgrade_stat": { "upgrades" : [{"stat": "movement", "value": 2}]}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add 2\" to this Assassin’s Movement Characteristic, and add +1 DICE to the Risky Success Roll when this Assassin takes a Dash ACTION.",
+                "glossary": [{"val": "ACTION", "id": "kw_action"},{"val": "+1 DICE", "id": "kw_plusdice"},{"val": "Risky Success", "id": "kw_riskyaction"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_mirageoftime",
+        "name": "Mirage of Time",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "art_of_assassination"},
+        "contextdata": {"self_defense_hit" : {"type": "dice", "val": -1}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -1 DICE to the Success Roll for attacks that target this Assassin.",
+                "glossary": [{"val": "-1 DICE", "id": "kw_minusdice"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_secretpaths",
+        "name": "Secret Paths",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "art_of_assassination"},
+        "contextdata": {"self_defense_hit" : {"type": "dice", "val": -1}},
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the start of the game, before deployment, you can say that this Assassin is using Secret Paths. If you do so, the Assassin is not deployed at the start of the game, and cannot be Activated in the first Turn of the game. Starting from the second Turn, you can Activate the Assassin using the Secret Paths. To do so, deploy the Assassin in contact with any edge of the battlefield and more than 8” away from all enemy models. You can then carry on with the rest of its Activation normally"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_wings",
+        "name": "Wings",
+        "source": "core",
+        "tags": {
+            "trait": true,
+            "takwin": true
+        },
+        "contextdata": {
+            "set_stat": { "upgrades" : [
+                {"stat": "movement", "value": 8}
+                ]},
+            "keyword_add": {"value": ["kw_flying"]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Change this Takwin Homunculus’s Movement Characteristic to 8\"/Flying. A Homunculus cannot have the Wings Alchemical Formula if it has the Massive Size Alchemical Formula."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_elementalresistance",
+        "name": "Elemental Resistance",
+        "source": "core",
+        "tags": {"trait": true,
+        "takwin": true},
+        "contextdata": {
+            "ignore_element": {"element": ["kw_fire","kw_gas"]}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Give this Takwin Homunculus the NEGATE FIRE and NEGATE GAS Keywords. In addition, add -1 INJURY DICE to Injury Rolls for attacks with the FIRE or GAS Keywords that target this Takwin Homunculus.",
+                "glossary": [
+                    {"val": "-1 INJURY DICE", "id": "kw_injurydice"},
+                    {"val": "NEGATE GAS", "id": "kw_negate_kw_gas"},
+                    {"val": "NEGATE FIRE", "id": "kw_negate_kw_fire"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_massive_size",
+        "name": "Massive Size",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "set_stat": { "upgrades" : [
+                {"stat": "base", "value": [50]}
+                ]},
+            "keyword_add": {"value": ["kw_tough"]}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Homunculus’ size is increased into vast proportions. Give this Takwin Homunculus the TOUGH Keyword and increase its base size to 50mm. A Homunculus cannot have the Massive Size Alchemical Formula if it has the Wings Alchemical Formula.",
+                "glossary": [
+                    {"val": "TOUGH", "id": "kw_tough"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_enslavedmind",
+        "name": "Enslaved Mind",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "add_fireteam_model" : { "type": "ft_model", "count": 1, "exclusive": true }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Give this Takwin Homunculus and one other model in your Warband the FIRETEAM Keyword. The other model can only form a Fireteam with this Homunculus.",
+                "glossary": [
+                    {"val": "FIRETEAM", "id": "kw_fireteam"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_humanhands",
+        "name": "Human Hands",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "model_equipment_restriction": {
+                "added": [
+                    {
+                        "category": "melee",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "category": "ranged",
+                        "res_type": "all",
+                        "value": ""
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "eq_trenchshield"
+                    },
+                    {
+                        "res_type": "id",
+                        "value": "eq_fireshield"
+                    }
+                ]
+            }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "This Takwin Homunculus can have Ranged and Melee Weapons from the Iron Sultanate Armoury. It can also have a Trench Shield or a Fire Shield. A Homunculus cannot have the Human Hands Alchemical Formula if it has the Wings Alchemical Formula. It cannot use its Pummelling Blows ability if it is armed with any Melee Weapons."
+            },       
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "If a Takwin Homunculus with Human hands also has an Additional Arm, then it can have three 1-Handed Melee Weapons or one 1-Handed Melee Weapon and one 2-Handed Melee Weapon, and it can have three 1-Handed Ranged Weapons or one 1-Handed Ranged Weapon and one 2-Handed Ranged Weapon. If it takes a Shield, then the Shield replaces one of the Melee Weapons it can have but the Shield Combo rule cannot be used for any of its weapons. In addition, when it takes a Fight ACTION it can make 1 Melee Attack with each Melee Weapon that it has, one after the other. If it makes more than 1 attack, the Off-Hand Melee Modifier applies to the last Melee Attack that it makes. When it takes a Shoot ACTION it can make 1 Ranged Attack with up to two Ranged Weapons that it has, one after the other.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_inhumanstrength",
+        "name": "Inhuman Strength",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "set_stat": { "upgrades" : [
+                {"stat": "base", "value": [32]}
+                ]},
+            "upgrade_stat": { "upgrades": [{"stat": "melee", "value": 1}]},
+            "keyword_add": {"value": ["kw_strong"]}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The musculature of the Homunculus is reinforced, replaced and strengthened. Give this Takwin Homunculus the STRONG Keyword, change its Melee Characteristic to +1 DICE, and increase its base size to 32mm.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "STRONG", "id": "kw_strong"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_terrifyingappearance",
+        "name": "Terrifying Appearance",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "keyword_add": {"value": ["kw_fear"]}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The formula bestows an alluring beauty or horrifying visage upon the Homunculus. Give this Takwin Homunculus FEAR Keyword.",
+                "glossary": [
+                    {"val": "FEAR", "id": "kw_fear"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_additionalarm",
+        "name": "Additional Arm",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "id",
+                        "value": "eq_unarmed_nopenalty"
+                    }
+                ],
+                "special_additions": [
+                    {"base": "kw_cleave", "value": 2, "new_name":"CLEAVE"}
+                ]
+            },
+            "add_arms": {"ranged": 1, "melee": 1}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This Takwin Homunculus adds the CLEAVE 2 Keyword to attacks made with its Pummelling Blows Ability.",
+                "glossary": [
+                    {"val": "CLEAVE 2", "id": "kw_cleave"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_twoheads",
+        "name": "Two Heads",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "override_upgrade_restriction": {
+                "id": [
+                    "rel_md_up_alchemicalformulae_hawkeyes",
+                    "rel_md_up_alchemicalformulae_hypnoticeyes"
+                ]
+            }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This Takwin Homunculus can have both the Hawk Eyes and Hypnotic Eyes Alchemical Formulas."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_hypnoticeyes",
+        "name": "Hypnotic Eyes",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add -1 DICE to Success Rolls for Melee Attacks that target this Takwin Homunculus, unless the attack is made by a Sniper Priest or a model with the BLACK GRAIL Keyword. A Homunculus cannot have the Hypnotic Eyes Alchemical Formula if it has the Hawk Eyes Alchemical Formula unless it also has the Two Heads Alchemical Formula.",
+                "glossary": [
+                    {"val": "-1 DICE", "id": "kw_minusdice"},
+                    {"val": "BLACK GRAIL", "id": "kw_blackgrail"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_hawkeyes",
+        "name": "Hawk Eyes",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "upgrade_stat": { "upgrades": [{"stat": "ranged", "value": 1}]}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The eyesight of the Homunculus is based on that of a predatory bird. Change the Ranged Characteristic of this Takwin Homunculus to +1 DICE. A Homunculus cannot have the Hawk Eyes Alchemical Formula if it has the Hypnotic Eyes Alchemical Formula unless it also has the Two Heads Alchemical Formula.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_startlingspeed",
+        "name": "Startling Speed",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to the Risky Success Roll for this Takwin Homunculus when it takes a Dash ACTION",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_sealofsolomon",
+        "name": "Seal of Solomon",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "model_equipment_restriction": {
+                "added": [
+                    {
+                        "category": "equipment",
+                        "res_type": "all",
+                        "value": ""
+                    }
+                ],
+                "banned": [
+                    {
+                        "category": "equipment",
+                        "res_type": "id",
+                        "value": "eq_exlixerofalkhidr"
+                    }
+                ]
+            }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This Formula greatly enhances the intelligence of the Homunculus and makes it painfully aware of its artificial existence. This Takwin Homunculus can have Equipment from the Iron Sultanate Armoury"
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_gargantuansize",
+        "name": "Gargantuan Size",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "set_stat": { "upgrades" : [
+                {"stat": "base", "value": [60]}
+                ]},
+            "restriction_override": {
+                "overrides": [
+                    {
+                    "type": "id",
+                    "model": "md_brazenbull"
+                    }
+                ]
+            },
+            "model_equipment_limit": {
+                "maximum": [
+                    {
+                        "tag": "brazen_bull",
+                        "res_type": "tag",
+                        "value": "brazen_bull",
+                        "limit": 1
+                    }
+                ]
+            }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Takwin Homunculus can only have this Alchemical Formula if it already has the Human Hands, Inhuman Strength, and Massive Size Alchemical Formulas. The Homunculus can use 1 Weapon that can usually only be taken by a Brazen Bull, and its base size is increased to 60mm."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_alchemicalformulae_regenerativetissue",
+        "name": "Regenerative Tissue",
+        "source": "core",
+        "tags": {"trait": true, "takwin": true},
+        "contextdata": {
+            "regenerate_mod": {"value": 1}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This Takwin Homunculus gains the REGENERATE 1 Keyword.",
+                "glossary": [
+                    {"val": "REGENERATE", "id": "kw_regenerate"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_secrets_medicine",
+        "name": "Medicine",
+        "source": "core",
+        "tags": {"action": true, "special_category": "secrets_of_the_house_of_wisdom"},
+        "contextdata": {
+            "model_equipment_restriction": {
+                "removed": [
+                    {
+                        "res_type": "id",
+                        "value": "eq_medikit"
+                    }
+                ]
+            }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "This Alchemist is a student of Ibn Sina’s School of Medicine. This Alchemist cannot have a Medi-kit. Instead, when you Activate this Alchemist it can take a School of Medicine ACTION as part of the Activation. If it does so, take a Success Roll for the Alchemist and add +1 DICE to the roll. If the roll is a Failure, nothing happens. If it is a Success or a Critical Success, you can do one of the following things:",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            },        
+            {
+                "tags": {"desc_type" : "list"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Remove 2 BLOOD MARKERS or 1 INFECTION MARKER from the Alchemist or a friendly model within 1\" of the Alchemist.",
+                        "glossary": [
+                            {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                            {"val": "INFECTION MARKER", "id": "kw_infectionmarker"}
+                        ]
+                    },
+                    {
+                        "tags": {"desc_type" : "default"},
+                        "content": "Stand up a friendly model that is Down and which is within 1\" of the Alchemist."
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_secrets_cartographyandgeography",
+        "name": "Cartography and Geography",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "secrets_of_the_house_of_wisdom"},
+        "contextdata": {
+            "warband_general_hook": {},
+            "warband_wide": {}, 
+            "add_onto_warband": {},
+            "model_attatch": {
+                "apply_to_attatch": {
+                    "keyword_add": {"value": ["kw_infiltrator"]}
+                },
+                "restriction": [ 
+                    { "rest_type": "stat", "value": "base", "subvalue": [32], "direction": false }
+                ]}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Alchemist has studied long and hard the sciences of cartography and Geometry. At the start of the game, before deployment, you can pick up to 2 models in the Warband that are mounted on a base of 32mm or less, giving them the INFILTRATOR Keyword for that game.",
+                "glossary": [
+                    {"val": "INFILTRATOR", "id": "kw_infiltrator"}
+                ]
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_cartographyandgeography_a",
+                "name" : "",
+                "description" : [],
+                "category" : "contextobject",
+                "self_ask": true,
+                "option_context" : {"basic_option_default":{}},
+                "dyna_only": true,
+                "hide": true,
+                "parent_level": 1,
+                "question_name": "getMemberOptionsFromWarbandModelInclusive"
+            },
+            {
+                "ref_id" : "ot_cartographyandgeography_b",
+                "name" : "",
+                "description" : [],
+                "category" : "contextobject",
+                "self_ask": true,
+                "option_context" : {"basic_option_default":{}},
+                "dyna_only": true,
+                "hide": true,
+                "parent_level": 1,
+                "question_name": "getMemberOptionsFromWarbandModelInclusive"
+            }
+        ]
+    },
+    {
+        "id": "up_secrets_secretsoftakwin",
+        "name": "Secrets of Takwin",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "secrets_of_the_house_of_wisdom"},
+        "contextdata": {
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Alchemist has bound their Takwin creature to themselves with unbreakable bonds. If this Alchemist is hit by an attack while within 1\" of their Takwin Homunculus, you can apply the hit to the Homunculus and make the Injury Roll for it instead of the Alchemist."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_secrets_chemistryandalchemy",
+        "name": "Chemistry and Alchemy",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "secrets_of_the_house_of_wisdom"},
+        "contextdata": {
+            "warband_wide": {}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the start of the first Turn of the game, before any models have been Activated, you can set up an Elemental Obstacle terrain piece that is up to 2” wide and 6” long anywhere on the battlefield. It must be set up more than 1” away from any other terrain pieces and more than 6” from any models. The Elemental Obstacle has the DIFFICULT TERRAIN and DANGEROUS TERRAIN (X) Keywords. After setting it up, you must say if X is the FIRE, GAS, or SHRAPNEL Keyword.",
+                "glossary": [
+                    {"val": "FIRE", "id": "kw_fire"},
+                    {"val": "GAS", "id": "kw_gas"},
+                    {"val": "DIFFICULT TERRAIN", "id": "kw_difficultterrain"},
+                    {"val": "DANGEROUS TERRAIN (X)", "id": "kw_dangerousterrain"},
+                    {"val": "SHRAPNEL", "id": "kw_shrapnel"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_secrets_philosophypoetrytheology",
+        "name": "Philosophy Poetry and Theology",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "secrets_of_the_house_of_wisdom"},
+        "contextdata": {
+            "keyword_ignore": {"value": ["kw_fear"]}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Alchemist is well-versed in the hidden truths of the Universe and of the Divine and has a calm and clear mind. Add +1 DICE to Morale Check Success Rolls for this Alchemist’s Warband, as long as the Alchemist is not Down or Out of Action. In addition, if this Alchemist’s Warband becomes Shaken, ignore the requirement that all Success Rolls become Risky Success Rolls (however you still need to see if the Warband flees in the following Turn’s Morale Phase).  The Alchemist has the NEGATE FEAR Keyword.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"},
+                    {"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_trenchdog_fireteam",
+        "name": "Loyal Dog",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+            "add_fireteam_model" : { "type": "ft_model", "count": 1 }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The dog gains an ability to form a FIRETEAM with any 1 model in your Warband.",
+                "glossary": [
+                    {"val": "FIRETEAM", "id": "kw_fireteam"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_heretictrooper_hereticlegionnaire",
+        "name": "Heretic Legionnaire",
+        "source": "core",
+        "tags": {"trait": true
+                },
+        "contextdata": {
+            "new_upgrade": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Up to half of your Troopers can pick this upgrade. The Trooper becomes a Legionnaire and chooses to gain +1 DICE for either ranged or melee attacks.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_legionnaire",
+                "name" : "Legionnaire Training",
+                "description" : [],
+                "category" : "type",
+                "type" : "text",
+                "strictness" : "strict",
+                "predefined_options" : [],
+                "option_context" : {"basic_option_default":{}},
+                "data_search" : {      
+                    "searchtype": "complex",
+                    "searchparam":    {
+                        "type": "upgrade",
+                        "request":    {
+                            "operator": "and",
+                            "terms": [
+                                {             
+                                    "item": "tags",
+                                    "value": "heretictrooper",
+                                    "equals": true,
+                                    "strict": true,
+                                    "istag": true,
+                                    "tagvalue": ""
+                                }
+                            ],
+                            "subparams": []
+                        }
+                    }                        
+                }
+            }
+        ]
+    },
+    {
+        "id": "up_heretictrooper_hereticlegionnaire_ranged",
+        "name": "Ranged Legionnaire",
+        "source": "core",
+        "tags": {"trait": true,
+                "heretictrooper": true
+                },
+        "contextdata": {
+            "upgrade_stat": { "upgrades" : [
+                {"stat": "ranged", "value": 1}
+                ]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Trooper becomes a Legionnaire with +1 DICE to ranged attacks.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_heretictrooper_hereticlegionnaire_Melee",
+        "name": "Melee Legionnaire",
+        "source": "core",
+        "tags": {"trait": true,
+                "heretictrooper": true
+                },
+        "contextdata": {
+            "upgrade_stat": { "upgrades" : [
+                {"stat": "melee", "value": 1}
+                ]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Trooper becomes a Legionnaire with +1 DICE to melee attacks.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_trenchghost_sarcophagusmine",
+        "name": "Sarcophagus Mine",
+        "source": "core",
+        "tags": {"action": true },
+        "contextdata": {
+            "activated": {},
+            "replace_model": { "new_id" : "md_heretictrooper_mine"},
+            "change_model_equipment": {
+                "added": [
+                    "rel_md_eq_sarcophagusmine"
+                ]
+            },      
+            "stash_equipment": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "Heretic Troopers can be encased in suits of thick armour that have been filled with explosives, which can be triggered by the Trooper when the enemy draws close."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_zealotstrength",
+        "name": "Zealot Strength",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+            "keyword_add": {"value": ["kw_strong"]},
+            "set_stat": { "upgrades" : [
+                {"stat": "base", "value": [32]}
+                ]}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model may have the Keyword STRONG. In addition, change the base size of the model to 32mm.",
+                "glossary": [
+                    {"val": "STRONG", "id": "kw_strong"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_resurrection",
+        "name": "Martyr Penitent Ressurection",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+            "replace_model": { "new_id" : "md_trenchpilgrim_martyr", "new_price": 45, "self_discount": true},
+            "upgrade_stat": { "upgrades": [{"stat": "melee", "value": 1}]},
+            "reset_scar": {},
+            "reset_skill": {},
+            "model_equipment_restriction": {
+               "removed": [
+                   {
+                       "category": "equipment",
+                       "res_type": "id",
+                       "value": "eq_martyrdompills"
+                   }
+               ]
+           }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If a Trench Pilgrim is killed after a game, they can be resurrected in the following Quartermaster Step as a Martyr Penitent with the Martyr Penitent Profile for a cost 45 👑. Add -1 INJURY DICE to Injury Rolls for a Martyr Penitent. A Martyr Penitent keeps their Battlekit and Zealot Strength if the ability was purchased, but loses any Scars, Experience, and Advancements. Martyrdom Pills have no effect on a Martyr Penitent model. A Martyr Penitent has a Melee Characteristic of +1D",
+                "glossary": [
+                    {"val": "-1 INJURY DICE", "id": "kw_injurydice"},
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_wrathofgod",
+        "name": "Wrath of God",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+            "set_stat": { "upgrades" : [
+                {"stat": "base", "value": [32]}
+                ]},
+           "keyword_ignore":  {"value": ["kw_fear"]},            
+           "model_equipment_restriction": {
+               "removed": [
+                   {
+                       "category": "ranged",
+                       "res_type": "all",
+                       "value": ""
+                   },
+                   {
+                       "category": "armour",
+                       "res_type": "all",
+                       "value": ""
+                   },
+                   {
+                       "category": "grende",
+                       "res_type": "all",
+                       "value": ""
+                   }
+               ]
+           },
+            "validate_final_unit_equipment": {
+                "requirements": [
+                    {
+                        "category": "armour",
+                        "value": false
+                    },
+                    {
+                        "category": "ranged",
+                        "value": false
+                    },
+                    {
+                        "category": "grende",
+                        "value": false
+                    }
+                ]
+            } 
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "BLOOD MARKERS are never placed next to a model with the Wrath of God special rule, and it has the NEGATE FEAR Keyword. It cannot be Broken on the Wheel by an Anchorite Shrine. A model with the Wrath of God special rule cannot have Ranged Weapons or Armour (it can have a Shield).",
+                "glossary": [
+                    {"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"},
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_machinearmour",
+        "name": "Machine Armour",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {          
+                
+            "set_stat": { "upgrades" : [
+                {"stat": "base", "value": [40]}
+                ]},
+           "change_model_equipment": {
+               "removed": [
+                "rel_md_eq_mechanisedheavyinfantry_base"
+               ],
+               "added": [
+                "rel_md_eq_mechanisedheavyinfantry_advanced"
+               ]
+           }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model swaps out its Light Machine Armour for Machine Armour, and its base size increases to 40mm."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_highlandmachinearmour",
+        "name": "Celtic Machine Armour",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {          
+                
+            "set_stat": { "upgrades" : [
+                {"stat": "base", "value": [40]}
+                ]},
+           "change_model_equipment": {
+               "removed": [
+                "rel_md_eq_mechanisedheavyinfantry_base"
+               ],
+               "added": [
+                "rel_md_eq_mechanisedheavyinfantry_highland"
+               ]
+           }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model swaps out its Light Machine Armour for Celtic Machine Armour, and its base size increases to 40mm."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_fianna",
+        "name": "Fianna",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+            "keyword_mod": {"mods": [
+                {"type": "add", "value": "kw_infiltrator"},
+                {"type": "add", "value": "kw_skirmisher"}
+            ]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model gains the keywords INFILTRATOR and SKIRMISHER",
+                "glossary": [
+                    {"val": "INFILTRATOR", "id": "kw_infiltrator"},
+                    {"val": "SKIRMISHER", "id": "kw_skirmisher"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_berserker",
+        "name": "Berserker",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+           "keyword_ignore":  {"value": ["kw_fear"]},            
+           "model_equipment_restriction": {
+               "removed": [
+                   {
+                       "category": "armour",
+                       "res_type": "all",
+                       "value": ""
+                   }
+               ]
+           },
+            "validate_final_unit_equipment": {
+                "requirements": [
+                    {
+                        "tag": "armour",
+                        "value": false
+                    }
+                ]
+            } 
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Berserker cannot have Armour (they can have Shields). In addition, a Berserker has the NEGATE FEAR Keyword, and BLOOD MARKERS are never placed on them under any circumstances.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "NEGATE FEAR", "id": "kw_negate_kw_fear"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_rapidassault",
+        "name": "Rapid Assault",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to the Success Roll when a model with the Rapid Assault ability takes a Dash ACTION.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "ACTIONS", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_chewa",
+        "name": "Chewa",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to the Success Roll for a Melee Attack made by a model with the Chewa ability for each other friendly model within 1\" of the target, up to a maximum of +2 DICE.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "+2 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_vanguard",
+        "name": "Flanking",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Unless the scenario prohibits use of the special deployment of INFILTRATORS, you may deploy the Vanguard on any table edge as long as they are at least 8” away from any enemy model after INFILTRATORS are deployed. Vanguard can also be deployed in your own deployment zone as standard.",
+                "glossary": [
+                    {"val": "INFILTRATORS", "id": "kw_infiltrator"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_plagueknightcompanionofthefly_base",
+        "name": "Knight Companion of the Fly",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "plague_knight_ranks"},
+        "contextdata": {
+            "new_upgrade": {}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to either the Ranged or the Melee Characteristic of this Plague Knight (you can choose which of the Characteristics to increase)",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": [
+            {
+                "ref_id" : "ot_companion",
+                "name" : "Knight Companion Selection",
+                "description" : [],
+                "category" : "type",
+                "type" : "text",
+                "strictness" : "strict",
+                "predefined_options" : [],
+                "option_context" : {"basic_option_default":{}},
+                "data_search" : {      
+                    "searchtype": "complex",
+                    "searchparam":    {
+                        "type": "upgrade",
+                        "request":    {
+                            "operator": "and",
+                            "terms": [
+                                {             
+                                    "item": "tags",
+                                    "value": "knightcompanionofthefly",
+                                    "equals": true,
+                                    "strict": true,
+                                    "istag": true,
+                                    "tagvalue": ""
+                                }
+                            ],
+                            "subparams": []
+                        }
+                    }                        
+                }
+            }
+        ]
+    },
+    {
+        "id": "up_plagueknightcompanionofthefly_ranged",
+        "name": "Ranged Knight",
+        "source": "core",
+        "tags": {"trait": true,
+                "knightcompanionofthefly": true
+                },
+        "contextdata": {
+            "upgrade_stat": { "upgrades" : [
+                {"stat": "ranged", "value": 1}
+                ]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Knight gains +1 DICE to ranged attacks.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_plagueknightcompanionofthefly_melee",
+        "name": "Melee Knight",
+        "source": "core",
+        "tags": {"trait": true,
+                "knightcompanionofthefly": true
+                },
+        "contextdata": {
+            "upgrade_stat": { "upgrades" : [
+                {"stat": "melee", "value": 1}
+                ]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Knight gains +1 DICE to melee attacks.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_plagueknightalmoner",
+        "name": "Plague Almoner",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "plague_knight_ranks"
+                },
+        "contextdata": {
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If you convert an Injury Roll into a Bloodbath Roll for an attack made by this Plague Knight, the cost in BLOOD MARKERS and/or INFECTION MARKERS of the Bloodbath Roll is reduced by 1.",
+                "glossary": [
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val": "INFECTION MARKERS", "id": "kw_infectionmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_plagueknightrottencross",
+        "name": "Knight of the Rotten Cross",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "plague_knight_ranks"},
+        "contextdata": {
+            "model_add_equipment": {
+                "additions": [
+                    {
+                        "count": 1,
+                        "option_id": 0,
+                        "restriction": [
+                            { "category": "melee" },
+                            { "category": "ranged" }
+                        ]
+                    }
+                ]
+            }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can purchase 1 Ranged Weapon or 1 Melee Weapon from the New Antioch or Heretic Legions Armoury Tables for this model. Any stipulations that apply to the Weapon must be followed (so there is no point in taking a Weapon that can only be used by a specific model). The Weapon cannot be sold or reallocated in the Quartermaster Step of the Campaign Phase, but can be replaced if it is lost for any reason.",
+                "glossary": [
+                    {"val": "INFILTRATORS", "id": "kw_infiltrator"}
+                ]
+            }
+        ],
+        "options": [{
+            "ref_id" : "ot_rottencross",
+            "name" : "Rotten Cross Expanded Armoury Option",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "hide": true,
+            "strictness" : "strict",
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "factionequipmentrelationship",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                        ],
+                        "subparams": [
+                        {
+                            "operator": "or",
+                            "terms": [
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_newantioch",
+                                    "equals": true,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_hereticlegion",
+                                    "equals": true,
+                                    "strict": true
+                                }
+                            ],
+                            "subparams": [
+                                
+                            ]
+                        },
+                        {
+                            "operator": "and",
+                            "terms": [
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_cultoftheblackgrail",
+                                    "equals": false,
+                                    "strict": true
+                                }
+                            ],
+                            "subparams": [
+                                
+                            ]
+                        }
+                            
+                        ]
+                    }
+                }                        
+            }
+        }]
+    },
+    {
+        "id": "up_plagueknightrankofbutcher",
+        "name": "Knightly Rank of Butchery",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "plague_knight_ranks"},
+        "contextdata": {
+            "upgrade_stat": { "upgrades" : [
+                {"stat": "melee", "value": 1}
+                ]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The Knight gains +1 DICE to melee attacks.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_plagueknightrankbutcherking",
+        "name": "Butcher King",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "plague_knight_ranks"},
+        "contextdata": {
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the end of a battle, if this Plague Knight is not Out of Action and it has taken at least one enemy model Out of Action with a Melee Attack, gain 1☼."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_plagueknightrankofthefeast",
+        "name": "Knight Companion of the Feast",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "plague_knight_ranks"},
+        "contextdata": { },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to Risky Success Roll for a Ravenous Infection ACTION (see below) if the model taking the ACTION is this Plague Knight or is a friendly model within 3” of this Plague Knight.",
+                "glossary": [
+                    {"val": "+1 DICE", "id": "kw_plusdice"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_plagueknightrankofferocity",
+        "name": "Knight of Twin Cleavers",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "plague_knight_ranks"},
+        "contextdata": { 
+            
+            "add_ignore_mods": {"modifiers": ["off-hand_weapon"]} ,
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "category",
+                        "value": "melee"
+                    }
+                ],
+                "additions": [
+                    "kw_shrapnel"
+                ]
+            }
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "This Plague Knight has the IGNORE OFF-HAND Keyword, and its Melee Attacks have the SHRAPNEL Keyword.",
+                "glossary": [
+                    {"val": "IGNORE OFF-HAND", "id": "kw_ignoremodifier"},
+                    {"val": "SHRAPNEL", "id": "kw_shrapnel"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_infectioushound",
+        "name": "Infested Carcasses",
+        "source": "core",
+        "tags": {"trait": true
+                },
+        "contextdata": {
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Hounds of the Black Grail models adds the INFECTION MARKERS Keyword to their melee attacks.",
+                "glossary": [
+                    {"val": "INFECTION MARKERS", "id": "kw_infectionmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_maddeningbuzz",
+        "name": "Maddening Buzz",
+        "source": "core",
+        "tags": {"trait": true
+                },
+        "contextdata": {
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Success Rolls taken for enemy models within 8\" of a model with this ability become Risky Success Rolls (there is no additional effect if they are Risky Success Rolls already).",
+                "glossary": [
+                    {"val": "Risky Success", "id": "kw_riskyaction"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_burninginferno",
+        "name": "Burning Inferno",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph-italic", "lore": true},
+                "content": "The Sorcerer opens a portal to the Lake of Fire, drawing forth a great screaming ball of Infernal lava mixed with damned souls."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "GOETIC (1-3): You must take a Cast Spell ACTION with the spellcaster in order for it to cast this spell. If you do so, the spellcaster can make a Ranged Attack with a Range of 36”. The attack has the BLAST, FIRE and SCATTER Keywords, and a blast radius in inches equal to the number of BLOOD MARKERS that were paid to cast the spell. In addition, if the Success Roll for a Ranged Attack with a Burning Inferno that targets an enemy model is a Success or a Critical Success, or if the attack is a Failure and the target point scatters onto a model's base, apply the effect of the IGNORE ARMOUR Keyword to the Injury Roll for that model.",
+                "glossary": [
+                    {"val":"ACTION", "id": "kw_action"},
+                    {"val":"BLAST", "id": "kw_blast"},
+                    {"val":"FIRE", "id": "kw_fire"},
+                    {"val":"SCATTER", "id": "kw_scatter"},
+                    {"val":"BLOOD MARKERS", "id": "kw_bloodmarker"},
+                    {"val":"IGNORE ARMOUR", "id": "kw_ignorearmour"},
+                    {"val": "GOETIC", "id": "kw_goetic"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_slavemaster",
+        "name": "Slavemaster",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [ 
+            {
+                "tags": {"desc_type" : "paragraph-italic", "lore": true},
+                "content": "Yoke Fiends are held in total thrall by the mightier members of the Court."
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "GOETIC (1): You must take a Cast Spell ACTION with the spellcaster in order for it to cast this spell. If you do so, you can carry out one of the following Commands with a Yoke Fiend that is within 18\" of the spellcaster. Carrying out a Command does not stop the Yoke Fiend from being Activated in the same Turn (before or after the Command was issued).",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            },
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [                    
+                    {
+                        "tags": {"desc_type" : "list"},
+                        "content": "",
+                        "subcontent": [
+                            
+                            {
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Move Command: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "The Yoke Fiend carries out a Move (it cannot Charge or Retreat)."
+                                    }
+                                ]
+                            },{
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Shoot Command: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "The Yoke Fiend carries out a Ranged Attack."
+                                    }
+                                ]
+                            },{
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Fight Command: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "The Yoke Fiend carries out a Melee Attack."
+                                    }
+                                ]
+                            },{
+                                "tags": {"desc_type" : "default"},
+                                "content": "",
+                                "subcontent": [
+                                    {
+                                        "tags": {"desc_type" : "bold"},
+                                        "content": "Sacrifice Command: "
+                                    },{
+                                        "tags": {"desc_type" : "default"},
+                                        "content": "The Yoke Fiend kills itself. It is taken Out of Action and crossed off its Warband Roster."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_wrath_chargeofhatred",
+        "name": "Charge of Hatred",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "There is virtually no escape from the hatred of this creature."
+                    }
+                ]
+            },  
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When a model with this Goetic Ability makes a Charge it counts as having Movement Characteristic of 12”. Do not roll a D6 to determine its Charge Bonus, but in all other regards carry out the Charge normally (i.e. Difficult terrain will slow the model down, it will have to Jump across gaps, and so on). In addition, unless the target of the charge is the closest enemy model in Line of Sight, you must take a Risky Success Roll for the model before making the charge move. If the roll is a Failure, the model cannot move and its Activation ends. If the roll is a Success, it can carry out the Charge normally.",
+                "glossary": [
+                    {"val": "Risky Success", "id": "kw_riskyaction"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_wrath_lessermarkofcain",
+        "name": "Lesser Mark of Cain",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                              
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "An inferior copy of the mark that the God-Tyrant YHWH placed on the forehead of Cain, the First Murderer."
+                    }
+                ]
+            },          
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "A model with this Goetic Ability has the -1 INJURY DICE Keyword.",
+                "glossary": [
+                    {"val": "-1 INJURY DICE", "id": "kw_injurydice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_wrath_blindrage",
+        "name": "Blind Rage",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "With alacrity borne out of sheer rage, this creature can move at a startling speed."
+                    }
+                ]
+            },  
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Add +1 DICE to the Risky Success Roll for a model with this Goetic Ability that is taking a Dash ACTION.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "Risky Success", "id": "kw_riskyaction"},
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_envy_enviouseyes",
+        "name": "Envious Eyes",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+            "model_add_equipment": {
+                "additions": [
+                    {
+                        "count": 1,
+                        "option_id": 0,
+                        "restriction": [
+                            { "all": "all" }
+                        ]
+                    }
+                ]
+            },
+            "override_flat": {
+                "id": ["md_sorcerer"],
+                "selections": { "type": "factionequipmentrelationship" }
+            }
+        },
+        "description": [     
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "So great is the envy of this creature, it can manifest the object of its desire in physical form."
+                    }
+                ]
+            },       
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can purchase 1 piece of Battlekit from the New Antioch, Trench Pilgrims, or Iron Sultanate Armouries for a model with this Goetic Ability. Any stipulations that apply to it must still be followed (so there is little point in taking the Assassin’s Dagger, for example, as it can only be used by Assassins). This piece of Battlekit cannot be sold or reallocated in the Quartermaster Step, and you can repurchase the Battlekit later during the campaign if it is lost for any other reason."
+            }
+        ],
+        "options": [{
+            "ref_id" : "ot_enviouseyes",
+            "name" : "Envious Eyes Selections",
+            "description" : [],
+            "category" : "type",
+            "type" : "text",
+            "strictness" : "strict",
+            "hide": true,
+            "predefined_options" : [],
+            "option_context" : {"basic_option_default":{}},
+            "data_search" : {      
+                "searchtype": "complex",
+                "searchparam":    {
+                    "type": "factionequipmentrelationship",
+                    "request":    {
+                        "operator": "and",
+                        "terms": [
+                        ],
+                        "subparams": [
+                        {
+                            "operator": "or",
+                            "terms": [
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_newantioch",
+                                    "equals": true,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_trenchpilgrim",
+                                    "equals": true,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_ironsultanate",
+                                    "equals": true,
+                                    "strict": true
+                                }
+                            ],
+                            "subparams": [
+                                
+                            ]
+                        },
+                        {
+                            "operator": "and",
+                            "terms": [
+                                {             
+                                    "item": "faction_id",
+                                    "value": "fc_courtofthesevenheadedserpent",
+                                    "equals": false,
+                                    "strict": true
+                                },
+                                {             
+                                    "item": "tags",
+                                    "value": "exploration_only",
+                                    "equals": false,
+                                    "strict": true,
+                                    "istag": true,
+                                    "tagvalue": true
+                                }
+                            ],
+                            "subparams": [
+                                
+                            ]
+                        }
+                            
+                        ]
+                    }
+                }                        
+            }
+        }]
+    },
+    {
+        "id": "up_goetic_envy_covetedposition",
+        "name": "Coveted Position",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph", "lore":  true},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The burning jealousy and envy of those in better position in life allows the caster of this spell to instantly change places with whomever they envy."
+                    }
+                ]
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "GOETIC (2): You must take a Cast Spell ACTION with the spellcaster in order for it to cast this spell. If you do so, pick a model (friend or foe) that is within 12” of the spellcaster, in its Line of Sight, and is more than 1” away from any other models. You can then swap the position of the two models. You must redeploy each model so that the centre of their base is at the location that was previously occupied by the centre of the base of the model they are swapping positions with. If this is impossible for any reason (e.g. because Impassable terrain or another model gets in the way), the two models remain in their original locations. Note that the spellcaster can cast this spell even if they are within 1” of an enemy model (in which case the enemy model cannot make a Melee Attack before the spellcaster's position is swapped), and can redeploy within 1” of an enemy model.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_envy_whatisyoursismine",
+        "name": "What Is Yours Is Mine",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "paragraph", "lore":  true},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The caster of this spell cannot bear another to possess that which it lacks, and bends reality to its will to sate its jealousy."
+                    }
+                ]
+            },  
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "GOETIC (1): You must take a Cast Spell ACTION with the spellcaster in order for it to cast this spell. If you do so, you can remove 1 BLOOD MARKER or BLESSING MARKER from a model in the spellcaster’s Line of Sight (friend or foe) and place it next to the spellcaster.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"},
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "BLESSING MARKER", "id": "kw_blessingmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_lust_forbiddenpleasures",
+        "name": "Forbidden Pleasures",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [
+            {
+              "tags": {"desc_type" : "italic", "lore": true},
+              "content": "The unspeakable things done to the poor slave of the fiend are best left unsaid."
+            },
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can use this Goetic Ability at the start of each game, before deployment. For each model in your Warband that has this Goetic Ability, you can pick a model from your Warband that does not have the DEMONIC Keyword. Place 3 BLOOD MARKERS next to each model that you pick.",
+                "glossary": [
+                    {"val": "DEMONIC", "id": "kw_demonic"},
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_lust_exquisitepain",
+        "name": "Exquisite Pain",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [    
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic", "lore": true},
+                        "content": "Pain and pleasure are but two sides of the same coin. This is the wisdom of the Sin of Lust."
+                    }
+                ]
+            },        
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "GOETIC (1-2): You must take a Cast Spell ACTION with the spellcaster in order for it to cast this spell. If you do so, pick a model that is in the spellcaster’s Line of Sight (friend or foe). Place the BLOOD MARKERS paid to cast the spell next to the model that you picked.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"},
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "BLOOD MARKERS", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_lust_callofflesh",
+        "name": "Call of the Flesh",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [  
+            {
+                "tags": {"desc_type" : "italic", "lore": true},
+                "content": "None can resist the call of Lust."
+
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "GOETIC (2): You must take a Cast Spell ACTION with the spellcaster in order for it to cast this spell. If you do so, the spellcaster’s Activation immediately ends and the first ACTION taken by the next model your opponent Activates must be a Move, Charge or Retreat. If the enemy model is Down, it will stand up before taking the ACTION; if it cannot stand up for any reason, the spell has no effect on it. In addition, when your opponent moves the model, it must end the move as close to the spellcaster as possible, taking a Retreat ACTION if it Activates within 1” of an enemy model, and taking a Charge ACTION if it Activates within 12” of the spellcaster. If the model must move through Dangerous terrain, or Climb, Jump, or Jump Down, to get as close to the spellcaster as possible, then it must do so. After taking the Move, Charge or Retreat ACTION the model can carry out other ACTIONS normally, with the exception that it cannot choose the spellcaster as the target for a Ranged or Melee attack for the rest of the Turn.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_pride_prouddefiance",
+        "name": "Proud Defiance",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [ 
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Retreat would mean submitting to others, an unthinkable act."
+                    }
+                ]
+            },           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You do not have to take Morale Checks if your Warband has at least 1 model with this Goetic Ability on the battlefield."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_pride_tooproudtofall",
+        "name": "Too Proud to Fall",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [      
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The pride of this creature matches Morningstar himself. It will never kneel down willingly."
+                    }
+                ]
+            },      
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "GOETIC (2): You can cast this spell immediately after the spellcaster is taken Down. If you do so, the spellcaster ignores the Down result and remains standing, but will still suffer any other effects of the Injury Roll or rule that caused them to be taken Down. For example, BLOOD MARKERS from an Injury Roll must be placed next to the model as normal, and if the TOUGH Keyword was used then it cannot be used again during the game, and so on.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "TOUGH", "id": "kw_tough"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_pride_lightofsamael",
+        "name": "Light of Samael",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [        
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The Angel Samael fell from splendour and glory, and now his divine light burns all in its path."
+                    }
+                ]
+            },    
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "GOETIC (2): You must take a Cast Spell ACTION with the spellcaster in order for it to cast this spell. If you do so, pick an enemy model that is within 24\" of the spellcaster and in their Line of Sight, and then make an Injury Roll for the enemy model. If the enemy model is mounted on a base of 32mm or less, it is driven back D6\" in a straight line directly away from the spellcaster. The model stops if it is driven into another model, Impassable terrain or terrain it cannot cross without having to Climb.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"},
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_sloth_morpheanmind",
+        "name": "Morphean Mind",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                          
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "The mind of this demonic creature warps the flow of time so it may take as long as it wishes to decide on its actions."
+                    }
+                ]
+            },      
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "The opposing player cannot spend more than 1 BLOOD MARKER to add -1 DICE when you take a Success Roll for a model with this Goetic Ability.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"},
+                    {"val": "-1 DICE", "id": "kw_minusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_sloth_charmofacedia",
+        "name": "Charm of Acedia",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [          
+            { 
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                          
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Not even trying is the surest way to succeed."
+                    }
+                ]
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "GOETIC (1): You must take a Cast Spell ACTION with the spellcaster in order for it to cast this spell. If you do so, if the next ACTION the spellcaster takes as part of this Activation requires one or more Success Rolls or Risky Success Rolls for any part of it, the first roll is automatically a Success (do not roll any dice).",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"}, 
+                    {"val": "Risky Success", "id": "kw_riskyaction"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_sloth_daemoniummeridianum",
+        "name": "Daemonium Meridianum",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [         
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                          
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "It is all but impossible to approach this infernal warrior with any energy or enthusiasm."
+                    }
+                ]
+            },           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "Enemy models treat Open or Dangerous terrain within 6” of a model with this Goetic Ability as if it had the DIFFICULT TERRAIN Keyword.",
+                "glossary": [
+                    {"val": "DIFFICULT TERRAIN", "id": "kw_difficultterrain"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_gluttony_bellyofthebeast",
+        "name": "Belly of the Beast",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                          
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "This creature is known to feast on vast mounds of flesh before it leaves Hell. If it is wounded in battle, its opponents suffer agonizing acidic burns as the contents of its gut gush all over them."
+                    }
+                ]
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "After making a Melee Attack that targets a model with this Goetic Ability, place 1 BLOOD MARKER next to the attacking model as long as at least 1 BLOOD MARKER was placed next to the model with this Goetic Ability as a result of the attack.",
+                "glossary": [
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_gluttony_uncaringgluttony",
+        "name": "Uncaring Gluttony",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                          
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "This curse drives its target mad with an unnatural hunger, making them heedless of any danger as they seek to consume any matter they now perceive as edible."
+                    }
+                ]
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "GOETIC (2): You must take a Cast Spell ACTION with the spellcaster in order for it to cast this spell. If you do so, pick 1 enemy model that has not yet been Activated this Turn, and pick one piece of Equipment that the model has (note its Type must be Equipment, not Weapon or Special and so on). Equipment that has the CONSUMABLE Keyword cannot be picked as it has already been consumed, and Equipment that has the DEPLOYABLE Keyword cannot be picked if it is more than 1” away from the model. The model chews on the Equipment, rendering it unusable for the rest of the game.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"},
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "CONSUMABLE", "id": "kw_consumable"},
+                    {"val": "DEPLOYABLE", "id": "kw_deployable"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_gluttony_eateroftheflesh",
+        "name": "Eater of the Flesh",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                          
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "An unnatural hunger for flesh haunts this creature. Whenever mortal blood is spilled, this demonic entity feeds through tears in reality, gorging itself on viscera and guts."
+                    }
+                ]
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "After making a Melee Attack for a model with this Goetic Ability, remove 1 BLOOD MARKER from the model for each BLOOD MARKER that is placed next to the target model as a result of the attack. This Goetic Ability does not affect attacks that target an enemy model with the BLACK GRAIL or DEMONIC Keywords.",
+                "glossary": [
+                    {"val": "DEMONIC", "id": "kw_demonic"},
+                    {"val": "BLACK GRAIL", "id": "kw_blackgrail"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_greed_bodyofgold",
+        "name": "Body of Gold",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic" },
+        "contextdata": {
+            "keyword_mod": {"mods": [{"type": "add", "value": "kw_golem"},{"type": "remove", "value": "kw_tough"}]}
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                          
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "So great is the devotion of this servant of greed that their entire body takes on the aspect of the precious metal."
+                    }
+                ]
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with this Goetic Ability has the GOLEM Keyword. In addition, this model loses the TOUGH Keyword if it has it, and it cannot gain the TOUGH Keyword through any other means.",
+                "glossary": [
+                    {"val": "GOLEM", "id": "kw_golem"},
+                    {"val": "TOUGH", "id": "kw_tough"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_greed_blackheart",
+        "name": "Black Heart",
+        "source": "core",
+        "tags": {"action": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                          
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "Greed has corrupted the heart of this fallen creature to such an extent that there is a gaping hole within its chest. When it desires something it bleeds black tar that empowers this servant of avarice."
+                    }
+                ]
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "GOETIC (1): You can cast this spell before taking a Success Roll or a Risky Success Roll for the spellcaster. If you do so, add +1 DICE to the roll.",
+                "glossary": [
+                    {"val": "GOETIC", "id": "kw_goetic"},
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "+1 DICE", "id": "kw_plusdice"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_goetic_greed_universalgreed",
+        "name": "Greedy Hearts",
+        "source": "core",
+        "tags": {"trait": true, "special_category": "goetic"
+                },
+        "contextdata": {
+        },
+        "description": [          
+            {
+                "tags": {"desc_type" : "paragraph", "lore": true},
+                "content": "",
+                "subcontent": [                          
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "One cannot serve both Mammon and God. Extravagant displays of wealth by your enemies only strengthen the servants of Greed."
+                    }
+                ]
+            },          
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "At the start of each game, after both sides have deployed, place 1 BLESSING MARKER next to a model with this Goetic Ability for each enemy model that is worth a total of 150 👑  or more (including the cost of their Battlekit, etc).",
+                "glossary": [
+                    {"val": "BLESSING MARKER", "id": "kw_blessingmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_fruit",
+        "name": "Eat of the Fruit",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {
+            "keyword_add": {"value": ["kw_demonic"]}
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model gains the DEMONIC keyword.",
+                "glossary": [
+                    {"val": "DEMONIC", "id": "kw_demonic"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_gunsblazing",
+        "name": "Gunslinger",
+        "source": "westfalia",
+        "tags": {"trait": true
+                },
+        "contextdata": {
+            "bonus_ability": {
+                "bonus_type": ["equipment", "weapon", "pistol"]
+            },
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "tag",
+                        "value": "pistol"
+                    }
+                ],
+                "additions": [
+                    "kw_assault"
+                ]
+            }  },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "If armed with two “pistols”, this model can make Ranged Attack ACTIONS with both of them when Making a Ranged Attack. In addition, this model suffers no penalty when using a “pistol” as an Off-Hand weapon. It gives normal “pistols” the character uses the Keyword ASSAULT.",
+                "glossary": [
+                    {"val": "ACTIONS", "id": "kw_action"},
+                    {"val": "ASSAULT", "id": "kw_assault"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_unendingstarvation",
+        "name": "Unending Starvation",
+        "source": "core",
+        "tags": {"trait": true,   "special_category": "strain"},
+        "contextdata": {
+            "upgrade_stat": { "upgrades": [{"stat": "movement", "value": 1}]}
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "paragraph"},
+                "content": "",
+                "subcontent": [
+                    {
+                        "tags": {"desc_type" : "italic"},
+                        "content": "A model with the Unending Starvation Strain adds +1” to their Movement Characteristic."
+                    }
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_jannisaryveteran",
+        "name": "Janissary Veteran",
+        "source": "core",
+        "tags": {"trait": true},
+        "contextdata": {           
+             "keyword_mod": {"mods": [{"type": "add", "value": "kw_strong"}]},
+            "true_add_to_model": {  
+                "list": [
+                    {
+                        "id": "ab_countercharge",                            
+                        "removed": [] 
+                    }
+                ]
+            }
+
+        },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "You can make the Yüzbaşı a Janissary Veteran with the STRONG Keyword and the Janissary Counter-Charge ability at a cost of +10 👑",
+                "glossary": [{"val": "STRONG", "id": "kw_strong"}]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_unholygut",
+        "name": "Unholy Gut",
+        "source": "creature_caster",
+        "tags": {"trait": true},
+        "contextdata": { 
+           "change_model_equipment": {
+               "added": [
+                "rel_md_eq_vomitus"
+               ]
+           }
+        },
+        "description": [           
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A Gregori Gula can have the Vomitus Ranged Weapon. This weapon cannot be lost or removed during the campaign for any reason.."
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_strain_devouringjaws",
+        "name": "Devouring Jaws",
+        "source": "core",
+        "tags": {"trait": true,  "special_category": "strain"},
+        "contextdata": {         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model can take the Devouring Jaws ACTION. If a model takes a Devour ACTION, it can make a Melee Attack against an enemy model within 1”. A Devour Melee Attack does not use a Melee Weapon and has the CRITICAL Keyword. In addition, if the Devour Melee Attack does not take the targeted model Out of Action, place 1 BLOOD MARKER next to the model taking the Devour ACTION.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "CRITICAL", "id": "kw_critical"},
+                    {"val": "BLOOD MARKER", "id": "kw_bloodmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_strain_graspingmaw",
+        "name": "Grasping Maw",
+        "source": "core",
+        "tags": {"trait": true,  "special_category": "strain"},
+        "contextdata": {         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "The model can take the Grasping Maw ACTION. If a model takes a Grasp ACTION, take a Risky Success Roll for the model. If the roll is a Failure, the model’s Activation ends immediately. If the roll is a Success or Critical Success, pick 1 enemy model that is within 12” of the model taking the Grasp ACTION and in their Line of Sight. You can move the model 3”. The move must be in a straight line directly towards the model taking the Grasp ACTION, and can be used to make the model Jump Down, move within 1” of an enemy or retreat, but you cannot make Melee attacks with models within 1” of it before it retreats. The model stops if the model moves into contact with another model, Difficult, Dangerous or Impassable Terrain, or a terrain piece it cannot cross without having to Climb or Jump Across.",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_strain_hellflyspawn",
+        "name": "Hellfly Spawn",
+        "source": "core",
+        "tags": {"trait": true,  "special_category": "strain"},
+        "contextdata": {    
+            "keyword_mod": {"mods": [{"type": "add", "value": "kw_flying"}]},
+            "set_stat": { "upgrades": [
+                {"stat": "movement", "value": 6},
+                {"stat": "movetype", "value": 1}
+                ]},
+            "true_remove_from_model": {
+                "list": [
+                    "ab_undeadfortitude"]
+            }  },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with the Hellfly Host Strain replaces their Movement Characteristic with 6”/Flying and gains the FLYING Keyword. In addition, a model with the Hellfly Host Strain loses the Undead Fortitude ability.",
+                "glossary": [
+                    {"val": "FLYING", "id": "kw_flying"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_strain_lockjawbite",
+        "name": "Lockjaw Bite",
+        "source": "core",
+        "tags": {"trait": true,  "special_category": "strain"},
+        "contextdata": {         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "When an enemy model takes a Retreat ACTION within 1” of a model with the Lockjaw Bite Strain, place 1 INFECTION MARKER next to the model taking the retreat (before any melee attacks are made against the retreating model).",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"},
+                    {"val": "INFECTION MARKER", "id": "kw_infectionmarker"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_strain_papillalhide",
+        "name": "Papillal Hide",
+        "source": "core",
+        "tags": {"trait": true,  "special_category": "strain"},
+        "contextdata": {         },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with the Papillal Hide Strain does not need to have Line of Sight to a target when it takes a Charge ACTION (other restrictions still apply).",
+                "glossary": [
+                    {"val": "ACTION", "id": "kw_action"}
+                ]
+            }
+        ],
+        "options": []
+    },
+    {
+        "id": "up_strain_rottencutters",
+        "name": "Rotten Cutters",
+        "source": "core",
+        "tags": {"trait": true,  "special_category": "strain"},
+        "contextdata": {   
+            "equipment_add_keyword": {
+                "equip_check": [
+                    {
+                        "check_type": "category",
+                        "value": "melee"
+                    }
+                ],
+                "special_additions": [
+                    {"base": "kw_cleave", "value": 2}
+                ]
+            }      },
+        "description": [            
+            {
+                "tags": {"desc_type" : "default"},
+                "content": "A model with the Rotten Cutters Strain adds the CLEAVE 2 Keyword to Melee Attacks it makes.",
+                "glossary": [
+                    {"val": "CLEAVE", "id": "kw_cleave"}
+                ]
+            }
+        ],
+        "options": []
+    }
+]
