@@ -28,6 +28,15 @@ var _material: StandardMaterial3D
 var _ring: MeshInstance3D
 var _tween: Tween
 var _label: Label3D
+## Brief 026b: the ring in the player's colour under the base (dimmed once
+## activated), the Down marker and the blood badge; the name label shows
+## only while the model is hovered or selected.
+var _player_ring: MeshInstance3D
+var _player_ring_material: StandardMaterial3D
+var _down_label: Label3D
+var _blood_label: Label3D
+var _hovered: bool = false
+var _name: String = ""
 var _selected: bool = false
 ## Marked as one the hovered charge position would also charge (multi-charge).
 var _highlighted: bool = false
@@ -134,15 +143,17 @@ func sync(model: ModelState) -> void:
 	if _down:
 		rotation = Vector3(0.0, 0.0, PI / 2.0)
 		position = model.position + Vector3(0.0, radius, 0.0)
-		_label.position = Vector3(radius + 0.5, 0.0, 0.0)
-		_ring.position = Vector3(-radius + 0.025, 0.0, 0.0)
-		_ring.rotation = Vector3(0.0, 0.0, -PI / 2.0)
+		_place_labels(Vector3(radius + 0.5, 0.0, 0.0))
+		for ring: MeshInstance3D in [_ring, _player_ring]:
+			ring.position = Vector3(-radius + 0.025, 0.0, 0.0)
+			ring.rotation = Vector3(0.0, 0.0, -PI / 2.0)
 	else:
 		_up = _target_up()
 		_apply_transform()
-		_label.position = Vector3(0.0, height / 2.0 + 0.5, 0.0)
-		_ring.position = Vector3(0.0, -height / 2.0 + 0.025, 0.0)
-		_ring.rotation = Vector3.ZERO
+		_place_labels(Vector3(0.0, height / 2.0 + 0.5, 0.0))
+		for ring: MeshInstance3D in [_ring, _player_ring]:
+			ring.position = Vector3(0.0, -height / 2.0 + 0.025, 0.0)
+			ring.rotation = Vector3.ZERO
 
 
 ## Draws the rules cylinder instead of the figure (the L toggle).
@@ -169,7 +180,23 @@ func _turn_to(direction: Vector3) -> void:
 func set_selected(selected: bool) -> void:
 	_selected = selected
 	_ring.visible = selected
+	_label.visible = _selected or _hovered
 	_apply_look()
+
+
+## The mouse is over the model: its name shows (brief 026b).
+func set_hovered(hovered: bool) -> void:
+	_hovered = hovered
+	_label.visible = _selected or _hovered
+
+
+## The name label's text ("" while hidden), for scripted checks.
+func label_text() -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	for label: Label3D in [_label, _down_label, _blood_label]:
+		if label.visible:
+			parts.append(label.text)
+	return " ".join(parts)
 
 
 ## Dims the model (the sight overview: the selected model cannot see it).
@@ -186,40 +213,27 @@ func set_highlighted(highlighted: bool) -> void:
 	_apply_look()
 
 
-## Shows the model's id, markers and Down state above it (and "melee" when
-## it is in melee), and greys out a model that has activated this turn.
-func show_status(model: ModelState, activated: bool, activating: bool, in_melee: bool = false) -> void:
+## Brief 026b: above the model only its name (while hovered or selected),
+## "Down", and its blood markers as a red badge; the ring under its base in
+## its player's colour, dimmed once it has activated (the roster and the
+## unit card say the rest). `display_name` is ModelNames.name_of().
+func show_status(model: ModelState, activated: bool, activating: bool, in_melee: bool = false, display_name: String = "") -> void:
 	set_melee_drawn(DrawnSet.after_melee(_melee_drawn, _in_melee, in_melee))
 	_in_melee = in_melee
 	_activated = activated and not activating
-	var parts: PackedStringArray = PackedStringArray([str(model.id)])
-	var short_names: Dictionary[StringName, String] = {
-		Markers.BLOOD: "Bl", Markers.BLESSING: "Bs", Markers.INFECTION: "In"
-	}
-	for kind: StringName in Markers.KINDS:
-		if model.marker_count(kind) > 0:
-			parts.append("%s%d" % [short_names.get(kind, String(kind)), model.marker_count(kind)])
-	if model.down:
-		parts.append("DOWN")
-	# Brief 023: a deployed piece says what it is; a Fireteam member names its partner.
-	if model.is_deployable():
-		parts.append(String(model.deployable).capitalize())
-	var partner: int = Fireteams.partner_of(state, model.id) if state != null else -1
-	if partner != -1:
-		parts.append("team+%d" % partner)
-	if model.cover_until_moved != &"":
-		parts.append("cover")
-	# Brief 024 (Hide).
-	if model.hidden:
-		parts.append("HIDDEN")
-	if in_melee:
-		parts.append("melee")
-	if _activated:
-		parts.append("done")
-	elif activating:
-		parts.append("active")
-	_label.text = " ".join(parts)
-	_label.modulate = Color(0.7, 0.7, 0.7) if _activated else Color.WHITE
+	_name = display_name if display_name != "" else "Model %d" % model.id
+	_label.text = _name
+	_label.visible = _selected or _hovered
+	_down_label.visible = model.down
+	var blood: int = model.marker_count(Markers.BLOOD)
+	_blood_label.text = str(blood)
+	_blood_label.visible = blood > 0
+	# Side by side when both show.
+	_down_label.offset = Vector2(-22.0 if _blood_label.visible else 0.0, 0.0)
+	_blood_label.offset = Vector2(34.0 if _down_label.visible else 0.0, 0.0)
+	_label.offset = Vector2(0.0, 30.0 if (_down_label.visible or _blood_label.visible) else 0.0)
+	var colour: Color = PLAYER_COLOURS[model.player].lightened(0.25)
+	_player_ring_material.albedo_color = colour.lerp(Color(0.3, 0.3, 0.3), 0.6) if _activated else colour
 	_apply_look()
 
 
@@ -380,22 +394,46 @@ func ray_hit_distance(origin: Vector3, direction: Vector3) -> float:
 
 
 func _build_label() -> void:
-	_label = Label3D.new()
-	_label.name = "Status"
-	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_label.no_depth_test = true
-	_label.fixed_size = true
-	_label.pixel_size = 0.0012
-	_label.font_size = 26
-	_label.outline_size = 8
-	_label.position = Vector3(0.0, height / 2.0 + 0.5, 0.0)
-	add_child(_label)
+	_label = _make_label("Status", 24, Color.WHITE, Color(0.05, 0.04, 0.03))
+	_label.visible = false
+	_down_label = _make_label("DownMarker", 22, Color(1.0, 0.45, 0.35), Color(0.12, 0.02, 0.0))
+	_down_label.text = "DOWN"
+	_down_label.visible = false
+	_blood_label = _make_label("BloodBadge", 24, Color.WHITE, Color(0.75, 0.05, 0.05))
+	_blood_label.outline_size = 18
+	_blood_label.visible = false
+	_place_labels(Vector3(0.0, height / 2.0 + 0.5, 0.0))
+
+
+func _make_label(node_name: String, font_size: int, colour: Color, outline: Color) -> Label3D:
+	var label: Label3D = Label3D.new()
+	label.name = node_name
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.fixed_size = true
+	label.pixel_size = 0.0012
+	label.font_size = font_size
+	label.outline_size = 8
+	label.modulate = colour
+	label.outline_modulate = outline
+	add_child(label)
+	return label
+
+
+func _place_labels(at: Vector3) -> void:
+	for label: Label3D in [_label, _down_label, _blood_label]:
+		label.position = at
 
 
 func _build_ring() -> void:
+	_ring = _ring_node("SelectionRing", radius + 0.16, radius + 0.28, SELECTED_RING_COLOUR)
+	_ring.visible = false
+	_player_ring = _ring_node("PlayerRing", radius + 0.02, radius + 0.12, PLAYER_COLOURS[0])
+	_player_ring_material = _player_ring.material_override
+
+
+func _ring_node(node_name: String, inner: float, outer: float, colour: Color) -> MeshInstance3D:
 	var vertices: PackedVector3Array = PackedVector3Array()
-	var inner: float = radius + 0.06
-	var outer: float = radius + 0.16
 	var segments: int = 48
 	for k: int in segments:
 		var d0: Vector3 = Vector3(cos(TAU * k / segments), 0, sin(TAU * k / segments))
@@ -408,14 +446,14 @@ func _build_ring() -> void:
 	ring_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var material: StandardMaterial3D = StandardMaterial3D.new()
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = SELECTED_RING_COLOUR
+	material.albedo_color = colour
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_ring = MeshInstance3D.new()
-	_ring.name = "SelectionRing"
-	_ring.mesh = ring_mesh
-	_ring.material_override = material
-	_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var ring: MeshInstance3D = MeshInstance3D.new()
+	ring.name = node_name
+	ring.mesh = ring_mesh
+	ring.material_override = material
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Just above the table, measured from the cylinder's centre.
-	_ring.position = Vector3(0.0, -height / 2.0 + 0.025, 0.0)
-	_ring.visible = false
-	add_child(_ring)
+	ring.position = Vector3(0.0, -height / 2.0 + 0.025, 0.0)
+	add_child(ring)
+	return ring

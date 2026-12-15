@@ -17,6 +17,11 @@ var yaw: float = 0.0
 var pitch: float = deg_to_rad(50.0)
 var distance: float = 60.0
 
+## Brief 026b: a glide to a point (and distance, if > 0) in progress.
+var _gliding: bool = false
+var _glide_focus: Vector3 = Vector3.ZERO
+var _glide_distance: float = -1.0
+
 var _bounds_min: Vector2 = Vector2.ZERO
 var _bounds_max: Vector2 = Vector2(48, 48)
 
@@ -28,6 +33,18 @@ func set_table_bounds(width: float, depth: float) -> void:
 	focus = Vector3(width / 2.0, 0.0, depth / 2.0)
 	distance = clampf(maxf(width, depth) * 1.2, min_distance, max_distance)
 	_update_transform()
+
+
+## Glides the focus to `point` over a moment (and the distance to
+## `new_distance` when it is > 0). Panning stops the glide.
+func glide_to(point: Vector3, new_distance: float = -1.0) -> void:
+	_glide_focus = Vector3(point.x, 0.0, point.z)
+	_glide_distance = new_distance
+	_gliding = true
+
+
+func is_gliding() -> bool:
+	return _gliding
 
 
 func _ready() -> void:
@@ -42,6 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			pitch += motion.relative.y * orbit_speed
 			_update_transform()
 		elif motion.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
+			_gliding = false
 			_pan_screen(motion.relative)
 	elif event is InputEventMouseButton:
 		var button: InputEventMouseButton = event
@@ -63,7 +81,18 @@ func _process(delta: float) -> void:
 		input.x += 1.0
 	if Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT):
 		input.x -= 1.0
+	if _gliding:
+		var t: float = 1.0 - exp(-delta * 9.0)
+		focus = focus.lerp(_glide_focus, t)
+		if _glide_distance > 0.0:
+			distance = lerpf(distance, _glide_distance, t)
+		var near: bool = focus.distance_to(_glide_focus) < 0.05 and (_glide_distance <= 0.0 or absf(distance - _glide_distance) < 0.05)
+		if near:
+			focus = _glide_focus
+			_gliding = false
+		_update_transform()
 	if input != Vector2.ZERO:
+		_gliding = false
 		var step: float = pan_speed_keys * distance * delta
 		focus += (_ground_right() * input.x + _ground_forward() * input.y) * step
 		_update_transform()

@@ -43,7 +43,7 @@ func refresh(state: GameState) -> void:
 		else:
 			var controller: int = ObjectiveMarkers.controller(state, i) if m.phase == MatchState.Phase.PLAY or m.phase == MatchState.Phase.END_OF_TURN else -1
 			colour = UiStyle.player_colour(controller) if controller >= 0 else NEUTRAL
-			text = "Marker %d\n%s" % [i + 1, UiStyle.player_name(controller) if controller >= 0 else "nobody"]
+			text = "Marker %d" % (i + 1)
 		(_discs[i].material_override as StandardMaterial3D).albedo_color = colour
 		_labels[i].modulate = colour
 		_labels[i].text = text

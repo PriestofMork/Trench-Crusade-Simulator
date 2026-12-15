@@ -1,8 +1,9 @@
 class_name ObjectiveView
 extends Node3D
 ## The scenario's objectives on the table (brief 012): a ring around each
-## objective's pieces and a label above it with its name and who controls
-## it (Objectives.controller()), in that player's colour. Placeholder look.
+## objective's pieces and a label above it with its name; ring and label
+## take the colour of whoever controls it (Objectives.controller()), and
+## nothing is written for nobody (brief 026b). Placeholder look.
 ## Only displays; it never changes the state.
 
 const NEUTRAL: Color = Color(0.85, 0.82, 0.7)
@@ -11,6 +12,7 @@ var _rings: Array[MeshInstance3D] = []
 var _materials: Array[StandardMaterial3D] = []
 var _labels: Array[Label3D] = []
 var _names: PackedStringArray = PackedStringArray()
+var _controllers: Array[int] = []
 
 
 func _init() -> void:
@@ -75,9 +77,16 @@ func refresh(state: GameState) -> void:
 		var colour: Color = UiStyle.player_colour(controller) if controller >= 0 else NEUTRAL
 		_materials[i].albedo_color = colour
 		_labels[i].modulate = colour
-		_labels[i].text = "%s\n%s" % [_names[i], UiStyle.player_name(controller) if controller >= 0 else "nobody"]
+		_labels[i].text = _names[i]
+		_controllers.resize(_rings.size())
+		_controllers[i] = controller
 
 
 ## The label's text of objective `index` (for scripted checks).
 func label_text(index: int) -> String:
 	return _labels[index].text
+
+
+## Who controls objective `index` as shown (its colour), or -1 (for scripted checks).
+func controller_of(index: int) -> int:
+	return _controllers[index] if index < _controllers.size() else -1

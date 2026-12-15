@@ -8,13 +8,18 @@ extends Node3D
 ## directly. Two players share the screen and mouse (hotseat); every prompt
 ## names the player who answers it.
 ##
-## Keys: G (or the Charge button) charge mode; R (or the Retreat button)
+## Keys (the full list, shown by H, is KeyHelp.CONTROLS; keep it in step):
+## G (or the Charge button) charge mode; R (or the Retreat button)
 ## retreat; T (or the Shoot button) shoot mode; F (or the Fight button)
 ## fight; I (or the Aim button, for a model with Aim) aim; C (or the HUD button) the selected model's descent mode, Drop or
-## Climb down; V the sight overview; L the sight debug view; O the override
-## panel; Enter / Esc confirm or cancel the confirmation panel (Esc otherwise
-## leaves the mode, or deselects); Ctrl+Z / Ctrl+Y undo / redo (also HUD
-## buttons). While the dice tumble, a click or a key skips to the result.
+## Climb down; Space ends the selected model's activation; Tab / Shift+Tab
+## select the next / previous model that may activate; F2 or Home centre the
+## camera on the selected model; V the sight overview; L the sight debug
+## view; O the override panel; H the key help; Enter / Esc confirm or cancel
+## the confirmation panel (Esc otherwise closes the menu or key help, leaves
+## the mode, deselects, and last opens the menu); Ctrl+Z / Ctrl+Y undo /
+## redo (also HUD buttons). While the dice tumble, a click or a key skips to
+## the result.
 ## What hovering and clicking do in each mode is in that mode's script.
 ##
 ## A match (brief 012): the start screen sets `match_config` before the scene
@@ -76,6 +81,11 @@ var _overrides: OverridePanel
 var _net_panel: NetPanel = null
 ## Whether this screen listens to `net` (undone before the scene goes).
 var _online: OnlineLink = null
+## The model under the mouse (its name shows on the table), and where the mouse was.
+var _hovered_id: int = -1
+var _last_mouse: Vector2 = Vector2(-1, -1)
+## How close the camera comes on a double click in the roster.
+const ZOOM_DISTANCE: float = 16.0
 
 @onready var _camera: TableCamera = $TableCamera
 @onready var _table_root: Node3D = $Table
@@ -117,10 +127,11 @@ func _ready() -> void:
 	TableBuilder.build_table(_table_root, state, map)
 	TableBuilder.build_views(_table_root, _models_root, state, _session.views, map)
 	_table_root.add_child(_mines)
-	var layer: CanvasLayer = TableBuilder.build_overlays(self, _session)
+	var layer: BattleUi = TableBuilder.build_overlays(self, _session)
 	_overrides = OverridePanel.new()
 	_overrides.send = func(command: Command) -> void: _session.send(command)
 	layer.add_child(_overrides)
+	layer.overrides = _overrides
 	_build_match_views(layer)
 	_build_session()
 	_build_net_panel(layer)
@@ -175,16 +186,28 @@ func _on_key(key: InputEventKey) -> void:
 		_session.sender.redo()
 	elif (code == KEY_ENTER or code == KEY_KP_ENTER) and prompt.is_open():
 		prompt.confirm()
+	elif code == KEY_ESCAPE and _session.hud.close_overlays():
+		pass
 	elif code == KEY_ESCAPE and prompt.is_open():
 		prompt.cancel()
 	elif _mode.key(key):
 		pass
-	elif code == KEY_ESCAPE:
+	elif code == KEY_ESCAPE and (_session.selection.id != -1 or _mode != move):
 		deselect()
+	elif code == KEY_ESCAPE:
+		_session.hud.toggle_menu()
 	elif code == KEY_O:
 		toggle_overrides()
 	elif key.ctrl_pressed:
 		pass
+	elif code == KEY_TAB:
+		select_next_ready(-1 if key.shift_pressed else 1)
+	elif code == KEY_SPACE:
+		end_activation()
+	elif code == KEY_F2 or code == KEY_HOME:
+		centre_camera()
+	elif code == KEY_H:
+		_session.hud.toggle_key_help()
 	elif code == KEY_G:
 		toggle_charge_mode()
 	elif code == KEY_R:
@@ -220,15 +243,53 @@ func _process(delta: float) -> void:
 	elif _session.selection.id != -1 and not is_busy():
 		if not _mode.hover():
 			move.hover()
-	var view: Vector2 = get_viewport().get_visible_rect().size
-	_session.tray.size.y = 0.0
-	_session.tray.position = Vector2(view.x - TableBuilder.TRAY_WIDTH - 16.0, 16.0)
-	_overrides.size.y = 0.0
-	_overrides.position = Vector2(16.0, 150.0)
-	if _net_panel != null:
-		_net_panel.size = Vector2.ZERO
-		var panel_size: Vector2 = _net_panel.get_combined_minimum_size()
-		_net_panel.position = Vector2((view.x - panel_size.x) / 2.0, view.y - 72.0 - panel_size.y)
+	_hover_name()
+
+
+## The model under the mouse shows its name on the table (brief 026b, ruling 8).
+func _hover_name() -> void:
+	var mouse: Vector2 = get_viewport().get_mouse_position()
+	if mouse == _last_mouse or is_busy():
+		return
+	_last_mouse = mouse
+	var selection: Selection = _session.selection
+	var id: int = -1 if selection.over_ui(mouse) else selection.pick_model(mouse)
+	if id == _hovered_id:
+		return
+	if _session.views.has(_hovered_id):
+		_session.views[_hovered_id].set_hovered(false)
+	_hovered_id = id
+	if _session.views.has(id):
+		_session.views[id].set_hovered(true)
+
+
+## Tab / Shift+Tab: the next (`step` 1) or previous (-1) model of the player
+## to act that may activate now; the camera glides to it.
+func select_next_ready(step: int = 1) -> int:
+	if is_busy() or state.turn.player_to_act < 0:
+		return -1
+	var player: int = state.turn.player_to_act
+	if _session.local_player >= 0 and _session.local_player != player:
+		return -1
+	var id: int = RosterPanel.next_ready(state, player, _session.selection.id, step)
+	if id != -1:
+		select_model(id)
+		centre_camera()
+	return id
+
+
+## Space: ends the selected model's activation (as the End activation button).
+func end_activation() -> void:
+	var model: ModelState = _session.selection.model()
+	if model != null and not is_busy():
+		_session.send(EndActivationCommand.new(model.player, model.id))
+
+
+## F2 / Home: the camera glides to the selected model (`distance` > 0 also zooms).
+func centre_camera(distance: float = -1.0) -> void:
+	var model: ModelState = _session.selection.model()
+	if model != null and model.on_table():
+		_camera.glide_to(model.position, distance)
 
 
 ## Opens `mode`, leaving the active one. Returns "" or why it cannot open.
@@ -387,7 +448,7 @@ func _refresh_all() -> void:
 		var view: ModelView = _session.views[model.id]
 		view.sync(model)
 		# A Fireteam's two models are both lit while they activate (brief 023).
-		view.show_status(model, state.turn.has_activated(model.id), state.turn.in_activation(model.id), MeleeZone.in_melee(state, model))
+		view.show_status(model, state.turn.has_activated(model.id), state.turn.in_activation(model.id), MeleeZone.in_melee(state, model), ModelNames.name_of(state, model))
 	_session.hud.refresh(state, selection.id, selection.descent_mode(), retreat.attack_order(), charge.active, charge.is_rolls())
 	_session.hud.show_sight_toggles(sight.is_overview(), sight.is_debug())
 	_show_weapon_choice()
@@ -438,7 +499,7 @@ func _sync_views() -> void:
 
 
 ## The match's views and panels (nothing on the test table).
-func _build_match_views(layer: CanvasLayer) -> void:
+func _build_match_views(layer: BattleUi) -> void:
 	if state.match_state == null:
 		return
 	_session.deployment_view = DeploymentView.new()
@@ -451,7 +512,9 @@ func _build_match_views(layer: CanvasLayer) -> void:
 	add_child(_markers)
 	_session.match_hud = MatchHud.new()
 	_session.match_hud.tray = _session.tray
+	_session.match_hud.hud = _session.hud
 	layer.add_child(_session.match_hud)
+	layer.match_hud = _session.match_hud
 	_session.end_screen = EndScreen.new()
 	layer.add_child(_session.end_screen)
 
@@ -512,10 +575,16 @@ func _build_session() -> void:
 	sender.restored.connect(_leave_mode)
 	var hud_view: Hud = session.hud
 	hud_view.action_pressed.connect(func(id: StringName) -> void: _take_action(id))
-	hud_view.end_activation_pressed.connect(func() -> void:
-		var model: ModelState = session.selection.model()
-		if model != null and not is_busy():
-			session.send(EndActivationCommand.new(model.player, model.id))
+	hud_view.end_activation_pressed.connect(end_activation)
+	hud_view.save_pressed.connect(save_game)
+	hud_view.leave_pressed.connect(new_game)
+	hud_view.overrides_pressed.connect(toggle_overrides)
+	hud_view.model_picked.connect(func(id: int, zoom: bool) -> void:
+		if is_busy():
+			return
+		if id != session.selection.id:
+			select_model(id)
+		centre_camera(ZOOM_DISTANCE if zoom else -1.0)
 	)
 	hud_view.stay_pressed.connect(func() -> void:
 		if state.pending != null:
@@ -609,15 +678,15 @@ func new_game() -> void:
 
 ## A match's panel (brief 015): Save game in hot seat; online also who this
 ## screen is, notices, the opponent's asks, and the link to the net.
-func _build_net_panel(layer: CanvasLayer) -> void:
+func _build_net_panel(layer: BattleUi) -> void:
 	if state.match_state == null:
 		return
 	_net_panel = NetPanel.new()
+	_net_panel.hud = _session.hud
 	layer.add_child(_net_panel)
-	_net_panel.save_pressed.connect(save_game)
-	_net_panel.leave_pressed.connect(new_game)
+	layer.net_panel = _net_panel
 	if net == null:
-		_net_panel.setup("Hot seat: both players share this screen.", true)
+		_session.hud.set_can_save(true)
 		return
 	_online = OnlineLink.new(net, _session, _net_panel, self, _refresh_all)
 	_online.attach(start_notice)
