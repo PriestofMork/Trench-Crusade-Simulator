@@ -19,6 +19,10 @@ extends SceneTree
 ##
 ## Run with a rendering driver (not --headless):
 ##   Godot_v4.7.2-stable_win64_console.exe --path . --resolution 1600x900 -s tools/capture_match.gd -- <output folder>
+## The window size is an optional second argument:  -- <output folder> 1280x720
+## (1600x900 if none is given).
+## Brief 026b: also the collapsed dice tray with its Log open (B06b), and
+## checks that the decision text shows once and that no panels overlap.
 
 const PAIR: String = "res://data/warbands/skirmish_pair.json"
 
@@ -33,15 +37,32 @@ func _initialize() -> void:
 	_out_dir = args[0] if args.size() > 0 else OS.get_user_data_dir()
 	DirAccess.make_dir_recursive_absolute(_out_dir)
 	root.mode = Window.MODE_WINDOWED
-	root.size = Vector2i(1600, 900)
+	root.size = _resolution()
 	var screen: Node = load(StartScreen.START_SCENE).instantiate()
 	root.add_child(screen)
 	current_scene = screen
 	_run.call_deferred()
 
 
+## The window size: the second argument after "--" ("1280x720"), else
+## 1600x900. (--resolution alone does not reach the script, and the
+## project opens maximized.)
+func _resolution() -> Vector2i:
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if args.size() > 1:
+		var parts: PackedStringArray = args[1].split("x")
+		if parts.size() == 2:
+			return Vector2i(int(parts[0]), int(parts[1]))
+	return Vector2i(1600, 900)
+
+
 func _run() -> void:
 	await _frames(5)
+	# The project opens maximized: make the window the asked size.
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	DisplayServer.window_set_size(_resolution())
+	await _frames(5)
+	print("window: ", DisplayServer.window_get_size())
 	await _game_a()
 	await _game_b()
 	print("capture_match: %d failed" % _failures)
@@ -163,6 +184,10 @@ func _game_b() -> void:
 	await _reach()
 	await _click_world(Vector3(14.2, 0, 46.5))
 	await _idle()
+	_check_free(_main.hud().find_child("Action_shoot", true, false) as Control, "the Shoot button")
+	_check_free(_main.hud().find_child("Action_fight", true, false) as Control, "the Fight button")
+	_check_no_overlap()
+	await _shot("B03a_selected_model")
 	await _click_named(_main.hud(), "Action_shoot")
 	await _frames(3)
 	await _click_model(theirs[0])
@@ -183,6 +208,8 @@ func _game_b() -> void:
 	print("tray: ", _main.tray().text())
 	_check(_main.tray().text().contains("Morale check"), "the morale check in the tray")
 	_check(_main.tray().text().contains("1 of 2 Down or Out of Action"), "with its reason")
+	_check_decision_once(state.pending.prompt)
+	_check_no_overlap()
 	await _shot("B04_morale_failed")
 	await _click_named(_main.match_hud(), "MoraleShaken")
 	await _idle()
@@ -192,7 +219,8 @@ func _game_b() -> void:
 	_check(state.match_state.vp[0] == 2, "the barricade line scored 2 VP for player 1")
 	print("tray: ", _main.tray().text())
 	_check(_main.tray().text().contains("Barricade line"), "the VP as tray lines")
-	_check(_main.session().objective_view.label_text(3).contains("Player 1"), "the barricade line marked as player 1's")
+	_check(_main.session().objective_view.controller_of(3) == 0, "the barricade line marked as player 1's")
+	_check(not _main.session().objective_view.label_text(3).contains("nobody"), "an objective label is its name only")
 	await _shot("B05_shaken_and_objective_vp")
 	# Turn 2: the Shaken warband checks again and passes.
 	await _first_player(1)
@@ -209,6 +237,16 @@ func _game_b() -> void:
 	_check(not Morale.is_shaken(state, 1), "passing removes Shaken")
 	print("panel: ", _main.match_hud().text().replace("\n", " / "))
 	await _shot("B06_glorious_deed")
+	# The tray shrinks to one line on a click; its Log shows the last rolls.
+	var tray: DiceTray = _main.tray()
+	if not tray.is_collapsed():
+		await _click_control(tray)
+	_check(tray.is_collapsed(), "a click shrinks the dice tray to one line")
+	await _click_named(tray, "LogButton")
+	_check(tray.is_log_open() and tray.log_lines().size() > 3, "the Log lists the last rolls and events")
+	_check_no_overlap()
+	await _shot("B06b_tray_log")
+	await _click_named(tray, "LogButton")
 	for turn: int in 2:
 		await _end_turn_by_clicks()
 	_check(state.match_state.is_finished(), "after turn 4")
@@ -220,6 +258,50 @@ func _game_b() -> void:
 
 
 # --- Steps ----------------------------------------------------------------------
+
+
+## Nothing covers the middle of `control` (the top control there is it, or in it).
+func _check_free(control: Control, what: String) -> void:
+	if control == null or not control.is_visible_in_tree():
+		_check(false, "%s is shown" % what)
+		return
+	var hit: Control = _top_control_at(control.get_global_rect().get_center())
+	_check(hit == control or (hit != null and control.is_ancestor_of(hit)), "%s is not covered (%s on top)" % [what, hit.name if hit != null else "nothing"])
+
+
+func _top_control_at(at: Vector2) -> Control:
+	var found: Control = null
+	for node: Node in _main.get_node("Ui/BattleUi").find_children("*", "Control", true, false):
+		var control: Control = node as Control
+		if control.is_visible_in_tree() and control.mouse_filter != Control.MOUSE_FILTER_IGNORE and control.get_global_rect().has_point(at):
+			found = control
+	return found
+
+
+## No two of the battle screen's panels overlap.
+func _check_no_overlap() -> void:
+	var ui: BattleUi = _main.get_node("Ui/BattleUi")
+	var hud: Hud = _main.hud()
+	var panels: Array[Control] = [hud.top_left, hud.turn_bar, hud.roster, hud.card, hud.action_bar, hud.weapon_bar, hud.toast,
+		hud.turn_prompt, ui.tray, ui.prompt, _main.match_hud().panel, _main.match_hud().prompt_panel]
+	var bad: PackedStringArray = PackedStringArray()
+	for i: int in panels.size():
+		for j: int in range(i + 1, panels.size()):
+			var a: Control = panels[i]
+			var b: Control = panels[j]
+			if a.is_visible_in_tree() and b.is_visible_in_tree() and a.get_global_rect().grow(-1.0).intersects(b.get_global_rect().grow(-1.0)):
+				bad.append("%s / %s" % [a.name, b.name])
+	_check(bad.is_empty(), "no panels overlap %s" % ", ".join(bad))
+
+
+## The decision's text is on the screen once.
+func _check_decision_once(prompt: String) -> void:
+	var count: int = 0
+	for node: Node in _main.get_node("Ui/BattleUi").find_children("*", "RichTextLabel", true, false):
+		var label: RichTextLabel = node as RichTextLabel
+		if label.is_visible_in_tree() and label.get_parsed_text().contains(prompt):
+			count += 1
+	_check(count == 1, "the decision text is shown once (%d)" % count)
 
 
 func _attach() -> void:

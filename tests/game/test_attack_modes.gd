@@ -60,9 +60,9 @@ func test_fight_mode_lists_the_weapons_in_order() -> void:
 
 func test_the_panel_shows_the_profile_and_weapons() -> void:
 	_ready_to_act(45)
-	var details: RichTextLabel = main.hud().find_child("ModelPanel", true, false).find_children("*", "RichTextLabel", true, false)[1]
-	assert_string_contains(details.get_parsed_text(), "Armour 1 (Padded Coat)", "item bonuses folded in")
-	assert_string_contains(details.get_parsed_text(), "Padded Coat: ARMOUR(1)")
-	assert_string_contains(main.hud().find_child("ModelPanel", true, false).find_children("*", "RichTextLabel", true, false)[0].get_parsed_text(), "Drill Trooper")
-	assert_string_contains(details.get_parsed_text(), "Snub Pistol: RANGED(10), 1-HANDED")
-	assert_string_contains(details.get_parsed_text(), "Hook Blade: MELEE, 1-HANDED")
+	var details: String = main.hud().model_text()
+	assert_string_contains(details, "Armour 1 (Padded Coat)", "item bonuses folded in")
+	assert_string_contains(details, "Padded Coat: ARMOUR(1)")
+	assert_string_contains(details, "Drill Trooper")
+	assert_string_contains(details, "Snub Pistol: RANGED(10), 1-HANDED")
+	assert_string_contains(details, "Hook Blade: MELEE, 1-HANDED")

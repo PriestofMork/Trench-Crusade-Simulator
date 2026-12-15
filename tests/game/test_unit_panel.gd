@@ -20,9 +20,9 @@ func _put(player: int, unit_id: StringName, items: Array[StringName], pos: Vecto
 	return place.placed_model_id
 
 
+## The card's text (brief 026b: every part, the Details fold included), twice, and its markup.
 func _texts() -> Array[String]:
-	var labels: Array[Node] = hud.find_child("ModelPanel", true, false).find_children("*", "RichTextLabel", true, false)
-	return [(labels[0] as RichTextLabel).get_parsed_text(), (labels[1] as RichTextLabel).get_parsed_text(), (labels[1] as RichTextLabel).text]
+	return [hud.model_text(), hud.model_text(), hud.model_text(true)]
 
 
 func test_the_panel_of_a_unit_with_abilities_and_items() -> void:
@@ -30,7 +30,7 @@ func test_the_panel_of_a_unit_with_abilities_and_items() -> void:
 	hud.refresh(state, id)
 	var texts: Array[String] = _texts()
 	assert_string_contains(texts[0], "Lantern Runner")
-	assert_string_contains(texts[1], "Movement 7.0\" (infantry)   Ranged +1   Melee 0   Armour 2 (Padded Coat, Plank Shield)   25 mm base")
+	assert_string_contains(texts[1], "Move 7.0\" (infantry)   Ranged +1   Melee 0   Armour 2 (Padded Coat, Plank Shield)   25 mm")
 	assert_string_contains(texts[1], "Keywords: TEST LEAGUE, TROOPER, REGENERATE(2)")
 	assert_string_contains(texts[1], "Abilities: Agile, Blessed Stigmata")
 	assert_string_contains(texts[2], "[hint=\"+1 die on its climb rolls, jump rolls and Dash rolls.\"][u]Agile[/u][/hint]", "the rule text on hover")
@@ -44,7 +44,7 @@ func test_own_armour_is_shown_with_the_items() -> void:
 	assert_string_contains(_texts()[1], "Armour 2 (own 1, Padded Coat)")
 	var plain: int = _put(0, &"drill_trooper", [&"hook_blade"] as Array[StringName], Vector3(20, 0, 10))
 	hud.refresh(state, plain)
-	assert_string_contains(_texts()[1], "Armour 0   32 mm base")
+	assert_string_contains(_texts()[1], "Armour 0   32 mm")
 
 
 func test_a_restricted_item_says_so() -> void:
@@ -61,6 +61,7 @@ func test_the_aim_button_only_for_a_model_with_aim() -> void:
 	var aim: Button = hud.find_child("Action_aim", true, false) as Button
 	assert_not_null(aim)
 	assert_true(aim.visible)
-	assert_eq(aim.text, "Aim (I)")
+	assert_eq(aim.text, "Aim")
+	assert_eq(BattleTheme.key_of(aim), "I", "the key on the button")
 	hud.refresh(state, plain)
 	assert_false(aim.visible)
